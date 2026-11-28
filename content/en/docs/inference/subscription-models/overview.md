@@ -24,7 +24,9 @@ The table lists each model's context window and the usage included every month, 
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
 
-The values are approximate. Coder Lite includes 3× the Pro usage, and Coder Plus 15×. Spreading usage across several subscription models divides the same quota between them.
+The values are approximate. Spreading usage across several subscription models divides the same quota between them.
+
+As with the other plans, the included usage on the [Coding plans](/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 
 The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
