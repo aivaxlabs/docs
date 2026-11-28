@@ -20,9 +20,9 @@ A chat client session manages its own conversation token internally; you do not 
 
 ## Send the token
 
-Send `conversation_token` in every request of the same conversation. AIVAX uses it to restore what happened on the server side in earlier turns, and to update a single stored conversation record instead of creating a new one for each request.
+Send `conversation_token` in every request of the same conversation. AIVAX uses it to recognize assistant messages sent back without their `id`, and to update a single stored conversation record instead of creating a new one for each request.
 
-Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md), MCP tools, and protocol functions, run inside AIVAX. Their calls and results are not returned to you as messages: the response contains only the final assistant message, with the text of every step joined together. When you send the conversation history back, those tool calls and results are missing. With the same `conversation_token`, AIVAX puts them back into the history before the model runs, so the model still sees the data its tools returned and does not repeat the same calls.
+Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md), MCP tools, and protocol functions, run inside AIVAX. Their calls and results are not returned to you as messages: the response contains only the final assistant message, with the text of every step joined together. When you send the conversation history back, those tool calls and results are missing. When AIVAX recognizes the assistant message of a stored turn, it puts them back into the history before the model runs, so the model still sees the data its tools returned and does not repeat the same calls.
 
 ```json
 {
@@ -61,7 +61,7 @@ AIVAX matches the assistant messages you send back with its stored turns in this
 2. The IDs of the tool calls it carries, when the turn also requested tools from your client.
 3. The text of the message, within the same `conversation_token`.
 
-Matching by `id` is the most reliable. Matching by text is a fallback for clients that discard the `id`. When no match is found, the message is used exactly as you sent it.
+Matching by `id` is the most reliable, and it does not depend on `conversation_token`: the turn is restored even when the token is omitted or differs from the one of the original request. Matching by text is a fallback for clients that discard the `id`, and it only works within the same `conversation_token`. When no match is found, the message is used exactly as you sent it.
 
 ## Client requirements
 

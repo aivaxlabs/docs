@@ -11,7 +11,7 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | | Coder Lite | Coder Plus |
 | --- | --- | --- |
 | Monthly price | $8 | $39 |
-| Monthly subscription model quota | 3× the Pro quota | 15× the Pro quota, or 3× the Max quota |
+| Monthly subscription model quota | Base coding quota | 5× the Coder Lite quota |
 | Integrated model requests | 30/min | 50/min |
 | Integrated model input tokens | 5,000,000/min | 15,000,000/min |
 | BYOK requests | 50/min | 50/min |
@@ -20,6 +20,8 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 An em dash (`—`) means the plan does not impose a limit. Integrated model requests have no daily limit.
 
 Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricing/product-pricing.md#taxes-on-payments). The quota works like the Enterprise one: it renews one month after its first use in each cycle, and all subscription models share it. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+
+The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
 Credit top-ups have no service fee. Every other limit is the same as on Free, including model access, the inference commission, storage, retention, RAG, data processing, and the included daily allowances. See the Free column in [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
 

@@ -969,7 +969,7 @@ Usage beyond an allowance is billed at normal rates; see [Pricing](https://docs.
 
 ## Monthly subscription model quota
 
-Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) include larger quotas. For the available models and the usage each plan includes, see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) have their own quotas. For the available models and the usage each plan includes, see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 
 Subscription models are the catalog models whose names start with `@aivax-subscription/`. Using them never debits the account balance; every other model is charged to the balance as usual. To identify them, check `flags.isSubscription` in `GET /api/v1/information/models.json` or `_details.provider_model.subscription` in `GET /v1/models`.
 
@@ -1036,7 +1036,7 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | | Coder Lite | Coder Plus |
 | --- | --- | --- |
 | Monthly price | $8 | $39 |
-| Monthly subscription model quota | 3× the Pro quota | 15× the Pro quota, or 3× the Max quota |
+| Monthly subscription model quota | Base coding quota | 5× the Coder Lite quota |
 | Integrated model requests | 30/min | 50/min |
 | Integrated model input tokens | 5,000,000/min | 15,000,000/min |
 | BYOK requests | 50/min | 50/min |
@@ -1045,6 +1045,8 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 An em dash (`—`) means the plan does not impose a limit. Integrated model requests have no daily limit.
 
 Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricing/product-pricing.md#taxes-on-payments). The quota works like the Enterprise one: it renews one month after its first use in each cycle, and all subscription models share it. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+
+The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
 Credit top-ups have no service fee. Every other limit is the same as on Free, including model access, the inference commission, storage, retention, RAG, data processing, and the included daily allowances. See the Free column in [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
 
@@ -2747,7 +2749,7 @@ With streaming, you can observe these steps as they happen through `servertool` 
 
 Because tool calls and results are not returned, the history you send on the next turn lacks them. Without them, the model can lose data it already obtained and call the same tools again.
 
-Send the same `conversation_token` on every request of the conversation, and AIVAX restores those tool calls and results into the history before the model runs. The restored state expires one hour after its last use. See [Session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md) for the token rules and how AIVAX matches stored turns.
+Send each assistant message back with the `id` (`aivx_...`) AIVAX returned for it, and AIVAX restores those tool calls and results into the history before the model runs. The `id` alone is enough, even without a `conversation_token`. Sending the same `conversation_token` on every request also lets AIVAX recognize assistant messages that come back without their `id`, by their text. The restored state expires one hour after its last use. See [Session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md) for the token rules and how AIVAX matches stored turns.
 
 Client-side tools are different: their calls are returned to you, and your application sends their results back as `tool` messages, so they are always part of the history you control. See [Tools](https://docs.aivax.net/docs/inference/chat-completions/tools.md).
 
@@ -2785,9 +2787,9 @@ A chat client session manages its own conversation token internally; you do not 
 
 ## Send the token
 
-Send `conversation_token` in every request of the same conversation. AIVAX uses it to restore what happened on the server side in earlier turns, and to update a single stored conversation record instead of creating a new one for each request.
+Send `conversation_token` in every request of the same conversation. AIVAX uses it to recognize assistant messages sent back without their `id`, and to update a single stored conversation record instead of creating a new one for each request.
 
-Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md), MCP tools, and protocol functions, run inside AIVAX. Their calls and results are not returned to you as messages: the response contains only the final assistant message, with the text of every step joined together. When you send the conversation history back, those tool calls and results are missing. With the same `conversation_token`, AIVAX puts them back into the history before the model runs, so the model still sees the data its tools returned and does not repeat the same calls.
+Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md), MCP tools, and protocol functions, run inside AIVAX. Their calls and results are not returned to you as messages: the response contains only the final assistant message, with the text of every step joined together. When you send the conversation history back, those tool calls and results are missing. When AIVAX recognizes the assistant message of a stored turn, it puts them back into the history before the model runs, so the model still sees the data its tools returned and does not repeat the same calls.
 
 ```json
 {
@@ -2826,7 +2828,7 @@ AIVAX matches the assistant messages you send back with its stored turns in this
 2. The IDs of the tool calls it carries, when the turn also requested tools from your client.
 3. The text of the message, within the same `conversation_token`.
 
-Matching by `id` is the most reliable. Matching by text is a fallback for clients that discard the `id`. When no match is found, the message is used exactly as you sent it.
+Matching by `id` is the most reliable, and it does not depend on `conversation_token`: the turn is restored even when the token is omitted or differs from the one of the original request. Matching by text is a fallback for clients that discard the `id`, and it only works within the same `conversation_token`. When no match is found, the message is used exactly as you sent it.
 
 ## Client requirements
 
@@ -5387,7 +5389,9 @@ The table lists each model's context window and the usage included every month, 
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
 
-The values are approximate. Coder Lite includes 3× the Pro usage, and Coder Plus 15×. Spreading usage across several subscription models divides the same quota between them.
+The values are approximate. Spreading usage across several subscription models divides the same quota between them.
+
+As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 
 The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 

@@ -29,7 +29,7 @@ With streaming, you can observe these steps as they happen through `servertool` 
 
 Because tool calls and results are not returned, the history you send on the next turn lacks them. Without them, the model can lose data it already obtained and call the same tools again.
 
-Send the same `conversation_token` on every request of the conversation, and AIVAX restores those tool calls and results into the history before the model runs. The restored state expires one hour after its last use. See [Session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md) for the token rules and how AIVAX matches stored turns.
+Send each assistant message back with the `id` (`aivx_...`) AIVAX returned for it, and AIVAX restores those tool calls and results into the history before the model runs. The `id` alone is enough, even without a `conversation_token`. Sending the same `conversation_token` on every request also lets AIVAX recognize assistant messages that come back without their `id`, by their text. The restored state expires one hour after its last use. See [Session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md) for the token rules and how AIVAX matches stored turns.
 
 Client-side tools are different: their calls are returned to you, and your application sends their results back as `tool` messages, so they are always part of the history you control. See [Tools](https://docs.aivax.net/docs/inference/chat-completions/tools.md).
 

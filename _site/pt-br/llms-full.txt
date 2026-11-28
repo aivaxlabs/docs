@@ -1073,18 +1073,18 @@ Source: https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.html
 
 # Planos e Limites
 
-AIVAX possui um plano **Gratuito** e três planos Empresariais: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso ao modelo, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as cotas diárias de serviço incluídas. Todos os limites dos planos estão listados nesta página; as páginas dos produtos linkam para cá em vez de repetir os valores.
+A AIVAX possui um plano **Gratuito** e três planos Empresariais: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) constituem uma linha separada, focada no uso do modelo de assinatura. O plano atual controla o acesso aos modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as cotas diárias de serviço incluídas. Todos os limites dos planos estão listados nesta página; as páginas dos produtos vinculam-se aqui em vez de repetir os valores.
 
 Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing); os preços dos planos de codificação estão listados em [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
 
-Um travessão (`—`) significa que o plano não impõe um limite, e `Não disponível` significa que o recurso não está disponível no plano. Podem ainda aplicar-se limites específicos de modelo, gateway, provedor ou produto. Limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, são documentados em cada página de produto.
+Um travessão (`—`) indica que o plano não impõe limite, e `Não disponível` significa que o recurso não está disponível no plano. Podem ainda aplicar-se limites específicos de modelo, gateway, provedor ou produto. Os limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão documentados em cada página de produto.
 
 ## Limites da conta
 
 | Limite | Gratuito | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | **Inferência** |  |  |  |  |
-| Acesso ao modelo | Modelos de baixo preço | Todos os modelos | Todos os modelos | Todos os modelos |
+| Acesso ao modelo | Modelos de baixo custo | Todos os modelos | Todos os modelos | Todos os modelos |
 | Multiplicador de comissão de inferência | 1,25x | 1,05x | 1,02x | 1,00x |
 | Teto diário de comissão de inferência | US$ 1,50 | US$ 1,20 | US$ 1,00 | Sem comissão |
 | Solicitações de modelo integrado | 20/min e 500/dia | 150/min | 1.000/min | — |
@@ -1100,24 +1100,24 @@ Um travessão (`—`) significa que o plano não impõe um limite, e `Não dispo
 | Taxa de serviço nos recargas de crédito | 5% (mínimo US$ 0,20) | Nenhuma | Nenhuma | Nenhuma |
 | Nível de suporte | E-mail | Prioritário | Prioritário | Dedicado |
 
-Os valores do Gratuito nesta tabela aplicam-se a contas não verificadas; [contas verificadas](#contas-verificadas) obtêm limites de inferência mais altos.
+Os valores do plano Gratuito nesta tabela aplicam-se a contas não verificadas; [contas verificadas](#contas-verificadas) obtêm limites de inferência mais elevados.
 
-O histórico de pesquisa RAG é a lista de pesquisas exibidas em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md#search-history).
+O histórico de pesquisa RAG é a lista de pesquisas exibida em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md#search-history).
 
-As solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Os grupos de limite de taxa do modelo ajustam os limiares de contagem de solicitações:
+As solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Os grupos de limite de taxa do modelo ajustam os limites de contagem de solicitações:
 
-| Grupo de limite de taxa | Multiplicador de limiar |
+| Grupo de limite de taxa | Multiplicador de limite |
 | --- | --- |
 | Comum | 1,0x |
 | Desconto | 0,5x |
 | Baixo | 0,3x |
 | Gratuito | 0,1x |
 
-Por exemplo, uma conta Pro tem normalmente 150 solicitações de modelo integrado por minuto. Com um grupo de modelo `Desconto`, o limiar ajustado é de 75 solicitações por minuto.
+Por exemplo, uma conta Pro tem normalmente 150 solicitações de modelo integrado por minuto. Com um grupo de modelo `Desconto`, o limite ajustado é de 75 solicitações por minuto.
 
 As solicitações BYOK usam uma chave de provedor configurada no gateway e contam para o limite BYOK do plano.
 
-Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste as solicitações e use retentativas limitadas com backoff.
+Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste as solicitações e use retentativas com limite e backoff.
 
 Contas personalizadas têm limites acordados com a equipe da AIVAX.
 
@@ -1125,7 +1125,7 @@ Contas personalizadas têm limites acordados com a equipe da AIVAX.
 
 Uma conta torna-se verificada quando possui ou teve um plano pago, ou quando tem pelo menos 30 dias de idade e adicionou pelo menos US$ 10 em créditos pagos. A verificação é aplicada automaticamente e mantida posteriormente. `GET /api/v1/accounts` relata isso em `isVerified`.
 
-Contas verificadas no Gratuito obtêm limites de inferência mais altos. [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) baseiam-se nesses limites:
+Contas verificadas no plano Gratuito obtêm limites de inferência mais elevados. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) baseiam-se nesses limites:
 
 | Limite | Gratuito | Gratuito Verificado |
 | --- | --- | --- |
@@ -1134,11 +1134,11 @@ Contas verificadas no Gratuito obtêm limites de inferência mais altos. [Planos
 | Solicitações BYOK | 30/min | 50/min |
 | Contexto máximo | 64.000 tokens de entrada | — |
 
-Todos os outros limites do Gratuito permanecem os mesmos.
+Todos os outros limites do plano Gratuito permanecem os mesmos.
 
 ## Limites do produto
 
-Os limites do produto usam as mesmas regras dos limites da conta: são compartilhados entre as chaves de API da conta, e uma solicitação acima de uma janela ativa retorna `429 Too Many Requests`. Onde um limite conta itens em vez de solicitações HTTP, a nota abaixo da tabela indica isso.
+Os limites do produto usam as mesmas regras dos limites da conta: são compartilhados entre as chaves de API da conta e uma solicitação acima de uma janela ativa retorna `429 Too Many Requests`. Onde um limite conta itens em vez de solicitações HTTP, a nota abaixo da tabela indica isso.
 
 ### RAG e coleções
 
@@ -1151,11 +1151,11 @@ Os limites do produto usam as mesmas regras dos limites da conta: são compartil
 | Solicitações de reranking | 30/min | 500/min | 3.000/min | — |
 | Tempo de processamento Reflex | 30 minutos/dia | 3 horas/dia | 12 horas/dia | — |
 | Inserções de documentos | 500/dia | 5.000/dia | 50.000/dia | — |
-| Documentos por importação multipart JSONL | 1.000 | 5.000 | 100.000 | 1.000.000 |
-| Documentos por importação WebSocket JSONL | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
+| Documentos por importação JSONL multipart | 1.000 | 5.000 | 100.000 | 1.000.000 |
+| Documentos por importação JSONL WebSocket | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
 | Arquivos do Media Injector | 2/dia | 20/dia | 250/dia | 1.000/dia |
 
-O limite de solicitações de reranking aplica-se ao [endpoint de reranking](https://docs.aivax.net/pt-br/docs/rag/reflex.md) e às pesquisas RAG que usam um reranker. Se uma importação exceder o limite por importação, divida-a em várias importações. Os limites de documentos contam documentos armazenados; atualizar um documento existente não é afetado. Uma vez atingido um limite, criar um documento retorna `400 Bad Request`. Consulte [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md), [Documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md).
+O limite de solicitações de reranking aplica-se ao [endpoint de reranking](https://docs.aivax.net/pt-br/docs/rag/reflex.md) e às pesquisas RAG que usam um reranker. Se uma importação exceder o limite por importação, divida-a em várias importações. Os limites de documentos contam os documentos armazenados; atualizar um documento existente não é afetado. Uma vez atingido um limite, criar um documento retorna `400 Bad Request`. Consulte [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md), [Documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md).
 
 ### Processamento de dados
 
@@ -1174,10 +1174,10 @@ Os limites de classificação, extração, resumo e segmentação contam cada it
 
 | Limite | Gratuito | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Solicitações standalone de texto-para-fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
-| Solicitações standalone de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Solicitações autônomas de texto-para-fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Solicitações autônomas de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
 
-Texto-para-fala e transcrição têm cotas separadas com os mesmos valores. [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md) não estão sujeitas a essas cotas standalone. Consulte [Texto-para-fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) e [Fala-para-texto](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
+Texto-para-fala e transcrição têm cotas separadas com os mesmos valores. As [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md) não estão sujeitas a essas cotas autônomas. Consulte [Texto-para-fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) e [Fala-para-texto](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
 
 ### Ferramentas integradas e pesquisa na web
 
@@ -1198,12 +1198,12 @@ O limite de geração de imagens é compartilhado pela ferramenta integrada, pel
 | --- | --- | --- | --- | --- |
 | Itens de fluxo de trabalho Batch processados | 500/dia | 25.000/dia | 250.000/dia | — |
 | Novas execuções de Teste Agentic | 5/min | 20/min | 100/min | — |
-| Execuções concorrentes de Teste Agentic | 1 | 4 | 6 | 8 |
+| Execuções simultâneas de Teste Agentic | 1 | 4 | 6 | 8 |
 | Gerações assíncronas enfileiradas | 1.000/hora | 50.000/hora | 250.000/hora | 750.000/hora |
 
-O processamento Batch pausado pela cota diária retoma após a reinicialização da janela. Gerações assíncronas acima do limite horário são rejeitadas quando enfileiradas. Consulte [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md#limits), [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md) e [Testes Agentic](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#pricing-and-limits).
+O processamento em lote pausado pela cota diária retoma após a reinicialização da janela. Gerações assíncronas acima do limite horário são rejeitadas quando enfileiradas. Consulte [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md#limits), [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md) e [Testes Agentic](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#pricing-and-limits).
 
-## Cotas diárias de assinatura incluídas
+## Cotás diárias de assinatura incluídas
 
 Cada plano inclui cotas diárias separadas para os serviços abaixo. Cada comparação refere-se ao mesmo serviço no plano Gratuito. A cota não utilizada de um serviço não pode cobrir outro.
 
@@ -1220,7 +1220,7 @@ O uso além de uma cota é cobrado nas taxas normais; consulte [Preços](https:/
 
 ## Cota mensal de modelo de assinatura
 
-Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Max inclui 5× a cota Pro, e Ultimate inclui 10× a cota Pro. [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem cotas maiores. Para os modelos disponíveis e o uso que cada plano inclui, consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Max inclui 5× a cota Pro, e Ultimate inclui 10× a cota Pro. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis e o uso incluído em cada plano, consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
 Os modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados no saldo como de costume. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
 
@@ -1230,11 +1230,11 @@ A resposta do saldo da conta relata a cota como uma porcentagem usada, em um con
 
 ## Estimando PUs e tokens
 
-O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. Eles são aproximações (`≈`), não valores garantidos: a quantidade exata é relatada nos campos de uso de cada resposta.
+O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. Eles são aproximações (`≈`), não valores garantidos: o valor exato é relatado nos campos de uso de cada resposta.
 
 **Unidades de processamento Fetch e OCR**
 
-| Conteúdo | PUs Aproximados |
+| Conteúdo | PUs aproximados |
 | --- | --- |
 | Arquivo de texto puro ou Markdown | 0 |
 | PDF ou DOCX de texto nativo, 10 páginas | ≈ 1 (mínimo de 1 PU por item) |
@@ -1246,7 +1246,7 @@ Páginas com uma camada de texto custam quase nada; páginas digitalizadas e ima
 
 **Tokens**
 
-| Conteúdo | Tokens Aproximados |
+| Conteúdo | Tokens aproximados |
 | --- | --- |
 | Consulta de pesquisa RAG, como "como redefino minha senha se perdi o acesso ao meu e-mail?" | ≈ 10–30 |
 | Uma página de texto em inglês, cerca de 500 palavras | ≈ 650–750 |
@@ -1254,7 +1254,7 @@ Páginas com uma camada de texto custam quase nada; páginas digitalizadas e ima
 | Reranking Reflex de 50 candidatos com cerca de 300 tokens cada | ≈ 15.000–16.000, já que a consulta é pontuada com cada candidato |
 | Um livro de 300 páginas, cerca de 300 palavras por página | ≈ 110.000–130.000 |
 
-As estimativas de tokens assumem texto em inglês, onde um token é cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico de conversas e as instruções do sistema são enviados novamente a cada turno.
+As estimativas de tokens assumem texto em inglês, onde um token corresponde a cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico de conversas e as instruções do sistema são enviados novamente a cada turno.
 
 ## Chaves de API públicas
 
@@ -1265,12 +1265,12 @@ Chaves públicas têm limites adicionais independentes do plano da conta.
 | Por endereço remoto | 3/5s, 20/min, 300/hora, 1.000/dia |
 | Global por chave | 10/5s, 60/min, 1.500/hora, 10.000/dia |
 
-| Escopo | Limites de token |
+| Escopo | Limites de tokens |
 | --- | --- |
 | Por endereço remoto | 100.000/5min, 500.000/30min, 2.000.000/6h, 5.000.000/dia |
 | Global por chave | 500.000/5min, 2.000.000/30min, 10.000.000/6h, 25.000.000/dia |
 
-Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, pesquisa semântica RAG e geração de respostas RAG. Para conclusões de chat, as chaves públicas também exigem um UUID completo do AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md).
+Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, pesquisa semântica RAG e geração de respostas RAG. Para conclusões de chat, chaves públicas também exigem um UUID completo do AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md).
 
 ---
 
@@ -1278,30 +1278,32 @@ Source: https://docs.aivax.net/pt-br/docs/pricing/coding-plans.html
 
 # Planos de Codificação
 
-Os planos de codificação são assinaturas mensais baseadas em [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). Eles incluem uma cota de modelo de assinatura maior e limites de inferência mais altos que o Free, mantendo os limites do Free para todos os outros recursos da plataforma. Use-os para agentes de codificação, editores e ferramentas pessoais. Para RAG, armazenamento, processamento de dados e cargas de trabalho de produção, os planos Enterprise (Pro, Max e Ultimate) aumentam os limites de todos os recursos; veja [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
+Os planos de codificação são assinaturas mensais baseadas em [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). Eles incluem uma cota de modelo de assinatura maior e limites de inferência mais altos do que o plano Gratuito, mantendo os limites do Gratuito para todos os outros recursos da plataforma. Use-os para agentes de codificação, editores e ferramentas pessoais. Para RAG, armazenamento, processamento de dados e cargas de trabalho de produção, os planos Enterprise (Pro, Max e Ultimate) aumentam os limites de todos os recursos; consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
 
-Uma conta tem um plano por vez. Assinar um plano de codificação substitui o plano atual.
+Uma conta possui apenas um plano por vez. Assinar um plano de codificação substitui o plano atual.
 
 ## Planos
 
 | | Coder Lite | Coder Plus |
 | --- | --- | --- |
 | Preço mensal | $8 | $39 |
-| Cota mensal de modelos de assinatura | 3× a cota Pro | 15× a cota Pro, ou 3× a cota Max |
+| Cota mensal de modelos de assinatura | Cota básica de codificação | 5× a cota do Coder Lite |
 | Solicitações de modelos integrados | 30/min | 50/min |
 | Tokens de entrada de modelos integrados | 5.000.000/min | 15.000.000/min |
 | Solicitações BYOK | 50/min | 50/min |
 | Contexto máximo | — | — |
 
-Um travessão (`—`) significa que o plano não impõe limite. As solicitações de modelos integrados não têm limite diário.
+Um travessão (`—`) indica que o plano não impõe limite. As solicitações de modelos integrados não possuem limite diário.
 
-Os preços não incluem os [impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments). A cota funciona como a Enterprise: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura compartilham essa cota. Veja [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+Os preços não incluem os [impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments). A cota funciona como a do Enterprise: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura compartilham essa cota. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
-Recargas de crédito não têm taxa de serviço. Todos os outros limites são os mesmos do Free, incluindo acesso ao modelo, comissão de inferência, armazenamento, retenção, RAG, processamento de dados e as cotas diárias incluídas. Veja a coluna Free em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
+O uso que a cota de um plano de codificação permite depende do modelo e dos prompts enviados. Uma cota completa vale sempre mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net) mostra o valor atual de cada plano em cada modelo de assinatura.
+
+Recargas de crédito não têm taxa de serviço. Todos os outros limites são os mesmos do plano Gratuito, incluindo acesso aos modelos, comissão de inferência, armazenamento, retenção, RAG, processamento de dados e as cotas diárias incluídas. Consulte a coluna Gratuito em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
 
 ## Escolhendo entre planos de codificação e Enterprise
 
-Mover-se de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Free. Antes de alternar, verifique se a conta se encaixa neles: o armazenamento acima da cota do Free bloqueia solicitações até que o uso seja reduzido, e gateways que usam modelos fora do grupo de baixo preço param de funcionar.
+Mover-se de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Gratuito. Antes de alternar, verifique se a conta se adequa a eles: o armazenamento acima da cota do Grativo bloqueia solicitações até que o uso seja reduzido, e gateways que usam modelos fora do grupo de baixo preço param de funcionar.
 
 ## Assinando
 
@@ -2971,11 +2973,11 @@ Source: https://docs.aivax.net/pt-br/docs/inference/chat-completions/server-side
 
 # Contexto do lado do servidor
 
-`chat/completions` é sem estado: cada solicitação carrega a conversa que precisa, e o AIVAX não mantém um histórico de mensagens para você. No entanto, parte do contexto com o qual o modelo trabalha é criada ou adicionada no servidor e nunca aparece nas mensagens que você envia ou recebe. Esta página explica qual é esse contexto, para que você possa prever o que o modelo vê.
+`chat/completions` é sem estado: cada solicitação carrega a conversa que precisa, e a AIVAX não mantém um histórico de mensagens para você. No entanto, parte do contexto com o qual o modelo trabalha é criada ou adicionada no servidor e nunca aparece nas mensagens que você envia ou recebe. Esta página explica qual é esse contexto, para que você possa prever o que o modelo vê.
 
-## O que o AIVAX adiciona antes da execução do modelo
+## O que a AIVAX adiciona antes da execução do modelo
 
-Antes de cada geração, o AIVAX pode adicionar contexto que sua solicitação não continha:
+Antes de cada geração, a AIVAX pode adicionar contexto que sua solicitação não continha:
 
 | Contexto | Fonte | Retornado para você |
 | --- | --- | --- |
@@ -2986,31 +2988,31 @@ Antes de cada geração, o AIVAX pode adicionar contexto que sua solicitação n
 | Descrições de mídia | [Pré-processamento multimodal](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) | Não |
 | Contexto adicionado por um worker | [Workers](https://docs.aivax.net/pt-br/docs/inference/workers.md) | Não |
 
-Este contexto é reconstruído em cada solicitação a partir da configuração atual do gateway. Alterar o gateway altera a próxima solicitação; ele não reescreve respostas anteriores.
+Este contexto é reconstruído em cada solicitação com base na configuração atual do gateway. Alterar o gateway altera a próxima solicitação; ele não reescreve respostas anteriores.
 
-## O que o AIVAX cria durante a solicitação
+## O que a AIVAX cria durante a solicitação
 
-Quando o modelo chama uma [ferramenta do lado do servidor](https://docs.aivax.net/pt-br/docs/inference/chat-completions/mcp-and-protocol-functions.md), o AIVAX a executa e adiciona a chamada e seu resultado à conversa antes de gerar novamente. Uma única solicitação pode conter muitas dessas etapas. A resposta retorna apenas a mensagem final do assistente, com o texto de todas as etapas unidas; as chamadas de ferramenta e seus resultados não são retornados como mensagens.
+Quando o modelo chama uma [ferramenta do lado do servidor](https://docs.aivax.net/pt-br/docs/inference/chat-completions/mcp-and-protocol-functions.md), a AIVAX a executa e adiciona a chamada e seu resultado à conversa antes de gerar novamente. Uma única solicitação pode conter muitos desses passos. A resposta retorna apenas a mensagem final do assistente, com o texto de todos os passos unidos; as chamadas de ferramenta e seus resultados não são retornados como mensagens.
 
-Com streaming, você pode observar essas etapas conforme elas acontecem através dos eventos `servertool` e reasoning, mas eles ainda não fazem parte das `messages` finais que você enviaria de volta. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
+Com streaming, você pode observar esses passos conforme acontecem através dos eventos `servertool` e reasoning, mas eles ainda não fazem parte das `messages` finais que você enviaria de volta. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
 
-## Manter o contexto entre rodadas
+## Manter o contexto entre as rodadas
 
-Como as chamadas de ferramenta e seus resultados não são retornados, o histórico que você envia na próxima rodada os falta. Sem eles, o modelo pode perder dados que já obteve e chamar as mesmas ferramentas novamente.
+Como as chamadas de ferramenta e seus resultados não são retornados, o histórico que você envia na próxima rodada falta com eles. Sem eles, o modelo pode perder dados que já obteve e chamar as mesmas ferramentas novamente.
 
-Envie o mesmo `conversation_token` em cada solicitação da conversa, e o AIVAX restaurará essas chamadas de ferramenta e resultados no histórico antes da execução do modelo. O estado restaurado expira uma hora após seu último uso. Consulte [Reutilização de sessão](https://docs.aivax.net/pt-br/docs/inference/chat-completions/session-reuse.md) para as regras do token e como o AIVAX corresponde às rodadas armazenadas.
+Envie cada mensagem do assistente de volta com o `id` (`aivx_...`) que a AIVAX retornou para ela, e a AIVAX restaurará essas chamadas de ferramenta e resultados no histórico antes da execução do modelo. O `id` sozinho é suficiente, mesmo sem um `conversation_token`. Enviar o mesmo `conversation_token` em todas as solicitações também permite que a AIVAX reconheça mensagens do assistente que voltam sem seu `id`, pelo seu texto. O estado restaurado expira uma hora após seu último uso. Consulte [Reutilização de sessão](https://docs.aivax.net/pt-br/docs/inference/chat-completions/session-reuse.md) para as regras do token e como a AIVAX corresponde rodadas armazenadas.
 
 Ferramentas do lado do cliente são diferentes: suas chamadas são retornadas para você, e seu aplicativo envia seus resultados de volta como mensagens `tool`, então elas sempre fazem parte do histórico que você controla. Consulte [Tools](https://docs.aivax.net/pt-br/docs/inference/chat-completions/tools.md).
 
 ## O que não é mantido
 
-- **O histórico de mensagens.** Seu aplicativo o armazena e o envia em cada solicitação. Se o AIVAX deve armazená-lo, use uma [sessão de cliente de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md).
+- **O histórico de mensagens.** Seu aplicativo armazena-o e o envia em cada solicitação. Se a AIVAX deve armazená-lo, use uma [sessão de cliente de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md).
 - **Reasoning.** A reutilização de sessão restaura chamadas de ferramenta e resultados, não reasoning. Envie de volta a resposta final do assistente, não o transcript de reasoning; consulte [Exemplo bruto de múltiplas rodadas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/raw-multi-turn-example.md).
-- **Memória de longo prazo.** Fatos que o assistente deve lembrar entre conversas requerem a [ferramenta de memória](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md#memory).
+- **Memória de longo prazo.** Fatos que o assistente deve lembrar entre conversas exigem a [ferramenta de memória](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md#memory).
 
 ## Registros de conversa
 
-Quando o registro de conversas está habilitado, o AIVAX armazena um registro da conversa para observabilidade, e solicitações com o mesmo `conversation_token` atualizam o mesmo registro. Este registro é para inspeção e auditoria; ele não é usado como contexto para solicitações posteriores. Consulte [Registros de resposta e conversa](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#response-and-conversation-records).
+Quando o registro de conversas está habilitado, a AIVAX armazena um registro da conversa para observabilidade, e solicitações com o mesmo `conversation_token` atualizam o mesmo registro. Este registro é para inspeção e auditoria; não é usado como contexto para solicitações posteriores. Consulte [Registros de resposta e conversa](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#response-and-conversation-records).
 
 ---
 
@@ -3028,17 +3030,17 @@ A AIVAX possui dois recursos com "sessão" no nome. Eles resolvem problemas dife
 | --- | --- | --- |
 | Quem armazena o histórico de mensagens | Seu aplicativo. Ele envia o histórico completo em cada solicitação. | A AIVAX. O cliente envia apenas a nova mensagem. |
 | O que a AIVAX mantém | Chamadas de ferramentas do lado do servidor e resultados das rodadas recentes, por uma hora após o último uso. | Toda a conversa, contexto, metadados e limites, até que a sessão expire. |
-| Endpoint | `/v1/chat/completions` | Endpoints de sessão de cliente de chat, widget da web e integrações de mensagens. |
-| Identidade | Um token opaco escolhido por você ou retornado pela AIVAX. | Uma chave de acesso à sessão, opcionalmente vinculada a uma tag de usuário estável. |
+| Endpoint | `/v1/chat/completions` | Endpoints de sessão de cliente de chat, widget web e integrações de mensagens. |
+| Identidade | Um token opaco escolhido por você ou retornado pela AIVAX. | Uma chave de acesso à sessão, opcionalmente vinculada a uma `tag` de usuário estável. |
 | Melhor para | Backends, agentes e integrações de SDK que já gerenciam conversas. | Chats de usuários finais em navegadores, WhatsApp ou Telegram, onde a AIVAX gerencia a conversa. |
 
-Uma sessão de cliente de chat gerencia seu próprio token de conversa internamente; você não envia `conversation_token` para ela. Use a reutilização de sessão quando seu aplicativo for proprietário do histórico, e use um cliente de chat quando a AIVAX dever ser proprietária dele.
+Uma sessão de cliente de chat gerencia seu próprio token de conversa internamente; você não envia `conversation_token` para ela. Use a reutilização de sessão quando seu aplicativo for proprietário do histórico, e use um cliente de chat quando a AIVAX deve ser proprietária dele.
 
 ## Enviar o token
 
-Envie `conversation_token` em todas as solicitações da mesma conversa. A AIVAX o usa para restaurar o que aconteceu no lado do servidor nas rodadas anteriores e para atualizar um único registro de conversa armazenado, em vez de criar um novo para cada solicitação.
+Envie `conversation_token` em todas as solicitações da mesma conversa. A AIVAX o usa para reconhecer as mensagens do assistente enviadas de volta sem seus `id`s, e para atualizar um único registro de conversa armazenado em vez de criar um novo para cada solicitação.
 
-Ferramentas do lado do servidor, como [ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md), ferramentas MCP e funções de protocolo, são executadas dentro da AIVAX. Suas chamadas e resultados não são retornados a você como mensagens: a resposta contém apenas a mensagem final do assistente, com o texto de cada etapa unido. Ao enviar o histórico da conversa de volta, essas chamadas de ferramentas e resultados estão ausentes. Com o mesmo `conversation_token`, a AIVAX os insere de volta no histórico antes que o modelo seja executado, para que o modelo ainda veja os dados retornados por suas ferramentas e não repita as mesmas chamadas.
+Ferramentas do lado do servidor, como [ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md), ferramentas MCP e funções de protocolo, são executadas dentro da AIVAX. Suas chamadas e resultados não são retornados a você como mensagens: a resposta contém apenas a mensagem final do assistente, com o texto de cada etapa unido. Quando você envia o histórico da conversa de volta, essas chamadas de ferramentas e resultados estão ausentes. Quando a AIVAX reconhece a mensagem do assistente de uma rodada armazenada, ela os insere de volta no histórico antes que o modelo seja executado, para que o modelo ainda veja os dados retornados por suas ferramentas e não repita as mesmas chamadas.
 
 ```json
 {
@@ -3062,30 +3064,30 @@ Ferramentas do lado do servidor, como [ferramentas integradas](https://docs.aiva
 }
 ```
 
-Você pode criar o token você mesmo e enviá-lo desde a primeira solicitação da conversa; não é necessário esperar que a AIVAX retorne um. Qualquer string não vazia com 128 caracteres ou menos é aceita, sem formato obrigatório, como o ID que seu aplicativo já usa para a conversa. Os tokens são limitados à sua conta, portanto, outra conta pode usar o mesmo valor sem compartilhar estado com o seu. Quando omitido, a AIVAX gera um token e o retorna, e você pode reutilizar o valor retornado a partir da segunda solicitação.
+Você pode criar o token você mesmo e enviá-lo a partir da primeira solicitação da conversa; você não precisa esperar que a AIVAX retorne um. Qualquer string não vazia com 128 caracteres ou menos é aceita, sem formato obrigatório, como o ID que seu aplicativo já usa para a conversa. Os tokens são limitados à sua conta, então outra conta pode usar o mesmo valor sem compartilhar estado com o seu. Quando omitido, a AIVAX gera um token e o retorna, e você pode reutilizar o valor retornado a partir da segunda solicitação.
 
 Cada resposta retorna dois valores:
 
 | Campo | Onde | Uso |
 | --- | --- | --- |
 | `conversation_token` | Raiz da resposta. Ao transmitir (streaming), o último chunk antes de `[DONE]`. | Envie-o na próxima solicitação da conversa. |
-| ID da Mensagem (`aivx_...`) | O `id` da resposta e `choices[].message.id`. Ao transmitir, o `id` de cada chunk, incluindo chunks de ferramenta e erro. | Recomendado. Armazene-o com a mensagem do assistente e envie-o de volta como o `id` dessa mensagem. |
+| ID da mensagem (`aivx_...`) | O `id` da resposta e `choices[].message.id`. Ao transmitir, o `id` de cada chunk, incluindo chunks de ferramenta e erro. | Recomendado. Armazene-o com a mensagem do assistente e envie-o de volta como o `id` dessa mensagem. |
 
-A AIVAX corresponde às mensagens do assistente que você envia de volta às suas rodadas armazenadas nesta ordem:
+A AIVAX corresponde as mensagens do assistente que você envia de volta às suas rodadas armazenadas nesta ordem:
 
 1. O `id` da mensagem do assistente, quando você o envia.
 2. Os IDs das chamadas de ferramentas que ele carrega, quando a rodada também solicitou ferramentas do seu cliente.
 3. O texto da mensagem, dentro do mesmo `conversation_token`.
 
-A correspondência por `id` é a mais confiável. A correspondência por texto é um recurso alternativo para clientes que descartam o `id`. Quando nenhuma correspondência é encontrada, a mensagem é usada exatamente como você a enviou.
+A correspondência por `id` é a mais confiável, e não depende de `conversation_token`: a rodada é restaurada mesmo quando o token é omitido ou difere daquele da solicitação original. A correspondência por texto é um fallback para clientes que descartam o `id`, e só funciona dentro do mesmo `conversation_token`. Quando nenhuma correspondência é encontrada, a mensagem é usada exatamente como você a enviou.
 
 ## Requisitos do cliente
 
-- **Use um token por conversa.** Reutilizar um token entre conversas, usuários ou ramificações diferentes pode restaurar resultados de ferramentas de outra conversa. Gere um novo token quando uma nova conversa começar e não use valores que os usuários possam adivinhar ou escolher.
+- **Use um token por conversa.** Reutilizar um token entre conversas, usuários ou ramificações diferentes pode restaurar resultados de ferramentas de outra conversa. Gere um novo token quando uma nova conversa começar, e não use valores que os usuários possam adivinhar ou escolher.
 - **Não compartilhe tokens entre usuários finais.** O token não é uma credencial, mas qualquer pessoa que possa chamar sua conta com ele pode continuar o contexto armazenado daquela conversa.
-- **Armazene e reenvie o `id` da mensagem.** Salve o ID `aivx_...` de cada mensagem do assistente que você receber e envie-o de volta como o `id` dessa mensagem em solicitações posteriores. Esta é a maneira recomendada de restaurar uma rodada e continua funcionando quando o texto sozinho não pode identificá-la.
+- **Armazene e reenvie o `id` da mensagem.** Salve o ID `aivx_...` de cada mensagem do assistente que você recebe e envie-o de volta como o `id` dessa mensagem em solicitações posteriores. Esta é a maneira recomendada de restaurar uma rodada, e continua funcionando quando o texto sozinho não pode identificá-la.
 - **Reenvie o conteúdo exato retornado pela AIVAX.** Mantenha o texto completo de cada mensagem do assistente conforme você a recebeu, em uma única mensagem do assistente. Não divida, reescreva, traduza ou resuma. Quando `rendering_mode` for `textual_blocks`, apenas o `id` pode identificar a rodada.
-- **Preserve os IDs de chamada de ferramentas.** Quando uma resposta solicitar ferramentas do seu cliente, reenvie os mesmos valores `tool_calls[].id` e responda a cada um com uma mensagem `tool`.
+- **Preserve os IDs de chamada de ferramentas.** Quando uma resposta solicitar ferramentas do seu cliente, reenvie os mesmos valores de `tool_calls[].id` e responda a cada um com uma mensagem `tool`.
 - **Gerencie o estado expirado.** O estado do lado do servidor de uma rodada expira após uma hora sem uso. Após isso, a conversa continua normalmente, mas o modelo não vê mais os resultados dessas ferramentas do lado do servidor anteriores.
 - **Não reconstrua chamadas de ferramentas do lado do servidor.** A AIVAX as restaura para você.
 
@@ -5622,7 +5624,7 @@ Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gat
 
 ## Modelos disponíveis
 
-A tabela lista a janela de contexto de cada modelo e o uso incluído a cada mês, expresso como o equivalente ao preço do catálogo integrado do modelo. Todos os modelos de assinatura compartilham a mesma cota.
+A tabela lista a janela de contexto de cada modelo e o uso incluído mensalmente, expresso como o equivalente ao preço integrado do catálogo do modelo. Todos os modelos de assinatura compartilham a mesma cota.
 
 | Modelo | Janela de contexto | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
@@ -5636,7 +5638,9 @@ A tabela lista a janela de contexto de cada modelo e o uso incluído a cada mês
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
 
-Os valores são aproximados. O Coder Lite inclui 3× o uso do Pro, e o Coder Plus, 15×. Distribuir o uso entre vários modelos de assinatura divide a mesma cota entre eles.
+Os valores são aproximados. Distribuir o uso entre vários modelos de assinatura divide a mesma cota entre eles.
+
+Assim como nos outros planos, o uso incluído nos [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) é dinâmico, e uma cota completa vale sempre mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net) mostra o valor atual de cada plano para cada modelo.
 
 A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Consulte [Cota mensal do modelo de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
@@ -5644,19 +5648,19 @@ A janela da cota começa com a primeira solicitação que a utiliza e dura um m�
 
 Um modelo de assinatura executa o modelo que ele nomeia. Se uma solicitação falhar, tente novamente mais tarde ou use outro modelo de assinatura ou um modelo integrado regular.
 
-## Quando a cota é esgotada
+## Quando a cota se esgota
 
-Quando a cota é esgotada, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo conforme suas tarifas.
+Quando a cota se esgota, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo nas suas taxas.
 
 ## Retenção de dados
 
-Os modelos de assinatura não possuem retenção zero de dados. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
+Os modelos de assinatura não têm retenção zero de dados. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
 
 Com apenas [provedores de retenção zero de dados](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) habilitado, as solicitações aos modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md#inference).
 
 ## Identificar modelos de assinatura
 
-Os modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Nomes de modelos e gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+Os modelos de assinatura não possuem preços por token no catálogo. Para identificá-los a partir de um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Nomes de modelos e gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ---
 
