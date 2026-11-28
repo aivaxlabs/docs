@@ -1,5 +1,5 @@
 ---
-{title: Reutilização de Sessão,linkTitle: Reutilização de sessão,weight: 30,group: Inference,sourceHash: 36a50f402f57bdc4,aliases: [/docs/pt-br/inference/chat-completions/session-reuse.html]}
+{title: Reutilização de Sessão,linkTitle: Reutilização de sessão,weight: 30,group: Inference,sourceHash: e56ad9a3f79b06da,aliases: [/docs/pt-br/inference/chat-completions/session-reuse.html]}
 ---
 
 # Reutilização de sessão
@@ -14,17 +14,17 @@ A AIVAX possui dois recursos com "sessão" no nome. Eles resolvem problemas dife
 | --- | --- | --- |
 | Quem armazena o histórico de mensagens | Seu aplicativo. Ele envia o histórico completo em cada solicitação. | A AIVAX. O cliente envia apenas a nova mensagem. |
 | O que a AIVAX mantém | Chamadas de ferramentas do lado do servidor e resultados das rodadas recentes, por uma hora após o último uso. | Toda a conversa, contexto, metadados e limites, até que a sessão expire. |
-| Endpoint | `/v1/chat/completions` | Endpoints de sessão de cliente de chat, widget da web e integrações de mensagens. |
-| Identidade | Um token opaco escolhido por você ou retornado pela AIVAX. | Uma chave de acesso à sessão, opcionalmente vinculada a uma tag de usuário estável. |
+| Endpoint | `/v1/chat/completions` | Endpoints de sessão de cliente de chat, widget web e integrações de mensagens. |
+| Identidade | Um token opaco escolhido por você ou retornado pela AIVAX. | Uma chave de acesso à sessão, opcionalmente vinculada a uma `tag` de usuário estável. |
 | Melhor para | Backends, agentes e integrações de SDK que já gerenciam conversas. | Chats de usuários finais em navegadores, WhatsApp ou Telegram, onde a AIVAX gerencia a conversa. |
 
-Uma sessão de cliente de chat gerencia seu próprio token de conversa internamente; você não envia `conversation_token` para ela. Use a reutilização de sessão quando seu aplicativo for proprietário do histórico, e use um cliente de chat quando a AIVAX dever ser proprietária dele.
+Uma sessão de cliente de chat gerencia seu próprio token de conversa internamente; você não envia `conversation_token` para ela. Use a reutilização de sessão quando seu aplicativo for proprietário do histórico, e use um cliente de chat quando a AIVAX deve ser proprietária dele.
 
 ## Enviar o token
 
-Envie `conversation_token` em todas as solicitações da mesma conversa. A AIVAX o usa para restaurar o que aconteceu no lado do servidor nas rodadas anteriores e para atualizar um único registro de conversa armazenado, em vez de criar um novo para cada solicitação.
+Envie `conversation_token` em todas as solicitações da mesma conversa. A AIVAX o usa para reconhecer as mensagens do assistente enviadas de volta sem seus `id`s, e para atualizar um único registro de conversa armazenado em vez de criar um novo para cada solicitação.
 
-Ferramentas do lado do servidor, como [ferramentas integradas](/docs/pt-br/tools/builtin-tools), ferramentas MCP e funções de protocolo, são executadas dentro da AIVAX. Suas chamadas e resultados não são retornados a você como mensagens: a resposta contém apenas a mensagem final do assistente, com o texto de cada etapa unido. Ao enviar o histórico da conversa de volta, essas chamadas de ferramentas e resultados estão ausentes. Com o mesmo `conversation_token`, a AIVAX os insere de volta no histórico antes que o modelo seja executado, para que o modelo ainda veja os dados retornados por suas ferramentas e não repita as mesmas chamadas.
+Ferramentas do lado do servidor, como [ferramentas integradas](/docs/pt-br/tools/builtin-tools), ferramentas MCP e funções de protocolo, são executadas dentro da AIVAX. Suas chamadas e resultados não são retornados a você como mensagens: a resposta contém apenas a mensagem final do assistente, com o texto de cada etapa unido. Quando você envia o histórico da conversa de volta, essas chamadas de ferramentas e resultados estão ausentes. Quando a AIVAX reconhece a mensagem do assistente de uma rodada armazenada, ela os insere de volta no histórico antes que o modelo seja executado, para que o modelo ainda veja os dados retornados por suas ferramentas e não repita as mesmas chamadas.
 
 ```json
 {
@@ -48,30 +48,30 @@ Ferramentas do lado do servidor, como [ferramentas integradas](/docs/pt-br/tools
 }
 ```
 
-Você pode criar o token você mesmo e enviá-lo desde a primeira solicitação da conversa; não é necessário esperar que a AIVAX retorne um. Qualquer string não vazia com 128 caracteres ou menos é aceita, sem formato obrigatório, como o ID que seu aplicativo já usa para a conversa. Os tokens são limitados à sua conta, portanto, outra conta pode usar o mesmo valor sem compartilhar estado com o seu. Quando omitido, a AIVAX gera um token e o retorna, e você pode reutilizar o valor retornado a partir da segunda solicitação.
+Você pode criar o token você mesmo e enviá-lo a partir da primeira solicitação da conversa; você não precisa esperar que a AIVAX retorne um. Qualquer string não vazia com 128 caracteres ou menos é aceita, sem formato obrigatório, como o ID que seu aplicativo já usa para a conversa. Os tokens são limitados à sua conta, então outra conta pode usar o mesmo valor sem compartilhar estado com o seu. Quando omitido, a AIVAX gera um token e o retorna, e você pode reutilizar o valor retornado a partir da segunda solicitação.
 
 Cada resposta retorna dois valores:
 
 | Campo | Onde | Uso |
 | --- | --- | --- |
 | `conversation_token` | Raiz da resposta. Ao transmitir (streaming), o último chunk antes de `[DONE]`. | Envie-o na próxima solicitação da conversa. |
-| ID da Mensagem (`aivx_...`) | O `id` da resposta e `choices[].message.id`. Ao transmitir, o `id` de cada chunk, incluindo chunks de ferramenta e erro. | Recomendado. Armazene-o com a mensagem do assistente e envie-o de volta como o `id` dessa mensagem. |
+| ID da mensagem (`aivx_...`) | O `id` da resposta e `choices[].message.id`. Ao transmitir, o `id` de cada chunk, incluindo chunks de ferramenta e erro. | Recomendado. Armazene-o com a mensagem do assistente e envie-o de volta como o `id` dessa mensagem. |
 
-A AIVAX corresponde às mensagens do assistente que você envia de volta às suas rodadas armazenadas nesta ordem:
+A AIVAX corresponde as mensagens do assistente que você envia de volta às suas rodadas armazenadas nesta ordem:
 
 1. O `id` da mensagem do assistente, quando você o envia.
 2. Os IDs das chamadas de ferramentas que ele carrega, quando a rodada também solicitou ferramentas do seu cliente.
 3. O texto da mensagem, dentro do mesmo `conversation_token`.
 
-A correspondência por `id` é a mais confiável. A correspondência por texto é um recurso alternativo para clientes que descartam o `id`. Quando nenhuma correspondência é encontrada, a mensagem é usada exatamente como você a enviou.
+A correspondência por `id` é a mais confiável, e não depende de `conversation_token`: a rodada é restaurada mesmo quando o token é omitido ou difere daquele da solicitação original. A correspondência por texto é um fallback para clientes que descartam o `id`, e só funciona dentro do mesmo `conversation_token`. Quando nenhuma correspondência é encontrada, a mensagem é usada exatamente como você a enviou.
 
 ## Requisitos do cliente
 
-- **Use um token por conversa.** Reutilizar um token entre conversas, usuários ou ramificações diferentes pode restaurar resultados de ferramentas de outra conversa. Gere um novo token quando uma nova conversa começar e não use valores que os usuários possam adivinhar ou escolher.
+- **Use um token por conversa.** Reutilizar um token entre conversas, usuários ou ramificações diferentes pode restaurar resultados de ferramentas de outra conversa. Gere um novo token quando uma nova conversa começar, e não use valores que os usuários possam adivinhar ou escolher.
 - **Não compartilhe tokens entre usuários finais.** O token não é uma credencial, mas qualquer pessoa que possa chamar sua conta com ele pode continuar o contexto armazenado daquela conversa.
-- **Armazene e reenvie o `id` da mensagem.** Salve o ID `aivx_...` de cada mensagem do assistente que você receber e envie-o de volta como o `id` dessa mensagem em solicitações posteriores. Esta é a maneira recomendada de restaurar uma rodada e continua funcionando quando o texto sozinho não pode identificá-la.
+- **Armazene e reenvie o `id` da mensagem.** Salve o ID `aivx_...` de cada mensagem do assistente que você recebe e envie-o de volta como o `id` dessa mensagem em solicitações posteriores. Esta é a maneira recomendada de restaurar uma rodada, e continua funcionando quando o texto sozinho não pode identificá-la.
 - **Reenvie o conteúdo exato retornado pela AIVAX.** Mantenha o texto completo de cada mensagem do assistente conforme você a recebeu, em uma única mensagem do assistente. Não divida, reescreva, traduza ou resuma. Quando `rendering_mode` for `textual_blocks`, apenas o `id` pode identificar a rodada.
-- **Preserve os IDs de chamada de ferramentas.** Quando uma resposta solicitar ferramentas do seu cliente, reenvie os mesmos valores `tool_calls[].id` e responda a cada um com uma mensagem `tool`.
+- **Preserve os IDs de chamada de ferramentas.** Quando uma resposta solicitar ferramentas do seu cliente, reenvie os mesmos valores de `tool_calls[].id` e responda a cada um com uma mensagem `tool`.
 - **Gerencie o estado expirado.** O estado do lado do servidor de uma rodada expira após uma hora sem uso. Após isso, a conversa continua normalmente, mas o modelo não vê mais os resultados dessas ferramentas do lado do servidor anteriores.
 - **Não reconstrua chamadas de ferramentas do lado do servidor.** A AIVAX as restaura para você.
 
