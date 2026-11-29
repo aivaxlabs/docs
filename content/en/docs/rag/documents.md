@@ -13,7 +13,7 @@ A document is the unit that AIVAX indexes and retrieves inside a [collection](co
 | Name | Required stable identifier, up to 256 characters. Existing documents are matched by name, so reuse the same name to update a document. |
 | Contents | Required text that is embedded and searched semantically. |
 | Reference | Optional ID, up to 64 characters, that groups chunks belonging to the same logical source. |
-| Tags | Optional labels for filtering, browsing, and maintenance. |
+| Tags | Optional labels for filtering, browsing, and maintenance, up to 128 per document. |
 | Metadata | Optional object returned with results, such as source URL, version, author, or publication date. |
 
 Only the contents are embedded. Metadata and tags are returned with results and can be used in [advanced filters](document-filters.md), but they do not influence semantic matching. If users may search for "refund policy", those words must appear in the contents, not only in a tag.
