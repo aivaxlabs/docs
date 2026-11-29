@@ -19,7 +19,11 @@ Announced changes that take effect on a future date and may require action.
 
 Changes:
 
+- **Administration — Reset subscription allowances.** Administrators can reset inference or other subscription allowances for an individual account from its account page, or for all accounts from the Subscriptions tab, without removing usage history.
+- **Inference — Provider retries.** When enabled for a model provider, inference retries that provider up to three additional times before routing to another provider. See [Model routing](/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Models — New subscription models.** Adds `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` to the subscription model catalog. See [Subscription models](/docs/inference/subscription-models/overview.md).
+- **Models — New decision model.** Adds `@baseten/bison-1`, a 31B decision model that accepts image input, for boolean, multiple-choice and score questions, to the decision model catalog. See [Discover models programmatically](/docs/data-processing/decisions.md#discover-models-programmatically).
+- **Account — Token counts for subscription models.** The Usage page shows each model’s input tokens, cached tokens and cache hit rate, and output tokens alongside its share of subscription usage when the provider reports token usage. Older subscription usage has no token counts.
 
 ## Saturday, November 28th, 2026
 
