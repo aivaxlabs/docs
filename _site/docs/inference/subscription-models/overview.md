@@ -21,6 +21,9 @@ The table lists each model's context window and the usage included every month, 
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens | ≈ $23 | ≈ $115 | ≈ $230 |
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
+| GPT-6.2 Astra<br>`@aivax-subscription/gpt-6.2-astra` | 500K tokens | ≈ $380 | ≈ $1,900 | ≈ $3,800 |
+| GPT-6.2 Sol<br>`@aivax-subscription/gpt-6.2-sol` | 500K tokens | ≈ $400 | ≈ $2,000 | ≈ $4,000 |
+| GPT-6 Luna<br>`@aivax-subscription/gpt-6-luna` | 500K tokens | ≈ $40 | ≈ $170 | ≈ $340 |
 
 The values are approximate. Spreading usage across several subscription models divides the same quota between them.
 
