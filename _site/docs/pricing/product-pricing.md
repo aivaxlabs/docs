@@ -35,11 +35,13 @@ Pro, Max, Ultimate, and the [Coding plans](https://docs.aivax.net/docs/pricing/c
 
 ## Storage
 
-Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the included amount is billed at the monthly rates below; Free storage cannot be expanded.
+Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the included amount is billed at the monthly rates below. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) accept storage beyond the included amount without an additional charge, and Free storage cannot be expanded.
 
 | Description | Pricing |
 | --- | ---: |
 | Free storage | **30 MB included**; no expansion |
+| Coder Lite storage | **50 MB included**; excess not billed |
+| Coder Plus storage | **100 MB included**; excess not billed |
 | Pro storage | **2 GB included**; excess **$0.50/GB/month** |
 | Max storage | **10 GB included**; excess **$0.30/GB/month** |
 | Ultimate storage | **20 GB included**; excess **$0.20/GB/month** |

@@ -17,10 +17,11 @@ Announced changes that take effect on a future date and may require action.
 
 Changes:
 
-- **Inference — Provider retries.** When the selected provider fails before it starts answering, AIVAX now retries that provider before routing the request to another eligible one. See [Setup provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+- **Models — Subscription model retries.** When the provider that serves subscription models fails before it starts answering, AIVAX retries that provider before returning the error, instead of failing the request immediately. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 - **Models — New subscription models.** Adds `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` to the subscription model catalog. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 - **Decisions — Bison 1.** Adds `@baseten/bison-1`, with a 32K context, image input, and yes/no, multiple-choice, and score questions. See [Discover models programmatically](https://docs.aivax.net/docs/data-processing/decisions.md#discover-models-programmatically).
 - **Account — Token counts for subscription models.** The Usage page shows each model’s input tokens, cached tokens, and output tokens alongside its share of subscription usage when the provider reports token usage.
+- **Plans — Coding plan storage.** Coder Lite and Coder Plus now include their own storage quota, 50 MB and 100 MB, instead of the Free quota. Storage beyond the quota is accepted and not billed separately.
 
 ## Saturday, November 28th, 2026
 

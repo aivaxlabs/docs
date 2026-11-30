@@ -824,7 +824,7 @@ Source: https://docs.aivax.net/docs/pricing/plans-and-limits.html
 
 AIVAX has a **Free** plan and three Enterprise plans: **Pro**, **Max**, and **Ultimate**. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) are a separate line focused on subscription model usage. The current plan controls model access, account and product rate limits, storage quota, retention periods, and included daily service allowances. Every plan limit is listed on this page; product pages link here instead of repeating the values.
 
-For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing); coding plan prices are listed in [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).
+For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing). Coding plan prices and limits are listed in [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).
 
 An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
 
@@ -1027,7 +1027,7 @@ Source: https://docs.aivax.net/docs/pricing/coding-plans.html
 
 # Coding Plans
 
-Coding plans are monthly subscriptions built around [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md). They include a larger subscription model quota and higher inference limits than Free, and keep the Free limits for every other platform resource. Use them for coding agents, editors, and personal tools. For RAG, storage, data processing, and production workloads, the Enterprise plans (Pro, Max, and Ultimate) raise the limits of every resource; see [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
+Coding plans are monthly subscriptions built around [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md). They include a larger subscription model quota, higher inference limits, and a larger storage quota than Free, and keep the Free limits for every other platform resource. Use them for coding agents, editors, and personal tools. For heavier RAG, storage, data processing, and production workloads, the Enterprise plans (Pro, Max, and Ultimate) raise the limits of every resource; see [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
 
 An account has one plan at a time. Subscribing to a coding plan replaces the current plan.
 
@@ -1041,6 +1041,7 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | Integrated model input tokens | 5,000,000/min | 15,000,000/min |
 | BYOK requests | 50/min | 50/min |
 | Maximum context | — | — |
+| Storage quota | 50 MB | 100 MB |
 
 An em dash (`—`) means the plan does not impose a limit. Integrated model requests have no daily limit.
 
@@ -1048,11 +1049,11 @@ Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricin
 
 The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
-Credit top-ups have no service fee. Every other limit is the same as on Free, including model access, the inference commission, storage, retention, RAG, data processing, and the included daily allowances. See the Free column in [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
+Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts), including model access, the inference commission, retention, RAG, data processing, and the included daily allowances.
 
 ## Choosing between coding and Enterprise plans
 
-Moving from an Enterprise plan to a coding plan lowers every platform limit to the Free values. Before switching, check that the account fits them: storage above the Free quota blocks requests until usage is reduced, and gateways that use models outside the low-price group stop working.
+Moving from an Enterprise plan to a coding plan lowers every platform limit to the Free values, except storage, which follows the coding plan quota. Before switching, check that the account fits them: the storage quota drops to the coding plan value, and gateways that use models outside the low-price group stop working.
 
 ## Subscribing
 
@@ -1101,11 +1102,13 @@ Pro, Max, Ultimate, and the [Coding plans](https://docs.aivax.net/docs/pricing/c
 
 ## Storage
 
-Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the included amount is billed at the monthly rates below; Free storage cannot be expanded.
+Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the included amount is billed at the monthly rates below. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) accept storage beyond the included amount without an additional charge, and Free storage cannot be expanded.
 
 | Description | Pricing |
 | --- | ---: |
 | Free storage | **30 MB included**; no expansion |
+| Coder Lite storage | **50 MB included**; excess not billed |
+| Coder Plus storage | **100 MB included**; excess not billed |
 | Pro storage | **2 GB included**; excess **$0.50/GB/month** |
 | Max storage | **10 GB included**; excess **$0.30/GB/month** |
 | Ultimate storage | **20 GB included**; excess **$0.20/GB/month** |
@@ -11441,10 +11444,11 @@ Announced changes that take effect on a future date and may require action.
 
 Changes:
 
-- **Inference — Provider retries.** When the selected provider fails before it starts answering, AIVAX now retries that provider before routing the request to another eligible one. See [Setup provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+- **Models — Subscription model retries.** When the provider that serves subscription models fails before it starts answering, AIVAX retries that provider before returning the error, instead of failing the request immediately. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 - **Models — New subscription models.** Adds `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` to the subscription model catalog. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 - **Decisions — Bison 1.** Adds `@baseten/bison-1`, with a 32K context, image input, and yes/no, multiple-choice, and score questions. See [Discover models programmatically](https://docs.aivax.net/docs/data-processing/decisions.md#discover-models-programmatically).
 - **Account — Token counts for subscription models.** The Usage page shows each model’s input tokens, cached tokens, and output tokens alongside its share of subscription usage when the provider reports token usage.
+- **Plans — Coding plan storage.** Coder Lite and Coder Plus now include their own storage quota, 50 MB and 100 MB, instead of the Free quota. Storage beyond the quota is accepted and not billed separately.
 
 ## Saturday, November 28th, 2026
 
