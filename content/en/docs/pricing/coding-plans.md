@@ -4,7 +4,7 @@
 
 # Coding Plans
 
-Coding plans are monthly subscriptions built around [subscription models](../inference/subscription-models/overview.md). They include a larger subscription model quota and higher inference limits than Free, and keep the Free limits for every other platform resource. Use them for coding agents, editors, and personal tools. For RAG, storage, data processing, and production workloads, the Enterprise plans (Pro, Max, and Ultimate) raise the limits of every resource; see [Plans and limits](plans-and-limits.md).
+Coding plans are monthly subscriptions built around [subscription models](../inference/subscription-models/overview.md). They include a larger subscription model quota, higher inference limits, and a larger storage quota than Free, and keep the Free limits for every other platform resource. Use them for coding agents, editors, and personal tools. For heavier RAG, storage, data processing, and production workloads, the Enterprise plans (Pro, Max, and Ultimate) raise the limits of every resource; see [Plans and limits](plans-and-limits.md).
 
 An account has one plan at a time. Subscribing to a coding plan replaces the current plan.
 
@@ -18,6 +18,7 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | Integrated model input tokens | 5,000,000/min | 15,000,000/min |
 | BYOK requests | 50/min | 50/min |
 | Maximum context | — | — |
+| Storage quota | 50 MB | 100 MB |
 
 An em dash (`—`) means the plan does not impose a limit. Integrated model requests have no daily limit.
 
@@ -25,11 +26,11 @@ Prices do not include the [taxes on payments](product-pricing.md#taxes-on-paymen
 
 The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
-Credit top-ups have no service fee. Every other limit is the same as on Free, including model access, the inference commission, storage, retention, RAG, data processing, and the included daily allowances. See the Free column in [Plans and limits](plans-and-limits.md).
+Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](plans-and-limits.md#verified-accounts), including model access, the inference commission, retention, RAG, data processing, and the included daily allowances.
 
 ## Choosing between coding and Enterprise plans
 
-Moving from an Enterprise plan to a coding plan lowers every platform limit to the Free values. Before switching, check that the account fits them: storage above the Free quota blocks requests until usage is reduced, and gateways that use models outside the low-price group stop working.
+Moving from an Enterprise plan to a coding plan lowers every platform limit to the Free values, except storage, which follows the coding plan quota. Before switching, check that the account fits them: the storage quota drops to the coding plan value, and gateways that use models outside the low-price group stop working.
 
 ## Subscribing
 

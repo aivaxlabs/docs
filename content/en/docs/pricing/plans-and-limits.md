@@ -6,7 +6,7 @@
 
 AIVAX has a **Free** plan and three Enterprise plans: **Pro**, **Max**, and **Ultimate**. [Coding plans](coding-plans.md) are a separate line focused on subscription model usage. The current plan controls model access, account and product rate limits, storage quota, retention periods, and included daily service allowances. Every plan limit is listed on this page; product pages link here instead of repeating the values.
 
-For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing); coding plan prices are listed in [Coding plans](coding-plans.md).
+For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing). Coding plan prices and limits are listed in [Coding plans](coding-plans.md).
 
 An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
 
