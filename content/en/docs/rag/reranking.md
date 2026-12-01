@@ -6,7 +6,7 @@
 
 Rerankers reorder an existing set of candidate documents for a query. They do not search a collection or recover text that is absent from the input. Use the autonomous reranking API when your application already owns the candidates, or use [Semantic Search](semantic-search.md) to retrieve candidates from an AIVAX collection before reranking them.
 
-[Reflex](reflex.md) is the default ranker of this endpoint and AIVAX's collection-less search experience. See that page when you want retrieval-style ranking without managing a collection.
+[Reflex](reflex.md) is AIVAX's collection-less search experience and the default ranker for the autonomous reranking API. See the Reflex guide for retrieval-style ranking without managing a collection.
 
 ## Rerank documents directly
 
