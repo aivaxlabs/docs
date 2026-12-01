@@ -24,7 +24,7 @@ An authenticated API key and a positive account balance are required, including 
 
 ### Discover models programmatically
 
-`GET /api/v1/information/decisions-models.json` lists the current decision-model catalog without authentication. The response's `data` array contains:
+`GET /api/v1/information/decisions-models.json` lists decision models without authentication. Add `?includeRouters=true` to include automatic routing models. The response's `data` array contains:
 
 - `name`: the canonical identifier to use in a decision request.
 - `aliases`: other accepted identifiers for that model.
@@ -32,9 +32,15 @@ An authenticated API key and a positive account balance are required, including 
 - `maxImages`: the number of images accepted per request, or `0` for text-only models.
 - `releaseDate`: the catalog release date in `yyyy-MM-dd` format.
 - `capabilities`: question types the model answers (`noul`, `choice`, `score`) and media it accepts (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
-- `inputPricePerMillionTokens` and `outputPricePerMillionTokens`: base token prices before account and plan adjustments; see [Usage and cost](#usage-and-cost).
+- `inputPricePerMillionTokens` and `outputPricePerMillionTokens`: base token prices before account and plan adjustments, or `null` for automatic routing. See [Usage and cost](#usage-and-cost).
 
 Use this listing to populate model selectors rather than maintaining a separate hardcoded catalog. Model-specific option and question limits are described in [Model-specific limits](#model-specific-limits).
+
+## Automatic model selection
+
+Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` to prefer the input price closest to $0.50 per million tokens. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
+
+The response's `model` field identifies the router you requested. Pricing and plan allowance follow the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
 
 ## Write the questions
 

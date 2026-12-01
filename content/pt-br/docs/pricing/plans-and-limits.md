@@ -1,23 +1,23 @@
 ---
-{title: Planos e Limites,linkTitle: Planos e limites,weight: 10,group: Pricing,aliases: [/docs/pt-br/limits.html,/docs/pt-br/pricing/plans-and-limits.html],sourceHash: e8025010652e4343}
+{title: Planos e Limites,linkTitle: Planos e limites,weight: 10,group: Pricing,aliases: [/docs/pt-br/limits.html,/docs/pt-br/pricing/plans-and-limits.html],sourceHash: 63e9e7d56d60bf4d}
 ---
 
 # Planos e Limites
 
-A AIVAX possui um plano **Gratuito** e três planos Empresariais: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](coding-plans.md) constituem uma linha separada, focada no uso do modelo de assinatura. O plano atual controla o acesso aos modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as cotas diárias de serviço incluídas. Todos os limites dos planos estão listados nesta página; as páginas dos produtos vinculam-se aqui em vez de repetir os valores.
+A AIVAX possui um plano **Gratuito** e três planos Empresariais: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso ao modelo, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as cotas diárias de serviço incluídas. Todos os limites de cada plano estão listados nesta página; as páginas dos produtos linkam aqui em vez de repetir os valores.
 
-Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing); os preços dos planos de codificação estão listados em [Planos de codificação](coding-plans.md).
+Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing). Os preços e limites dos planos de codificação estão listados em [Planos de Codificação](coding-plans.md).
 
-Um travessão (`—`) indica que o plano não impõe limite, e `Não disponível` significa que o recurso não está disponível no plano. Podem ainda aplicar-se limites específicos de modelo, gateway, provedor ou produto. Os limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão documentados em cada página de produto.
+Um travessão (`—`) significa que o plano não impõe um limite, e `Não disponível` significa que o recurso não está disponível no plano. Podem ainda aplicar-se limites específicos do modelo, gateway, provedor ou produto. Os limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão documentados em cada página de produto.
 
 ## Limites da conta
 
 | Limite | Gratuito | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | **Inferência** |  |  |  |  |
-| Acesso ao modelo | Modelos de baixo custo | Todos os modelos | Todos os modelos | Todos os modelos |
+| Acesso ao modelo | Modelos de baixo preço | Todos os modelos | Todos os modelos | Todos os modelos |
 | Multiplicador de comissão de inferência | 1,25x | 1,05x | 1,02x | 1,00x |
-| Teto diário de comissão de inferência | US$ 1,50 | US$ 1,20 | US$ 1,00 | Sem comissão |
+| Teto diário de comissão de inferência | $1,50 | $1,20 | $1,00 | Sem comissão |
 | Solicitações de modelo integrado | 20/min e 500/dia | 150/min | 1.000/min | — |
 | Tokens de entrada do modelo integrado | 1.000.000/min | 15.000.000/min | 60.000.000/min | — |
 | Solicitações BYOK | 30/min | 150/min | 1.000/min | — |
@@ -25,36 +25,36 @@ Um travessão (`—`) indica que o plano não impõe limite, e `Não disponível
 | Cota mensal de modelo de assinatura | Não disponível | Incluído | Incluído | Incluído |
 | **Conta e suporte** |  |  |  |  |
 | Cota de armazenamento | 30 MB | 2 GB | 10 GB | 20 GB |
-| Custo por GB excedente | Não disponível | US$ 0,50/GB/mês | US$ 0,30/GB/mês | US$ 0,20/GB/mês |
+| Custo por GB excedente | Não disponível | $0,50/GB/mês | $0,30/GB/mês | $0,20/GB/mês |
 | Retenção de conversas | 2 horas | 2 dias | 14 dias | 30 dias |
 | Retenção do histórico de pesquisa RAG | 2 horas | 3 dias | 14 dias | 30 dias |
-| Taxa de serviço nos recargas de crédito | 5% (mínimo US$ 0,20) | Nenhuma | Nenhuma | Nenhuma |
+| Taxa de serviço nos recargas de crédito | 5% (mínimo $0,20) | Nenhum | Nenhum | Nenhum |
 | Nível de suporte | E-mail | Prioritário | Prioritário | Dedicado |
 
 Os valores do plano Gratuito nesta tabela aplicam-se a contas não verificadas; [contas verificadas](#contas-verificadas) obtêm limites de inferência mais elevados.
 
-O histórico de pesquisa RAG é a lista de pesquisas exibida em [Observabilidade RAG](../rag/observability.md#search-history).
+O histórico de pesquisa RAG é a lista de pesquisas mostrada em [Observabilidade RAG](../rag/observability.md#search-history).
 
 As solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Os grupos de limite de taxa do modelo ajustam os limites de contagem de solicitações:
 
 | Grupo de limite de taxa | Multiplicador de limite |
 | --- | --- |
 | Comum | 1,0x |
-| Desconto | 0,5x |
+| Descontado | 0,5x |
 | Baixo | 0,3x |
 | Gratuito | 0,1x |
 
-Por exemplo, uma conta Pro tem normalmente 150 solicitações de modelo integrado por minuto. Com um grupo de modelo `Desconto`, o limite ajustado é de 75 solicitações por minuto.
+Por exemplo, uma conta Pro tem normalmente 150 solicitações de modelo integrado por minuto. Com um grupo de modelo `Descontado`, o limite ajustado é de 75 solicitações por minuto.
 
 As solicitações BYOK usam uma chave de provedor configurada no gateway e contam para o limite BYOK do plano.
 
-Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste as solicitações e use retentativas com limite e backoff.
+Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste as solicitações e use retentativas limitadas com backoff.
 
 Contas personalizadas têm limites acordados com a equipe da AIVAX.
 
 ## Contas verificadas
 
-Uma conta torna-se verificada quando possui ou teve um plano pago, ou quando tem pelo menos 30 dias de idade e adicionou pelo menos US$ 10 em créditos pagos. A verificação é aplicada automaticamente e mantida posteriormente. `GET /api/v1/accounts` relata isso em `isVerified`.
+Uma conta torna-se verificada quando possui ou teve um plano pago, ou quando tem pelo menos 30 dias de idade e adicionou pelo menos $10 em créditos pagos. A verificação é aplicada automaticamente e mantida posteriormente. `GET /api/v1/accounts` relata isso em `isVerified`.
 
 Contas verificadas no plano Gratuito obtêm limites de inferência mais elevados. Os [planos de codificação](coding-plans.md) baseiam-se nesses limites:
 
@@ -69,7 +69,7 @@ Todos os outros limites do plano Gratuito permanecem os mesmos.
 
 ## Limites do produto
 
-Os limites do produto usam as mesmas regras dos limites da conta: são compartilhados entre as chaves de API da conta e uma solicitação acima de uma janela ativa retorna `429 Too Many Requests`. Onde um limite conta itens em vez de solicitações HTTP, a nota abaixo da tabela indica isso.
+Os limites do produto usam as mesmas regras dos limites da conta: são compartilhados entre as chaves de API da conta, e uma solicitação acima de uma janela ativa retorna `429 Too Many Requests`. Onde um limite conta itens em vez de solicitações HTTP, a nota abaixo da tabela indica isso.
 
 ### RAG e coleções
 
@@ -99,16 +99,16 @@ O limite de solicitações de reranking aplica-se ao [endpoint de reranking](../
 | Solicitações de descrição de mídia | 10/min e 40/hora | 40/min | 100/min | 200/min |
 | Solicitações de decisão semântica | 10/min | 30/min | 200/min | — |
 
-Os limites de classificação, extração, resumo e segmentação contam cada item na matriz `documents` da solicitação; extração, resumo e refinamento de instrução compartilham uma cota. Os limites de tradução, descrição de mídia e decisão semântica contam solicitações HTTP. Consulte [Classificação](../data-processing/classification.md), [Extração](../data-processing/extraction.md), [Resumo](../data-processing/summarization.md), [Refinamento de Instrução](../data-processing/instruction-refinement.md), [Segmentação de texto](../data-processing/text-segmentation.md), [Traduções](../data-processing/translations.md), [Descrições de mídia](../data-processing/media-descriptions.md) e [Decisões Semânticas](../data-processing/decisions.md).
+Os limites de classificação, extração, resumo e segmentação contam cada item na matriz `documents` da solicitação; extração, resumo e refinamento de instrução compartilham uma cota. Os limites de tradução, descrição de mídia e decisão semântica contam solicitações HTTP. Consulte [Classificação](../data-processing/classification.md), [Extração](../data-processing/extraction.md), [Resumo](../data-processing/summarization.md), [Refinamento de Instrução](../data-processing/instruction-refinement.md), [Segmentação de texto](../data-processing/text-segmentation.md), [Traduções](../data-processing/translations.md), [Descrições de Mídia](../data-processing/media-descriptions.md) e [Decisões Semânticas](../data-processing/decisions.md).
 
 ### Fala
 
 | Limite | Gratuito | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Solicitações autônomas de texto-para-fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
-| Solicitações autônomas de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Solicitações standalone de texto-para-fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Solicitações standalone de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
 
-Texto-para-fala e transcrição têm cotas separadas com os mesmos valores. As [Sessões de Voz](../inference/voice-session.md) não estão sujeitas a essas cotas autônomas. Consulte [Texto-para-fala](../generations/speech.md) e [Fala-para-texto](../generations/audio-transcriptions.md).
+Texto-para-fala e transcrição têm cotas separadas com os mesmos valores. [Sessões de Voz](../inference/voice-session.md) não estão sujeitas a essas cotas standalone. Consulte [Texto-para-fala](../generations/speech.md) e [Fala-para-texto](../generations/audio-transcriptions.md).
 
 ### Ferramentas integradas e pesquisa na web
 
@@ -121,7 +121,7 @@ Texto-para-fala e transcrição têm cotas separadas com os mesmos valores. As [
 | Ações gerais de serviço | 30/dia | 2.500/dia | 30.000/dia | 100.000/dia |
 | Comandos Bash | 300/hora | 30.000/hora | 100.000/hora | — |
 
-O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](../generations/images.md) e pelo [Media generation MCP](../mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas integradas](../tools/builtin-tools.md), [Pesquisa na Web](../web-foundation/web-search.md) e [Shell](../tools/shell.md).
+O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](../generations/images.md) e pelo [Media generation MCP](../mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas Integradas](../tools/builtin-tools.md), [Pesquisa na Web](../web-foundation/web-search.md) e [Shell](../tools/shell.md).
 
 ### Batch e Testes Agentic
 
@@ -129,12 +129,12 @@ O limite de geração de imagens é compartilhado pela ferramenta integrada, pel
 | --- | --- | --- | --- | --- |
 | Itens de fluxo de trabalho Batch processados | 500/dia | 25.000/dia | 250.000/dia | — |
 | Novas execuções de Teste Agentic | 5/min | 20/min | 100/min | — |
-| Execuções simultâneas de Teste Agentic | 1 | 4 | 6 | 8 |
+| Execuções concorrentes de Teste Agentic | 1 | 4 | 6 | 8 |
 | Gerações assíncronas enfileiradas | 1.000/hora | 50.000/hora | 250.000/hora | 750.000/hora |
 
-O processamento em lote pausado pela cota diária retoma após a reinicialização da janela. Gerações assíncronas acima do limite horário são rejeitadas quando enfileiradas. Consulte [Batch](../inference/batch/workflows.md#limits), [Gerações assíncronas](../inference/batch/async-generations.md) e [Testes Agentic](../inference/agentic-tests.md#pricing-and-limits).
+O processamento Batch pausado pela cota diária retoma após a reinicialização da janela. Gerações assíncronas acima do limite horário são rejeitadas quando enfileiradas. Consulte [Batch](../inference/batch/workflows.md#limits), [Gerações assíncronas](../inference/batch/async-generations.md) e [Testes Agentic](../inference/agentic-tests.md#pricing-and-limits).
 
-## Cotás diárias de assinatura incluídas
+## Cotar diárias de assinatura incluídas
 
 Cada plano inclui cotas diárias separadas para os serviços abaixo. Cada comparação refere-se ao mesmo serviço no plano Gratuito. A cota não utilizada de um serviço não pode cobrir outro.
 
@@ -147,11 +147,11 @@ Cada plano inclui cotas diárias separadas para os serviços abaixo. Cada compar
 
 As pesquisas RAG e as inserções de documentos compartilham a cota de embedding. Ela não cobre geração de respostas, processamento de mídia, extração, resumo, classificação ou segmentação. A cota de decisão semântica cobre apenas modelos de decisão elegíveis; consulte [Decisões Semânticas](../data-processing/decisions.md#usage-and-cost).
 
-O uso além de uma cota é cobrado nas taxas normais; consulte [Preços](product-pricing.md). As cotas são reiniciadas diariamente, e o painel mostra o consumo atual. Elas não cobrem a inferência de modelos de texto; os modelos de assinatura usam uma [cota mensal separada](#monthly-subscription-model-quota). Para um tutorial, consulte [Free RAG API on AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
+O uso além de uma cota é faturado nas taxas normais; consulte [Preços](product-pricing.md). As cotas são reiniciadas diariamente, e o painel mostra o consumo atual. Elas não cobrem a inferência de modelos de texto; os modelos de assinatura usam uma [cota mensal](#monthly-subscription-model-quota) separada. Para um tutorial, consulte [Free RAG API on AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
 
 ## Cota mensal de modelo de assinatura
 
-Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Max inclui 5× a cota Pro, e Ultimate inclui 10× a cota Pro. Os [planos de codificação](coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis e o uso incluído em cada plano, consulte [Modelos de assinatura](../inference/subscription-models/overview.md).
+Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Max inclui 5× a cota Pro, e Ultimate inclui 10× a cota Pro. Os [planos de codificação](coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis e o uso que cada plano inclui, consulte [Modelos de Assinatura](../inference/subscription-models/overview.md).
 
 Os modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados no saldo como de costume. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
 
@@ -165,7 +165,7 @@ O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serv
 
 **Unidades de processamento Fetch e OCR**
 
-| Conteúdo | PUs aproximados |
+| Conteúdo | PUs Aproximados |
 | --- | --- |
 | Arquivo de texto puro ou Markdown | 0 |
 | PDF ou DOCX de texto nativo, 10 páginas | ≈ 1 (mínimo de 1 PU por item) |
@@ -177,15 +177,15 @@ Páginas com uma camada de texto custam quase nada; páginas digitalizadas e ima
 
 **Tokens**
 
-| Conteúdo | Tokens aproximados |
+| Conteúdo | Tokens Aproximados |
 | --- | --- |
-| Consulta de pesquisa RAG, como "como redefino minha senha se perdi o acesso ao meu e-mail?" | ≈ 10–30 |
+| Consulta de pesquisa RAG, como "como redefino minha senha se perdi acesso ao meu e-mail?" | ≈ 10–30 |
 | Uma página de texto em inglês, cerca de 500 palavras | ≈ 650–750 |
 | Chunk de documento RAG de 1.500 caracteres | ≈ 350–400 |
 | Reranking Reflex de 50 candidatos com cerca de 300 tokens cada | ≈ 15.000–16.000, já que a consulta é pontuada com cada candidato |
 | Um livro de 300 páginas, cerca de 300 palavras por página | ≈ 110.000–130.000 |
 
-As estimativas de tokens assumem texto em inglês, onde um token corresponde a cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico de conversas e as instruções do sistema são enviados novamente a cada turno.
+As estimativas de tokens assumem texto em inglês, onde um token é cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico de conversas e as instruções do sistema são enviados novamente a cada turno.
 
 ## Chaves de API públicas
 
@@ -201,4 +201,4 @@ Chaves públicas têm limites adicionais independentes do plano da conta.
 | Por endereço remoto | 100.000/5min, 500.000/30min, 2.000.000/6h, 5.000.000/dia |
 | Global por chave | 500.000/5min, 2.000.000/30min, 10.000.000/6h, 25.000.000/dia |
 
-Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, pesquisa semântica RAG e geração de respostas RAG. Para conclusões de chat, chaves públicas também exigem um UUID completo do AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](../authentication.md).
+Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, pesquisa semântica RAG e geração de respostas RAG. Para conclusões de chat, as chaves públicas também exigem um UUID completo do AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](../authentication.md).

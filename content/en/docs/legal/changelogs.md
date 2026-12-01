@@ -12,8 +12,28 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
-- **Models — Previous model names stop working on December 1st, 2026.** Model names replaced in the November 1st, 2026 renaming, decision aliases without `:latest`, `@x-ai/grok-imagine-pro` and `@microsoft/mai-image-2.5-flash` will be rejected, and saved AI gateways that still store a previous language model name will fail until updated. Gateways that store a previous image model name can no longer be saved, and their chat image tool switches to `@black-forest-labs/flux-schnell`; replace previous names with the ones returned by the model catalogs, as shown in the [November 1st, 2026 entry](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026) and the November 24th entry below.
 - **Chat clients — Previous messaging webhook URLs stop working on December 1st, 2026.** Telegram, Z-API, Evolution API, and Kapso webhook URLs without the integration key will be rejected. Copy the new URL from the integration settings and update it in the provider, or use **Update hooks** for Telegram; see [Webhook URLs](/docs/inference/chat-clients/integrations.md#webhook-urls).
+
+## Tuesday, December 1st, 2026
+
+Breaking changes:
+
+- **Models — Previous model names rejected.** Model names replaced in the November 1st, 2026 renaming, decision aliases without `:latest`, `@x-ai/grok-imagine-pro` and `@microsoft/mai-image-2.5-flash` are now rejected, and saved AI gateways that still store a previous language model name fail until updated. Gateways that store a previous image model name can no longer be saved, and their chat image tool switches to `@black-forest-labs/flux-schnell`; replace previous names with the ones returned by the model catalogs, as shown in the [November 1st, 2026 entry](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Speech, transcription, realtime, and image-generation requests also accept the public catalog name only.
+
+## Monday, November 30th, 2026
+
+Breaking changes:
+
+- **Models — OpenAI subscription models removed.** `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` are no longer available; requests and saved AI gateways that still use them fail until updated to another [subscription model](/docs/inference/subscription-models/overview.md) or to the integrated `@openai/gpt-6.2-astra`, `@openai/gpt-6.2-sol` and `@openai/gpt-6-luna` models.
+
+Fixes:
+
+- **Models — Claude model lookup.** Avi's **Auto fill** and the `name` filter on `GET /api/v1/information/models.json` accept `claude-sonnet-5.5` and `claude-sonnet-5-5` for `@anthropic/claude-5.5-sonnet`. See [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Changes:
+
+- **Account — Structured notifications.** Notifications now show structured details in a dashboard modal, which opens automatically when unread notifications are available. Opening the modal marks the notifications in the list as read.
+- **Decisions — Automatic model selection.** Use `@aivax/auto-lite` for the lowest-priced available model that accepts your input, or `@aivax/auto` to prioritize an input price near $0.50 per million tokens. Usage follows the selected model’s pricing and allowance. See [Automatic model selection](/docs/data-processing/decisions.md#automatic-model-selection).
 
 ## Sunday, November 29th, 2026
 
