@@ -45,13 +45,8 @@ The reranking API accepts `"async": true` to queue the request. The API answers 
 
 ## Pricing and limits
 
-Reflex is billed by input tokens, with a lower rate for cached input. Accounts with [Data Sharing](../pricing/data-sharing.md) enabled receive a discount on eligible reranking operations.
+See [Reflex pricing](/docs/pricing/product-pricing.md#reflex) and [Reflex request limits](/docs/pricing/plans-and-limits.md#reflex-requests).
 
-| Description | Pricing |
-| --- | ---: |
-| Reflex - cache miss | **$0.015/M tokens** |
-| Reflex - cache hit | **$0.005/M tokens** |
-
-Each request accepts up to 15,000 candidate documents and returns up to 50 ranked results on every plan. Reflex processing time per day and reranking requests per minute depend on the plan; see [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections).
+Reflex processing time per day and reranking requests per minute depend on the plan; see [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections).
 
 The processing-time limit covers Reflex requests on the reranking endpoint and in RAG searches. The reranking request limit applies to the reranking endpoint and to RAG searches that use a reranker, including through AI Gateways and MCP tools. Requests above a limit return `429 Too Many Requests`.

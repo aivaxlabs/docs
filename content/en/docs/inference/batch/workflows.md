@@ -320,13 +320,7 @@ Review billing and capacity before you process a large workload. Start with [Pri
 
 Limits are the capacity check for a large workload. The number of workflow items processed per day depends on the plan. See [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
-These import limits apply to every plan:
-
-| Limit | Value |
-| --- | --- |
-| Files per import request | 1,000 |
-| Total import size | 100 MiB/request |
-| Single imported file size | 10 MiB |
+See [Batch imports limits](/docs/pricing/plans-and-limits.md#batch-imports).
 
 Batch processing is asynchronous. If quota pauses or fails the job:
 

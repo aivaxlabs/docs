@@ -274,18 +274,7 @@ Automatic gateway RAG, which searches before the model call, does not apply filt
 
 ## Limits
 
-These limits apply to every filter, including those used by memory search and the Collections MCP.
-
-| Limit | Value |
-| --- | --- |
-| Filter length | 2,048 characters per string |
-| Conditions | 32 per string |
-| Nesting of parentheses and `not` | 8 levels |
-| Values in one `in` list | 100 |
-| Length of a text value or metadata key | 256 characters |
-| Keys in a metadata path | 8 |
-| Minimum `contains` length | 3 characters |
-| Execution time | 10 seconds |
+See [Document filters limits](/docs/pricing/plans-and-limits.md#document-filters).
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 

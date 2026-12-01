@@ -78,11 +78,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 ## Pricing and limits
 
-Summarization is billed for the input tokens of each document. Output tokens are not billed.
-
-| Description | Pricing |
-| --- | ---: |
-| Summarization input | **$0.04/M tokens** |
+See [Summarization pricing](/docs/pricing/product-pricing.md#summarization).
 
 Summarization and [Extraction](extraction.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing).
 

@@ -210,21 +210,9 @@ Tuning guidance:
 
 ## Pricing and limits
 
-Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates. The [plan multiplier](../pricing/product-pricing.md#plan-multipliers) applies.
-
-| Description | Pricing |
-| --- | ---: |
-| Model or AI Gateway under test | Regular inference rates |
-| Low profile - simulated user | Input **$0.25/M tokens**; cache **$0.025/M tokens**; output **$1.50/M tokens** |
-| Low profile - judge | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$2.50/M tokens** |
-| Medium profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| Medium profile - judge | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| High profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| High profile - judge | Input **$1.25/M tokens**; cache **$0.15/M tokens**; output **$4.25/M tokens** |
+See [Agentic Tests pricing](/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](/docs/pricing/plans-and-limits.md#agentic-test-configuration).
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff. Ultimate has no plan-imposed limit on new runs.
-
-Each test accepts up to 16 `resources` and 16 `hooks`.
 
 ## Direct API execution
 

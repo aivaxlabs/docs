@@ -69,7 +69,7 @@ Every other Free limit stays the same.
 
 ## Product limits
 
-Product limits use the same rules as account limits: they are shared across the account's API keys, and a request above an active window returns `429 Too Many Requests`. Where a limit counts items instead of HTTP requests, the note below its table says so.
+Account-wide rate limits are shared across the account's API keys. An API request rejected for exceeding one of these rate limits returns `429 Too Many Requests`. Request validation and session limits are separate and apply as described below.
 
 ### RAG and collections
 
@@ -101,6 +101,20 @@ The reranking request limit applies to the [reranking endpoint](../rag/reflex.md
 
 Classification, extraction, summarization, and segmentation limits count every item in the request's `documents` array; extraction, summarization, and instruction refinement share one quota. Translation, media description, and semantic decision limits count HTTP requests. See [Classification](../data-processing/classification.md), [Extraction](../data-processing/extraction.md), [Summarization](../data-processing/summarization.md), [Instruction Refinement](../data-processing/instruction-refinement.md), [Text segmentation](../data-processing/text-segmentation.md), [Translations](../data-processing/translations.md), [Media descriptions](../data-processing/media-descriptions.md), and [Semantic Decisions](../data-processing/decisions.md).
 
+### Julia-1
+
+| Limit | Value |
+| --- | --- |
+| Questions per request | 1–32 |
+| Choices or score levels per question | 2–20 |
+| Boolean options | Exactly two: false and true |
+| Combined context per question | 1,024 tokens, including state, question, options, and special tokens |
+| Question and options budget | 256 tokens within the combined context |
+| Description of an individual option | At most 48 tokens |
+| Decision payload limit | 256 KiB |
+
+These limits interact: twenty options can exceed the question and options budget even if each description fits its individual limit. Inputs that exceed a limit are rejected, not truncated; shorten descriptions or reduce the option count.
+
 ### Speech
 
 | Limit | Free | Pro | Max | Ultimate |
@@ -123,6 +137,16 @@ Text-to-speech and transcription have separate quotas with the same values. [Voi
 
 The image generation limit is shared by the built-in tool, the [image generation API](../generations/images.md), and the [Media generation MCP](../mcp-utilities/media-generation-mcp.md). See [Built-in tools](../tools/builtin-tools.md), [Web Search](../web-foundation/web-search.md), and [Shell](../tools/shell.md).
 
+### Image generation
+
+The REST image generation API accepts up to 16 reference images per request when the model supports them. Each reference can be a public HTTP(S) URL or a data URI with up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels, and `quality` must be an integer from 1 to 100.
+
+See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+
+### Media generation MCP
+
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call when the model supports references. Data URIs are not accepted. See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+
 ### Batch and Agentic Tests
 
 | Limit | Free | Pro | Max | Ultimate |
@@ -133,6 +157,78 @@ The image generation limit is shared by the built-in tool, the [image generation
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
 Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. See [Batch](../inference/batch/workflows.md#limits), [Async generations](../inference/batch/async-generations.md), and [Agentic Tests](../inference/agentic-tests.md#pricing-and-limits).
+
+### Agentic Test configuration
+
+Each test accepts up to 16 `resources` and 16 `hooks`.
+
+### Reflex requests
+
+Each request accepts up to 15,000 candidate documents and returns up to 50 ranked results on every plan.
+
+### Web search
+
+Direct API requests return 1–25 results per request (`topn`).
+
+### Fetch and OCR
+
+Each item can be up to 50 MB.
+
+### Memory
+
+Each memory's content is limited to 10 KB.
+
+### Batch imports
+
+These import limits apply to every plan:
+
+| Limit | Value |
+| --- | --- |
+| Files per import request | 1,000 |
+| Total import size | 100 MiB/request |
+| Single imported file size | 10 MiB |
+
+### Chat client sessions
+
+Two limits apply to every session of the chat client, on all channels:
+
+| Limit | Default | What happens when it is reached |
+|---|---|---|
+| `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
+| `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+
+### Collections MCP
+
+| Limit | Value |
+| --- | --- |
+| Search terms per search call | 10 |
+| Characters across all search terms | 500 |
+| Characters returned per get document call | 100,000 |
+
+### Document filters
+
+These limits apply to every filter, including those used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
+
+### Shell
+
+These limits apply to every plan. See [Built-in tools and web search](#built-in-tools-and-web-search) for the hourly plan limit.
+
+| Limit | Value |
+| --- | --- |
+| Time per command | 60 seconds |
+| Output returned to the model | 4,096 characters |
+| Shell file API upload | 100 MB maximum request body |
 
 ## Included daily subscription allowances
 
@@ -151,7 +247,7 @@ Usage beyond an allowance is billed at normal rates; see [Pricing](product-prici
 
 ## Monthly subscription model quota
 
-Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](coding-plans.md) have their own quotas. For the available models and the usage each plan includes, see [Subscription models](../inference/subscription-models/overview.md).
+Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](coding-plans.md) have their own quotas. For the available models, see [Subscription models](../inference/subscription-models/overview.md).
 
 Subscription models are the catalog models whose names start with `@aivax-subscription/`. Using them never debits the account balance; every other model is charged to the balance as usual. To identify them, check `flags.isSubscription` in `GET /api/v1/information/models.json` or `_details.provider_model.subscription` in `GET /v1/models`.
 

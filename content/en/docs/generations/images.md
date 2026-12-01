@@ -24,13 +24,13 @@ Use prompts that state the outcome you need rather than relying on vague visual 
 
 Control the output with these optional fields:
 
-- `size`: the image dimensions, either as a `"1024x1024"` string or as `{ "width": 1024, "height": 1024 }`. Each side must be between 64 and 4096 pixels. The default is 1080×1920. The model may adjust the size to a dimension it supports.
+- `size`: the image dimensions, either as a `"1024x1024"` string or as `{ "width": 1024, "height": 1024 }`. The default is 1080×1920. The model may adjust the size to a dimension it supports.
 - `format`: `png`, `jpeg` or `webp`. When omitted, the image keeps the format produced by the model.
-- `quality`: an integer from 1 to 100 that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
+- `quality`: an integer that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
 
 Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
-Supply up to 16 reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI of up to 8 MB. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
+Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Image generation limits](../pricing/plans-and-limits.md#image-generation) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
 Treat generated assets as drafts and review them for accuracy, brand suitability, and unintended content before release. When the first result is close but not right, iterate by tightening one element at a time — subject detail, composition, style constraint — rather than rewriting the whole prompt at once.
 
@@ -54,8 +54,6 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 
 ## Pricing, limits, and errors
 
-Image generation is charged per delivered image, with an additional charge per reference image on some models. Failed or undelivered outputs are not charged. Prompt processing is included, and no account or plan multiplier applies. Current tariffs for each model are listed in the Models catalog.
-
-The built-in image generation and editing tool has a daily limit that depends on the plan; see [Built-in tools and web search limits](/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
+See [Image generation pricing](../pricing/product-pricing.md#image-generation) and [Image generation limits](../pricing/plans-and-limits.md#image-generation).
 
 If a request fails, revise the reported validation issue before retrying.

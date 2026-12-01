@@ -88,9 +88,7 @@ Add `"async": true` to queue the classification. The API answers with HTTP `202`
 
 ## Pricing and limits
 
-| Description | Pricing |
-| --- | ---: |
-| Text classification | **$0.015/M tokens** |
+See [Text classification pricing](/docs/pricing/product-pricing.md#text-classification).
 
 The number of classified documents per minute and per day depends on the plan; see [Data processing limits](../pricing/plans-and-limits.md#data-processing). The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 

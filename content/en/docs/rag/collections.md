@@ -77,15 +77,7 @@ Collections can be created, listed, inspected, edited, reset, exported, and dele
 
 ## Pricing and limits
 
-Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model. The plan multiplier applies.
-
-| Description | Pricing |
-| --- | ---: |
-| Collection text embedding | **$0.015/M tokens** |
-| Search - query cache miss | **$0.015/M tokens** |
-| Search - query cache hit | Zero |
-| RAG answer generation | **~$0.50/M tokens**, excluding query rates |
-| Collection de-duplication | **$0.05/1k PUs** |
+See [RAG collections pricing](/docs/pricing/product-pricing.md#rag-collections).
 
 Every plan includes a daily embedding allowance shared by searches and document insertions; see [Included daily subscription allowances](../pricing/plans-and-limits.md#included-daily-subscription-allowances). Accounts with [Data Sharing](../pricing/data-sharing.md) enabled receive a discount on eligible query embeddings. Reranking and [Reflex](reflex.md#pricing-and-limits) are billed separately.
 

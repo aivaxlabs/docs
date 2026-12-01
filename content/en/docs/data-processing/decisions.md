@@ -38,7 +38,7 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 ## Automatic model selection
 
-Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` to prefer the input price closest to $0.50 per million tokens. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
+Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
 
 The response's `model` field identifies the router you requested. Pricing and plan allowance follow the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
 
@@ -286,19 +286,7 @@ Most decision models are text-only. The `maxImages` field of the [model listing]
 
 For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
-Julia-1 has these limits:
-
-| Limit | Value |
-| --- | --- |
-| Questions per request | 1–32 |
-| Choices or score levels per question | 2–20 |
-| Boolean options | Exactly two: false and true |
-| Combined context per question | 1,024 tokens, including state, question, options, and special tokens |
-| Question and options budget | 256 tokens within the combined context |
-| Description of an individual option | At most 48 tokens |
-| Decision payload limit | 256 KiB |
-
-These limits interact: twenty options can exceed the question and options budget even if each description fits its individual limit. Inputs that exceed a limit are rejected, not truncated; shorten descriptions or reduce the option count. The literal `<mask>` is reserved and cannot appear in Julia-1 state, instructions, or option descriptions.
+See [Julia-1 limits](../pricing/plans-and-limits.md#julia-1) for request and context limits. The literal `<mask>` is reserved and cannot appear in Julia-1 state, instructions, or option descriptions.
 
 ## Usage and cost
 

@@ -49,13 +49,7 @@ By default, the shell has internet access through `curl`, `wget` and `ping`. Set
 
 ## Pricing and limits
 
-The number of Bash commands per hour depends on the plan; see [Built-in tools and web search limits](../pricing/plans-and-limits.md#built-in-tools-and-web-search). These limits apply to every plan:
-
-| Limit | Value |
-| --- | --- |
-| Time per command | 60 seconds |
-| Output returned to the model | 4,096 characters |
-| Shell file API upload | 100 MB maximum request body |
+See [Shell limits](/docs/pricing/plans-and-limits.md#shell).
 
 ## Shell file API
 

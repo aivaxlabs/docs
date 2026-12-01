@@ -41,12 +41,7 @@ Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgno
 
 ## Limits
 
-Two limits apply to every session of the chat client, on all channels:
-
-| Limit | Default | What happens when it is reached |
-|---|---|---|
-| `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
-| `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+See [Chat client sessions limits](/docs/pricing/plans-and-limits.md#chat-client-sessions).
 
 In the web client, a rejected message returns an error. In integrations, the user receives a system message in the chat explaining the limit.
 
