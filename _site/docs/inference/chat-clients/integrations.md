@@ -101,7 +101,7 @@ Some providers can also prove that a request came from them:
 - **Kapso:** set **Webhook secret key** to the secret of your Kapso webhook. Requests whose signature doesn't match are rejected.
 - **Z-API** and **Evolution API:** these providers don't sign webhook requests, so the webhook key in the URL is what authorizes them.
 
-Webhook URLs without a webhook key keep working until December 1st, 2026. After that date they are rejected. Copy the current URL from the dashboard and update it in the provider, or use **Update hooks** for Telegram, before that date.
+Webhook URLs without a webhook key stopped working on December 1st, 2026, and are now rejected. If your integration stopped receiving messages, copy the current URL from the dashboard and update it in the provider, or use **Update hooks** for Telegram.
 
 ## Commands
 

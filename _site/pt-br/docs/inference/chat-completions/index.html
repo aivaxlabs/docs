@@ -30,62 +30,43 @@ Sistema</button></div></details><a class=icon-button href=https://github.com/aiv
 </button>
 <a class=menu-item href=https://github.com/aivaxlabs/docs/edit/master/content/en/docs/inference/chat-completions/_index.md rel=noopener><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6.41421 15.89 16.5563 5.74785 15.1421 4.33363 5 14.4758V15.89H6.41421zm.82843 2H3V13.6473L14.435 2.21231c.390599999999999-.39052 1.0237-.39052 1.4142.0l2.8285 2.82843C19.0682 5.43126 19.0682 6.06443 18.6777 6.45495L7.24264 17.89zM3 19.89H21v2H3v-2z"/></svg>
 <span>Editar fonte em inglês</span></a></div></details></div><h1>Inferência</h1><div class=summary><section class=summary-group><h2 id=inferência>Inferência</h2><div class=summary-grid><a class=summary-card href=/pt-br/docs/inference/chat-completions/concepts.html><strong>Conceitos de Inferência</strong>
-<span>Conceitos de inferência
-A AIVAX expõe uma API chat/completions compatível com OpenAI, com parâmetros adicionais da AIVAX. As adições são …</span>
+<span>Conceitos de inferência A AIVAX expõe uma API chat/completions compatível com OpenAI, com parâmetros adicionais da AIVAX. As adições são …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/server-side-context.html><strong>Contexto do lado do servidor</strong>
-<span>Contexto do lado do servidor
-chat/completions é sem estado: cada solicitação carrega a conversa que precisa, e a AIVAX não mantém um …</span>
+<span>Contexto do lado do servidor chat/completions é sem estado: cada solicitação carrega a conversa que precisa, e a AIVAX não mantém um …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/session-reuse.html><strong>Reutilização de Sessão</strong>
-<span>Reutilização de sessão
-A reutilização de sessão permite que um cliente chat/completions sem estado mantenha o contexto do lado do servidor …</span>
+<span>Reutilização de sessão A reutilização de sessão permite que um cliente chat/completions sem estado mantenha o contexto do lado do servidor …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/ai-gateways.html><strong>Inferência com Gateways de IA</strong>
-<span>Inferência com Gateways de IA
-Um Gateway de IA pré-configura uma inferência. Quando model é um ID ou slug de gateway, a solicitação que você …</span>
+<span>Inferência com Gateways de IA Um Gateway de IA pré-configura uma inferência. Quando model é um ID ou slug de gateway, a solicitação que você …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/processing-pipeline.html><strong>Pipeline de Processamento</strong>
-<span>Pipeline de processamento
-Quando uma solicitação utiliza um AI Gateway, o AIVAX executa uma sequência fixa de etapas antes, durante e após a …</span>
+<span>Pipeline de processamento Quando uma solicitação utiliza um AI Gateway, o AIVAX executa uma sequência fixa de etapas antes, durante e após a …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/input-and-multimodality.html><strong>Entrada e Multimodalidade</strong>
-<span>Entrada e multimodalidade
-Envie a conversa em messages, utilizando os papéis do OpenAI system, user, assistant e tool. Com um Gateway de IA, …</span>
+<span>Entrada e multimodalidade Envie a conversa em messages, utilizando os papéis do OpenAI system, user, assistant e tool. Com um Gateway de IA, …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/caching.html><strong>Armazenamento em cache</strong>
-<span>Caching
-O caching de prompts reduz o custo das entradas que o provedor já processou. O AIVAX também armazena em cache descrições de mídia e …</span>
+<span>Caching O caching de prompts reduz o custo das entradas que o provedor já processou. O AIVAX também armazena em cache descrições de mídia e …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/tools.html><strong>Ferramentas</strong>
-<span>Ferramentas
-As ferramentas permitem que o modelo solicite ações e dados. O AIVAX suporta dois modelos de execução, e uma única solicitação …</span>
+<span>Ferramentas As ferramentas permitem que o modelo solicite ações e dados. O AIVAX suporta dois modelos de execução, e uma única solicitação …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/mcp-and-protocol-functions.html><strong>Funções do MCP e Protocolos na Inferência</strong>
-<span>MCP e funções de protocolo na inferência
-As ferramentas MCP e as funções de protocolo são ferramentas do lado do servidor que chamam seus …</span>
+<span>MCP e funções de protocolo na inferência As ferramentas MCP e as funções de protocolo são ferramentas do lado do servidor que chamam seus …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/structured-output.html><strong>Saída Estruturada</strong>
-<span>Saída estruturada
-Use respostas estruturadas quando sua aplicação precisar de uma saída JSON que corresponda a um esquema. O AIVAX suporta …</span>
+<span>Saída estruturada Use respostas estruturadas quando sua aplicação precisar de uma saída JSON que corresponda a um esquema. O AIVAX suporta …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/built-in-tools.html><strong>Ferramentas Integradas sob Demanda</strong>
-<span>Ferramentas integradas sob demanda
-Use builtin_tools para habilitar as ferramentas integradas do AIVAX em uma solicitação direta, sem criar …</span>
+<span>Ferramentas integradas sob demanda Use builtin_tools para habilitar as ferramentas integradas do AIVAX em uma solicitação direta, sem criar …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/streaming.html><strong>Streaming</strong>
-<span>Streaming
-Defina stream: true para receber a resposta como eventos enviados pelo servidor (SSE) enquanto ela é gerada. Cada evento é uma …</span>
+<span>Streaming Defina stream: true para receber a resposta como eventos enviados pelo servidor (SSE) enquanto ela é gerada. Cada evento é uma …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/custom-json.html><strong>Corpo da Solicitação do Provedor Personalizado</strong>
-<span>Corpo da solicitação do provedor personalizado
-Use extra_body para enviar opções específicas do provedor. Quando um gateway usa sua própria …</span>
+<span>Corpo da solicitação do provedor personalizado Use extra_body para enviar opções específicas do provedor. Quando um gateway usa sua própria …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/multimodal-pre-processing.html><strong>Pré-processamento Multimodal</strong>
-<span>Pré-processamento multimodal
-Use multimodal_resolver quando o modelo principal deve receber uma descrição textual da mídia em vez do objeto …</span>
+<span>Pré-processamento multimodal Use multimodal_resolver quando o modelo principal deve receber uma descrição textual da mídia em vez do objeto …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/context-truncation.html><strong>Truncamento de Contexto</strong>
-<span>Truncamento de contexto
-O truncamento de contexto mantém conversas longas dentro de um tamanho máximo de entrada. Um Gateway de IA pode …</span>
+<span>Truncamento de contexto O truncamento de contexto mantém conversas longas dentro de um tamanho máximo de entrada. Um Gateway de IA pode …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/moderation.html><strong>Moderação</strong>
-<span>Moderação
-A moderação aplica a política de segurança às solicitações dos usuários antes que o modelo principal as responda. Utilize-a para …</span>
+<span>Moderação A moderação aplica a política de segurança às solicitações dos usuários antes que o modelo principal as responda. Utilize-a para …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/function-interpreter.html><strong>Interpretador de Funções (Descontinuado)</strong>
-<span>Interpretador de funções (descontinuado)
-Descontinuado. O interpretador de funções é mantido apenas para gateways existentes. Não o utilize …</span>
+<span>Interpretador de funções (descontinuado) Descontinuado. O interpretador de funções é mantido apenas para gateways existentes. Não o utilize …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/limits.html><strong>Limites de Inferência</strong>
-<span>Limites de inferência
-Esta página lista os limites que se aplicam às solicitações chat/completions. As taxas de solicitação e os limites do …</span>
+<span>Limites de inferência Esta página lista os limites que se aplicam às solicitações chat/completions. As taxas de solicitação e os limites do …</span>
 </a><a class=summary-card href=/pt-br/docs/inference/chat-completions/troubleshooting.html><strong>Solução de Problemas de Inferência</strong>
-<span>Solução de problemas de inferência
-A AIVAX utiliza dois estilos de resposta:
+<span>Solução de problemas de inferência A AIVAX utiliza dois estilos de resposta:
 Endpoints compatíveis com OpenAI retornam um objeto error no …</span></a></div></section></div></article><footer class=site-footer data-pagefind-ignore><p>Documentação AIVAX</p><nav aria-label=Resources><a href=/pt-br/llms.txt>llms.txt</a>
 <a href=/pt-br/llms-full.txt>llms-full.txt</a>
 <a href=https://github.com/aivaxlabs/docs rel=noopener>GitHub</a></nav></footer></main></div><dialog class=search-dialog aria-label=Pesquisar data-search data-docs-bundle=/pagefind/><div class=search-panel><div class=search-field><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168l4.2827 4.2827-1.4142 1.4142-4.2827-4.2827C15.0769 19.263 13.124 20 11 20c-4.968.0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9C20 13.124 19.263 15.0769 18.031 16.6168zM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11c0-3.8675-3.1325-7-7-7S4 7.1325 4 11s3.1325 7 7 7C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748z"/></svg>
