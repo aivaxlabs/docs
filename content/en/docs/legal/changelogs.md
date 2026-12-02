@@ -12,6 +12,14 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
+No upcoming changes are announced.
+
+## Wednesday, December 2nd, 2026
+
+Breaking changes:
+
+- **Decisions — The model catalog includes automatic routers by default.** `@aivax/auto` and `@aivax/auto-lite` report `null` token prices because the selected model determines the price. If your client requires numeric prices, use `?includeRouters=false`; see [Semantic Decisions](/docs/data-processing/decisions.md#discover-models-programmatically).
+
 ## Tuesday, December 1st, 2026
 
 Breaking changes:
