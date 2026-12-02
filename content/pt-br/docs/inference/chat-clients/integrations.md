@@ -1,5 +1,5 @@
 ---
-{title: Integrações do Cliente de Chat,linkTitle: Integrações,weight: 40,group: Chat Clients,sourceHash: d1c94e1dc1457e0b,aliases: [/docs/pt-br/inference/chat-clients/integrations.html]}
+{title: Integrações do Cliente de Chat,linkTitle: Integrações,weight: 40,group: Chat Clients,sourceHash: 1a5b0dbd10637ce6,aliases: [/docs/pt-br/inference/chat-clients/integrations.html]}
 ---
 
 # Integrações de Cliente de Chat
@@ -9,7 +9,7 @@ As integrações conectam um cliente de chat a aplicativos de mensagens, permiti
 - **Telegram**, por meio de um bot criado com o BotFather.
 - **WhatsApp**, por meio do [Z-API](https://www.z-api.io/), [Evolution API](https://doc.evolution-api.com/) ou [Kapso](https://kapso.ai/).
 
-O canal transporta apenas as mensagens. A inferência ainda é realizada pelo Gateway de IA conectado ao cliente de chat, sob os mesmos [limites](overview.md#limits) de qualquer outra sessão.
+O canal transporta apenas as mensagens. A inferência ainda é realizada pelo Gateway de IA vinculado ao cliente de chat, sob os mesmos [limites](overview.md#limits) de qualquer outra sessão.
 
 ## Como as mensagens fluem
 
@@ -17,7 +17,7 @@ O canal transporta apenas as mensagens. A inferência ainda é realizada pelo Ga
 2. O AIVAX encontra a sessão daquela conversa ou cria uma e adiciona a mensagem ao seu histórico. Mídia é baixada e tratada como [anexos do cliente web](web-client.md#attachments-and-audio).
 3. O gateway gera a resposta, que o AIVAX envia de volta por meio do provedor.
 
-Cada conversa no aplicativo é sua própria [sessão](managing-sessions.md), identificada pelo chat ou pelo número de telefone do usuário, dependendo do provedor. As sessões de integração duram três horas por padrão. Altere `sessionDuration`, em segundos, nas configurações da integração para mantê-las mais longas ou curtas. Uma sessão que ainda está em uso é estendida automaticamente, para que uma conversa ativa não expire no meio de uma troca.
+Cada conversa no aplicativo é sua própria [sessão](managing-sessions.md), identificada pelo chat ou pelo número de telefone do usuário, dependendo do provedor. As sessões de integração duram três horas por padrão. Altere `sessionDuration`, em segundos, nas configurações da integração para mantê-las mais longas ou mais curtas. Uma sessão que ainda está em uso é estendida automaticamente, para que uma conversa ativa não expire no meio de uma troca.
 
 No WhatsApp, o assistente escreve com formatação do WhatsApp, como `*negrito*` e `_itálico_`, porque o Markdown não é convertido.
 
@@ -25,7 +25,7 @@ As integrações respondem com texto e imagens. Respostas de áudio estão dispo
 
 ## Configurar uma integração
 
-Configure a integração nas configurações do cliente de chat no painel, ou com **Editar Integrações do Cliente de Chat Web** na referência da API. Cada atualização altera uma integração, e apenas os campos enviados são substituídos. Para desconectar um canal, remova sua integração com **Excluir Integração do Cliente de Chat Web**.
+Configure a integração nas configurações do cliente de chat no painel ou com **Editar Integrações do Cliente de Chat Web** na referência da API. Cada atualização altera uma integração, e apenas os campos enviados são substituídos. Para desconectar um canal, remova sua integração com **Excluir Integração do Cliente de Chat Web**.
 
 O URL do webhook aparece depois que a integração é salva pela primeira vez. Em seguida, conclua a configuração no lado do provedor, conforme descrito abaixo.
 
@@ -89,7 +89,7 @@ A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagen
 | `continuedMessagesTemplateId` | Não | O nome do modelo do WhatsApp usado para [mensagens agendadas](#scheduled-messages-on-whatsapp-business). |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-O assistente recebe texto, imagens e adesivos, áudio, vídeos, documentos PDF e respostas a botões interativos e listas. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está habilitado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado. Localizações, reações e contatos são ignorados.
+O assistente recebe texto, imagens e adesivos, áudio, vídeos, documentos PDF e respostas a botões e listas interativas. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está habilitado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado. Localizações, reações e contatos são ignorados.
 
 ## URLs de Webhook
 
@@ -103,7 +103,7 @@ Alguns provedores também podem provar que uma solicitação veio deles:
 - **Kapso:** defina **Chave secreta do webhook** para o segredo do seu webhook do Kapso. Solicitações cuja assinatura não corresponde são rejeitadas.
 - **Z-API** e **Evolution API:** esses provedores não assinam solicitações de webhook, então a chave do webhook no URL é o que os autoriza.
 
-URLs de webhook sem uma chave de webhook continuam funcionando até 1º de dezembro de 2026. Após essa data, eles são rejeitados. Copie o URL atual do painel e atualize-o no provedor, ou use **Atualizar hooks** para o Telegram, antes dessa data.
+URLs de webhook sem uma chave de webhook pararam de funcionar em 1º de dezembro de 2026 e agora são rejeitados. Se sua integração parou de receber mensagens, copie o URL atual do painel e atualize-o no provedor, ou use **Atualizar hooks** para o Telegram.
 
 ## Comandos
 
@@ -126,9 +126,9 @@ Quando um usuário envia uma mensagem enquanto uma resposta ainda está sendo ge
 
 ## Mensagens agendadas
 
-Mensagens agendadas permitem que o assistente escreva para o usuário primeiro, em um horário definido: um lembrete que o usuário pediu, um acompanhamento de um pedido aberto ou uma verificação diária. Elas estão disponíveis apenas em integrações, não no cliente web.
+Mensagens agendadas permitem que o assistente escreva ao usuário primeiro, em um horário definido: um lembrete que o usuário pediu, um acompanhamento de um pedido aberto ou uma verificação diária. Elas estão disponíveis apenas em integrações, não no cliente web.
 
-Ative `allowScheduledContinuations` no cliente de chat. O assistente então obtém ferramentas para:
+Habilite `allowScheduledContinuations` no cliente de chat. O assistente então obtém ferramentas para:
 
 - agendar uma única mensagem para uma data e hora;
 - criar uma tarefa recorrente com uma expressão cron;
@@ -146,14 +146,14 @@ Quando uma mensagem vence, o AIVAX executa uma nova inferência com o mesmo Gate
 - **O assistente pode decidir não enviá-la.** Se, dada a conversa, a mensagem não for mais necessária, o assistente pode pulá-la e nada chega ao usuário.
 - **O timing é aproximado.** As mensagens são enviadas dentro de alguns minutos do horário agendado.
 - **A sessão pode ser nova.** Se a sessão do usuário expirou, a mensagem agendada inicia uma nova sessão sem o histórico anterior.
-- **É cobrada como uma inferência normal** na conta que possui o cliente de chat. Se a conta não tiver saldo disponível naquele momento, a mensagem não é enviada.
+- **É cobrado como uma inferência normal** na conta que possui o cliente de chat. Se a conta não tiver saldo disponível naquele momento, a mensagem não é enviada.
 - **Respostas longas são enviadas como uma mensagem.** `splitAnswerIntoMessageChunks` não se aplica a mensagens agendadas.
 
 ### Usuários inativos
 
 `maxScheduledIgnoredZone` impede que o assistente escreva para usuários que pararam de conversar com ele. Quando uma mensagem agendada vence, o AIVAX verifica quando o usuário enviou a última mensagem. Se foi há mais tempo do que este intervalo, a mensagem é pulada. O padrão é 3 dias; `0` desativa a verificação.
 
-Por exemplo, com o padrão, se o usuário escreveu na segunda-feira às 10:00, uma mensagem agendada para quinta-feira às 09:00 é enviada, mas uma agendada para quinta-feira às 11:00 é pulada. Uma tarefa recorrente mantém seu agendamento, e suas mensagens são enviadas novamente assim que o usuário escrever de volta.
+Por exemplo, com o padrão, se o usuário escreveu pela última vez na segunda-feira às 10:00, uma mensagem agendada para quinta-feira às 09:00 é enviada, mas uma agendada para quinta-feira às 11:00 é pulada. Uma tarefa recorrente mantém seu agendamento, e suas mensagens são enviadas novamente assim que o usuário responde.
 
 ### Mensagens agendadas no WhatsApp Business
 

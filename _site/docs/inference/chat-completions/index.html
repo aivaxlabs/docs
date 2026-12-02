@@ -30,65 +30,45 @@ System</button></div></details><a class=icon-button href=https://github.com/aiva
 </button>
 <a class=menu-item href=https://github.com/aivaxlabs/docs/edit/master/content/en/docs/inference/chat-completions/_index.md rel=noopener><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6.41421 15.89 16.5563 5.74785 15.1421 4.33363 5 14.4758V15.89H6.41421zm.82843 2H3V13.6473L14.435 2.21231c.390599999999999-.39052 1.0237-.39052 1.4142.0l2.8285 2.82843C19.0682 5.43126 19.0682 6.06443 18.6777 6.45495L7.24264 17.89zM3 19.89H21v2H3v-2z"/></svg>
 <span>Edit English source</span></a></div></details></div><h1>Inference</h1><div class=summary><section class=summary-group><h2 id=inference>Inference</h2><div class=summary-grid><a class=summary-card href=/docs/inference/chat-completions/concepts.html><strong>Inference Concepts</strong>
-<span>Inference concepts
-AIVAX exposes an OpenAI-compatible chat/completions API with additional AIVAX parameters. The additions are optional and …</span>
+<span>Inference concepts AIVAX exposes an OpenAI-compatible chat/completions API with additional AIVAX parameters. The additions are optional and …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/server-side-context.html><strong>Server-side Context</strong>
-<span>Server-side context
-chat/completions is stateless: each request carries the conversation it needs, and AIVAX does not keep a message history …</span>
+<span>Server-side context chat/completions is stateless: each request carries the conversation it needs, and AIVAX does not keep a message history …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/session-reuse.html><strong>Session Reuse</strong>
-<span>Session reuse
-Session reuse lets a stateless chat/completions client keep the server-side context of a conversation between requests. Your …</span>
+<span>Session reuse Session reuse lets a stateless chat/completions client keep the server-side context of a conversation between requests. Your …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/ai-gateways.html><strong>Inference with AI Gateways</strong>
-<span>Inference with AI Gateways
-An AI Gateway pre-configures an inference. When model is a gateway ID or slug, the request you send is only part …</span>
+<span>Inference with AI Gateways An AI Gateway pre-configures an inference. When model is a gateway ID or slug, the request you send is only part …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/processing-pipeline.html><strong>Processing Pipeline</strong>
-<span>Processing pipeline
-When a request uses an AI Gateway, AIVAX runs a fixed sequence of steps before, during, and after each model generation. …</span>
+<span>Processing pipeline When a request uses an AI Gateway, AIVAX runs a fixed sequence of steps before, during, and after each model generation. …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/input-and-multimodality.html><strong>Input and Multimodality</strong>
-<span>Input and multimodality
-Send the conversation in messages, using the OpenAI roles system, user, assistant, and tool. With an AI Gateway, the …</span>
+<span>Input and multimodality Send the conversation in messages, using the OpenAI roles system, user, assistant, and tool. With an AI Gateway, the …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/caching.html><strong>Caching</strong>
-<span>Caching
-Prompt caching lowers the cost of input the provider has already processed. AIVAX also caches media descriptions and remote …</span>
+<span>Caching Prompt caching lowers the cost of input the provider has already processed. AIVAX also caches media descriptions and remote …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/tools.html><strong>Tools</strong>
-<span>Tools
-Tools let the model request actions and data. AIVAX supports two execution models, and one request can use both:
+<span>Tools Tools let the model request actions and data. AIVAX supports two execution models, and one request can use both:
 Client-side tools …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/mcp-and-protocol-functions.html><strong>MCP and Protocol Functions in Inference</strong>
-<span>MCP and protocol functions in inference
-MCP tools and protocol functions are server-side tools that call your systems. AIVAX lists or loads …</span>
+<span>MCP and protocol functions in inference MCP tools and protocol functions are server-side tools that call your systems. AIVAX lists or loads …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/structured-output.html><strong>Structured Output</strong>
-<span>Structured output
-Use structured responses when your application needs JSON output that matches a schema. AIVAX supports them through …</span>
+<span>Structured output Use structured responses when your application needs JSON output that matches a schema. AIVAX supports them through …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/built-in-tools.html><strong>On-demand Built-in Tools</strong>
-<span>On-demand built-in tools
-Use builtin_tools to enable AIVAX built-in tools for a direct request without creating a gateway:
-JSON
-{ …</span>
+<span>On-demand built-in tools Use builtin_tools to enable AIVAX built-in tools for a direct request without creating a gateway:
+JSON { …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/streaming.html><strong>Streaming</strong>
-<span>Streaming
-Set stream: true to receive the response as server-sent events (SSE) while it is generated. Each event is a data: line with a JSON …</span>
+<span>Streaming Set stream: true to receive the response as server-sent events (SSE) while it is generated. Each event is a data: line with a JSON …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/custom-json.html><strong>Custom Provider Request Body</strong>
-<span>Custom provider request body
-Use extra_body to send provider-specific options. When a gateway uses your own provider API key and an …</span>
+<span>Custom provider request body Use extra_body to send provider-specific options. When a gateway uses your own provider API key and an …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/multimodal-pre-processing.html><strong>Multimodal Pre-processing</strong>
-<span>Multimodal pre-processing
-Use multimodal_resolver when the main model should receive a textual description of media instead of the original …</span>
+<span>Multimodal pre-processing Use multimodal_resolver when the main model should receive a textual description of media instead of the original …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/context-truncation.html><strong>Context Truncation</strong>
-<span>Context truncation
-Context truncation keeps long conversations within a maximum input size. An AI Gateway can limit the input with …</span>
+<span>Context truncation Context truncation keeps long conversations within a maximum input size. An AI Gateway can limit the input with …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/moderation.html><strong>Moderation</strong>
-<span>Moderation
-Moderation enforces safety policy on user requests before the main model answers them. Use it to block unsafe or out-of-policy …</span>
+<span>Moderation Moderation enforces safety policy on user requests before the main model answers them. Use it to block unsafe or out-of-policy …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/function-interpreter.html><strong>Function Interpreter (Deprecated)</strong>
-<span>Function interpreter (deprecated)
-Deprecated. The function interpreter is kept only for existing gateways. Do not use it in new gateways. …</span>
+<span>Function interpreter (deprecated) Deprecated. The function interpreter is kept only for existing gateways. Do not use it in new gateways. …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/limits.html><strong>Inference Limits</strong>
-<span>Inference limits
-This page lists the limits that apply to chat/completions requests. Account-wide request rates and plan limits are …</span>
+<span>Inference limits This page lists the limits that apply to chat/completions requests. Account-wide request rates and plan limits are …</span>
 </a><a class=summary-card href=/docs/inference/chat-completions/troubleshooting.html><strong>Troubleshooting Inference</strong>
-<span>Troubleshooting inference
-AIVAX uses two response styles:
+<span>Troubleshooting inference AIVAX uses two response styles:
 OpenAI-compatible endpoints return an OpenAI-style error object. Account and …</span></a></div></section></div></article><footer class=site-footer data-pagefind-ignore><p>AIVAX documentation</p><nav aria-label=Resources><a href=/llms.txt>llms.txt</a>
 <a href=/llms-full.txt>llms-full.txt</a>
 <a href=https://github.com/aivaxlabs/docs rel=noopener>GitHub</a></nav></footer></main></div><dialog class=search-dialog aria-label=Search data-search data-docs-bundle=/pagefind/><div class=search-panel><div class=search-field><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168l4.2827 4.2827-1.4142 1.4142-4.2827-4.2827C15.0769 19.263 13.124 20 11 20c-4.968.0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9C20 13.124 19.263 15.0769 18.031 16.6168zM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11c0-3.8675-3.1325-7-7-7S4 7.1325 4 11s3.1325 7 7 7C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748z"/></svg>

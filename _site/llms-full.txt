@@ -2117,7 +2117,7 @@ Source: https://docs.aivax.net/docs/rag/reranking.html
 
 Rerankers reorder an existing set of candidate documents for a query. They do not search a collection or recover text that is absent from the input. Use the autonomous reranking API when your application already owns the candidates, or use [Semantic Search](https://docs.aivax.net/docs/rag/semantic-search.md) to retrieve candidates from an AIVAX collection before reranking them.
 
-[Reflex](https://docs.aivax.net/docs/rag/reflex.md) is the default ranker of this endpoint and AIVAX's collection-less search experience. See that page when you want retrieval-style ranking without managing a collection.
+[Reflex](https://docs.aivax.net/docs/rag/reflex.md) is AIVAX's collection-less search experience and the default ranker for the autonomous reranking API. See the Reflex guide for retrieval-style ranking without managing a collection.
 
 ## Rerank documents directly
 
@@ -5292,7 +5292,7 @@ Some providers can also prove that a request came from them:
 - **Kapso:** set **Webhook secret key** to the secret of your Kapso webhook. Requests whose signature doesn't match are rejected.
 - **Z-API** and **Evolution API:** these providers don't sign webhook requests, so the webhook key in the URL is what authorizes them.
 
-Webhook URLs without a webhook key keep working until December 1st, 2026. After that date they are rejected. Copy the current URL from the dashboard and update it in the provider, or use **Update hooks** for Telegram, before that date.
+Webhook URLs without a webhook key stopped working on December 1st, 2026, and are now rejected. If your integration stopped receiving messages, copy the current URL from the dashboard and update it in the provider, or use **Update hooks** for Telegram.
 
 ## Commands
 
@@ -8006,7 +8006,7 @@ An authenticated API key and a positive account balance are required, including 
 
 ### Discover models programmatically
 
-`GET /api/v1/information/decisions-models.json` lists decision models without authentication. Add `?includeRouters=true` to include automatic routing models. The response's `data` array contains:
+`GET /api/v1/information/decisions-models.json` lists decision models without authentication, including `@aivax/auto` and `@aivax/auto-lite` by default. Add `?includeRouters=false` to list only models with fixed base token prices. The response's `data` array contains:
 
 - `name`: the canonical identifier to use in a decision request.
 - `aliases`: other accepted identifiers for that model.
@@ -11440,13 +11440,33 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
-- **Chat clients — Previous messaging webhook URLs stop working on December 1st, 2026.** Telegram, Z-API, Evolution API, and Kapso webhook URLs without the integration key will be rejected. Copy the new URL from the integration settings and update it in the provider, or use **Update hooks** for Telegram; see [Webhook URLs](https://docs.aivax.net/docs/inference/chat-clients/integrations.md#webhook-urls).
+No upcoming changes are announced.
+
+## Wednesday, December 2nd, 2026
+
+Breaking changes:
+
+- **Chat clients — Previous messaging webhook URLs stop working.** Since December 1st, webhook URLs without the integration key are rejected for Telegram, Z-API, Evolution API, and Kapso. Copy the current URL from the integration settings and update it in the provider, or use **Update hooks** for Telegram; see [Webhook URLs](https://docs.aivax.net/docs/inference/chat-clients/integrations.md#webhook-urls).
+- **Decisions — The model catalog includes automatic routers by default.** `@aivax/auto` and `@aivax/auto-lite` report `null` token prices because the selected model determines the price. If your client requires numeric prices, use `?includeRouters=false`; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md#discover-models-programmatically).
+
+Fixes:
+
+- **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](https://docs.aivax.net/docs/inference/batch/workflows.md).
+- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If none can handle the request, check the input and the allowed providers; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 1st, 2026
 
 Breaking changes:
 
 - **Models — Previous model names rejected.** Model names replaced in the November 1st, 2026 renaming, decision aliases without `:latest`, `@x-ai/grok-imagine-pro` and `@microsoft/mai-image-2.5-flash` are now rejected, and saved AI gateways that still store a previous language model name fail until updated. Gateways that store a previous image model name can no longer be saved, and their chat image tool switches to `@black-forest-labs/flux-schnell`; replace previous names with the ones returned by the model catalogs, as shown in the [November 1st, 2026 entry](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Speech, transcription, realtime, and image-generation requests also accept the public catalog name only.
+
+Fixes:
+
+- **Account — Reference dates for monthly usage invoices.** Invoices created from a monthly usage report show the billed month separately from the issue and payment dates.
+
+Changes:
+
+- **Account — Invoices for offline payments.** Manual invoices issued for payment outside AIVAX appear under **Analytics → Invoices** without an online payment link. After payment is recorded, look for **Receipt** next to the invoice.
 
 ## Monday, November 30th, 2026
 
