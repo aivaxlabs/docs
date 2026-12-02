@@ -24,7 +24,7 @@ An authenticated API key and a positive account balance are required, including 
 
 ### Discover models programmatically
 
-`GET /api/v1/information/decisions-models.json` lists decision models without authentication. Add `?includeRouters=true` to include automatic routing models. The response's `data` array contains:
+`GET /api/v1/information/decisions-models.json` lists decision models without authentication, including `@aivax/auto` and `@aivax/auto-lite` by default. Add `?includeRouters=false` to list only models with fixed base token prices. The response's `data` array contains:
 
 - `name`: the canonical identifier to use in a decision request.
 - `aliases`: other accepted identifiers for that model.
