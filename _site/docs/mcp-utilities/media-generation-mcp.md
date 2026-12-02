@@ -106,7 +106,7 @@ Input:
 | `prompt` | string | Yes | A non-empty description of the image to generate. |
 | `model` | string | Yes | An image model name returned by `list_models` with `type` set to `image`. Case-insensitive. |
 | `count` | integer | No | How many images to generate, from 1 to 4. Defaults to 1. |
-| `reference_images` | array of strings | No | Up to four public HTTP(S) image URLs that guide the result. Only accepted by models that support reference images. |
+| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp). |
 | `size` | string | No | Output size as `<width>x<height>`, such as `1024x1024`. Each side from 64 to 4096 pixels. Defaults to 1080x1920. |
 | `format` | string | No | `png`, `jpeg` or `webp`. Defaults to the format produced by the model. |
 | `quality` | integer | No | Encoding quality from 1 to 100 for `jpeg` and `webp`. |
@@ -162,9 +162,9 @@ Voices differ per speech model. For voice selection and text preparation guidanc
 
 ## Pricing and limits
 
-Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. Use the product pages below for those rates and quotas:
+Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 
-- [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors) for `generate_image`.
+- [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp) for `generate_image`.
 - [Speech Generation](https://docs.aivax.net/docs/generations/speech.md#pricing-limits-and-errors) for `generate_speech`.
 - [Pricing](https://docs.aivax.net/docs/pricing/product-pricing.md) for general billing rules.
 

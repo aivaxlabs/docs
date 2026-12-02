@@ -44,8 +44,6 @@ Add `"async": true` to queue the segmentation, which is useful for long document
 
 ## Pricing and limits
 
-| Description | Pricing |
-| --- | ---: |
-| Text segmentation | **$0.10/M tokens** |
+See [Text segmentation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#text-segmentation).
 
 The number of segmented documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.

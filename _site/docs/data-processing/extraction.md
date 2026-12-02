@@ -128,11 +128,7 @@ Add `"async": true` to queue the extraction. The API answers with HTTP `202` and
 
 ## Pricing and limits
 
-Extraction is billed for the input tokens of each document. Output tokens are not billed.
-
-| Description | Pricing |
-| --- | ---: |
-| Extraction input | **$0.04/M tokens** |
+See [Extraction pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#extraction).
 
 Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 

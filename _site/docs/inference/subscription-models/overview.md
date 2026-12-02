@@ -8,21 +8,19 @@ Use them like any other integrated model: in API requests, in AI Gateways, in co
 
 ## Available models
 
-The table lists each model's context window and the usage included every month, expressed as the equivalent at the model's integrated catalog price. All subscription models share the same quota.
+All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
 
-| Model | Context window | Pro | Max | Ultimate |
-| --- | --- | --- | --- | --- |
-| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens | ≈ $19 | ≈ $95 | ≈ $190 |
-| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens | ≈ $16 | ≈ $80 | ≈ $160 |
-| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
-| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens | ≈ $23 | ≈ $115 | ≈ $230 |
-| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
-| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
-
-The values are approximate. Spreading usage across several subscription models divides the same quota between them.
+| Model | Context window |
+| --- | --- |
+| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
+| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
+| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
+| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
+| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
+| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
+| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
+| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
+| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
 
 As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 

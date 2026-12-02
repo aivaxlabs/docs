@@ -887,7 +887,7 @@ Every other Free limit stays the same.
 
 ## Product limits
 
-Product limits use the same rules as account limits: they are shared across the account's API keys, and a request above an active window returns `429 Too Many Requests`. Where a limit counts items instead of HTTP requests, the note below its table says so.
+Account-wide rate limits are shared across the account's API keys. An API request rejected for exceeding one of these rate limits returns `429 Too Many Requests`. Request validation and session limits are separate and apply as described below.
 
 ### RAG and collections
 
@@ -919,6 +919,20 @@ The reranking request limit applies to the [reranking endpoint](https://docs.aiv
 
 Classification, extraction, summarization, and segmentation limits count every item in the request's `documents` array; extraction, summarization, and instruction refinement share one quota. Translation, media description, and semantic decision limits count HTTP requests. See [Classification](https://docs.aivax.net/docs/data-processing/classification.md), [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md), [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md), [Instruction Refinement](https://docs.aivax.net/docs/data-processing/instruction-refinement.md), [Text segmentation](https://docs.aivax.net/docs/data-processing/text-segmentation.md), [Translations](https://docs.aivax.net/docs/data-processing/translations.md), [Media descriptions](https://docs.aivax.net/docs/data-processing/media-descriptions.md), and [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 
+### Julia-1
+
+| Limit | Value |
+| --- | --- |
+| Questions per request | 1–32 |
+| Choices or score levels per question | 2–20 |
+| Boolean options | Exactly two: false and true |
+| Combined context per question | 1,024 tokens, including state, question, options, and special tokens |
+| Question and options budget | 256 tokens within the combined context |
+| Description of an individual option | At most 48 tokens |
+| Decision payload limit | 256 KiB |
+
+These limits interact: twenty options can exceed the question and options budget even if each description fits its individual limit. Inputs that exceed a limit are rejected, not truncated; shorten descriptions or reduce the option count.
+
 ### Speech
 
 | Limit | Free | Pro | Max | Ultimate |
@@ -941,6 +955,16 @@ Text-to-speech and transcription have separate quotas with the same values. [Voi
 
 The image generation limit is shared by the built-in tool, the [image generation API](https://docs.aivax.net/docs/generations/images.md), and the [Media generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-generation-mcp.md). See [Built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md), [Web Search](https://docs.aivax.net/docs/web-foundation/web-search.md), and [Shell](https://docs.aivax.net/docs/tools/shell.md).
 
+### Image generation
+
+The REST image generation API accepts up to 16 reference images per request when the model supports them. Each reference can be a public HTTP(S) URL or a data URI with up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels, and `quality` must be an integer from 1 to 100.
+
+See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+
+### Media generation MCP
+
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call when the model supports references. Data URIs are not accepted. See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+
 ### Batch and Agentic Tests
 
 | Limit | Free | Pro | Max | Ultimate |
@@ -951,6 +975,78 @@ The image generation limit is shared by the built-in tool, the [image generation
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
 Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
+
+### Agentic Test configuration
+
+Each test accepts up to 16 `resources` and 16 `hooks`.
+
+### Reflex requests
+
+Each request accepts up to 15,000 candidate documents and returns up to 50 ranked results on every plan.
+
+### Web search
+
+Direct API requests return 1–25 results per request (`topn`).
+
+### Fetch and OCR
+
+Each item can be up to 50 MB.
+
+### Memory
+
+Each memory's content is limited to 10 KB.
+
+### Batch imports
+
+These import limits apply to every plan:
+
+| Limit | Value |
+| --- | --- |
+| Files per import request | 1,000 |
+| Total import size | 100 MiB/request |
+| Single imported file size | 10 MiB |
+
+### Chat client sessions
+
+Two limits apply to every session of the chat client, on all channels:
+
+| Limit | Default | What happens when it is reached |
+|---|---|---|
+| `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
+| `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+
+### Collections MCP
+
+| Limit | Value |
+| --- | --- |
+| Search terms per search call | 10 |
+| Characters across all search terms | 500 |
+| Characters returned per get document call | 100,000 |
+
+### Document filters
+
+These limits apply to every filter, including those used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
+
+### Shell
+
+These limits apply to every plan. See [Built-in tools and web search](#built-in-tools-and-web-search) for the hourly plan limit.
+
+| Limit | Value |
+| --- | --- |
+| Time per command | 60 seconds |
+| Output returned to the model | 4,096 characters |
+| Shell file API upload | 100 MB maximum request body |
 
 ## Included daily subscription allowances
 
@@ -969,7 +1065,7 @@ Usage beyond an allowance is billed at normal rates; see [Pricing](https://docs.
 
 ## Monthly subscription model quota
 
-Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) have their own quotas. For the available models and the usage each plan includes, see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+Pro, Max, and Ultimate include a monthly quota for subscription models. The quota renews one month after its first use in each cycle, and all subscription models share it. Max includes 5× the Pro quota, and Ultimate includes 10× the Pro quota. [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) have their own quotas. For the available models, see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 
 Subscription models are the catalog models whose names start with `@aivax-subscription/`. Using them never debits the account balance; every other model is charged to the balance as usual. To identify them, check `flags.isSubscription` in `GET /api/v1/information/models.json` or `_details.provider_model.subscription` in `GET /v1/models`.
 
@@ -1069,7 +1165,7 @@ Source: https://docs.aivax.net/docs/pricing/product-pricing.html
 
 # Product Pricing
 
-AIVAX charges usage to the account balance in USD. Each product documents its own rates in a dedicated pricing section, linked below. This page covers the rules shared by every product.
+AIVAX charges usage to the account balance in USD. Find product rates and billing rules in the references below. This page covers the rules shared by every product.
 
 See [subscription pricing](https://aivax.net/pricing) and [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) for monthly plan prices and [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md) for account-level quotas. **M** means one million tokens; **1k** means one thousand units. Approximate prices (`~`) vary with the model used and the work performed.
 
@@ -1077,20 +1173,157 @@ See [subscription pricing](https://aivax.net/pricing) and [Coding plans](https:/
 
 | Area | Where to find rates |
 | --- | --- |
-| Inference and moderation | [Inference](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#pricing) |
-| Agentic Tests | [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits) |
+| Inference and moderation | [Inference and moderation](#inference-and-moderation) |
+| Agentic Tests | [Agentic Tests](#agentic-tests) |
 | Voice and Realtime | [Voice and Realtime](https://docs.aivax.net/docs/inference/voice-session.md#billing-and-limits) |
-| RAG collections, search, and answers | [Collections](https://docs.aivax.net/docs/rag/collections.md#pricing-and-limits) |
-| Media Injector | [Documents](https://docs.aivax.net/docs/rag/documents.md#pricing-and-limits) |
-| Reflex | [Reflex](https://docs.aivax.net/docs/rag/reflex.md#pricing-and-limits) |
-| Web search and X search | [Web Search](https://docs.aivax.net/docs/web-foundation/web-search.md) |
-| Fetch and OCR | [Fetch and OCR](https://docs.aivax.net/docs/web-foundation/fetch-and-ocr.md) |
-| Image generation | [Image generation](https://docs.aivax.net/docs/generations/images.md) |
+| RAG collections, search, and answers | [RAG collections](#rag-collections) |
+| Media Injector | [Media Injector](#media-injector) |
+| Reflex | [Reflex](#reflex) |
+| Web search and X search | [Web and X search](#web-and-x-search) |
+| Fetch and OCR | [Fetch and OCR](#fetch-and-ocr) |
+| Image generation | [Image generation](#image-generation) |
 | Text-to-speech and speech-to-text | [Text-to-speech](https://docs.aivax.net/docs/generations/speech.md) and [Speech-to-text](https://docs.aivax.net/docs/generations/audio-transcriptions.md) |
-| Media descriptions, decisions, classification, and segmentation | [Data processing](https://docs.aivax.net/docs/data-processing/media-descriptions.md) pages |
-| Document extraction and summarization | [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) |
+| Media descriptions, decisions, classification, and segmentation | [Media descriptions](#media-descriptions), [Decision models](https://aivax.net/models#decisions), [Text classification](#text-classification), and [Text segmentation](#text-segmentation) |
+| Document extraction and summarization | [Extraction](#extraction) and [Summarization](#summarization) |
 | Translations | [Translations](https://docs.aivax.net/docs/data-processing/translations.md) |
-| Built-in tools and memory | [Built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md) |
+| Built-in tools and memory | [Built-in tools and memory](#built-in-tools-and-memory) |
+
+### Image generation
+
+Only delivered images are charged. Prompt processing is included, and some models charge separately for reference images. No account or plan multiplier applies. For current rates, see the [Models catalog](https://aivax.net/models#image-generation).
+
+### Inference and moderation
+
+Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used. The [plan multiplier](#plan-multipliers) applies to integrated-model inference and moderation. BYOK is not affected by it.
+
+| Description | Pricing |
+| --- | ---: |
+| AI model and AI Gateway inference | Selected model and provider rates |
+| Input moderation | Variable price per PU; separate from the main inference charge |
+
+### Agentic Tests
+
+Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates. The [plan multiplier](#plan-multipliers) applies.
+
+| Description | Pricing |
+| --- | ---: |
+| Model or AI Gateway under test | Regular inference rates |
+| Low profile - simulated user | Input **$0.25/M tokens**; cache **$0.025/M tokens**; output **$1.50/M tokens** |
+| Low profile - judge | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$2.50/M tokens** |
+| Medium profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
+| Medium profile - judge | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
+| High profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
+| High profile - judge | Input **$1.25/M tokens**; cache **$0.15/M tokens**; output **$4.25/M tokens** |
+
+### RAG collections
+
+Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model. The plan multiplier applies.
+
+| Description | Pricing |
+| --- | ---: |
+| Collection text embedding | **$0.015/M tokens** |
+| Search - query cache miss | **$0.015/M tokens** |
+| Search - query cache hit | Zero |
+| RAG answer generation | **~$0.50/M tokens**, excluding query rates |
+| Collection de-duplication | **$0.05/1k PUs** |
+
+### Media Injector
+
+Document indexing is billed as collection text embedding; see [Collections](#rag-collections). Media Injector is billed for input, cached input, output, and media usage of the processing job, in addition to the normal embedding cost of the generated documents. Rates depend on media type and input-token volume.
+
+| Media Injector | Pricing |
+| --- | ---: |
+| PDFs and images - up to 272K input tokens | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$1.80/M tokens** |
+| PDFs and images - above 272K input tokens | Input **$0.60/M tokens**; cache **$0.06/M tokens**; output **$3.60/M tokens** |
+| Audio - up to 256K input tokens | Input/media **$0.60/M tokens**; cache **$0.12/M tokens**; output **$3.00/M tokens** |
+| Audio - above 256K input tokens | Input/media **$1.20/M tokens**; cache **$0.24/M tokens**; output **$6.00/M tokens** |
+| Video | Input/media **$0.45/M tokens**; cache **$0.045/M tokens**; output **$3.75/M tokens** |
+
+### Reflex
+
+Reflex is billed by input tokens, with a lower rate for cached input. Accounts with [Data Sharing](https://docs.aivax.net/docs/pricing/data-sharing.md) enabled receive a discount on eligible reranking operations.
+
+| Description | Pricing |
+| --- | ---: |
+| Reflex - cache miss | **$0.015/M tokens** |
+| Reflex - cache hit | **$0.005/M tokens** |
+
+### Web and X search
+
+Web Search is billed per search. Calls through [Web utilities MCP](https://docs.aivax.net/docs/mcp-utilities/web-utilities-mcp.md) use the same pricing as the corresponding built-in tool and are charged to the authenticated account. Model inference, when used, is billed separately.
+
+| Description | Pricing |
+| --- | ---: |
+| Web search | **$5/1k searches** |
+| X (Twitter) search | **$5/1k searches** |
+
+### Fetch and OCR
+
+Fetch and OCR extraction is metered in `processingUnits`. Each extraction is either covered by the daily included allowance or billed at the rates shown here. See [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) for the allowance rules.
+
+| Description | Pricing |
+| --- | ---: |
+| Fetch and OCR extraction - Free | Base daily allowance; uncovered items **$0.15/1k PUs** |
+| Fetch and OCR extraction - Pro | **8× Free** daily allowance; uncovered items **$0.05/1k PUs** |
+| Fetch and OCR extraction - Max | **25× Free** daily allowance; uncovered items **$0.03/1k PUs** |
+| Fetch and OCR extraction - Ultimate | **50× Free** daily allowance; uncovered items **$0.02/1k PUs** |
+| Fetch JSON conversion (`responseSchema`) | Variable inference-based price per PU; charged separately, with no daily extraction allowance |
+
+Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. The plan's inference multiplier applies to it. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
+
+Examples, assuming items not covered by the daily allowance:
+
+- Plain text and Markdown consume no PUs.
+- An HTML page reporting `processingUnits: 23` costs $0.00115 on Pro.
+- A scanned PDF reporting `processingUnits: 400` costs $0.06 on Free, $0.02 on Pro, $0.012 on Max, and $0.008 on Ultimate. OCR PUs vary with each document.
+
+### Text classification
+
+| Description | Pricing |
+| --- | ---: |
+| Text classification | **$0.015/M tokens** |
+
+### Extraction
+
+Extraction is billed for the input tokens of each document. Output tokens are not billed.
+
+| Description | Pricing |
+| --- | ---: |
+| Extraction input | **$0.04/M tokens** |
+
+### Media descriptions
+
+| Description | Pricing |
+| --- | ---: |
+| Media descriptions | **~$1.50/M tokens** |
+
+The price is approximate and depends on the selected engine. `InferenceHigh` costs more than `InferenceLow`; `Ocr` and `Stt` are billed as OCR and speech-to-text usage.
+
+### Summarization
+
+Summarization is billed for the input tokens of each document. Output tokens are not billed.
+
+| Description | Pricing |
+| --- | ---: |
+| Summarization input | **$0.04/M tokens** |
+
+### Text segmentation
+
+| Description | Pricing |
+| --- | ---: |
+| Without sanitization | **$0.10/M input tokens** |
+| With `sanitize: true` | Based on inference usage for the selected model |
+
+### Built-in tools and memory
+
+See [Web and X search](#web-and-x-search) for search charges. The [plan multiplier](#plan-multipliers) applies to token-based charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](#image-generation).
+
+| Description | Pricing |
+| --- | ---: |
+| [Memory](https://docs.aivax.net/docs/tools/builtin-tools.md#memory) | Saving or replacing content: document embedding; semantic `query` search: RAG query embedding; `filter` search: no cost |
+| Advanced requests | No separate charge |
+| Document generation | No separate charge |
+| Web page generation | No separate charge |
 
 ## Included daily allowances
 
@@ -1136,7 +1369,7 @@ Usage rates are subject to the plan's inference tax:
 
 Once the day's inference tax reaches the ceiling, further model inference that day is charged at the model's rates only. Other services include the plan multiplier in their own rates.
 
-BYOK usage is not affected by inference taxes. Product pages state when a rate is exempt from the plan multiplier, as with image generation.
+BYOK usage is not affected by inference taxes. See [Image generation](#image-generation) for its exemption from the plan multiplier.
 
 ## Credit top-ups
 
@@ -1288,15 +1521,7 @@ Collections can be created, listed, inspected, edited, reset, exported, and dele
 
 ## Pricing and limits
 
-Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model. The plan multiplier applies.
-
-| Description | Pricing |
-| --- | ---: |
-| Collection text embedding | **$0.015/M tokens** |
-| Search - query cache miss | **$0.015/M tokens** |
-| Search - query cache hit | Zero |
-| RAG answer generation | **~$0.50/M tokens**, excluding query rates |
-| Collection de-duplication | **$0.05/1k PUs** |
+See [RAG collections pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#rag-collections).
 
 Every plan includes a daily embedding allowance shared by searches and document insertions; see [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Accounts with [Data Sharing](https://docs.aivax.net/docs/pricing/data-sharing.md) enabled receive a discount on eligible query embeddings. Reranking and [Reflex](https://docs.aivax.net/docs/rag/reflex.md#pricing-and-limits) are billed separately.
 
@@ -1486,15 +1711,7 @@ When search results are poor, check the basics first:
 
 ## Pricing and limits
 
-Document indexing is billed as collection text embedding; see [Collections](https://docs.aivax.net/docs/rag/collections.md#pricing-and-limits). Media Injector is billed for input, cached input, output, and media usage of the processing job, in addition to the normal embedding cost of the generated documents. Rates depend on media type and input-token volume.
-
-| Media Injector | Pricing |
-| --- | ---: |
-| PDFs and images - up to 272K input tokens | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$1.80/M tokens** |
-| PDFs and images - above 272K input tokens | Input **$0.60/M tokens**; cache **$0.06/M tokens**; output **$3.60/M tokens** |
-| Audio - up to 256K input tokens | Input/media **$0.60/M tokens**; cache **$0.12/M tokens**; output **$3.00/M tokens** |
-| Audio - above 256K input tokens | Input/media **$1.20/M tokens**; cache **$0.24/M tokens**; output **$6.00/M tokens** |
-| Video | Input/media **$0.45/M tokens**; cache **$0.045/M tokens**; output **$3.75/M tokens** |
+See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
 Daily document insertions, documents per JSONL import, and daily Media Injector files depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If an import exceeds the per-import limit, split it into multiple imports. If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
@@ -1994,18 +2211,7 @@ Automatic gateway RAG, which searches before the model call, does not apply filt
 
 ## Limits
 
-These limits apply to every filter, including those used by memory search and the Collections MCP.
-
-| Limit | Value |
-| --- | --- |
-| Filter length | 2,048 characters per string |
-| Conditions | 32 per string |
-| Nesting of parentheses and `not` | 8 levels |
-| Values in one `in` list | 100 |
-| Length of a text value or metadata key | 256 characters |
-| Keys in a metadata path | 8 |
-| Minimum `contains` length | 3 characters |
-| Execution time | 10 seconds |
+See [Document filters limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#document-filters).
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 
@@ -2209,14 +2415,9 @@ The reranking API accepts `"async": true` to queue the request. The API answers 
 
 ## Pricing and limits
 
-Reflex is billed by input tokens, with a lower rate for cached input. Accounts with [Data Sharing](https://docs.aivax.net/docs/pricing/data-sharing.md) enabled receive a discount on eligible reranking operations.
+See [Reflex pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#reflex) and [Reflex request limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#reflex-requests).
 
-| Description | Pricing |
-| --- | ---: |
-| Reflex - cache miss | **$0.015/M tokens** |
-| Reflex - cache hit | **$0.005/M tokens** |
-
-Each request accepts up to 15,000 candidate documents and returns up to 50 ranked results on every plan. Reflex processing time per day and reranking requests per minute depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections).
+Reflex processing time per day and reranking requests per minute depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections).
 
 The processing-time limit covers Reflex requests on the reranking endpoint and in RAG searches. The reranking request limit applies to the reranking endpoint and to RAG searches that use a reranker, including through AI Gateways and MCP tools. Requests above a limit return `429 Too Many Requests`.
 
@@ -2712,12 +2913,7 @@ Add `"async": true` to queue the request instead of waiting for the result. The 
 
 ## Pricing
 
-Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used. The [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies to integrated-model inference and moderation. BYOK is not affected by it.
-
-| Description | Pricing |
-| --- | ---: |
-| AI model and AI Gateway inference | Selected model and provider rates |
-| Input moderation | Variable price per PU; separate from the main inference charge |
+See [Inference and moderation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#inference-and-moderation).
 
 ---
 
@@ -4891,12 +5087,7 @@ Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgno
 
 ## Limits
 
-Two limits apply to every session of the chat client, on all channels:
-
-| Limit | Default | What happens when it is reached |
-|---|---|---|
-| `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
-| `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+See [Chat client sessions limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#chat-client-sessions).
 
 In the web client, a rejected message returns an error. In integrations, the user receives a system message in the chat explaining the limit.
 
@@ -5378,21 +5569,19 @@ Use them like any other integrated model: in API requests, in AI Gateways, in co
 
 ## Available models
 
-The table lists each model's context window and the usage included every month, expressed as the equivalent at the model's integrated catalog price. All subscription models share the same quota.
+All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
 
-| Model | Context window | Pro | Max | Ultimate |
-| --- | --- | --- | --- | --- |
-| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens | ≈ $19 | ≈ $95 | ≈ $190 |
-| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens | ≈ $16 | ≈ $80 | ≈ $160 |
-| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
-| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens | ≈ $20 | ≈ $100 | ≈ $200 |
-| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens | ≈ $23 | ≈ $115 | ≈ $230 |
-| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens | ≈ $24 | ≈ $120 | ≈ $240 |
-| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens | ≈ $40 | ≈ $200 | ≈ $400 |
-
-The values are approximate. Spreading usage across several subscription models divides the same quota between them.
+| Model | Context window |
+| --- | --- |
+| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
+| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
+| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
+| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
+| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
+| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
+| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
+| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
+| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
 
 As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 
@@ -5963,21 +6152,9 @@ Tuning guidance:
 
 ## Pricing and limits
 
-Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates. The [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies.
-
-| Description | Pricing |
-| --- | ---: |
-| Model or AI Gateway under test | Regular inference rates |
-| Low profile - simulated user | Input **$0.25/M tokens**; cache **$0.025/M tokens**; output **$1.50/M tokens** |
-| Low profile - judge | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$2.50/M tokens** |
-| Medium profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| Medium profile - judge | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| High profile - simulated user | Input **$0.75/M tokens**; cache **$0.075/M tokens**; output **$3.75/M tokens** |
-| High profile - judge | Input **$1.25/M tokens**; cache **$0.15/M tokens**; output **$4.25/M tokens** |
+See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration).
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff. Ultimate has no plan-imposed limit on new runs.
-
-Each test accepts up to 16 `resources` and 16 `hooks`.
 
 ## Direct API execution
 
@@ -7322,13 +7499,7 @@ Review billing and capacity before you process a large workload. Start with [Pri
 
 Limits are the capacity check for a large workload. The number of workflow items processed per day depends on the plan. See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
-These import limits apply to every plan:
-
-| Limit | Value |
-| --- | --- |
-| Files per import request | 1,000 |
-| Total import size | 100 MiB/request |
-| Single imported file size | 10 MiB |
+See [Batch imports limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-imports).
 
 Batch processing is asynchronous. If quota pauses or fails the job:
 
@@ -7584,14 +7755,7 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-Web Search is billed per search. Calls through [Web utilities MCP](https://docs.aivax.net/docs/mcp-utilities/web-utilities-mcp.md) use the same pricing as the corresponding built-in tool and are charged to the authenticated account. Model inference, when used, is billed separately.
-
-| Description | Pricing |
-| --- | ---: |
-| Web search | **$5/1k searches** |
-| X (Twitter) search | **$5/1k searches** |
-
-Direct API requests return 1–25 results per request (`topn`).
+See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search) and [Web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#web-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
@@ -7709,23 +7873,7 @@ Add `"async": true` to queue the fetch, which is useful for many pages or large 
 
 ## Pricing and limits
 
-Fetch and OCR extraction is metered in `processingUnits`. Each extraction is either covered by the daily included allowance or billed at the rates below. See [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) for the allowance rules. Each item can be up to 50 MB.
-
-| Description | Pricing |
-| --- | ---: |
-| Fetch and OCR extraction - Free | Base daily allowance; uncovered items **$0.15/1k PUs** |
-| Fetch and OCR extraction - Pro | **8× Free** daily allowance; uncovered items **$0.05/1k PUs** |
-| Fetch and OCR extraction - Max | **25× Free** daily allowance; uncovered items **$0.03/1k PUs** |
-| Fetch and OCR extraction - Ultimate | **50× Free** daily allowance; uncovered items **$0.02/1k PUs** |
-| Fetch JSON conversion (`responseSchema`) | Variable inference-based price per PU; charged separately, with no daily extraction allowance |
-
-Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. The plan's inference multiplier applies to it. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
-
-Examples, assuming items not covered by the daily allowance:
-
-- Plain text and Markdown consume no PUs.
-- An HTML page that takes 2.3 seconds to render consumes 23 PUs: $0.00115 on Pro.
-- A scanned PDF reporting `processingUnits: 400` costs $0.06 on Free, $0.02 on Pro, $0.012 on Max, and $0.008 on Ultimate. OCR PUs vary with each document.
+See [Fetch and OCR pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#fetch-and-ocr) and [Fetch and OCR limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#fetch-and-ocr).
 
 [Web utilities MCP](https://docs.aivax.net/docs/mcp-utilities/web-utilities-mcp.md) uses the same pricing as the corresponding built-in tool. Model inference, when used to analyze the extracted content, is billed separately. The Fetch API requires a positive account balance.
 
@@ -7755,13 +7903,13 @@ Use prompts that state the outcome you need rather than relying on vague visual 
 
 Control the output with these optional fields:
 
-- `size`: the image dimensions, either as a `"1024x1024"` string or as `{ "width": 1024, "height": 1024 }`. Each side must be between 64 and 4096 pixels. The default is 1080×1920. The model may adjust the size to a dimension it supports.
+- `size`: the image dimensions, either as a `"1024x1024"` string or as `{ "width": 1024, "height": 1024 }`. The default is 1080×1920. The model may adjust the size to a dimension it supports.
 - `format`: `png`, `jpeg` or `webp`. When omitted, the image keeps the format produced by the model.
-- `quality`: an integer from 1 to 100 that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
+- `quality`: an integer that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
 
 Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
-Supply up to 16 reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI of up to 8 MB. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
+Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
 Treat generated assets as drafts and review them for accuracy, brand suitability, and unintended content before release. When the first result is close but not right, iterate by tightening one element at a time — subject detail, composition, style constraint — rather than rewriting the whole prompt at once.
 
@@ -7785,9 +7933,7 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 
 ## Pricing, limits, and errors
 
-Image generation is charged per delivered image, with an additional charge per reference image on some models. Failed or undelivered outputs are not charged. Prompt processing is included, and no account or plan multiplier applies. Current tariffs for each model are listed in the Models catalog.
-
-The built-in image generation and editing tool has a daily limit that depends on the plan; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
+See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation).
 
 If a request fails, revise the reported validation issue before retrying.
 
@@ -7970,11 +8116,7 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 ## Pricing, limits, and errors
 
-| Description | Pricing |
-| --- | ---: |
-| Media descriptions | **~$1.50/M tokens** |
-
-The price is approximate and depends on the selected engine. `InferenceHigh` costs more than `InferenceLow`; `Ocr` and `Stt` are billed as OCR and speech-to-text usage.
+See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
 Remote files are limited to 5 MB each. The number of requests per minute depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
@@ -8020,7 +8162,7 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 ## Automatic model selection
 
-Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` to prefer the input price closest to $0.50 per million tokens. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
+Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
 
 The response's `model` field identifies the router you requested. Pricing and plan allowance follow the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
 
@@ -8268,19 +8410,7 @@ Most decision models are text-only. The `maxImages` field of the [model listing]
 
 For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
-Julia-1 has these limits:
-
-| Limit | Value |
-| --- | --- |
-| Questions per request | 1–32 |
-| Choices or score levels per question | 2–20 |
-| Boolean options | Exactly two: false and true |
-| Combined context per question | 1,024 tokens, including state, question, options, and special tokens |
-| Question and options budget | 256 tokens within the combined context |
-| Description of an individual option | At most 48 tokens |
-| Decision payload limit | 256 KiB |
-
-These limits interact: twenty options can exceed the question and options budget even if each description fits its individual limit. Inputs that exceed a limit are rejected, not truncated; shorten descriptions or reduce the option count. The literal `<mask>` is reserved and cannot appear in Julia-1 state, instructions, or option descriptions.
+See [Julia-1 limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#julia-1) for request and context limits. The literal `<mask>` is reserved and cannot appear in Julia-1 state, instructions, or option descriptions.
 
 ## Usage and cost
 
@@ -8396,9 +8526,7 @@ Add `"async": true` to queue the classification. The API answers with HTTP `202`
 
 ## Pricing and limits
 
-| Description | Pricing |
-| --- | ---: |
-| Text classification | **$0.015/M tokens** |
+See [Text classification pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#text-classification).
 
 The number of classified documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -8454,9 +8582,7 @@ Add `"async": true` to queue the segmentation, which is useful for long document
 
 ## Pricing and limits
 
-| Description | Pricing |
-| --- | ---: |
-| Text segmentation | **$0.10/M tokens** |
+See [Text segmentation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#text-segmentation).
 
 The number of segmented documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -8592,11 +8718,7 @@ Add `"async": true` to queue the extraction. The API answers with HTTP `202` and
 
 ## Pricing and limits
 
-Extraction is billed for the input tokens of each document. Output tokens are not billed.
-
-| Description | Pricing |
-| --- | ---: |
-| Extraction input | **$0.04/M tokens** |
+See [Extraction pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#extraction).
 
 Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
@@ -8686,11 +8808,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 ## Pricing and limits
 
-Summarization is billed for the input tokens of each document. Output tokens are not billed.
-
-| Description | Pricing |
-| --- | ---: |
-| Summarization input | **$0.04/M tokens** |
+See [Summarization pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#summarization).
 
 Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
@@ -9316,18 +9434,9 @@ Activation via `builtin_tools`:
 
 ## Pricing and limits
 
-Web and X searches are billed per search. The [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies to token-based charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](https://docs.aivax.net/docs/generations/images.md).
+See [Built-in tools and memory pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#built-in-tools-and-memory) and [Memory limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#memory).
 
-| Description | Pricing |
-| --- | ---: |
-| Web search | **$5/1k searches** |
-| X (Twitter) search | **$5/1k searches** |
-| [Memory](#memory) | Saving or replacing content: document embedding; semantic `query` search: RAG query embedding; `filter` search: no cost |
-| Advanced requests | No separate charge |
-| Document generation | No separate charge |
-| Web page generation | No separate charge |
-
-Web search, X/Twitter search, document and web page generation, image generation and editing, general service actions, and [Bash commands](https://docs.aivax.net/docs/tools/shell.md#pricing-and-limits) have plan limits; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search). X/Twitter search is not available on Free. General service actions share one daily service-action quota. Each memory's content is limited to 10 KB.
+Web search, X/Twitter search, document and web page generation, image generation and editing, general service actions, and [Bash commands](https://docs.aivax.net/docs/tools/shell.md#pricing-and-limits) have plan limits; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search). X/Twitter search is not available on Free. General service actions share one daily service-action quota.
 
 ## Tool Diagnosis
 
@@ -9954,13 +10063,7 @@ By default, the shell has internet access through `curl`, `wget` and `ping`. Set
 
 ## Pricing and limits
 
-The number of Bash commands per hour depends on the plan; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search). These limits apply to every plan:
-
-| Limit | Value |
-| --- | --- |
-| Time per command | 60 seconds |
-| Output returned to the model | 4,096 characters |
-| Shell file API upload | 100 MB maximum request body |
+See [Shell limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#shell).
 
 ## Shell file API
 
@@ -10105,11 +10208,7 @@ For a coding-agent setup with a read-only runbook collection and a write-enabled
 
 Searches are billed as [Collections searches](https://docs.aivax.net/docs/rag/collections.md#pricing-and-limits). Browse and get document calls have no search cost, and all three read tools count toward your plan's search rate limit.
 
-| Limit | Value |
-| --- | --- |
-| Search terms per search call | 10 |
-| Characters across all search terms | 500 |
-| Characters returned per get document call | 100,000 |
+See [Collections MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#collections-mcp).
 
 ## Select which tools are exposed
 
@@ -10651,7 +10750,7 @@ Input:
 | `prompt` | string | Yes | A non-empty description of the image to generate. |
 | `model` | string | Yes | An image model name returned by `list_models` with `type` set to `image`. Case-insensitive. |
 | `count` | integer | No | How many images to generate, from 1 to 4. Defaults to 1. |
-| `reference_images` | array of strings | No | Up to four public HTTP(S) image URLs that guide the result. Only accepted by models that support reference images. |
+| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp). |
 | `size` | string | No | Output size as `<width>x<height>`, such as `1024x1024`. Each side from 64 to 4096 pixels. Defaults to 1080x1920. |
 | `format` | string | No | `png`, `jpeg` or `webp`. Defaults to the format produced by the model. |
 | `quality` | integer | No | Encoding quality from 1 to 100 for `jpeg` and `webp`. |
@@ -10707,9 +10806,9 @@ Voices differ per speech model. For voice selection and text preparation guidanc
 
 ## Pricing and limits
 
-Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. Use the product pages below for those rates and quotas:
+Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 
-- [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors) for `generate_image`.
+- [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp) for `generate_image`.
 - [Speech Generation](https://docs.aivax.net/docs/generations/speech.md#pricing-limits-and-errors) for `generate_speech`.
 - [Pricing](https://docs.aivax.net/docs/pricing/product-pricing.md) for general billing rules.
 

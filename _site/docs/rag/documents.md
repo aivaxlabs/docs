@@ -180,14 +180,6 @@ When search results are poor, check the basics first:
 
 ## Pricing and limits
 
-Document indexing is billed as collection text embedding; see [Collections](https://docs.aivax.net/docs/rag/collections.md#pricing-and-limits). Media Injector is billed for input, cached input, output, and media usage of the processing job, in addition to the normal embedding cost of the generated documents. Rates depend on media type and input-token volume.
-
-| Media Injector | Pricing |
-| --- | ---: |
-| PDFs and images - up to 272K input tokens | Input **$0.30/M tokens**; cache **$0.03/M tokens**; output **$1.80/M tokens** |
-| PDFs and images - above 272K input tokens | Input **$0.60/M tokens**; cache **$0.06/M tokens**; output **$3.60/M tokens** |
-| Audio - up to 256K input tokens | Input/media **$0.60/M tokens**; cache **$0.12/M tokens**; output **$3.00/M tokens** |
-| Audio - above 256K input tokens | Input/media **$1.20/M tokens**; cache **$0.24/M tokens**; output **$6.00/M tokens** |
-| Video | Input/media **$0.45/M tokens**; cache **$0.045/M tokens**; output **$3.75/M tokens** |
+See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
 Daily document insertions, documents per JSONL import, and daily Media Injector files depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If an import exceeds the per-import limit, split it into multiple imports. If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.

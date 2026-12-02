@@ -42,13 +42,6 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-Web Search is billed per search. Calls through [Web utilities MCP](https://docs.aivax.net/docs/mcp-utilities/web-utilities-mcp.md) use the same pricing as the corresponding built-in tool and are charged to the authenticated account. Model inference, when used, is billed separately.
-
-| Description | Pricing |
-| --- | ---: |
-| Web search | **$5/1k searches** |
-| X (Twitter) search | **$5/1k searches** |
-
-Direct API requests return 1–25 results per request (`topn`).
+See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search) and [Web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#web-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).

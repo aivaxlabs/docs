@@ -122,11 +122,7 @@ For a coding-agent setup with a read-only runbook collection and a write-enabled
 
 Searches are billed as [Collections searches](https://docs.aivax.net/docs/rag/collections.md#pricing-and-limits). Browse and get document calls have no search cost, and all three read tools count toward your plan's search rate limit.
 
-| Limit | Value |
-| --- | --- |
-| Search terms per search call | 10 |
-| Characters across all search terms | 500 |
-| Characters returned per get document call | 100,000 |
+See [Collections MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#collections-mcp).
 
 ## Select which tools are exposed
 

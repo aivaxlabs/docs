@@ -67,11 +67,7 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 ## Pricing, limits, and errors
 
-| Description | Pricing |
-| --- | ---: |
-| Media descriptions | **~$1.50/M tokens** |
-
-The price is approximate and depends on the selected engine. `InferenceHigh` costs more than `InferenceLow`; `Ocr` and `Stt` are billed as OCR and speech-to-text usage.
+See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
 Remote files are limited to 5 MB each. The number of requests per minute depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 

@@ -110,22 +110,6 @@ Add `"async": true` to queue the fetch, which is useful for many pages or large 
 
 ## Pricing and limits
 
-Fetch and OCR extraction is metered in `processingUnits`. Each extraction is either covered by the daily included allowance or billed at the rates below. See [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) for the allowance rules. Each item can be up to 50 MB.
-
-| Description | Pricing |
-| --- | ---: |
-| Fetch and OCR extraction - Free | Base daily allowance; uncovered items **$0.15/1k PUs** |
-| Fetch and OCR extraction - Pro | **8× Free** daily allowance; uncovered items **$0.05/1k PUs** |
-| Fetch and OCR extraction - Max | **25× Free** daily allowance; uncovered items **$0.03/1k PUs** |
-| Fetch and OCR extraction - Ultimate | **50× Free** daily allowance; uncovered items **$0.02/1k PUs** |
-| Fetch JSON conversion (`responseSchema`) | Variable inference-based price per PU; charged separately, with no daily extraction allowance |
-
-Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. The plan's inference multiplier applies to it. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
-
-Examples, assuming items not covered by the daily allowance:
-
-- Plain text and Markdown consume no PUs.
-- An HTML page that takes 2.3 seconds to render consumes 23 PUs: $0.00115 on Pro.
-- A scanned PDF reporting `processingUnits: 400` costs $0.06 on Free, $0.02 on Pro, $0.012 on Max, and $0.008 on Ultimate. OCR PUs vary with each document.
+See [Fetch and OCR pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#fetch-and-ocr) and [Fetch and OCR limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#fetch-and-ocr).
 
 [Web utilities MCP](https://docs.aivax.net/docs/mcp-utilities/web-utilities-mcp.md) uses the same pricing as the corresponding built-in tool. Model inference, when used to analyze the extracted content, is billed separately. The Fetch API requires a positive account balance.
