@@ -19,6 +19,11 @@ Breaking changes:
 - **Chat clients — Previous messaging webhook URLs stop working.** Since December 1st, webhook URLs without the integration key are rejected for Telegram, Z-API, Evolution API, and Kapso. Copy the current URL from the integration settings and update it in the provider, or use **Update hooks** for Telegram; see [Webhook URLs](https://docs.aivax.net/docs/inference/chat-clients/integrations.md#webhook-urls).
 - **Decisions — The model catalog includes automatic routers by default.** `@aivax/auto` and `@aivax/auto-lite` report `null` token prices because the selected model determines the price. If your client requires numeric prices, use `?includeRouters=false`; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md#discover-models-programmatically).
 
+Fixes:
+
+- **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](https://docs.aivax.net/docs/inference/batch/workflows.md).
+- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If none can handle the request, check the input and the allowed providers; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
 ## Tuesday, December 1st, 2026
 
 Breaking changes:
