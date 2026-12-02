@@ -113,7 +113,7 @@ Optional JSON conversion is metered separately in `jsonProcessingUnits` and is n
 Examples, assuming items not covered by the daily allowance:
 
 - Plain text and Markdown consume no PUs.
-- An HTML page that takes 2.3 seconds to render consumes 23 PUs: $0.00115 on Pro.
+- An HTML page reporting `processingUnits: 23` costs $0.00115 on Pro.
 - A scanned PDF reporting `processingUnits: 400` costs $0.06 on Free, $0.02 on Pro, $0.012 on Max, and $0.008 on Ultimate. OCR PUs vary with each document.
 
 ### Text classification
@@ -150,7 +150,8 @@ Summarization is billed for the input tokens of each document. Output tokens are
 
 | Description | Pricing |
 | --- | ---: |
-| Text segmentation | **$0.10/M tokens** |
+| Without sanitization | **$0.10/M input tokens** |
+| With `sanitize: true` | Based on inference usage for the selected model |
 
 ### Built-in tools and memory
 
