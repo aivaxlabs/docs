@@ -12,6 +12,12 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Thursday, December 3rd, 2026
+
+Fixes:
+
+- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can route the request to another eligible provider. If no eligible provider can accept it, the API can identify unsupported file input in the error; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
 ## Wednesday, December 2nd, 2026
 
 Breaking changes:
@@ -22,7 +28,6 @@ Breaking changes:
 Fixes:
 
 - **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](https://docs.aivax.net/docs/inference/batch/workflows.md).
-- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If none can handle the request, check the input and the allowed providers; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 1st, 2026
 
