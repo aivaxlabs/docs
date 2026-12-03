@@ -18,7 +18,12 @@ No upcoming changes are announced.
 
 Fixes:
 
+- **Gateways — Long workspace files.** When text from long workspace files is shortened before being sent to the model, it retains valid Unicode.
 - **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can route the request to another eligible provider. If no eligible provider can accept it, the API can identify unsupported file input in the error; see [Provider routing](/docs/inference/routing/setup-routing.md).
+
+Changes:
+
+- **OAuth — Choose which account to authorize.** Use **Switch account** on the consent screen to choose a saved account or sign in with a different account. After signing in, you return to the same authorization request; see [OAuth](/docs/oauth.md).
 
 ## Wednesday, December 2nd, 2026
 
