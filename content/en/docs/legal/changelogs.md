@@ -14,6 +14,17 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Thursday, December 3rd, 2026
+
+Fixes:
+
+- **Gateways — Long workspace files.** When text from long workspace files is shortened before being sent to the model, it retains valid Unicode.
+- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If all eligible providers reject the request, the error explains why the input could not be accepted when the reason is known; see [Provider routing](/docs/inference/routing/setup-routing.md).
+
+Changes:
+
+- **OAuth — Choose which account to authorize.** Use **Switch account** on the consent screen to choose a saved account or sign in with a different account. After signing in, you return to the same authorization request; see [OAuth](/docs/oauth.md).
+
 ## Wednesday, December 2nd, 2026
 
 Breaking changes:
@@ -24,7 +35,6 @@ Breaking changes:
 Fixes:
 
 - **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](/docs/inference/batch/workflows.md).
-- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If none can handle the request, check the input and the allowed providers; see [Provider routing](/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 1st, 2026
 
