@@ -1,5 +1,6 @@
 ---
 description: Authoring rules, front matter, and visual shortcodes for the Learn section (content/en/learn). Load when writing or reviewing Learn modules and units.
+embeddable: false
 ---
 # AIVAX Learn — authoring guide
 
