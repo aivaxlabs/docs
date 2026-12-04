@@ -51,7 +51,7 @@ In this example, `fileEngine` converts the PDF into text before the text-only mo
 
 With `InferenceLow` or `InferenceHigh`, `fileEngine` sends PDFs to the multimodal model and converts other file types with OCR. With `Ocr`, every file, including PDFs, is converted with OCR.
 
-Results are cached by content and the engine that processed it. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md).
+See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md) for reuse of processed media.
 
 For billing details, see [Media descriptions in Product pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 

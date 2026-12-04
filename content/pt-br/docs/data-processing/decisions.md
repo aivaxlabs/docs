@@ -1,16 +1,16 @@
 ---
-{title: Decisões Semânticas,linkTitle: Decisões Semânticas,weight: 20,group: Data processing,aliases: [/docs/pt-br/generations/decisions.html,/docs/pt-br/data-processing/decisions.html],sourceHash: a99fb201d6706fbc}
+{title: Decisões Semânticas,linkTitle: Decisões Semânticas,weight: 20,group: Data processing,aliases: [/docs/pt-br/generations/decisions.html,/docs/pt-br/data-processing/decisions.html],sourceHash: ba133e2dccf78376}
 ---
 
 # Decisões Semânticas
 
-As decisões semânticas avaliam perguntas nomeadas contra um estado compartilhado e retornam respostas estruturadas em vez de uma explicação gerada. Use-as para rotear solicitações de suporte, selecionar uma categoria, verificar uma condição ou atribuir uma pontuação ordenada.
+Decisões semânticas avaliam perguntas nomeadas contra um estado compartilhado e retornam respostas estruturadas em vez de uma explicação gerada. Use-as para rotear solicitações de suporte, selecionar uma categoria, verificar uma condição ou atribuir uma pontuação ordenada.
 
 Uma solicitação fornece o modelo, as evidências no `state` e um objeto `questions`. Cada pergunta tem um ID que você escolhe; a resposta usa o mesmo ID em `answers`. Você pode fazer diferentes tipos de perguntas em uma única solicitação sem fazer chamadas separadas à API.
 
-Para avaliar uma conversa de chat, envie-a em `input` como uma matriz de mensagens no estilo OpenAI em vez de `state`. Use um dos dois campos, nunca ambos. Consulte [Avaliar uma conversa](#evaluate-a-conversation).
+Para avaliar uma conversa de chat, envie-a em `input` como uma matriz de mensagens no estilo OpenAI em vez de `state`. Use um dos dois campos, nunca ambos. Veja [Avaliar uma conversa](#evaluate-a-conversation).
 
-Use [respostas estruturadas](/docs/pt-br/inference/structured-responses/concepts.md) quando precisar de um objeto gerado maior ou uma explicação escrita. Para similaridade baseada em embeddings entre documentos e rótulos, consulte [Classificação de texto](classification.md).
+Use [respostas estruturadas](/docs/pt-br/inference/structured-responses/concepts.md) quando precisar de um objeto gerado maior ou de uma explicação escrita. Para similaridade baseada em embeddings entre documentos e rótulos, consulte [Classificação de texto](classification.md).
 
 ## Escolher um modelo
 
@@ -24,23 +24,23 @@ Os limites e a interpretação da pontuação diferem entre os modelos, portanto
 
 ### Descobrir modelos programaticamente
 
-`GET /api/v1/information/decisions-models.json` lista modelos de decisão sem autenticação, incluindo `@aivax/auto` e `@aivax/auto-lite` por padrão. Adicione `?includeRouters=false` para listar apenas modelos com preços base de token fixos. A matriz `data` da resposta contém:
+`GET /api/v1/information/decisions-models.json` lista modelos de decisão sem autenticação, incluindo `@aivax/auto` e `@aivax/auto-lite` por padrão. Adicione `?includeRouters=false` para listar apenas modelos com preços base fixos de token. A matriz `data` da resposta contém:
 
 - `name`: o identificador canônico a ser usado em uma solicitação de decisão.
 - `aliases`: outros identificadores aceitos para esse modelo.
 - `contextLength`: o contexto anunciado em tokens, ou `null` quando não especificado.
 - `maxImages`: o número de imagens aceitas por solicitação, ou `0` para modelos apenas de texto.
 - `releaseDate`: a data de lançamento do catálogo no formato `yyyy-MM-dd`.
-- `capabilities`: tipos de perguntas que o modelo responde (`noul`, `choice`, `score`) e mídia que ele aceita (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
+- `capabilities`: tipos de perguntas que o modelo responde (`noul`, `choice`, `score`) e mídia que aceita (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
 - `inputPricePerMillionTokens` e `outputPricePerMillionTokens`: preços base de token antes dos ajustes de conta e plano, ou `null` para roteamento automático. Consulte [Uso e custo](#usage-and-cost).
 
-Use esta listagem para popular seletores de modelo em vez de manter um catálogo codificado separado. Os limites específicos de opções e perguntas por modelo são descritos em [Limites específicos do modelo](#model-specific-limits).
+Use esta lista para popular seletores de modelo em vez de manter um catálogo separado codificado. Os limites específicos de opções e perguntas por modelo são descritos em [Limites específicos do modelo](#model-specific-limits).
 
 ## Seleção automática de modelo
 
-Envie `@aivax/auto-lite` para preferir o menor preço de entrada, ou `@aivax/auto` para preferir o preço de entrada mais próximo de US$ 0,50 por milhão de tokens. Ambos consideram apenas os modelos disponíveis compatíveis com sua entrada. Empates de preço favorecem o lançamento mais recente, seguido pela latência observada mais baixa. Por exemplo, quando você inclui um vídeo, o roteador considera apenas os modelos que aceitam vídeo.
+Envie `@aivax/auto-lite` para preferir o menor preço de entrada, ou `@aivax/auto` para roteamento automático padrão. Ambos consideram apenas os modelos disponíveis compatíveis com sua entrada. Empates de preço favorecem o lançamento mais recente, seguido pela latência observada mais baixa. Por exemplo, quando você inclui um vídeo, o roteador considera apenas os modelos que aceitam vídeo.
 
-O campo `model` da resposta identifica o roteador que você solicitou. O precificação e a permissão de plano seguem o modelo que responde. Se um provedor compatível estiver temporariamente indisponível, o roteador pode tentar outro modelo compatível.
+O campo `model` da resposta identifica o roteador que você solicitou. O precificação e a cota do plano seguem o modelo que responde. Se um provedor compatível estiver temporariamente indisponível, o roteador pode tentar outro modelo compatível.
 
 ## Escrever as perguntas
 
@@ -50,7 +50,7 @@ O campo `model` da resposta identifica o roteador que você solicitou. O precifi
 | `noul` | Objeto com descrições não vazias para `false` e `true` | Avaliar uma condição Booleana |
 | `score` | Matriz ordenada de descrições de nível | Avaliar uma condição graduada |
 
-Cada pergunta requer `instructions` não vazios. Use descrições que distingam as opções, não apenas IDs opacos. Por exemplo, `"billing": "Charges, payments, and refunds"` fornece mais evidências do que `"billing": "B"`.
+Toda pergunta requer `instructions` não vazias. Use descrições que distingam as opções, não apenas IDs opacos. Por exemplo, `"billing": "Charges, payments, and refunds"` fornece mais evidências do que `"billing": "B"`.
 
 Para `noul`, ambos os critérios são obrigatórios. Descreva o que conta como falso com tanto cuidado quanto o que conta como verdadeiro, especialmente quando o estado pode omitir a informação relevante. Para `score`, mantenha a ordem dos níveis consistente entre as solicitações.
 
@@ -101,7 +101,7 @@ Dicas para respostas confiáveis:
 - Escreva instruções que expliquem a decisão, não aquelas que pedem uma cadeia de raciocínio ou texto adicional.
 - Evite sobreposição nas descrições das opções, a menos que essa ambiguidade seja intencional.
 
-Para uma solicitação de triage executada inalterada no Jev, GPT-6 Luna Decisions e Gemini Decision 1, com código de roteamento e custo medido, consulte [Exemplo de API Jev e OpenAI Decisions: triagem de ticket de suporte](https://aivax.net/blog/support-triage-typed-decisions/).
+Para uma solicitação de triagem executada inalterada no Jev, GPT-6 Luna Decisions e Gemini Decision 1, com código de roteamento e custo medido, consulte [Exemplo de API Jev e OpenAI Decisions: triagem de ticket de suporte](https://aivax.net/blog/support-triage-typed-decisions/).
 
 ### Avaliar uma conversa
 
@@ -134,7 +134,7 @@ Use `input` quando a evidência for um chat entre um cliente e um agente, um tra
 
 ### Enviar mídia
 
-Alguns modelos de decisão aceitam mídia; verifique `capabilities` e `maxImages` na [listagem de modelos](#discover-models-programmatically). Coloque cada parte diretamente em uma matriz `state` de nível superior, junto aos itens de texto escritos como strings simples. Em uma conversa, coloque as mesmas partes na matriz `content` de uma mensagem.
+Alguns modelos de decisão aceitam mídia; verifique `capabilities` e `maxImages` na [lista de modelos](#discover-models-programmatically). Coloque cada parte diretamente em uma matriz `state` de nível superior, junto aos itens de texto escritos como strings simples. Em uma conversa, coloque as mesmas partes na matriz `content` de uma mensagem.
 
 | Mídia | Parte | Capacidade obrigatória | Dados aceitos |
 | --- | --- | --- | --- |
@@ -162,12 +162,12 @@ Imagens usam uma parte `image_url`:
 }
 ```
 
-- `url` deve ser um URL de dados base64 do tipo `image/png`, `image/jpeg` ou `image/webp`. URLs remotos `http(s)` são rejeitados.
+- `url` deve ser um URL de dados Base64 do tipo `image/png`, `image/jpeg` ou `image/webp`. URLs remotos `http(s)` são rejeitados.
 - Apenas alguns modelos aceitam imagens, cada um até um máximo por solicitação. Enviar imagens para qualquer outro modelo, ou mais do que o modelo aceita, retorna `400`. Consulte [Limites específicos do modelo](#model-specific-limits).
 
 #### Áudio, vídeo e documentos
 
-Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemini-decision-1`, aceitam essas partes na mesma matriz `state` de nível superior. Cada parte pode ser combinada com texto e outra mídia em uma única solicitação:
+Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemini-decision-1`, aceitam essas partes na mesma matriz `state` de nível superior. Cada parte pode ser combinada com texto e outras mídias em uma única solicitação:
 
 ```json
 {
@@ -190,7 +190,7 @@ Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemi
 
 - **Áudio:** `data` é base64 bruto, sem prefixo `data:`. `format` é um dos `wav`, `mp3`, `mpeg`, `m4a`, `mp4`, `aac`, `aiff`, `aif`, `flac`, `ogg`, `opus` ou `webm`.
 - **Vídeo:** `url` deve ser um URL `data:video/...;base64,`. URLs de vídeo remotos são rejeitados.
-- **Documentos:** `file_data` é um URL de dados base64, como `data:application/pdf;base64,...`, ou um URL público `https://`. `filename` é opcional.
+- **Documentos:** `file_data` é um URL de dados Base64, como `data:application/pdf;base64,...`, ou um URL público `https://`. `filename` é opcional.
 - Enviar uma parte para um modelo que não lista a capacidade correspondente retorna `400`.
 
 ### Ler a resposta
@@ -252,7 +252,7 @@ Outros modelos podem omitir campos opcionais como `probabilities`, `legend` ou `
 
 ## Geração assíncrona
 
-Adicione `"async": true` para enfileirar a avaliação. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para enfileirar a avaliação. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando terminar. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
@@ -274,31 +274,19 @@ Adicione `"async": true` para enfileirar a avaliação. A API responde com HTTP 
 
 ## Limites de taxa da conta
 
-Solicitações de decisão semântica compartilham um único limite de taxa por minuto por conta, entre todos os modelos de decisão e chaves de API. Cada solicitação conta uma vez, independentemente de quantas perguntas ela contenha. O número de solicitações por minuto depende do plano; consulte [Limites de processamento de dados](../pricing/plans-and-limits.md#data-processing).
+Solicitações de decisão semântica compartilham um limite de taxa por minuto por conta, entre todos os modelos de decisão e chaves de API. Cada solicitação conta uma vez, independentemente de quantas perguntas ela contenha. O número de solicitações por minuto depende do plano; consulte [Limites de processamento de dados](../pricing/plans-and-limits.md#data-processing).
 
-Solicitações acima do limite retornam `429 Too Many Requests`. Ritme as chamadas através da conta e tente novamente com backoff.
+Solicitações acima do limite retornam `429 Too Many Requests`. Distribua as chamadas pela conta e tente novamente com backoff.
 
 ## Limites específicos do modelo
 
 Estes limites se aplicam além da cota de solicitações de nível de conta acima. O contexto de cada modelo está listado no [Catálogo de Modelos](https://aivax.net/models#decisions).
 
-A maioria dos modelos de decisão é apenas de texto. O campo `maxImages` da [listagem de modelos](#discover-models-programmatically) é o número de imagens que um modelo aceita por solicitação.
+A maioria dos modelos de decisão é apenas de texto. O campo `maxImages` da [lista de modelos](#discover-models-programmatically) é o número de imagens que um modelo aceita por solicitação.
 
-Para `@cloudflare/clef` e `@cloudflare/clef-flash`, mantenha cada imagem abaixo de aproximadamente 300 KB antes da codificação e o texto no `state` abaixo de cerca de 2.000 tokens.
+Para `@cloudflare/clef` e `@cloudflare/clef-flash`, mantenha cada imagem abaixo de cerca de 300 KB antes da codificação e o texto no `state` abaixo de aproximadamente 2.000 tokens.
 
-Julia-1 tem estes limites:
-
-| Limite | Valor |
-| --- | --- |
-| Perguntas por solicitação | 1–32 |
-| Escolhas ou níveis de pontuação por pergunta | 2–20 |
-| Opções Booleanas | Exatamente duas: false e true |
-| Contexto combinado por pergunta | 1.024 tokens, incluindo estado, pergunta, opções e tokens especiais |
-| Orçamento de pergunta e opções | 256 tokens dentro do contexto combinado |
-| Descrição de uma opção individual | No máximo 48 tokens |
-| Limite de payload de decisão | 256 KiB |
-
-Estes limites interagem: vinte opções podem exceder o orçamento de pergunta e opções mesmo que cada descrição caiba em seu limite individual. Entradas que excedem um limite são rejeitadas, não truncadas; encurte as descrições ou reduza o número de opções. O literal `<mask>` é reservado e não pode aparecer no estado, instruções ou descrições de opções do Julia-1.
+Consulte [Limites do Julia-1](../pricing/plans-and-limits.md#julia-1) para limites de solicitação e contexto. O literal `<mask>` é reservado e não pode aparecer no estado, instruções ou descrições de opções do Julia-1.
 
 ## Uso e custo
 
@@ -306,17 +294,17 @@ Modelos de decisão são cobrados por token de entrada nas taxas base em USD lis
 
 Para Julia-1, o estado compartilhado é contado novamente para cada pergunta, então o uso de entrada cresce com o número de perguntas. Julia-1 não gera texto, então seu valor de `output_tokens` é zero.
 
-Julia-1 é elegível para a cota diária de decisão semântica em todos os planos, compartilhada entre a conta. Outros modelos de decisão são cobrados normalmente. Consulte [Planos e Limites](../pricing/plans-and-limits.md#included-daily-subscription-allowances) para a capacidade relativa do plano.
+Julia-1 é elegível para a cota diária de decisão semântica em todos os planos, compartilhada pela conta. Outros modelos de decisão são cobrados normalmente. Consulte [Planos e Limites](../pricing/plans-and-limits.md#included-daily-subscription-allowances) para capacidade relativa de plano.
 
 Use o `usage.cost` retornado para o valor cobrado; ele é zero quando a entrada é coberta pela cota.
 
 ## Erros e uso confiável
 
-- **Modelo ou pergunta inválido:** verifique o identificador do modelo, tipo de pergunta, instruções e forma dos critérios. Os IDs das perguntas e das escolhas devem ser não vazios.
-- **Limite de contexto ou opção excedido:** encurte o estado ou as descrições, reduza o número de opções ou selecione um modelo com limites adequados.
+- **Modelo ou pergunta inválido:** verifique o identificador do modelo, tipo de pergunta, instruções e forma dos critérios. Os IDs das perguntas e IDs das escolhas devem ser não vazios.
+- **Limite de contexto ou opção excedido:** encurte o estado ou descrições, reduza o número de opções ou selecione um modelo com limites adequados.
 - **Erro de autenticação ou saldo:** verifique a chave de API e o saldo da conta. Um modelo de preço zero ainda requer um saldo positivo.
 - **Limite de taxa (429):** reduza a taxa de solicitações da conta e tente novamente com backoff.
-- **Indisponibilidade temporária:** tente novamente com backoff e concorrência reduzida.
+- **Indisponibilidade temporária:** tente novamente com backoff e redução de concorrência.
 
 Valide `choice`, `noul` e `score` separadamente ao validar um modelo, inclua estados ambíguos e incompletos em seu conjunto de testes e use revisão humana onde uma decisão errada tenha consequências materiais.
 

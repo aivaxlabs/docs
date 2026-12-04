@@ -6,7 +6,7 @@ Source: https://docs.aivax.net/pt-br/docs/pricing/index.html
 
 - [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
 
-- [Preço do Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
+- [Preços dos Produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
 
 - [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md)
 

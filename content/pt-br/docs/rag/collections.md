@@ -1,18 +1,18 @@
 ---
-{title: Coleções,linkTitle: Coleções,weight: 10,group: RAG and collections,aliases: [/docs/pt-br/platform/rag-collections.html,/docs/pt-br/rag/collections.html],sourceHash: 9d270f3b8b8555b8}
+{title: Coleções,linkTitle: Coleções,weight: 10,group: RAG and collections,aliases: [/docs/pt-br/platform/rag-collections.html,/docs/pt-br/rag/collections.html],sourceHash: c06a430c6df5d4cb}
 ---
 
 # Coleções
 
-A AIVAX oferece um serviço de RAG (Geração Aumentada por Recuperação) para armazenar conhecimento e recuperá-lo posteriormente por meio de busca semântica. Uma coleção é uma base de conhecimento de propriedade da conta: ela agrupa os [documentos](documents.md) que pertencem juntos e é a unidade na qual você pesquisa, anexa a um Gateway de IA e mantém.
+A AIVAX oferece um serviço de RAG (Geração Aumentada por Recuperação) para armazenar conhecimento e recuperá-lo posteriormente por meio de busca semântica. Uma coleção é uma base de conhecimento de propriedade da conta: ela agrupa os [documentos](documents.md) que pertencem juntos e é a unidade que você pesquisa, anexa a um Gateway de IA e mantém.
 
 Compare o armazenamento vetorial com o pipeline de ingestão e recuperação circundante em [RAG vs banco de dados vetorial](https://aivax.net/blog/a-vector-database-is-not-a-rag-system/).
 
 ## Quando criar uma coleção
 
-Use coleções para separar o conhecimento que pertence a diferentes bases de conhecimento, produtos, inquilinos, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas do centro de ajuda, uma coleção jurídica pode conter cláusulas contratuais e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
+Use coleções para separar conhecimentos que pertencem a diferentes bases de conhecimento, produtos, inquilinos, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas do centro de ajuda, uma coleção jurídica pode conter cláusulas contratuais e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
 
-Prefira várias coleções focadas a uma única coleção grande quando o conteúdo for pesquisado por diferentes públicos ou aplicativos. Uma pesquisa pode incluir várias coleções ao mesmo tempo, enquanto os limites da coleção mantêm o conteúdo não relacionado fora dos resultados, simplificam a manutenção e mantêm os [filtros avançados](document-filters.md) rápidos.
+Prefira várias coleções focadas a uma única coleção grande quando o conteúdo for pesquisado por diferentes públicos ou aplicativos. Uma pesquisa pode incluir várias coleções ao mesmo tempo, enquanto os limites da coleção mantêm conteúdos não relacionados fora dos resultados, simplificam a manutenção e mantêm os [filtros avançados](document-filters.md) rápidos.
 
 ## O que uma coleção contém
 
@@ -22,9 +22,9 @@ Cada coleção possui:
 - Um nome.
 - Contexto e tags contextuais opcionais.
 - Um conjunto de documentos e seu estado de indexação.
-- Estatísticas de uso com base nas pesquisas realizadas nela.
+- Estatísticas de uso baseadas nas pesquisas realizadas nela.
 
-O **contexto da coleção** descreve a base de conhecimento para um Gateway de IA quando a coleção é usada para RAG, por exemplo, o público-alvo, o escopo e como o conteúdo deve ser usado. Mantenha-o durável e amplo para a coleção; as orientações específicas da fonte para importação pertencem à própria importação.
+O **contexto da coleção** descreve a base de conhecimento para um Gateway de IA quando a coleção é usada para RAG, por exemplo, o público-alvo, o escopo e como o conteúdo deve ser usado. Mantenha-o durável e amplo para a coleção; as orientações de importação específicas da fonte pertencem à própria importação.
 
 ## Usar uma coleção
 
@@ -32,8 +32,8 @@ Após adicionar e indexar documentos, você pode:
 
 - Pesquisar diretamente com [Busca](semantic-search.md), opcionalmente restringida com [filtros avançados](document-filters.md) e reordenada com um [reranker](reranking.md).
 - Anexá-la a um [Gateway de IA](/docs/pt-br/inference/ai-gateways/concepts.md) para que os documentos recuperados sejam inseridos automaticamente no contexto do modelo.
-- Expô-la aos clientes MCP por meio do [Collections and RAG MCP](../mcp-utilities/collections-mcp.md).
-- Monitorar sua qualidade de recuperação e histórico de pesquisas no Console; consulte [Observabilidade de RAG](observability.md).
+- Expor aos clientes MCP por meio do [Collections and RAG MCP](../mcp-utilities/collections-mcp.md).
+- Monitorar sua qualidade de recuperação e histórico de buscas no Console; consulte [Observabilidade de RAG](observability.md).
 
 ## Manter uma coleção
 
@@ -47,7 +47,7 @@ Redefinir e excluir não podem ser desfeitos. Exporte a coleção como JSONL por
 
 ## Desduplicador
 
-O desduplicador de coleções remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo sob novos nomes de documento ou gerar documentos com o [Media Injector](documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento puder existir mais de uma vez e poluir os resultados da busca com correspondências quase idênticas.
+O desduplicador de coleções remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo sob novos nomes de documento ou gerar documentos com o [Media Injector](documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento pode existir mais de uma vez e poluir os resultados da busca com correspondências quase idênticas.
 
 Inicie-o nas configurações da coleção no Console, em **Configurações avançadas > Desduplicar coleção**, ou por meio da API. Escolha quão agressiva deve ser a comparação:
 
@@ -61,7 +61,7 @@ O desduplicador remove cópias exatas primeiro, depois documentos cuja similarid
 
 Antes de iniciar, o Console mostra uma estimativa das unidades de processamento (PUs) e do custo para o número atual de documentos. A tarefa é executada em segundo plano, uma por coleção por vez, e a conta recebe uma notificação quando termina ou falha.
 
-Os documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups JSONL com seu nome, texto, referência e tags, vinculados pela notificação de conclusão. Os backups não incluem metadados, portanto, exporte a coleção primeiro se precisar dela.
+Os documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups em JSONL com seu nome, texto, referência e tags, vinculados na notificação de conclusão. Os backups não incluem metadados, portanto, exporte a coleção primeiro se precisar dela.
 
 O desduplicador é cobrado pelo tempo de processamento, em PUs. O multiplicador do plano se aplica.
 
@@ -77,15 +77,7 @@ As coleções podem ser criadas, listadas, inspecionadas, editadas, redefinidas,
 
 ## Preços e limites
 
-A indexação e a busca são cobradas pelo uso de tokens. As respostas geradas de RAG são cobradas separadamente da incorporação da consulta, e seu preço varia conforme o modelo de sumarização. O multiplicador do plano se aplica.
-
-| Descrição | Preço |
-| --- | ---: |
-| Incorporação de texto da coleção | **$0,015/M tokens** |
-| Busca - cache miss na consulta | **$0,015/M tokens** |
-| Busca - cache hit na consulta | Zero |
-| Geração de resposta RAG | **~$0,50/M tokens**, excluindo taxas de consulta |
-| Desduplicação de coleção | **$0,05/1k PUs** |
+Consulte [preços de coleções RAG](/docs/pt-br/pricing/product-pricing.md#rag-collections).
 
 Todo plano inclui uma cota diária de incorporação compartilhada por buscas e inserções de documentos; consulte [Cotas diárias de assinatura incluídas](../pricing/plans-and-limits.md#included-daily-subscription-allowances). Contas com [Compartilhamento de Dados](../pricing/data-sharing.md) habilitado recebem um desconto nas incorporações de consulta elegíveis. Reordenação e [Reflex](reflex.md#pricing-and-limits) são cobrados separadamente.
 

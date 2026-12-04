@@ -15,7 +15,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 
 - [Planos e Limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md)
 - [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
-- [Preço do Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
+- [Preços dos Produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
 - [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md)
 
 ## RAG e coleções
@@ -66,7 +66,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 - [Orientações para Apresentação no Chat](https://docs.aivax.net/pt-br/docs/inference/response-rendering/chat-presentation-guidance.md)
 - [Exemplo bruto de múltiplas interações](https://docs.aivax.net/pt-br/docs/inference/response-rendering/raw-multi-turn-example.md)
 - [Explicações das Ferramentas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/tool-explanations.md)
-- [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
+- [Visão geral dos clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
 - [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
 - [Cliente de Chat Web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md)
 - [Integrações do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)

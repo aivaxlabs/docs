@@ -2,7 +2,7 @@
 
 Source: https://docs.aivax.net/pt-br/docs/inference/chat-clients/index.html
 
-- [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
+- [Visão geral dos clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
 
 - [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
 

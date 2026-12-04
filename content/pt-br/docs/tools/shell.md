@@ -1,5 +1,5 @@
 ---
-{title: Sandboxing de Shell,linkTitle: Isolamento de shell,weight: 40,group: Tools,sourceHash: 30eacf7e418925a2,aliases: [/docs/pt-br/tools/shell.html]}
+{title: Sandboxing de Shell,linkTitle: Isolamento de shell,weight: 40,group: Tools,sourceHash: 18a56f3dc33d39c3,aliases: [/docs/pt-br/tools/shell.html]}
 ---
 
 # Sandboxing de Shell
@@ -8,7 +8,7 @@ A AIVAX oferece um ambiente de shell virtual que pode ser utilizado por assisten
 
 O ambiente de shell permite mover ferramentas selecionadas do modelo para o lado do shell, transformando-as em comandos CLI. Isso é útil quando você possui muitas ferramentas e não deseja expor todas elas diretamente ao modelo, ou quando uma ferramenta é mais fácil de usar por meio de argumentos de linha de comando e pipes.
 
-Quando habilitado em um Gateway de IA, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell isolado (sandboxed) com um espaço de trabalho montado em `/home/workspace`. Cada comando tem um limite de tempo e uma capacidade máxima de saída retornada ao modelo; consulte [Preços e limites](#precos-e-limites).
+Quando habilitado em um AI Gateway, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell isolado (sandboxed) com um espaço de trabalho montado em `/home/workspace`. Cada comando tem um limite de tempo e uma capacidade máxima de saída retornada ao modelo; consulte [Preços e limites](#pricing-and-limits).
 
 ## Design para os limites
 
@@ -24,7 +24,7 @@ Na interface de shell virtual, utilitários padrão de linha de comando e módul
 get-users --filter active --format csv | grep "John Doe" | awk -F, '{print $1, $2}'
 ```
 
-Na linha acima, `get-users` é uma ferramenta personalizada que retorna uma lista de usuários em formato CSV. O comando `grep` filtra os resultados para encontrar "John Doe", e `awk` extrai e formata as colunas desejadas. Esta ferramenta pode ter sido definida por [MCP](/docs/pt-br/tools/mcp), [ferramentas integradas](/docs/pt-br/tools/builtin-tools) ou ser uma [ferramenta de protocolo](/docs/pt-br/tools/protocol-functions).
+Na linha acima, `get-users` é uma ferramenta personalizada que retorna uma lista de usuários no formato CSV. O comando `grep` filtra os resultados para encontrar "John Doe", e `awk` extrai e formata as colunas desejadas. Esta ferramenta pode ter sido definida por [MCP](/docs/pt-br/tools/mcp), [ferramentas integradas](/docs/pt-br/tools/builtin-tools) ou ser uma [ferramenta de protocolo](/docs/pt-br/tools/protocol-functions).
 
 Ferramentas movidas para o shell não são mais expostas como funções diretas do modelo, exceto ferramentas reservadas como `shell` e `read_skill`. Configure a lista de ferramentas do shell como:
 
@@ -33,7 +33,7 @@ Ferramentas movidas para o shell não são mais expostas como funções diretas 
 
 Use o nome da função de runtime ao listar ferramentas, como `web_search`, `open_url`, `request`, ou um nome de função de protocolo/MCP. Cada comando de shell gerado a partir de uma ferramenta suporta `--help` e mapeia propriedades do JSON Schema para opções de linha de comando.
 
-Prefira a whitelist quando o modelo precisar de um conjunto de comandos pequeno e previsível. Prefira a blacklist quando a maioria das ferramentas for compatível com shell e apenas algumas precisarem permanecer como funções diretas.
+Prefira a whitelist quando o modelo precisar de um conjunto pequeno e previsível de comandos. Prefira a blacklist quando a maioria das ferramentas for amigável ao shell e apenas algumas precisarem permanecer como funções diretas.
 
 ## Persistência de dados
 
@@ -45,23 +45,17 @@ Habilite a persistência apenas para dados que o usuário espera que sobrevivam 
 
 ## Acesso à internet
 
-Por padrão, o shell tem acesso à internet por meio de `curl`, `wget` e `ping`. Defina `bashOptions.allowInternetAccess` como `false` para remover os comandos de rede e executar totalmente offline.
+Por padrão, o shell tem acesso à internet através de `curl`, `wget` e `ping`. Defina `bashOptions.allowInternetAccess` como `false` para remover os comandos de rede e executar totalmente offline.
 
 ## Preços e limites
 
-O número de comandos Bash por hora depende do plano; consulte [Limites de ferramentas integradas e pesquisa na web](../pricing/plans-and-limits.md#built-in-tools-and-web-search). Esses limites se aplicam a todos os planos:
-
-| Limite | Valor |
-| --- | --- |
-| Tempo por comando | 60 segundos |
-| Saída retornada ao modelo | 4.096 caracteres |
-| Upload da API de arquivos do Shell | Corpo da solicitação máximo de 100 MB |
+Veja [Limites do Shell](/docs/pt-br/pricing/plans-and-limits.md#shell).
 
 ## API de arquivos do Shell
 
 A AIVAX também expõe endpoints de E/S do Shell em `/api/v1/shell/io` para contas autenticadas. Cada solicitação requer o cabeçalho `X-Shell-User-Id`, que escopa o sandbox do sistema de arquivos no qual o endpoint opera.
 
-Com esses endpoints, você pode listar diretórios, baixar arquivos, inspecionar metadados de arquivos, criar endereços públicos temporários de arquivos, fazer upload de arquivos, criar diretórios e excluir arquivos ou diretórios. Os uploads têm um tamanho máximo de corpo de solicitação; consulte [Preços e limites](#precos-e-limites).
+Com esses endpoints, você pode listar diretórios, baixar arquivos, inspecionar metadados de arquivos, criar endereços públicos temporários de arquivos, fazer upload de arquivos, criar diretórios e excluir arquivos ou diretórios. Uploads têm um tamanho máximo de corpo de solicitação; consulte [Preços e limites](#pricing-and-limits).
 
 Referência:
 
