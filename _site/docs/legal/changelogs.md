@@ -26,7 +26,7 @@ Changes:
 
 - **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
-- **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see how much it was billed in the last 24 hours and in the current calendar month. See [Manage keys](https://docs.aivax.net/docs/authentication.md#manage-keys).
+- **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see billed usage attributed to it in the last 24 hours and in the current calendar month; charges not attributed to the key are not included. See [Manage keys](https://docs.aivax.net/docs/authentication.md#manage-keys).
 - **Plans — Coder plan storage.** Coder Lite and Coder Plus have separate storage quotas rather than using the Free plan's quota; uploads beyond those quotas remain accepted and are not billed separately. See [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).
 - **RAG — Document limits by plan.** Pro allows 100× the Free per-account document limit and 50× the Free per-collection limit; Max and Ultimate have no per-account cap and allow 250× and 500× the Free per-collection limit. Creating a document after a limit is reached returns `400 Bad Request`; delete documents or upgrade to continue. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections).
 

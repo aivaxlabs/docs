@@ -62,7 +62,7 @@ Use an application key when a third-party application should call AIVAX with the
 
 ## Manage keys
 
-Create and revoke API keys in **My account → API Keys** in the AIVAX dashboard. The **ID** column lets you copy the key's identifier without exposing the key itself. **Usage** shows billable charges in USD for the last 24 hours and for the current calendar month.
+Create and revoke API keys in **My account → API Keys** in the AIVAX dashboard. The **ID** column lets you copy the key's identifier without exposing the key itself. **Usage** shows billable charges attributed to the key in USD for the last 24 hours and for the current calendar month. Charges not attributed to the key are not included.
 
 Keys belong to an account and can have a label, expiration, and type. Expired keys are rejected.
 

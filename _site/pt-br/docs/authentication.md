@@ -14,15 +14,15 @@ A AIVAX aceita chaves de API via:
 
 O tipo de chave determina quais rotas o solicitante pode usar. Escolha-a conforme onde o código é executado e quem é o titular da conta.
 
-Se o seu código for executado no seu servidor, use uma chave privada e mantenha-a fora dos pacotes do cliente, logs e repositórios públicos. Se o seu código for executado em um navegador ou em outro ambiente onde o usuário final possa inspecionar a chave, use uma chave pública, que é limitada às rotas projetadas para acesso público. Chaves de aplicativo são um terceiro tipo: o titular da conta as aprova para um aplicativo de terceiros por meio do [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md).
+Se o seu código for executado no seu servidor, use uma chave privada e mantenha-a fora dos pacotes do cliente, logs e repositórios públicos. Se o seu código for executado em um navegador ou em outro ambiente onde o usuário final possa inspecionar a chave, use uma chave pública, que é limitada às rotas projetadas para acesso público. As chaves de aplicativo são um terceiro tipo: o titular da conta as aprova para um aplicativo de terceiros por meio do [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md).
 
 | Tipo | Prefixo | Uso pretendido | Acesso |
 | --- | --- | --- | --- |
-| Chave privada | `sk-aiv-acc` | Integrações do lado do servidor e chamadas administrativas de API. | Todas as APIs de conta autenticadas, exceto gerenciamento de chaves de API e credenciais. |
+| Chave privada | `sk-aiv-acc` | Integrações lado do servidor e chamadas administrativas de API. | Todas as APIs de conta autenticadas, exceto gerenciamento de chaves de API e credenciais. |
 | Chave pública | `pk-aiv-` | Chamadas restritas do lado do cliente. | Inferência de texto, gerações e recuperação RAG. |
-| Chave de aplicativo | `sk-aiv-apk` | Aplicativos de terceiros autorizados pelo titular da conta. | As permissões aprovadas por meio do [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md), além da identidade da conta. |
+| Chave de aplicativo | `sk-aiv-apk` | Aplicações de terceiros autorizadas pelo titular da conta. | As permissões aprovadas por meio do [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md), além da identidade da conta. |
 
-Cada tipo de chave concede um conjunto fixo de permissões, e cada rota exige algumas delas. Uma solicitação cuja chave não possui uma permissão exigida pela rota retorna `403 Forbidden`, e a mensagem de erro nomeia as permissões ausentes.
+Cada tipo de chave concede um conjunto fixo de permissões, e cada rota requer algumas delas. Uma solicitação cuja chave não possui uma permissão exigida pela rota retorna `403 Forbidden`, e a mensagem de erro nomeia as permissões ausentes.
 
 ### Chaves privadas
 
@@ -45,16 +45,16 @@ Uma chave pública não pode:
 
 - ler ou alterar recursos da conta;
 - abrir sessões de voz;
-- usar os endpoints de pesquisa na web e busca.
+- usar os endpoints de busca na web e fetch.
 
 Quando uma chave pública chama conclusões de chat:
 
-- O `model` deve ser um UUID completo do AI Gateway; chamadas diretas de modelo integrado e lookup de slug do gateway não estão disponíveis.
+- O `model` deve ser um UUID completo do AI Gateway; chamadas diretas de modelo integrado e pesquisa de slug do gateway não estão disponíveis.
 - Fontes MCP, funções de protocolo, ferramentas integradas, Bash, habilidades e outras opções avançadas são removidas da solicitação.
 - Apenas estes parâmetros de solicitação são aceitos: `model`, `messages`, `prompt`, `temperature`, `top_p`, `top_k`, `seed`, `tools`, `reasoning_effort`, `max_completion_tokens`, `conversation_token`, `idempotency_key` e `stream`.
 - Limites de taxa de solicitação e token são aplicados globalmente por chave e por endereço remoto. Consulte [Chaves de API públicas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#public-api-keys) para os valores atuais.
 
-Se você estiver expondo uma experiência de navegador ou widget aos usuários finais, revise [Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md) antes de decidir se uma chave pública é a fronteira adequada.
+Se você estiver expondo uma experiência de navegador ou widget aos usuários finais, revise [Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md) antes de decidir se uma chave pública é o limite adequado.
 
 ### Chaves de aplicativo
 
@@ -62,7 +62,7 @@ Use uma chave de aplicativo quando um aplicativo de terceiros deve chamar a AIVA
 
 ## Gerenciar chaves
 
-Crie e revogue chaves de API em **Minha conta → Chaves de API** no painel da AIVAX. A coluna **ID** permite copiar o identificador da chave sem expor a própria chave. **Uso** mostra os custos faturáveis em USD nas últimas 24 horas e para o mês calendário atual.
+Crie e revogue chaves de API em **Minha conta → Chaves de API** no painel da AIVAX. A coluna **ID** permite copiar o identificador da chave sem expor a própria chave. **Uso** mostra os custos faturáveis atribuídos à chave em USD nas últimas 24 horas e para o mês calendário atual. Os custos não atribuídos à chave não estão incluídos.
 
 As chaves pertencem a uma conta e podem ter um rótulo, data de expiração e tipo. Chaves expiradas são rejeitadas.
 
@@ -89,7 +89,7 @@ client = OpenAI(
 
 ## Autenticação de Hook
 
-A autenticação de hook permite que seu serviço verifique solicitações de saída da AIVAX. Use-a para trabalhadores do AI Gateway e funções de protocolo do lado do servidor.
+A autenticação de hook permite que seu serviço verifique solicitações de saída da AIVAX. Use-o para trabalhadores do AI Gateway e funções de protocolo do lado do servidor.
 
 Esta é a direção inversa da autenticação normal de API: a AIVAX chama seu serviço, e seu serviço verifica se a solicitação vem da configuração da sua conta usando `X-Request-Nonce`.
 
@@ -101,7 +101,7 @@ X-Request-Nonce: <BCrypt hash>
 
 O nonce é um hash BCrypt derivado da chave de hook da conta. Valide o cabeçalho verificando a chave de hook em texto puro armazenada contra o hash. Se a conta não tiver uma chave de hook, o cabeçalho não será enviado.
 
-Rodar a chave de hook invalida os segredos de validação existentes de trabalhadores e integrações.
+A rotação da chave de hook invalida os segredos de validação existentes de trabalhadores e integrações.
 
 ### Exemplo C#
 
@@ -160,7 +160,7 @@ if (!(await bcrypt.compare(hookKey, nonce))) {
 
 O console em `console.aivax.net` faz login com a chave de login enviada por e-mail quando a conta foi criada. Use esta seção quando precisar abrir o console, adicionar um autenticador ou recuperar uma chave de login.
 
-Uma chave de login não é uma chave de API. Ela apenas abre uma sessão de console. As chaves de API continuam chamando a API sem uma chave de login ou código de autenticador.
+Uma chave de login não é uma chave de API. Ela apenas abre uma sessão de console. As chaves de API continuam a chamar a API sem uma chave de login ou código de autenticador.
 
 ### Autenticação de dois fatores
 
@@ -173,7 +173,7 @@ Os titulares da conta podem adicionar um ou mais aplicativos autenticadores em *
 Quando pelo menos um autenticador é confirmado:
 
 - O login no console pede um código atual de seis dígitos.
-- Alternar para essa conta salva pede um código atual de seis dígitos.
+- A alternância para essa conta salva pede um código atual de seis dígitos.
 - `POST /api/v1/auth/login` aceita um `totpCode` opcional.
 - Se a chave de login for válida e o código estiver ausente, a resposta terá `requiresTwoFactor: true` e não criará uma sessão.
 - Envie a mesma chave de login novamente com `totpCode`.
@@ -182,7 +182,7 @@ Remover o último autenticador desativa o prompt. Desativar a autenticação de 
 
 ### Recuperar acesso
 
-A página de login tem links para suporte à conta. Use esses caminhos quando o titular da conta não conseguir fazer login.
+A página de login tem links para o suporte da conta. Use esses caminhos quando o titular da conta não conseguir fazer login.
 
 #### Recuperar chave de login
 
@@ -203,10 +203,10 @@ Se você precisar desativar a autenticação de dois fatores ou se o e-mail de r
 
 #### Redefinir a chave de login em Segurança
 
-Redefinir a chave de login em **Segurança** pede confirmação, depois realiza a mesma rotação:
+Redefinir a chave de login em **Segurança** pede confirmação e depois executa a mesma rotação:
 
 - Uma nova chave é enviada por e-mail.
-- Sessões do console são encerradas.
+- As sessões do console são encerradas.
 - O login salvo no navegador é limpo.
 
 As chaves de API continuam funcionando.
