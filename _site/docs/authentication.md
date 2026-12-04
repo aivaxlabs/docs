@@ -62,7 +62,7 @@ Use an application key when a third-party application should call AIVAX with the
 
 ## Manage keys
 
-Create and revoke API keys in the API Keys area of the AIVAX dashboard. Use this area when you need a new key, a label, an expiration date, or a revocation.
+Create and revoke API keys in **My account → API Keys** in the AIVAX dashboard. The **ID** column lets you copy the key's identifier without exposing the key itself. **Usage** shows billable charges in USD for the last 24 hours and for the current calendar month.
 
 Keys belong to an account and can have a label, expiration, and type. Expired keys are rejected.
 
