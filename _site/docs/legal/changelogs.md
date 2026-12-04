@@ -27,7 +27,7 @@ Breaking changes:
 Fixes:
 
 - **Gateways — Long workspace files.** When text from long workspace files is shortened before being sent to the model, it retains valid Unicode.
-- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If all eligible providers reject the request, the error explains why the input could not be accepted when the reason is known; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+- **Inference — Failover for file inputs.** AIVAX can route a request to another eligible provider when the first cannot accept its file input. If none can accept it, the error identifies unsupported input when that reason is known; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 Changes:
 
