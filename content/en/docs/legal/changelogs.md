@@ -14,7 +14,17 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Friday, December 4th, 2026
+
+Changes:
+
+- **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see how much it was billed in the last 24 hours and in the current calendar month. See [Manage keys](/docs/authentication.md#manage-keys).
+
 ## Thursday, December 3rd, 2026
+
+Breaking changes:
+
+- **Models — MiniMax latest router updated.** `@model-router/minimax:latest` now selects MiniMax M4 instead of MiniMax M3.1 Flash, with different pricing and model behavior. Use `@minimax/m3.1-flash` to keep the previous model; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Fixes:
 
@@ -23,6 +33,7 @@ Fixes:
 
 Changes:
 
+- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **OAuth — Choose which account to authorize.** Use **Switch account** on the consent screen to choose a saved account or sign in with a different account. After signing in, you return to the same authorization request; see [OAuth](/docs/oauth.md).
 
 ## Wednesday, December 2nd, 2026

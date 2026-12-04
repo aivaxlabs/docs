@@ -6,9 +6,11 @@
 
 Use `multimodal_resolver` when the main model should receive a textual description of media instead of the original media object. This is useful for text-first models or when you want AIVAX to normalize files before the main inference. The object chooses an engine for each content type; omitted or `null` types are sent to the main model unchanged.
 
+In this example, `fileEngine` converts the PDF into text before the text-only model receives it.
+
 ```json
 {
-    "model": "@meta/llama-3.3-70b",
+    "model": "@deepseek/deepseek-v4.1-flash",
     "messages": [
         {
             "role": "user",
@@ -44,21 +46,23 @@ Use `multimodal_resolver` when the main model should receive a textual descripti
 
 `Inference` is an alias of `InferenceLow`. The engines work as follows:
 
-- `InferenceLow` describes the content with a smaller, lower-cost multimodal model.
-- `InferenceHigh` describes the content with a larger multimodal model that is more accurate and costs more.
-- `Ocr` extracts the text of images and files with the same extraction service as [Fetch and OCR](/docs/web-foundation/fetch-and-ocr.md), billed in Processing Units. It accepts base64 data URIs and public URLs.
-- `Stt` transcribes the speech in the audio with the default [speech-to-text](/docs/pricing/product-pricing.md) model and is billed per second of audio. Music and ambient sounds are not described.
+- `InferenceLow` describes the content with a smaller multimodal model.
+- `InferenceHigh` describes the content with a larger multimodal model.
+- `Ocr` extracts text from images and files with the same extraction service as [Fetch and OCR](/docs/web-foundation/fetch-and-ocr.md). It accepts base64 data URIs and public URLs.
+- `Stt` transcribes speech in the audio with the default speech-to-text model. It does not describe music or ambient sounds.
 
 With `InferenceLow` or `InferenceHigh`, `fileEngine` sends PDFs to the multimodal model and converts other file types with OCR. With `Ocr`, every file, including PDFs, is converted with OCR.
 
-Results are cached by content and engine for reuse, so the same media resolved with the same engine is not billed again. Changing the engine processes and bills the content again. See [Caching](caching.md).
+Results are cached by content and the engine that processed it. See [Caching](caching.md).
+
+For billing details, see [Media descriptions in Product pricing](/docs/pricing/product-pricing.md#media-descriptions).
 
 ## Choose an engine
 
 | Content | Engine | When |
 | --- | --- | --- |
 | Scanned documents, screenshots of text, forms | `Ocr` | The text matters more than the layout or the visual content. |
-| Photos, charts, diagrams | `InferenceLow` or `InferenceHigh` | The model must understand what the image shows. Use `InferenceHigh` when small details matter. |
+| Photos, charts, diagrams | `InferenceLow` or `InferenceHigh` | The model must understand what the image shows. If `InferenceLow` misses details you need, try `InferenceHigh`. |
 | Calls, voice notes, meetings | `Stt` | The words spoken are what matters. |
 | Audio where tone, music, or sounds matter | `InferenceLow` or `InferenceHigh` | A transcription would lose the information. |
 | Video | `InferenceLow` or `InferenceHigh` | Only multimodal descriptions are available. |

@@ -413,7 +413,7 @@ Use an application key when a third-party application should call AIVAX with the
 
 ## Manage keys
 
-Create and revoke API keys in the API Keys area of the AIVAX dashboard. Use this area when you need a new key, a label, an expiration date, or a revocation.
+Create and revoke API keys in **My account → API Keys** in the AIVAX dashboard. The **ID** column lets you copy the key's identifier without exposing the key itself. **Usage** shows billable charges in USD for the last 24 hours and for the current calendar month.
 
 Keys belong to an account and can have a label, expiration, and type. Expired keys are rejected.
 
@@ -3841,9 +3841,11 @@ Source: https://docs.aivax.net/docs/inference/chat-completions/multimodal-pre-pr
 
 Use `multimodal_resolver` when the main model should receive a textual description of media instead of the original media object. This is useful for text-first models or when you want AIVAX to normalize files before the main inference. The object chooses an engine for each content type; omitted or `null` types are sent to the main model unchanged.
 
+In this example, `fileEngine` converts the PDF into text before the text-only model receives it.
+
 ```json
 {
-    "model": "@meta/llama-3.3-70b",
+    "model": "@deepseek/deepseek-v4.1-flash",
     "messages": [
         {
             "role": "user",
@@ -3879,21 +3881,23 @@ Use `multimodal_resolver` when the main model should receive a textual descripti
 
 `Inference` is an alias of `InferenceLow`. The engines work as follows:
 
-- `InferenceLow` describes the content with a smaller, lower-cost multimodal model.
-- `InferenceHigh` describes the content with a larger multimodal model that is more accurate and costs more.
-- `Ocr` extracts the text of images and files with the same extraction service as [Fetch and OCR](https://docs.aivax.net/docs/web-foundation/fetch-and-ocr.md), billed in Processing Units. It accepts base64 data URIs and public URLs.
-- `Stt` transcribes the speech in the audio with the default [speech-to-text](https://docs.aivax.net/docs/pricing/product-pricing.md) model and is billed per second of audio. Music and ambient sounds are not described.
+- `InferenceLow` describes the content with a smaller multimodal model.
+- `InferenceHigh` describes the content with a larger multimodal model.
+- `Ocr` extracts text from images and files with the same extraction service as [Fetch and OCR](https://docs.aivax.net/docs/web-foundation/fetch-and-ocr.md). It accepts base64 data URIs and public URLs.
+- `Stt` transcribes speech in the audio with the default speech-to-text model. It does not describe music or ambient sounds.
 
 With `InferenceLow` or `InferenceHigh`, `fileEngine` sends PDFs to the multimodal model and converts other file types with OCR. With `Ocr`, every file, including PDFs, is converted with OCR.
 
-Results are cached by content and engine for reuse, so the same media resolved with the same engine is not billed again. Changing the engine processes and bills the content again. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md).
+Results are cached by content and the engine that processed it. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md).
+
+For billing details, see [Media descriptions in Product pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
 ## Choose an engine
 
 | Content | Engine | When |
 | --- | --- | --- |
 | Scanned documents, screenshots of text, forms | `Ocr` | The text matters more than the layout or the visual content. |
-| Photos, charts, diagrams | `InferenceLow` or `InferenceHigh` | The model must understand what the image shows. Use `InferenceHigh` when small details matter. |
+| Photos, charts, diagrams | `InferenceLow` or `InferenceHigh` | The model must understand what the image shows. If `InferenceLow` misses details you need, try `InferenceHigh`. |
 | Calls, voice notes, meetings | `Stt` | The words spoken are what matters. |
 | Audio where tone, music, or sounds matter | `InferenceLow` or `InferenceHigh` | A transcription would lose the information. |
 | Video | `InferenceLow` or `InferenceHigh` | Only multimodal descriptions are available. |
@@ -11541,6 +11545,28 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Friday, December 4th, 2026
+
+Changes:
+
+- **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see how much it was billed in the last 24 hours and in the current calendar month. See [Manage keys](https://docs.aivax.net/docs/authentication.md#manage-keys).
+
+## Thursday, December 3rd, 2026
+
+Breaking changes:
+
+- **Models — MiniMax latest router updated.** `@model-router/minimax:latest` now selects MiniMax M4 instead of MiniMax M3.1 Flash, with different pricing and model behavior. Use `@minimax/m3.1-flash` to keep the previous model; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Fixes:
+
+- **Gateways — Long workspace files.** When text from long workspace files is shortened before being sent to the model, it retains valid Unicode.
+- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If all eligible providers reject the request, the error explains why the input could not be accepted when the reason is known; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
+Changes:
+
+- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **OAuth — Choose which account to authorize.** Use **Switch account** on the consent screen to choose a saved account or sign in with a different account. After signing in, you return to the same authorization request; see [OAuth](https://docs.aivax.net/docs/oauth.md).
+
 ## Wednesday, December 2nd, 2026
 
 Breaking changes:
@@ -11551,7 +11577,6 @@ Breaking changes:
 Fixes:
 
 - **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](https://docs.aivax.net/docs/inference/batch/workflows.md).
-- **Inference — Failover for file inputs.** If a provider cannot accept a file input, AIVAX can retry through another eligible provider. If none can handle the request, check the input and the allowed providers; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 1st, 2026
 
