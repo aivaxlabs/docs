@@ -1979,12 +1979,12 @@ O AIVAX realiza pesquisas por meio de três endpoints:
 | Endpoint | Caminho | Use-o para | Custo |
 | --- | --- | --- | --- |
 | Consultar coleções | `POST /api/v2/query` | Encontrar os documentos que melhor respondem a uma pergunta. | Embedding da consulta e, quando usado, reranking. |
-| Encontrar documentos semelhantes | `POST /api/v2/query/similar` | Encontrar documentos com significado próximo ao de um documento que você já possui. | Sem custo de embedding ou reranking. |
-| Navegar pelos documentos | `POST /api/v2/query/browse` | Listar documentos em uma ordem fixa, opcionalmente filtrados, sem relevância. | Sem custo de embedding ou reranking. |
+| Encontrar documentos semelhantes | `POST /api/v2/query/similar` | Encontrar documentos próximos em significado a um documento que você já possui. | Sem custo de embedding ou reranking. |
+| Navegar por documentos | `POST /api/v2/query/browse` | Listar documentos em uma ordem fixa, opcionalmente filtrados, sem relevância. | Sem custo de embedding ou reranking. |
 
-A geração de respostas RAG e as coleções anexadas a um AI Gateway usam o mesmo mecanismo de recuperação.
+A geração de respostas RAG e as coleções anexadas a um Gateway de IA usam o mesmo mecanismo de recuperação.
 
-Se seu aplicativo já possui as strings dos documentos candidatos, considere usar o [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md). O Reflex é uma pesquisa sem coleções que classifica documentos fornecidos sem indexação ou armazenamento.
+Se seu aplicativo já possui as strings dos documentos candidatos, considere o [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md). O Reflex é uma pesquisa sem coleções que classifica documentos fornecidos sem indexação ou armazenamento.
 
 Antes de pesquisar:
 
@@ -2003,13 +2003,13 @@ Uma consulta é executada nesta ordem:
 1. Se um filtro estiver definido, o AIVAX restringe cada coleção aos documentos que correspondem a ele.
 2. Cada termo de busca é incorporado (embedded) e comparado com os documentos restantes.
 3. Documentos abaixo de `minScore` são descartados, e os `candidates` documentos mais próximos formam o pool de candidatos.
-4. O reranker reordena o pool, a menos que o reranking esteja desativado.
+4. O reranker reordena o pool, a menos que o reranking esteja desabilitado.
 5. O pool é ordenado e retornado em páginas de `limit` resultados.
 
 ```json
 {
   "collections": [ "<collection-id>" ],
-  "terms": "How do I request a refund?"
+  "terms": "Como solicito um reembolso?"
 }
 ```
 
@@ -2017,13 +2017,13 @@ Use estas opções para restringir o corpus, dimensionar o pool e paginar os res
 
 | Opção | Padrão | Descrição |
 | --- | --- | --- |
-| `collections` | Obrigatório | IDs de coleções pertencentes à conta. Um item também pode ser `{ "id": "<collection-id>", "filter": "..." }` para filtrar apenas essa coleção. |
+| `collections` | Obrigatório | IDs de coleções de propriedade da conta. Um item também pode ser `{ "id": "<collection-id>", "filter": "..." }` para filtrar apenas essa coleção. |
 | `terms` | Obrigatório | Um texto de busca ou uma lista de textos alternativos. |
 | `filter` | — | Uma expressão de [filtro avançado](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) ou uma lista de expressões que devem corresponder todas. |
 | `minScore` | 0.2 | Similaridade vetorial mínima, de 0 a 0.99, para que um documento entre no pool de candidatos. Aumente para eliminar correspondências fracas; diminua quando documentos relevantes estiverem faltando. |
-| `candidates` | `limit` × 3 | Tamanho do pool de candidatos, de `limit` a 1000. Um pool maior oferece mais documentos para o reranker e para páginas subsequentes trabalharem. |
-| `reranker` | `smart` (Reflex) | Reranker que ordena o pool: `smart`, `lexical`, `rrf`, `none` ou um nome completo de reranker. Veja [Rerankers](https://docs.aivax.net/pt-br/docs/rag/reranking.md). |
-| `sort` | Score, descendente | `{ "by": "score" \| "createdAt" \| "updatedAt" \| "indexedAt" \| "name", "dir": "asc" \| "desc" }`. Sem `dir`, score ordena descendente e os outros campos ascendente. |
+| `candidates` | `limit` × 3 | Tamanho do pool de candidatos, de `limit` a 1000. Um pool maior oferece mais documentos ao reranker e às páginas subsequentes para processamento. |
+| `reranker` | `smart` (Reflex) | Reranker que ordena o pool: `smart`, `lexical`, `rrf`, `none` ou um nome completo de reranker. Consulte [Rerankers](https://docs.aivax.net/pt-br/docs/rag/reranking.md). |
+| `sort` | Score, descendente | `{ "by": "score" \| "createdAt" \| "updatedAt" \| "indexedAt" \| "name", "dir": "asc" \| "desc" }`. Sem `dir`, score ordena em descendente e os outros campos em ascendente. |
 | `limit` | 10 | Resultados por página, de 1 a 128. |
 | `cursor` | — | `page.cursor` da resposta anterior, para ler a próxima página. |
 | `include` | `content`, `metadata` | Campos opcionais do documento: `content`, `metadata` e `references`. `references` anexa os outros documentos que compartilham a referência de cada resultado. |
@@ -2036,7 +2036,7 @@ Use esta tabela quando precisar saber se um reranker será executado. Um reranke
 | --- | --- |
 | Sem `sort` e sem `reranker` | O Reflex reranca o pool; os resultados são ordenados por score. |
 | `reranker` sem `sort` | Esse reranker reranca o pool; os resultados são ordenados por score. |
-| `sort` diferente de score, sem `reranker` | O reranking é desativado. O pool é selecionado por similaridade e depois ordenado pelo campo solicitado. |
+| `sort` diferente de score, sem `reranker` | O reranking é desabilitado. O pool é selecionado por similaridade e depois ordenado pelo campo solicitado. |
 | `sort` diferente de score com `reranker: "none"` | Igual ao acima. |
 | `sort` diferente de score com qualquer outro `reranker` | Rejeitado com `400 Bad Request`. |
 
@@ -2045,7 +2045,7 @@ Para obter os documentos relevantes mais recentes, selecione um pool por signifi
 ```json
 {
   "collections": [ "<collection-id>" ],
-  "terms": "pricing change",
+  "terms": "mudança de preço",
   "candidates": 100,
   "sort": { "by": "createdAt", "dir": "desc" }
 }
@@ -2053,10 +2053,10 @@ Para obter os documentos relevantes mais recentes, selecione um pool por signifi
 
 ### Resultados
 
-Cada resultado informa qual documento correspondeu e sua pontuação. Ele possui um `rank`, um `document` e `scores`:
+Cada resultado informa qual documento correspondeu e qual foi sua pontuação. Ele possui um `rank`, um `document` e `scores`:
 
 - `document` contém `id`, `collectionId`, `name`, `reference`, `tags`, `createdAt`, `updatedAt`, `indexedAt` e os campos solicitados em `include`.
-- `scores.similarity` é a similaridade vetorial, `scores.rerank` é o score do reranker (ou `null`) e `scores.final` é o score do rerank quando um reranker foi executado, caso contrário, é a similaridade.
+- `scores.similarity` é a similaridade vetorial, `scores.rerank` é o score do reranker (ou `null`), e `scores.final` é o score do rerank quando um reranker foi executado, caso contrário, é a similaridade.
 
 A resposta também contém `page.cursor`, `page.hasMore`, `page.candidates` (o tamanho do pool) e o `reranker` que foi executado.
 
@@ -2067,11 +2067,11 @@ Use um cursor quando a primeira página não for suficiente e você quiser a pr�
 1. A primeira solicitação calcula o pool de candidatos e retorna sua primeira página.
 2. Para ler a próxima página, envie o mesmo corpo da solicitação com `cursor` definido como o `page.cursor` anterior.
 
-Páginas subsequentes mantêm a mesma ordem e não são cobradas novamente. Um cursor expira após 10 minutos sem uso e então retorna `410 Gone`; repita a solicitação sem `cursor` para executar a consulta novamente. Um cursor enviado com um corpo de solicitação diferente é rejeitado com `400 Bad Request`. Para ver mais de `candidates` resultados, aumente `candidates`.
+Páginas posteriores mantêm a mesma ordem e não são cobradas novamente. Um cursor expira após 10 minutos sem uso e então retorna `410 Gone`; repita a solicitação sem `cursor` para executar a consulta novamente. Um cursor enviado com um corpo de solicitação diferente é rejeitado com `400 Bad Request`. Para ver mais de `candidates` resultados, aumente `candidates`.
 
 ## Encontrar documentos semelhantes
 
-Use este endpoint para um recurso "mais como este". Ele pesquisa usando o vetor armazenado de um documento indexado que você já possui.
+Use este endpoint para um recurso "mais como este". Ele pesquisa com o vetor armazenado de um documento indexado que você já possui.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Find%20similar%20documents)
 
@@ -2090,13 +2090,13 @@ Nada é incorporado (embedded) ou rerancado.
 - O documento fonte deve estar indexado.
 - Um documento ainda aguardando indexação é rejeitado com `400 Bad Request`.
 
-## Navegar pelos documentos
+## Navegar por documentos
 
 Use este endpoint para listar documentos indexados em uma ordem fixa, sem classificação por significado.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Browse%20documents)
 
-Por padrão, os documentos são retornados na ordem de inserção, do mais antigo para o mais recente. Sem um filtro, todos os documentos indexados das coleções são listados.
+Por padrão, os documentos são retornados na ordem de inserção, mais antigos primeiro. Sem um filtro, todos os documentos indexados das coleções são listados.
 
 ```json
 {
@@ -2110,16 +2110,33 @@ Por padrão, os documentos são retornados na ordem de inserção, do mais antig
 Ele aceita `collections`, `filter`, `sort`, `limit`, `cursor` e `include`.
 
 - `sort.by` pode ser `createdAt`, `updatedAt`, `indexedAt` ou `name`.
-- Classificação por score é rejeitada.
+- Ordenar por score é rejeitado.
 - Os resultados contêm apenas `document`, sem `rank` ou `scores`.
 
 Cursors de navegação não expiram.
 
+### Recuperar chunks vizinhos
+
+Uma correspondência semântica pode precisar do chunk precedente ou seguinte para contexto. Para recuperar uma janela delimitada em vez de expandir toda a referência, atribua a cada chunk uma referência de origem compartilhada e uma posição numérica consecutiva nos metadados ao importá-lo. Mantenha as posições únicas dentro de cada versão de origem e coleção. Consulte [Documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md#chunking-larger-sources) para preparar chunks.
+
+Após consultar, leia o `collectionId`, `reference` e `metadata.chunk_index` da correspondência. Por exemplo, se o índice correspondido for `5`, navegue pela mesma coleção com a referência de origem e o intervalo de `4` a `6`:
+
+```json
+{
+  "collections": [ "<collection-id>" ],
+  "filter": "reference = \"manual-v2\" and metadata.chunk_index >= 4 and metadata.chunk_index <= 6"
+}
+```
+
+Substitua a referência de exemplo e os limites pela origem correspondida e pela janela que seu aplicativo precisa. Siga `page.cursor` enquanto `page.hasMore` for true, depois ordene os chunks retornados por `metadata.chunk_index` no seu aplicativo; a navegação não ordena por metadados. Uma janela pode estar incompleta nos limites da origem ou quando chunks estão ausentes ou ainda não indexados. Compare as posições retornadas com o intervalo esperado antes de usar o contexto.
+
+Não use `include: ["references"]` como substituto para esta janela: a expansão de referência anexa outros documentos que compartilham a referência, não apenas chunks adjacentes, e não reaplica o filtro de busca. Mantenha as restrições de acesso apropriadas tanto na consulta inicial quanto na solicitação de navegação; filtros não substituem autorização.
+
 ## Filtrar resultados
 
-Os filtros restringem os documentos que uma pesquisa pode retornar, usando condições exatas nos campos do documento em vez de similaridade semântica. Use-os quando a resposta deve vir de um subconjunto conhecido, como um produto, tenant, idioma, tipo de documento ou período.
+Os filtros restringem os documentos que uma busca pode retornar, usando condições exatas nos campos do documento em vez de similaridade semântica. Use-os quando a resposta deve vir de um subconjunto conhecido, como um produto, tenant, idioma, tipo de documento ou período.
 
-| Filtrar em | Exemplo | Use para |
+| Filtro em | Exemplo | Use para |
 | --- | --- | --- |
 | Nome | `name startswith "policy-"` | Famílias de documentos que seguem uma convenção de nomenclatura. |
 | Tags | `tags has "finance"` | Rótulos operacionais atribuídos na importação. |
@@ -2127,7 +2144,7 @@ Os filtros restringem os documentos que uma pesquisa pode retornar, usando condi
 | Conteúdos | `content contains "refund"` | Palavras ou identificadores obrigatórios no texto. |
 | Datas | `updatedAt >= now-30d` | Documentos criados ou atualizados recentemente. |
 
-Como os filtros se combinam:
+Como os filtros combinam:
 
 - Combine condições com `and`, `or`, `not` e parênteses, por exemplo `tags has "finance" and createdAt >= now-30d`.
 - Quando `filter` é uma lista, todas as expressões devem corresponder.
@@ -2136,55 +2153,55 @@ Como os filtros se combinam:
 - Apenas documentos correspondentes são classificados, portanto, os resultados nunca incluem documentos fora do filtro.
 - Quando nenhum documento corresponde, uma consulta retorna um resultado vazio sem cobrança.
 
-Filtros não substituem um bom texto de documento. O significado que o usuário pesquisa deve aparecer nos conteúdos. Veja [Filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) para a sintaxe completa, operadores, limites e erros, ou [Como filtrar resultados RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para um guia prático.
+Filtros não substituem bom texto de documento. O significado que o usuário pesquisa deve aparecer nos conteúdos. Consulte [Filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) para a sintaxe completa, operadores, limites e erros, ou [Como filtrar resultados RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para um guia prático.
 
 ## Múltiplos termos
 
-Use múltiplos termos para sinônimos, formulações alternativas ou várias maneiras aceitáveis de encontrar uma resposta. Eles cobrem caminhos de recuperação alternativos. Eles não exigem que cada termo corresponda ao mesmo documento. Cada documento é pontuado pela sua melhor correspondência entre os termos.
+Use múltiplos termos para sinônimos, formulações alternativas ou várias maneiras aceitáveis de encontrar uma resposta. Eles cobrem caminhos de recuperação alternativos. Não exigem que cada termo corresponda ao mesmo documento. Cada documento é pontuado por sua melhor correspondência entre os termos.
 
 Se a pergunta do usuário combina várias condições relacionadas, mantenha-as juntas em um único termo de busca. Prefira:
 
 ```text
-How do I cancel an annual subscription without a penalty?
+Como cancelo uma assinatura anual sem penalidade?
 ```
 
 Não divida essa pergunta em palavras-chave desconectadas:
 
 ```text
-cancellation
-annual subscription
-penalty
+cancelamento
+assinatura anual
+penalidade
 ```
 
 Uma consulta completa geralmente tem desempenho melhor do que uma lista de palavras-chave desconectadas porque preserva a relação entre conceitos. Se os usuários pesquisarem por códigos de produto, IDs de política, nomes de plano ou nomes de procedimento, inclua esses identificadores no texto do documento.
 
 ## Reranking
 
-Use um reranker quando a pesquisa vetorial já retornou um pool de candidatos e você deseja uma ordem mais relevante. Ele ajusta essa ordem. Ele não pesquisa documentos adicionais nem recupera texto que a etapa de recuperação não selecionou. Aumente `candidates` para fornecer mais documentos a ele. Veja [Rerankers](https://docs.aivax.net/pt-br/docs/rag/reranking.md) para orientação de seleção.
+Use um reranker quando a busca vetorial já retornou um pool de candidatos e você deseja uma ordem mais relevante. Ele ajusta essa ordem. Ele não pesquisa documentos adicionais nem recupera texto que a etapa de recuperação não selecionou. Aumente `candidates` para fornecer mais documentos a ele. Consulte [Rerankers](https://docs.aivax.net/pt-br/docs/rag/reranking.md) para orientação de seleção.
 
 ## Erros
 
-Use esta tabela para associar uma pesquisa falhada à próxima ação.
+Use esta tabela para corresponder uma busca falhada à próxima ação.
 
 | Status | Causa |
 | --- | --- |
-| `400 Bad Request` | Campo inválido, coleção ou documento desconhecido, [filtro inválido](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#errors), um reranker combinado com uma ordenação diferente de score ou um cursor enviado com um corpo de solicitação diferente. |
+| `400 Bad Request` | Campo inválido, coleção ou documento desconhecido, [filtro inválido](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#errors), um reranker combinado com uma ordenação diferente de score, ou um cursor enviado com um corpo de solicitação diferente. |
 | `410 Gone` | O cursor da consulta expirou. Repita a solicitação sem `cursor`. |
-| `429 Too Many Requests` | O limite de taxa de pesquisa ou reranking do plano foi excedido. |
+| `429 Too Many Requests` | O limite de taxa de busca ou reranking do plano foi excedido. |
 
-## Qualidade da pesquisa
+## Qualidade da busca
 
-Use esta lista de verificação quando a pesquisa retornar resultados ruins:
+Use esta lista de verificação quando a busca retornar resultados ruins:
 
 1. Confirme que os documentos estão indexados.
-2. Consulte a coleção diretamente antes de testar por meio de um AI Gateway.
+2. Consulte a coleção diretamente antes de testar por meio de um Gateway de IA.
 3. Compare perguntas completas com formulações alternativas.
-4. Verifique se o documento relevante é muito curto, muito longo ou não autocontido; veja [Escrever bons documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md#write-good-documents).
+4. Verifique se o documento relevante é muito curto, muito longo ou não autocontido; consulte [Escreva bons documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md#write-good-documents).
 5. Verifique se o idioma da consulta corresponde ao idioma do documento.
 6. Se o gateway reescreve perguntas antes de pesquisar, teste com o caminho de consulta simples para isolar problemas de reescrita.
-7. Revise pesquisas com baixa pontuação e cobertura de consulta em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
+7. Revise buscas de baixa pontuação e cobertura de consulta em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
 
-Para expor coleções como ferramentas para um cliente MCP externo, veja [Coleções e RAG MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md). Para preços e limites de taxa de pesquisa, veja [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md#pricing-and-limits).
+Para expor coleções como ferramentas para um cliente MCP externo, consulte [Coleções e RAG MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md). Para preços e limites de taxa de busca, consulte [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md#pricing-and-limits).
 
 ---
 
@@ -5818,7 +5835,7 @@ Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview
 
 Os modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate, bem como nos [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles utilizam a [cota mensal do modelo de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto, uma solicitação a um deles nunca debita seus créditos.
 
-Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas cotidianas. Os planos Free e Custom não incluem essa cota.
+Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas cotidianas. Os planos Free e Custom não incluem a cota.
 
 ## Modelos disponíveis
 
@@ -5832,6 +5849,7 @@ Todos os modelos de assinatura compartilham a mesma cota. Consulte [Cota mensal 
 | GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
 | Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
 | MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
+| MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
@@ -5846,30 +5864,30 @@ Um modelo de assinatura executa o modelo que seu nome indica. Se uma solicitaç�
 
 ## Quando a cota se esgota
 
-Quando a cota se esgota, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo conforme suas tarifas.
+Quando a cota se esgota, ou quando o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo conforme suas tarifas.
 
 ## Retenção de dados
 
-Os modelos de assinatura não têm retenção zero de dados. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
+Os modelos de assinatura não possuem retenção zero de dados. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
 
 Com apenas os [provedores de retenção zero de dados](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) habilitados, as solicitações aos modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md#inference).
 
 ## Identificar modelos de assinatura
 
-Os modelos de assinatura não possuem preços por token no catálogo. Para identificá-los em um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Nomes de modelos e gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+Os modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Nomes de modelos e gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ---
 
 Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.html
 
-# Integração de harness
+# Integração do Harness
 
-Agentes de codificação e outros harnesses acessam modelos de assinatura através da mesma API Chat Completions compatível com OpenAI usada por todos os modelos AIVAX. Não é necessária configuração extra do lado da AIVAX: crie uma [chave de API](https://docs.aivax.net/pt-br/docs/authentication.md), aponte o harness para `https://inference.aivax.net/v1` e use um nome de modelo `@aivax-subscription/`.
+Agentes de codificação e outros harnesses acessam modelos de assinatura por meio da mesma API Chat Completions compatível com OpenAI usada por todos os modelos AIVAX. Nenhuma configuração extra é necessária no lado do AIVAX: crie uma [chave de API](https://docs.aivax.net/pt-br/docs/authentication.md), aponte o harness para `https://inference.aivax.net/v1` e use um nome de modelo `@aivax-subscription/`.
 
-Use `https://direct.inference.aivax.net/v1` em vez disso quando o harness executar loops longos de ferramentas ou janelas de contexto grandes e você preferir evitar timeouts de solicitação no gateway. O modelo entregue e o consumo de cota são idênticos; apenas o host muda.
+Use `https://direct.inference.aivax.net/v1` em vez disso quando o harness executar loops longos de ferramentas ou janelas de contexto grandes e você preferir evitar timeouts de solicitação do gateway. O modelo entregue e o consumo da cota são idênticos; apenas o host muda.
 
 ```text
-URL base:  https://inference.aivax.net/v1
+URL Base:  https://inference.aivax.net/v1
 Chave de API:   <AIVAX_API_KEY>
 Modelo:     @aivax-subscription/kimi-k3.1-pro
 ```
@@ -5877,23 +5895,23 @@ Modelo:     @aivax-subscription/kimi-k3.1-pro
 Cada modelo de assinatura:
 
 - possui uma janela de contexto de 500.000 tokens;
-- aceita os esforços de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash também aceita `xhigh` e `medium`);
+- aceita os níveis de esforço de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash e MiniMax M4 também aceitam `xhigh` e `medium`);
 - é identificado por `flags.isSubscription` ou `_details.provider_model.subscription`.
 
-Veja [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) para a lista completa. Para usar o endpoint de um SDK, consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md). Para declará-lo como um Gateway de IA, veja [Gateways de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md).
+Veja [Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) para a lista completa. Para usar o endpoint via SDK, consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md). Para declará-lo como um Gateway de IA, veja [Gateways de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md).
 
 ## Avi
 
-O Avi é um cliente desktop da AIVAX com um provedor dedicado da AIVAX, portanto, o endpoint e a lista de modelos já estão registrados.
+O Avi é um cliente desktop do AIVAX com um provedor dedicado do AIVAX, portanto, o endpoint e a lista de modelos já estão registrados.
 
-1. Abra **Configurações**, depois **AIVAX** e faça login com sua conta, seja via OAuth ou com uma chave de API.
+1. Abra **Configurações**, depois **AIVAX** e faça login com sua conta, seja por OAuth ou com uma chave de API.
 2. No compositor, abra o seletor de modelos e escolha uma entrada do provedor **AIVAX**.
 
 Os modelos de assinatura aparecem no seletor junto com o restante do catálogo, e seu consumo é relatado por `/usage` como uma fonte de assinatura AIVAX em vez de um débito de saldo. Como o Avi lê nomes de modelos, limites de contexto, capacidades e esforços de raciocínio do catálogo público, uma entrada não precisa de configuração manual.
 
 ## Codex
 
-A CLI do Codex usa a API OpenAI Responses, que a AIVAX serve em `/v1/responses`. Declare a AIVAX como um provedor em `~/.codex/config.toml`:
+A CLI do Codex usa a API OpenAI Responses, que o AIVAX serve em `/v1/responses`. Declare o AIVAX como um provedor em `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aivax"
@@ -5910,11 +5928,11 @@ supports_websockets = false
 
 Selecione o modelo com `codex --model "@aivax-subscription/glm-5.3"`, com `-c model=...` ou com `/model` na TUI.
 
-O Codex não conhece os modelos AIVAX, então defina `model_context_window` manualmente e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser que a lista seja preenchida automaticamente. O endpoint é stateless e suporta apenas ferramentas de função: ferramentas hospedadas, como pesquisa na web e outros tipos de ferramenta (`custom`, `namespace`), são ignoradas.
+O Codex não conhece os modelos AIVAX, então defina `model_context_window` manualmente e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser que a lista seja preenchida automaticamente. O endpoint é stateless e suporta apenas ferramentas de função: ferramentas hospedadas, como busca na web e outros tipos de ferramenta (`custom`, `namespace`), são ignoradas.
 
 ## Claude Code
 
-A CLI do Claude Code tem como alvo a API Anthropic Messages, que a AIVAX serve em `/v1/messages`. Aponte o Claude Code para a AIVAX através do bloco `env` de `~/.claude/settings.json`, ou através das mesmas variáveis exportadas no seu shell:
+A CLI do Claude Code direciona-se à API Anthropic Messages, que o AIVAX serve em `/v1/messages`. Aponte o Claude Code para o AIVAX através do bloco `env` de `~/.claude/settings.json`, ou através das mesmas variáveis exportadas no seu shell:
 
 ```json
 {
@@ -5931,9 +5949,9 @@ A CLI do Claude Code tem como alvo a API Anthropic Messages, que a AIVAX serve e
 }
 ```
 
-`ANTHROPIC_BASE_URL` não recebe o sufixo `/v1`, porque o Claude Code adiciona os caminhos da Anthropic automaticamente. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário, o Claude Code abre sua tela de login; use `/status` para confirmar a URL base e a origem das credenciais.
+`ANTHROPIC_BASE_URL` não recebe o sufixo `/v1`, porque o Claude Code adiciona os caminhos da Anthropic ele mesmo. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário, o Claude Code abre sua tela de login; use `/status` para confirmar a URL base e a origem das credenciais.
 
-A descoberta de modelos do gateway mantém apenas nomes de modelos contendo `claude` ou `anthropic`, então os nomes `@aivax-subscription/` devem ser definidos explicitamente através das variáveis acima. Mantenha o alias Haiku apontando para um modelo de assinatura também, pois títulos de sessão e outras tarefas em segundo plano o usam. Apenas ferramentas de cliente são suportadas: ferramentas de servidor da Anthropic, como a pesquisa na web usada pela ferramenta WebSearch, são ignoradas.
+A descoberta de modelos do gateway mantém apenas nomes de modelos contendo `claude` ou `anthropic`, então os nomes `@aivax-subscription/` devem ser definidos explicitamente através das variáveis acima. Mantenha o alias Haiku apontando para um modelo de assinatura também, pois títulos de sessão e outras tarefas em segundo plano o utilizam. Apenas ferramentas de cliente são suportadas: ferramentas de servidor da Anthropic, como a busca na web usada pela ferramenta WebSearch, são ignoradas.
 
 ## OpenCode
 
@@ -5964,18 +5982,18 @@ Declare um provedor personalizado em `~/.config/opencode/opencode.json` (ou no `
 }
 ```
 
-Provedores personalizados devem listar seus modelos, porque a descoberta automática cobre apenas os provedores locais integrados. Use uma chave curta, como `glm-5.3`, e coloque o nome real da AIVAX em `modelID`, para que a referência do runtime permaneça `aivax/glm-5.3` e a solicitação carregue o modelo de assinatura. A chave do provedor torna-se o prefixo do modelo: `opencode run --model aivax/glm-5.3`, ou selecione-a em `/models`.
+Provedores personalizados devem listar seus modelos, porque a descoberta automática cobre apenas os provedores locais integrados. Use uma chave curta, como `glm-5.3`, e coloque o nome real do AIVAX em `modelID`, para que a referência do runtime permaneça `aivax/glm-5.3` e a solicitação carregue o modelo de assinatura. A chave do provedor torna-se o prefixo do modelo: `opencode run --model aivax/glm-5.3`, ou selecione-a em `/models`.
 
 Se uma solicitação falhar na contabilização de uso em streaming, adicione `"compatibility": { "streamUsage": false }` ao provedor.
 
 ## VSCode
 
-O VS Code vem com um provedor **Custom Endpoint** de primeira mão para Bring Your Own Key, que aceita qualquer endpoint de Chat Completions, Responses ou Anthropic Messages.
+O VS Code vem com um provedor de **Endpoint Personalizado** de primeira mão para Bring Your Own Key, que aceita qualquer endpoint de Chat Completions, Responses ou Anthropic Messages.
 
 1. Abra a visualização Chat, abra o seletor de modelos e escolha **Gerenciar Modelos de Linguagem** (ou execute **Chat: Gerenciar Modelos de Linguagem** na Paleta de Comandos).
 2. Escolha **Adicionar Modelos**, depois **Endpoint Personalizado**.
-3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave da AIVAX, e adicione os nomes dos modelos.
-4. Selecione os modelos no seletor de Chat.
+3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave do AIVAX, e adicione os nomes dos modelos.
+4. Selecione os modelos no seletor do Chat.
 
 Os modelos são armazenados em `chatLanguageModels.json`:
 
@@ -6008,15 +6026,15 @@ Se você preferir uma extensão ao provedor integrado, Continue, Cline e Roo Cod
 
 ## Visual Studio 2026
 
-Visual Studio 2026 18.12 e posteriores aceitam qualquer endpoint compatível com OpenAI através do Bring Your Own Model.
+Visual Studio 2026 18.12 e posteriores aceitam qualquer endpoint compatível com OpenAI por meio de Bring Your Own Model.
 
 1. Abra o Copilot Chat, abra o seletor de modelos e escolha **Gerenciar modelos**.
-2. Escolha **Adicionar provedor de modelo**, depois **Endpoint Personalizado**.
+2. Escolha **Adicionar provedor de modelos**, depois **Endpoint Personalizado**.
 3. Insira o nome da conexão, o endpoint `https://inference.aivax.net/v1` e a chave de API.
-4. Adicione os nomes dos modelos `@aivax-subscription/`, depois defina o formato de API de cada modelo como **Completions**, seu tamanho de contexto para 500000 e habilite a chamada de ferramentas.
+4. Adicione os nomes dos modelos `@aivax-subscription/`, defina o formato de API de cada modelo como **Completions**, seu tamanho de contexto para 500000 e habilite a chamada de ferramentas.
 5. Selecione o modelo no seletor e trabalhe no Modo Agente, que é a experiência que o BYOM suporta.
 
-A conexão vive nas configurações do IDE. As capacidades são declaradas por modelo, como no VS Code.
+A conexão vive nas configurações da IDE. As capacidades são declaradas por modelo, assim como no VS Code.
 
 ## Pi Agent
 
@@ -6054,13 +6072,13 @@ O Pi lê provedores personalizados de `~/.pi/agent/models.json`:
 }
 ```
 
-Os modelos devem ser listados, porque o Pi só descobre modelos em tempo de execução através de uma extensão. Para tornar um padrão, adicione `defaultProvider: "aivax"` e `defaultModel: "@aivax-subscription/kimi-k3.1-pro"` em `~/.pi/agent/settings.json`.
+Os modelos devem ser listados, porque o Pi só descobre modelos em tempo de execução por meio de uma extensão. Para tornar um padrão, adicione `defaultProvider: "aivax"` e `defaultModel: "@aivax-subscription/kimi-k3.1-pro"` em `~/.pi/agent/settings.json`.
 
-A referência de runtime é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalmente com um nível de pensamento, como `:high`. Prefira `defaultModel` e o seletor `/model` a passar essa string manualmente, porque a parte do modelo já contém um `/`. O custo é opcional; sem ele, o Pi relata custo zero mesmo que a solicitação consuma sua cota, e uma credencial salva em `auth.json` tem precedência sobre `apiKey`.
+A referência do runtime é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalmente com um nível de pensamento, como `:high`. Prefira `defaultModel` e o seletor `/model` a passar essa string manualmente, porque a parte do modelo já contém um `/`. O custo é opcional; sem ele, o Pi relata custo zero embora a solicitação consuma sua cota, e uma credencial salva em `auth.json` tem precedência sobre `apiKey`.
 
 ## Harness DeepSeek
 
-O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a interface web e `headless` para execuções de terminal. A rota interativa é **Configurações**, **Modelos**, **Adicionar provedor de modelo**, **API de modelo personalizada**.
+O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a interface da web e `headless` para execuções de terminal. A rota interativa é **Configurações**, **Modelos**, **Adicionar provedor de modelos**, **API de modelo personalizada**.
 
 ```yaml
 - id: agent-default-model
@@ -6089,7 +6107,7 @@ O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.p
             name: GLM 5.3
 ```
 
-`apiKeyEnv` contém o nome da variável de ambiente, não a chave em si. Os modelos listados aparecem no seletor, e escolher um os armazena como padrão para novas sessões; a ação **Buscar modelos disponíveis** na interface preenche a lista a partir de `GET /v1/models`.
+`apiKeyEnv` contém o nome da variável de ambiente, não a chave em si. Os modelos listados aparecem no seletor, e escolher um deles o armazena como padrão para novas sessões; a ação **Buscar modelos disponíveis** na interface preenche a lista a partir de `GET /v1/models`.
 
 ## OpenClaw
 
@@ -6127,7 +6145,7 @@ O OpenClaw aceita endpoints de terceiros sob `models.providers` em `~/.openclaw/
 
 Uma referência de modelo é `provider/model`, dividida no primeiro `/`, então o nome de assinatura mantém sua própria barra após o id do provedor. `agents.defaults.model.primary` define o padrão, e `openclaw models set` ou `/model` alterna por sessão.
 
-Declare cada modelo que você planeja usar com sua janela de contexto e limites de token, porque um endpoint personalizado não tem catálogo para descrevê-los. Se a AIVAX rejeitar o parâmetro de raciocínio, adicione `compat: { supportsReasoningEffort: false }` ao modelo. Adicione `input: ["text", "image"]` para modelos que aceitam imagens.
+Declare cada modelo que você planeja usar com sua janela de contexto e limites de token, porque um endpoint personalizado não tem catálogo para descrevê-los. Se o AIVAX rejeitar o parâmetro de raciocínio, adicione `compat: { supportsReasoningEffort: false }` ao modelo. Adicione `input: ["text", "image"]` para modelos que aceitam imagens.
 
 ## Hermes Agent
 
@@ -6142,7 +6160,7 @@ model:
   context_length: 500000
 ```
 
-Defina `AIVAX_API_KEY` em `~/.hermes/.env`. O comando `hermes model` escreve o mesmo bloco interativamente através de **Endpoint personalizado**.
+Defina `AIVAX_API_KEY` em `~/.hermes/.env`. O comando `hermes model` escreve o mesmo bloco interativamente por meio de **Endpoint personalizado**.
 
 A URL base mantém seu sufixo `/v1`, porque o Hermes chama um endpoint personalizado diretamente. O Hermes não pode inferir a janela de contexto de um modelo desconhecido, então defina `context_length` explicitamente.
 
@@ -6158,15 +6176,15 @@ providers:
     context_length: 500000
 ```
 
-O Hermes envia `reasoning_effort: medium` por padrão em solicitações Chat Completions. Um endpoint que rejeita o nível retorna `400` sem uma redução silenciosa, então escolha o nível por modelo ou desative o campo com `supports_reasoning: false`.
+O Hermes envia `reasoning_effort: medium` por padrão em solicitações de Chat Completions. Um endpoint que rejeita o nível retorna `400` sem uma redução silenciosa, então escolha o nível por modelo ou desative o campo com `supports_reasoning: false`.
 
 ## OpenBot
 
-O OpenBot hospeda CLIs de codificação externas e alcança endpoints de terceiros através de seu provedor Custom, que executa em seu runtime OpenCode embutido. Adicione-o em **Configurações**, **Provedores**, depois **Provedor personalizado**:
+O OpenBot hospeda CLIs de codificação externas e alcança endpoints de terceiros por meio de seu provedor Custom, que executa em seu runtime OpenCode embutido. Adicione-o em **Configurações**, **Provedores**, depois **Provedor personalizado**:
 
 ```text
-Nome do provedor:  AIVAX
-URL base:       https://inference.aivax.net/v1
+Nome do Provedor:  AIVAX
+URL Base:       https://inference.aivax.net/v1
 Chave de API:        <AIVAX_API_KEY>
 Modelos:         @aivax-subscription/kimi-k3.1-pro
                 @aivax-subscription/glm-5.3
@@ -6181,7 +6199,7 @@ Se o provedor não aparecer, verifique se um `opencode.json` do projeto restring
 O ZCode adiciona provedores na interface: abra o seletor de modelos, escolha **Gerenciar Modelos**, depois **Adicionar Provedor**, e preencha o endpoint OpenAI.
 
 ```text
-Nome do provedor:      AIVAX
+Nome do Provedor:      AIVAX
 Endpoint OpenAI:    https://inference.aivax.net/v1
 Endpoint Anthropic: deixe vazio
 Chave de API:            <AIVAX_API_KEY>
@@ -6189,9 +6207,9 @@ Modelos:             @aivax-subscription/kimi-k3.1-pro
                     @aivax-subscription/glm-5.3
 ```
 
-Depois, abra as configurações avançadas por modelo e defina a janela de contexto para 500000 e o máximo de tokens de saída.
+Depois, abra as configurações **Avançadas** por modelo e defina a janela de contexto para 500000 e os tokens máximos de saída.
 
-O ZCode não lê variáveis de ambiente do shell para configuração de modelo, então a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um menor.
+O ZCode não lê variáveis de ambiente do shell para configuração de modelos, então a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um mais baixo.
 
 ---
 
@@ -11782,11 +11800,11 @@ Evite enviar informações sensíveis, confidenciais, regulamentadas ou pessoais
 
 Source: https://docs.aivax.net/pt-br/docs/legal/changelogs.html
 
-# Changelogs
+# Logs de alterações
 
 Alterações nos produtos, serviços e na API pública da AIVAX.
 
-Esta página lista as alterações dos últimos 14 dias. As entradas mais antigas são mantidas no [arquivo de changelogs](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md).
+Esta página lista as alterações dos últimos 14 dias. As entradas mais antigas são mantidas no [arquivo de logs de alterações](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md).
 
 ## Alterações futuras
 
@@ -11794,45 +11812,49 @@ Alterações anunciadas que entrarão em vigor em uma data futura e podem exigir
 
 Nenhuma alteração futura foi anunciada.
 
-## Sexta-feira, 4 de dezembro de 2026
-
-Alterações com impacto (Breaking changes):
-
-- **Modelos — Router MiniMax atualizado para a versão mais recente.** `@model-router/minimax:latest` agora seleciona o MiniMax M4 em vez do MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-Correções:
-
-- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não consegue aceitar sua entrada de arquivo. Se nenhum puder aceitá-la, o erro identifica a entrada não suportada quando essa razão é conhecida; consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+## Sábado, 5 de dezembro de 2026
 
 Alterações:
 
-- **Modelos — MiniMax M4.** Use `@minimax/m4` para raciocínio multimodal com entradas de texto, imagem e vídeo; consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — MiniMax M4.** Use `@minimax/m4` para raciocínio multimodal com entrada de texto, imagem e vídeo, ou escolha `@aivax-subscription/minimax-m4` para usar a cota de assinatura; consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) e [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
-- **Conta — Uso por chave de API.** Em **Minha conta → Chaves de API**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês civil atual; os encargos não atribuídos à chave não estão incluídos. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
+## Sexta-feira, 4 de dezembro de 2026
+
+Alterações incompatíveis (Breaking changes):
+
+- **Modelos — Router MiniMax latest atualizado.** `@model-router/minimax:latest` agora seleciona o MiniMax M4 em vez do MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Correções:
+
+- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não puder aceitar sua entrada de arquivo. Se nenhum puder aceitá-la, o erro identifica a entrada não suportada quando essa razão é conhecida; consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+
+Alterações:
+
+- **Conta — Uso por chave de API.** Em **Minha conta → Chaves de API**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês calendário atual; os encargos não atribuídos à chave não estão incluídos. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
 - **Planos — Armazenamento do plano Coder.** Os planos Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Free; uploads além dessas cotas continuam sendo aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
-- **RAG — Limites de documentos por plano.** O plano Pro permite 100× o limite de documentos por conta do plano Free e 50× o limite por coleção do plano Free; os planos Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do plano Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
+- **RAG — Limites de documentos por plano.** O plano Pro permite 100× o limite de documento por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
 
 ## Quinta-feira, 3 de dezembro de 2026
 
 Alterações:
 - **OAuth — Escolher qual conta autorizar.** Use **Trocar conta** na tela de consentimento para escolher uma conta salva ou fazer login com uma conta diferente. Após o login, você retorna à mesma solicitação de autorização; consulte [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md).
 
-## Wednesday, 2 de dezembro de 2026
+## Quarta-feira, 2 de dezembro de 2026
 
-Alterações com impacto (Breaking changes):
+Alterações incompatíveis (Breaking changes):
 
-- **Clientes de chat — URLs de webhook de mensagens anteriores param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitados para Telegram, Z-API, Evolution API e Kapso. Copie o URL atual das configurações de integração e atualize-o no provedor, ou use **Atualizar hooks** para o Telegram; consulte [URLs de Webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
-- **Decisões — O catálogo de modelos inclui routers automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de tokens como `null` porque o modelo selecionado determina o preço. Se seu cliente exigir preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
+- **Clientes de chat — URLs de webhook de mensagens anteriores param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitados para Telegram, Z-API, Evolution API e Kapso. Copie a URL atual das configurações de integração e atualize-a no provedor, ou use **Atualizar hooks** para o Telegram; consulte [URLs de Webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
+- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam `null` para os preços de tokens porque o modelo selecionado determina o preço. Se seu cliente exigir preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
 
 Correções:
 
-- **Batch — Itens de fluxo de trabalho rejeitados.** Itens rejeitados devido à sua entrada terminam com um erro de execução sem pausar o fluxo de trabalho. Consulte [Fluxos de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md).
+- **Lote — Itens de fluxo de trabalho rejeitados.** Itens rejeitados devido à sua entrada terminam com um erro de execução sem pausar o fluxo de trabalho. Consulte [Fluxos de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md).
 
-## Tuesday, 1 de dezembro de 2026
+## Terça-feira, 1º de dezembro de 2026
 
-Alterações com impacto (Breaking changes):
+Alterações incompatíveis (Breaking changes):
 
-- **Modelos — Nomes de modelos anteriores rejeitados.** Nomes de modelos substituídos na renomeação de 1º de novembro de 2026, aliases de decisão sem `:latest`, `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` são agora rejeitados, e gateways de IA salvos que ainda armazenam um nome de modelo de linguagem anterior falham até serem atualizados. Gateways que armazenam um nome de modelo de imagem anterior não podem mais ser salvos, e sua ferramenta de imagem de chat muda para `@black-forest-labs/flux-schnell`; substitua os nomes anteriores pelos retornados pelos catálogos de modelos, conforme mostrado na [entrada de 1º de novembro de 2026](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Solicitações de fala, transcrição, tempo real e geração de imagem também aceitam apenas o nome público do catálogo.
+- **Modelos — Nomes de modelos anteriores rejeitados.** Nomes de modelos substituídos no renomeamento de 1º de novembro de 2026, aliases de decisão sem `:latest`, `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` são agora rejeitados, e gateways de IA salvos que ainda armazenam um nome de modelo de linguagem anterior falham até serem atualizados. Gateways que armazenam um nome de modelo de imagem anterior não podem mais ser salvos, e sua ferramenta de imagem de chat muda para `@black-forest-labs/flux-schnell`; substitua os nomes anteriores pelos retornados pelos catálogos de modelos, conforme mostrado na [entrada de 1º de novembro de 2026](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Solicitações de fala, transcrição, tempo real e geração de imagem também aceitam apenas o nome público do catálogo.
 
 Correções:
 
@@ -11840,55 +11862,55 @@ Correções:
 
 Alterações:
 
-- **Conta — Faturas para pagamentos offline.** Faturas manuais emitidas para pagamento fora da AIVAX aparecem em **Analytics → Invoices** sem um link de pagamento online. Após o registro do pagamento, procure **Receipt** ao lado da fatura.
+- **Conta — Faturas para pagamentos offline.** Faturas manuais emitidas para pagamento fora da AIVAX aparecem em **Análises → Faturas** sem um link de pagamento online. Após o registro do pagamento, procure **Recibo** ao lado da fatura.
 
-## Monday, 30 de novembro de 2026
+## Segunda-feira, 30 de novembro de 2026
 
-Alterações com impacto (Breaking changes):
+Alterações incompatíveis (Breaking changes):
 
 - **Modelos — Modelos de assinatura OpenAI removidos.** `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` e `@aivax-subscription/gpt-6-luna` não estão mais disponíveis; solicitações e gateways de IA salvos que ainda os usam falham até serem atualizados para outro [modelo de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) ou para os modelos integrados `@openai/gpt-6.2-astra`, `@openai/gpt-6.2-sol` e `@openai/gpt-6-luna`.
 
 Correções:
 
-- **Modelos — Busca de modelos Claude.** O **Auto fill** do Avi e o filtro `name` em `GET /api/v1/information/models.json` aceitam `claude-sonnet-5.5` e `claude-sonnet-5-5` para `@anthropic/claude-5.5-sonnet`. Consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Busca de modelos Claude.** O **Preenchimento automático** do Avi e o filtro `name` em `GET /api/v1/information/models.json` aceitam `claude-sonnet-5.5` e `claude-sonnet-5-5` para `@anthropic/claude-5.5-sonnet`. Consulte [Modelos e nomes de gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Alterações:
 
 - **Conta — Notificações estruturadas.** As notificações agora mostram detalhes estruturados em um modal do painel, que abre automaticamente quando há notificações não lidas. Abrir o modal marca as notificações na lista como lidas.
-- **Decisões — Seleção automática de modelo.** Use `@aivax/auto-lite` para o modelo disponível de menor preço que aceite sua entrada, ou `@aivax/auto` para priorizar um preço de entrada próximo a $0,50 por milhão de tokens. O uso segue o preço e a franquia do modelo selecionado. Consulte [Seleção automática de modelo](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#automatic-model-selection).
+- **Decisões — Seleção automática de modelo.** Use `@aivax/auto-lite` para o modelo disponível de menor preço que aceite sua entrada, ou `@aivax/auto` para priorizar um preço de entrada próximo a US$ 0,50 por milhão de tokens. O uso segue o preço e a permissão do modelo selecionado. Consulte [Seleção automática de modelo](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#automatic-model-selection).
 
-## Sunday, 29 de novembro de 2026
+## Domingo, 29 de novembro de 2026
 
 Alterações:
 
-- **Modelos — Retentativas de modelos de assinatura.** Quando o provedor que atende aos modelos de assinatura falha antes de começar a responder, a AIVAX tenta novamente esse provedor antes de retornar o erro, em vez de falhar a solicitação imediatamente. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Modelos — Retentativas de modelos de assinatura.** Quando o provedor que serve modelos de assinatura falha antes de começar a responder, a AIVAX tenta novamente esse provedor antes de retornar o erro, em vez de falhar a solicitação imediatamente. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Modelos — Novos modelos de assinatura.** Adiciona `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` e `@aivax-subscription/gpt-6-luna` ao catálogo de modelos de assinatura. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Decisões — Bison 1.** Adiciona `@baseten/bison-1`, com contexto de 32K, entrada de imagem e perguntas de sim/não, múltipla escolha e pontuação. Consulte [Descobrir modelos programaticamente](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
 - **Conta — Contagens de tokens para modelos de assinatura.** A página de Uso mostra os tokens de entrada, tokens em cache e tokens de saída de cada modelo junto com sua parte do uso de assinatura quando o provedor relata o uso de tokens.
 
-## Saturday, 28 de novembro de 2026
+## Sábado, 28 de novembro de 2026
 
-Alterações com impacto (Breaking changes):
+Alterações incompatíveis (Breaking changes):
 
 - **RAG — Atualizações de documentos aplicam limites de referência e tags.** Atualizar um documento com **Criar ou Atualizar Documento** ou o upload **Indexar Documentos (JSONL)** agora retorna um erro de validação quando sua referência excede 64 caracteres ou tem mais de 128 tags, e um upload com uma linha inválida salva nenhum de seus documentos. Envie a referência e as tags dentro desses limites com cada atualização; consulte [Anatomia de um documento](https://docs.aivax.net/pt-br/docs/rag/documents.md#anatomy-of-a-document).
 
-## Friday, 27 de novembro de 2026
+## Sexta-feira, 27 de novembro de 2026
 
-Alterações com impacto (Breaking changes):
+Alterações incompatíveis (Breaking changes):
 
-- **Planos — Cotasm menores de modelos de assinatura em planos Enterprise.** A cota mensal de modelos de assinatura é reduzida nos planos Pro, Max e Ultimate, com efeito imediato para o ciclo atual: cerca de 40% menos no Pro e Max e metade no Ultimate, que agora inclui 10× a cota do Pro (era 12,5×), enquanto o Max ainda inclui 5×. Consulte as estimativas atualizadas em [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#available-models). Solicitações acima da nova cota retornam `429 Too Many Requests`; para mais uso de modelos de assinatura, consulte os novos planos de codificação. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+- **Planos — Cotasm menores de modelos de assinatura em planos Enterprise.** A cota mensal de modelos de assinatura é reduzida nos planos Pro, Max e Ultimate, efetiva imediatamente para o ciclo atual: cerca de 40% menos no Pro e Max e metade no Ultimate, que agora inclui 10× a cota do Pro (era 12,5×) enquanto o Max ainda inclui 5×. Consulte as estimativas atualizadas em [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#available-models). Solicitações acima da nova cota retornam `429 Too Many Requests`; para mais uso de modelos de assinatura, consulte os novos planos de codificação. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 Alterações:
 
-- **Planos — Planos de codificação.** Coder Lite ($8/mês) e Coder Plus ($39/mês) incluem 3× e 15× a cota de modelos de assinatura do Pro com limites de inferência mais altos que o Free, sem taxa de serviço em recargas de crédito, e mantêm os limites do Free para outros recursos; assine através da API de assinaturas e leia o tipo de plano em `planType` em `GET /api/v1/accounts`. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
-- **Planos — Contas verificadas.** Contas que tiveram um plano pago, ou que têm pelo menos 30 dias de idade e adicionaram pelo menos $10 em créditos, tornam-se verificadas e obtêm limites de inferência Free mais altos e sem limite de contexto de entrada; `GET /api/v1/accounts` relata `isVerified`. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts).
-- **Documentação — Nova seção de Preços.** Planos e limites, planos de codificação, preços de produtos e Compartilhamento de Dados estão agora agrupados sob [Preços](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md); os endereços de páginas anteriores redirecionam para os novos.
-- **Legal — Revisão 1.5 dos Termos de Uso e Política de Privacidade.** Os [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) agora estabelecem um limite agregado de responsabilidade, estendem a indenização à sua escolha de modelos, provedores e opções de roteamento, e permitem que a AIVAX suspenda o roteamento para um provedor após um incidente de segurança, o que pode tornar os modelos que dependem dele indisponíveis. A [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md) e os [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md) afirmam que as classificações de manipulação de dados do provedor, como retenção zero de dados, são declaradas por cada provedor.
+- **Planos — Planos de codificação.** Coder Lite (US$ 8/mês) e Coder Plus (US$ 39/mês) incluem 3× e 15× a cota de modelos de assinatura do Pro com limites de inferência mais altos que o Free, sem taxa de serviço em recargas de crédito, e mantêm os limites do Free para outros recursos; assine através da API de assinaturas e leia o tipo de plano em `planType` em `GET /api/v1/accounts`. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+- **Planos — Contas verificadas.** Contas que tiveram um plano pago, ou que têm pelo menos 30 dias de idade e adicionaram pelo menos US$ 10 em créditos, tornam-se verificadas e obtêm limites de inferência Free mais altos e sem limite de contexto de entrada; `GET /api/v1/accounts` relata `isVerified`. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts).
+- **Documentação — Nova seção de Preços.** Planos e limites, planos de codificação, preços de produtos e Compartilhamento de Dados agora estão agrupados sob [Preços](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md); os endereços de páginas anteriores redirecionam para os novos.
+- **Legal — Revisão 1.5 dos Termos de Uso e Política de Privacidade.** Os [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) agora estabelecem um limite agregado de responsabilidade, estendem a indenização à sua escolha de modelos, provedores e opções de roteamento, e permitem que a AIVAX suspenda o roteamento para um provedor após um incidente de segurança, o que pode tornar os modelos que dependem dele indisponíveis. A [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md) e os [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md) declaram que as classificações de manipulação de dados do provedor, como retenção zero de dados, são declaradas por cada provedor.
 - **Modelos — Novo modelo de assinatura.** Adiciona `@aivax-subscription/glm-5.4`, o GLM-5.4 da Z.ai, ao catálogo de modelos de assinatura. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
-- **Planos — Maior cota de embeddings RAG.** A cota diária para embeddings de pesquisa e inserção RAG é agora 25× a cota do Free no Pro (era 15×), 500× no Max (era 50×) e 2.500× no Ultimate (era 100×); a cota do Free permanece inalterada. Consulte [Cotas diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
-- **Planos — Métricas de modelos de assinatura em tempo real.** A [Página de Preços](https://aivax.net/pricing) agora mostra a taxa de transferência, latência, disponibilidade e uso estimado incluído por plano de cada modelo de assinatura nas últimas 24 horas, com uma tendência para cada um, e permite escolher o plano para comparar.
+- **Planos — Maiores permissões de incorporação RAG.** A permissão diária para incorporações de pesquisa e inserção RAG é agora 25× a permissão do Free no Pro (era 15×), 500× no Max (era 50×) e 2.500× no Ultimate (era 100×); a permissão do Free permanece inalterada. Consulte [Permissões diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+- **Planos — Métricas de modelos de assinatura ao vivo.** A [Página de Preços](https://aivax.net/pricing) agora mostra a taxa de transferência, latência, disponibilidade e uso estimado incluído por plano para cada modelo de assinatura nas últimas 24 horas, com uma tendência para cada um, e permite escolher o plano para comparar.
 
-## Thursday, 26 de novembro de 2026
+## Quinta-feira, 26 de novembro de 2026
 
 Correções:
 
@@ -11896,34 +11918,34 @@ Correções:
 
 Alterações:
 
-- **Modelos — Velocidade dos modelos de assinatura.** Os modelos de assinatura agora mostram sua taxa de transferência medida (tokens por segundo, incluindo raciocínio) e latência (segundos até o primeiro token) na [Página de Modelos](https://aivax.net/models) e no catálogo de modelos.
+- **Modelos — Velocidade de modelos de assinatura.** Modelos de assinatura agora mostram sua taxa de transferência medida (tokens por segundo, incluindo raciocínio) e latência (segundos até o primeiro token) na [Página de Modelos](https://aivax.net/models) e no catálogo de modelos.
 
-## Wednesday, 25 de novembro de 2026
-
-Alterações:
-
-- **Inferência — Gerações assíncronas.** Adicione `"async": true` às conclusões de chat, Respostas, Mensagens, processamento de dados, geração de imagem e fala, transcrição, Agentic Test, reranking, busca na web e solicitações de busca na web para colocá-las em fila: a API responde com HTTP `202` e um ID, e você busca o resultado armazenado ou recebe um webhook quando estiver concluído. Gerencie itens enfileirados em `/api/v1/async-generations`; solicitações em streaming e chaves de API públicas não podem ser enfileiradas. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
-
-## Tuesday, 24 de novembro de 2026
-
-Alterações com impacto (Breaking changes):
-
-- **Geração de imagem — Grok Imagine Pro e MAI-Image-2.5 Flash removidos.** `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` não estão mais no catálogo. Até 1º de dezembro de 2026, solicitações e gateways que os nomeiam são atendidos por `@x-ai/grok-imagine-image-2.0` e `@microsoft/mai-image-2.7-flash`, aos preços desses modelos; atualize-os antes dessa data. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
+## Quarta-feira, 25 de novembro de 2026
 
 Alterações:
 
-- **Geração de imagem — Novos modelos.** Adiciona `@microsoft/mai-image-2.7` ($0,029 por imagem de saída mais $0,025 por imagem de referência por saída), `@microsoft/mai-image-2.7-flash` ($0,008 mais $0,008), `@bytedance/seedream-5.5` ($0,035 mais $0,008), `@minimax/minimax-h3-image` ($0,004 mais $0,006) e `@minimax/minimax-h3-image-highspeed` ($0,008 mais $0,013). Todos eles suportam edição de imagem de referência. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
+- **Inferência — Gerações assíncronas.** Adicione `"async": true` às conclusões de chat, Respostas, Mensagens, processamento de dados, geração de imagem e fala, transcrição, Agentic Test, reranking, busca web e solicitações de busca web para colocá-las em fila: a API responde com HTTP `202` e um ID, e você busca o resultado armazenado ou recebe um webhook quando estiver concluído. Gerencie itens em fila em `/api/v1/async-generations`; solicitações em streaming e chaves de API públicas não podem ser colocadas em fila. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
+
+## Terça-feira, 24 de novembro de 2026
+
+Alterações incompatíveis (Breaking changes):
+
+- **Geração de imagem — Grok Imagine Pro e MAI-Image-2.5 Flash removidos.** `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` não estão mais no catálogo. Até 1º de dezembro de 2026, solicitações e gateways que os nomeiam são servidos por `@x-ai/grok-imagine-image-2.0` e `@microsoft/mai-image-2.7-flash`, aos preços desses modelos; atualize-os antes dessa data. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
+
+Alterações:
+
+- **Geração de imagem — Novos modelos.** Adiciona `@microsoft/mai-image-2.7` (US$ 0,029 por imagem de saída mais US$ 0,025 por imagem de referência por saída), `@microsoft/mai-image-2.7-flash` (US$ 0,008 mais US$ 0,008), `@bytedance/seedream-5.5` (US$ 0,035 mais US$ 0,008), `@minimax/minimax-h3-image` (US$ 0,004 mais US$ 0,006) e `@minimax/minimax-h3-image-highspeed` (US$ 0,008 mais US$ 0,013). Todos eles suportam edição de imagem de referência. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
 - **Geração de imagem — Modelos mais antigos descontinuados.** `@microsoft/mai-image-2.6`, `@microsoft/mai-image-2.6-flash` e `@openai/gpt-image-2` agora são marcados como descontinuados. Eles continuam funcionando por enquanto; migre para `@microsoft/mai-image-2.7`, `@microsoft/mai-image-2.7-flash` ou `@openai/gpt-image-2.6-flare`.
-- **Geração de imagem — Atualização de preço do Qwen Image 2.1.** `@qwen/qwen-image-2.1` agora custa $0,042 por imagem de saída, abaixo de $0,06, mais $0,035 por imagem de referência por saída, abaixo de $0,13.
+- **Geração de imagem — Atualização de preço do Qwen Image 2.1.** `@qwen/qwen-image-2.1` agora custa US$ 0,042 por imagem de saída, abaixo de US$ 0,06, mais US$ 0,035 por imagem de referência por saída, abaixo de US$ 0,13.
 
-## Monday, 23 de novembro de 2026
+## Segunda-feira, 23 de novembro de 2026
 
 Alterações:
 
-- **Inferência — Endpoints de Respostas e Mensagens Anthropic.** Adiciona `POST /v1/responses` (também `/api/v1/responses`), seguindo a especificação Open Responses e compatível com clientes da API de Respostas OpenAI, e `POST /v1/messages` (também `/api/v1/messages`), compatível com a API de Mensagens Anthropic, seus SDKs e Claude Code. Ambos aceitam um nome de modelo integrado ou um Gateway de IA como `model`, suportam streaming, ferramentas de função, imagens, arquivos e raciocínio, e são cobrados como conclusões de chat. O endpoint de Respostas é stateless, então envie a conversa completa em `input`. O cabeçalho `x-api-key` também é aceito para autenticação.
+- **Inferência — Endpoints de Respostas e Mensagens Anthropic.** Adiciona `POST /v1/responses` (também `/api/v1/responses`), seguindo a especificação Open Responses e compatível com clientes da API de Respostas da OpenAI, e `POST /v1/messages` (também `/api/v1/messages`), compatível com a API de Mensagens da Anthropic, seus SDKs e Claude Code. Ambos aceitam um nome de modelo integrado ou um Gateway de IA como `model`, suportam streaming, ferramentas de função, imagens, arquivos e raciocínio, e são cobrados como conclusões de chat. O endpoint de Respostas é stateless, então envie a conversa completa em `input`. O cabeçalho `x-api-key` também é aceito para autenticação.
 - **Observabilidade — Pesquisa de conversas aprimorada.** A pesquisa de texto livre agora pode ser combinada com filtros em `GET /api/v1/conversations`, que também aceita filtros `--id`, `--token` e `--rid` e retorna `conversationToken` e `requestId`. O comando CLI `conversations list` adiciona `--search`, `--id`, `--token` e `--request-id`.
 
-## Friday, 20 de novembro de 2026
+## Sexta-feira, 20 de novembro de 2026
 
 Alterações:
 

@@ -17,7 +17,7 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 Every subscription model:
 
 - has a 500,000-token context window;
-- accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash also accepts `xhigh` and `medium`);
+- accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
 
 See [Subscription models](/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](/docs/inference/ai-gateways/concepts.md).

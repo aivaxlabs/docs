@@ -18,6 +18,7 @@ All subscription models share the same quota. See [Monthly subscription model qu
 | GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
 | Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
 | MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
+| MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |

@@ -14,6 +14,12 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Saturday, December 5th, 2026
+
+Changes:
+
+- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input, or choose `@aivax-subscription/minimax-m4` to use the subscription quota; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md) and [Subscription models](/docs/inference/subscription-models/overview.md).
+
 ## Friday, December 4th, 2026
 
 Breaking changes:
@@ -25,8 +31,6 @@ Fixes:
 - **Inference — Failover for file inputs.** AIVAX can route a request to another eligible provider when the first cannot accept its file input. If none can accept it, the error identifies unsupported input when that reason is known; see [Provider routing](/docs/inference/routing/setup-routing.md).
 
 Changes:
-
-- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see billed usage attributed to it in the last 24 hours and in the current calendar month; charges not attributed to the key are not included. See [Manage keys](/docs/authentication.md#manage-keys).
 - **Plans — Coder plan storage.** Coder Lite and Coder Plus have separate storage quotas rather than using the Free plan's quota; uploads beyond those quotas remain accepted and are not billed separately. See [Coding plans](/docs/pricing/coding-plans.md).

@@ -1864,6 +1864,23 @@ It accepts `collections`, `filter`, `sort`, `limit`, `cursor`, and `include`.
 
 Browse cursors do not expire.
 
+### Retrieve neighboring chunks
+
+A semantic match may need the preceding or following chunk for context. To retrieve a bounded window instead of expanding the whole reference, assign each chunk a shared source reference and a consecutive numeric position in metadata when importing it. Keep positions unique within each source version and collection. See [Documents](https://docs.aivax.net/docs/rag/documents.md#chunking-larger-sources) for preparing chunks.
+
+After querying, read the match's `collectionId`, `reference`, and `metadata.chunk_index`. For example, if the matched index is `5`, browse the same collection with the source reference and the range `4` through `6`:
+
+```json
+{
+  "collections": [ "<collection-id>" ],
+  "filter": "reference = \"manual-v2\" and metadata.chunk_index >= 4 and metadata.chunk_index <= 6"
+}
+```
+
+Replace the example reference and bounds with the matched source and the window your application needs. Follow `page.cursor` while `page.hasMore` is true, then sort the returned chunks by `metadata.chunk_index` in your application; browse does not sort by metadata. A window can be incomplete at source boundaries or when chunks are missing or not yet indexed. Compare the returned positions with the expected range before using the context.
+
+Do not use `include: ["references"]` as a substitute for this window: reference expansion attaches other documents sharing the reference, not just adjacent chunks, and does not reapply the search filter. Keep the appropriate access constraints on both the initial query and the browse request; filters are not a replacement for authorization.
+
 ## Filter results
 
 Filters narrow the documents a search can return, using exact conditions on document fields rather than semantic similarity. Use them when the answer must come from a known subset, such as one product, tenant, language, document type, or period.
@@ -5583,6 +5600,7 @@ All subscription models share the same quota. See [Monthly subscription model qu
 | GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
 | Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
 | MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
+| MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
 | Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
@@ -5628,7 +5646,7 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 Every subscription model:
 
 - has a 500,000-token context window;
-- accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash also accepts `xhigh` and `medium`);
+- accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
 
 See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](https://docs.aivax.net/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md).
@@ -11545,6 +11563,12 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Saturday, December 5th, 2026
+
+Changes:
+
+- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input, or choose `@aivax-subscription/minimax-m4` to use the subscription quota; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) and [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
 ## Friday, December 4th, 2026
 
 Breaking changes:
@@ -11556,8 +11580,6 @@ Fixes:
 - **Inference — Failover for file inputs.** AIVAX can route a request to another eligible provider when the first cannot accept its file input. If none can accept it, the error identifies unsupported input when that reason is known; see [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 Changes:
-
-- **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Account — Usage by API key.** In **My account → API Keys**, copy each key's ID and see billed usage attributed to it in the last 24 hours and in the current calendar month; charges not attributed to the key are not included. See [Manage keys](https://docs.aivax.net/docs/authentication.md#manage-keys).
 - **Plans — Coder plan storage.** Coder Lite and Coder Plus have separate storage quotas rather than using the Free plan's quota; uploads beyond those quotas remain accepted and are not billed separately. See [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).

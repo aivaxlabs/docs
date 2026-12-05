@@ -145,6 +145,23 @@ It accepts `collections`, `filter`, `sort`, `limit`, `cursor`, and `include`.
 
 Browse cursors do not expire.
 
+### Retrieve neighboring chunks
+
+A semantic match may need the preceding or following chunk for context. To retrieve a bounded window instead of expanding the whole reference, assign each chunk a shared source reference and a consecutive numeric position in metadata when importing it. Keep positions unique within each source version and collection. See [Documents](https://docs.aivax.net/docs/rag/documents.md#chunking-larger-sources) for preparing chunks.
+
+After querying, read the match's `collectionId`, `reference`, and `metadata.chunk_index`. For example, if the matched index is `5`, browse the same collection with the source reference and the range `4` through `6`:
+
+```json
+{
+  "collections": [ "<collection-id>" ],
+  "filter": "reference = \"manual-v2\" and metadata.chunk_index >= 4 and metadata.chunk_index <= 6"
+}
+```
+
+Replace the example reference and bounds with the matched source and the window your application needs. Follow `page.cursor` while `page.hasMore` is true, then sort the returned chunks by `metadata.chunk_index` in your application; browse does not sort by metadata. A window can be incomplete at source boundaries or when chunks are missing or not yet indexed. Compare the returned positions with the expected range before using the context.
+
+Do not use `include: ["references"]` as a substitute for this window: reference expansion attaches other documents sharing the reference, not just adjacent chunks, and does not reapply the search filter. Keep the appropriate access constraints on both the initial query and the browse request; filters are not a replacement for authorization.
+
 ## Filter results
 
 Filters narrow the documents a search can return, using exact conditions on document fields rather than semantic similarity. Use them when the answer must come from a known subset, such as one product, tenant, language, document type, or period.
