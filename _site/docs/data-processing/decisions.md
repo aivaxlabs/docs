@@ -36,9 +36,9 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 ## Automatic model selection
 
-Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
+Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. For example, when you include a video, the router only considers models that accept video.
 
-The response's `model` field identifies the router you requested. Pricing follows the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
+The response's `model` field identifies the router you requested. Pricing follows the model that answers.
 
 ## Write the questions
 
