@@ -201,7 +201,7 @@ The success response is a JSON object directly, **without a `data` envelope**. I
 - `answers`: an object keyed by your question IDs.
 - `usage`: `input_tokens`, `output_tokens`, and the billed `cost`.
 
-An illustrative `answers` object for the example above is shown below.
+An illustrative `answers` object for the example above is shown below. The optional `probabilities` and `legend` fields depend on the model.
 
 ```json
 {
@@ -284,13 +284,11 @@ Most decision models are text-only. The `maxImages` field of the [model listing]
 
 For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
-Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request. Some models reserve literal markers that cannot appear in the state, instructions, or option descriptions.
+Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 
 ## Usage and cost
 
 Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers)).
-
-Each model meters input differently, so input usage can grow with the number of questions. Models that do not generate text report an `output_tokens` value of zero.
 
 Use the returned `usage.cost` for the billed amount.
 

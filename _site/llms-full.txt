@@ -828,14 +828,6 @@ For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing)
 
 An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
 
-## Why do we have limits?
-
-AIVAX accounts share processing capacity. Rate limits help keep that capacity available even when traffic is uneven:
-
-- **Contain abuse and runaway automation.** A flood of requests can come from deliberate misuse or from an application that retries every failure immediately. Throttling limits the impact of both.
-- **Keep access fair across accounts.** If one customer starts a large document-processing job, other customers still need to be able to search their collections or get chat responses. An account-wide limit keeps one workload from taking a disproportionate share of capacity.
-- **Manage the work behind each request.** A short question and a long conversation history each arrive as one request, but they ask the model to process different amounts of text. Limiting input tokens as well as requests helps keep the service responsive when many large prompts arrive together.
-
 ## How do these limits work?
 
 ### Which limit do you hit first?
@@ -3129,7 +3121,7 @@ When the same setting comes from several places, the most specific one wins:
 3. The gateway configuration.
 4. The model's defaults.
 
-Account settings, such as [ZDR](https://docs.aivax.net/docs/inference/routing/zdr.md) or [special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md), restrict the result regardless of these values.
+[ZDR](https://docs.aivax.net/docs/inference/routing/zdr.md) restricts eligible providers for integrated text inference. The [special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md) setting can be overridden by explicit provider selection or the `Special` preference.
 
 ## Public keys
 
@@ -4511,11 +4503,11 @@ Source: https://docs.aivax.net/docs/inference/routing/special-providers.html
 
 # Special providers
 
-Some integrated models are also offered by special providers, which serve them at discounted prices. Special providers are never selected unless you opt in:
+Some integrated models are also offered by special providers. Their selection depends on the routing preference and account settings:
 
 | Routing preference | Special providers |
 |---|---|
-| `Balanced` | Never used. |
+| `Balanced` | Not selected automatically. |
 | `Cheapest`, `Fastest`, `Quality` | Considered only when **Allow special providers** is enabled in the dashboard account privacy settings. New accounts allow special providers by default, and the choice can be changed in the welcome dialog or the account settings. |
 | `Special` | Always considered, regardless of the account setting. Selects the lowest applicable combined input and output token price among eligible regular and special providers. |
 
@@ -4530,7 +4522,7 @@ When a model is currently available only through special providers, requests tha
 
 ## Data retention
 
-Special providers are not zero data retention providers, and they can keep the prompts and responses they receive. They are enabled by default on new accounts: turn off **Allow special providers** or enable [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) when the data you send cannot be retained.
+Special providers are not zero data retention providers, and they can keep the prompts and responses they receive. They are enabled by default on new accounts. Turning off **Allow special providers** does not prevent their selection through the `Special` preference or an explicit provider tag. To exclude them from integrated text inference, enable [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md).
 
 ## Select a special provider directly
 
@@ -5448,9 +5440,11 @@ Integrations reply with text and images. Audio replies are available only in the
 
 ## Configure an integration
 
-Set up the integration in the chat client settings in the dashboard, or with **Edit Web Chat Client Integrations** in the API reference. Each update changes one integration, and only the fields you send are replaced. To disconnect a channel, remove its integration with **Delete Web Chat Client Integration**.
+First, [create a chat client linked to an AI Gateway](https://docs.aivax.net/docs/inference/chat-clients/overview.md#create-a-chat-client) and prepare the account or bot for the messaging provider you want to use. Then open the integration in the chat client settings in the dashboard, or use **Edit Web Chat Client Integrations** in the API reference.
 
-The webhook URL appears after the integration is saved for the first time. Then finish the setup on the provider's side, as described below.
+Save the integration before completing the provider-specific steps below: its webhook URL appears after the first save. Each API update changes one integration, and only the fields you send are replaced. To disconnect a channel, remove its integration with **Delete Web Chat Client Integration**.
+
+After setup, send a message to the connected bot or number and check for a reply. If no reply arrives, check the provider's webhook configuration and the supported message types for your integration below.
 
 ### Telegram
 
@@ -5518,7 +5512,7 @@ The assistant receives text, images and stickers, audio, videos, PDF documents, 
 
 Each integration has its own webhook URL, which you copy from the integration settings in the dashboard. The URL contains a webhook key generated for that integration, so treat it as a secret.
 
-Use **Rotate webhook key** to replace the key. The previous URL stops working immediately, so update the URL in the provider right after rotating. For Telegram, rotating the key also updates the bot hooks.
+Use **Rotate webhook key** to replace the key. The previous URL stops working immediately. For Z-API, Evolution API, and Kapso, copy the new URL to the provider right after rotating. In the Telegram dashboard, rotating the key also updates the bot hooks; if you rotate it through the API, use **Update hooks** afterwards.
 
 Some providers can also prove that a request came from them:
 
@@ -7773,7 +7767,7 @@ Web Search retrieves current information from the internet for research, fact ch
 
 Write a focused query that includes the topic and any relevant date, product version, or location. For several independent questions, use separate searches rather than combining unrelated topics into one query.
 
-For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Set `topn` to request more results (1–25 per direct API request) when recall matters, such as when surveying competing sources; otherwise, keep the default small count. For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
+For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results (1–25 per direct API request) when recall matters, such as when surveying competing sources; otherwise, keep the default small count. For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
 
 Search results help locate evidence; they do not guarantee that a source is accurate or current. Check publication dates, prefer primary sources, and fetch the relevant pages before relying on details that a result summary may omit. Keep source links with the answer so readers can verify the claims. For a pipeline that chains search and fetch and keeps the evidence, see [web search API vs. page fetch for LLM research](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
 
@@ -8371,7 +8365,7 @@ The success response is a JSON object directly, **without a `data` envelope**. I
 - `answers`: an object keyed by your question IDs.
 - `usage`: `input_tokens`, `output_tokens`, and the billed `cost`.
 
-An illustrative `answers` object for the example above is shown below.
+An illustrative `answers` object for the example above is shown below. The optional `probabilities` and `legend` fields depend on the model.
 
 ```json
 {
@@ -8454,13 +8448,11 @@ Most decision models are text-only. The `maxImages` field of the [model listing]
 
 For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
-Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request. Some models reserve literal markers that cannot appear in the state, instructions, or option descriptions.
+Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 
 ## Usage and cost
 
 Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers)).
-
-Each model meters input differently, so input usage can grow with the number of questions. Models that do not generate text report an `output_tokens` value of zero.
 
 Use the returned `usage.cost` for the billed amount.
 
@@ -9216,7 +9208,7 @@ Enable `WebSearch` to let the model search the internet for specific or real-tim
 
 You can choose between two search modes in the dashboard:
 
-- **Full**: inserts the entire content of each result into the conversation context.
+- **Full**: inserts individual results into the conversation context. The content provided for each result can vary; use [OpenUrl](#url-context) to read a page when needed.
 - **Summarized**: inserts an AI-generated summary of the results.
 
 `Full` can give more precise results but may consume more input tokens. See [Pricing and limits](#pricing-and-limits) before enabling internet search in production.
@@ -11590,12 +11582,14 @@ Breaking changes:
 - **Decisions — Julia-1 removed.** `@supersonic-labs/julia-1` and its `@supersonic-labs/julia:latest` alias are no longer in the semantic decision catalog, and requests that name them are rejected. Select another model from `GET /api/v1/information/decisions-models.json`, or send `@aivax/auto-lite` for automatic selection; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 - **Plans — Daily semantic decision allowance removed.** Semantic decisions are now billed at normal per-input-token rates on every plan, and no decision model reports `subscriptionUsage: true`. The daily allowances for RAG embeddings, Reflex reranking, and Fetch and OCR extraction are unchanged; see [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
 
+Changes:
+
+- **Models — Qwen4 35B A3B.** Use `@qwen/qwen4-35b-a3b` for multimodal reasoning with text, image, and video input and a 1M-token context window; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Saturday, December 5th, 2026
 
 Changes:
 
-- **Account — Notification tags.** Notifications in the dashboard notification panel now show a tag next to the title, such as Model discount, Pricing change, Breaking change, Legal document change, Deprecating service, Deprecating model, Offer, or Service invoice, so you can tell what kind of update each one is.
-- **Models — Qwen4 35B A3B.** Use `@qwen/qwen4-35b-a3b` for multimodal reasoning with text, image, and video input and a 1M-token context window; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input, or choose `@aivax-subscription/minimax-m4` to use the subscription quota; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) and [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 
 ## Friday, December 4th, 2026

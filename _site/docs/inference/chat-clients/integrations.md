@@ -23,9 +23,11 @@ Integrations reply with text and images. Audio replies are available only in the
 
 ## Configure an integration
 
-Set up the integration in the chat client settings in the dashboard, or with **Edit Web Chat Client Integrations** in the API reference. Each update changes one integration, and only the fields you send are replaced. To disconnect a channel, remove its integration with **Delete Web Chat Client Integration**.
+First, [create a chat client linked to an AI Gateway](https://docs.aivax.net/docs/inference/chat-clients/overview.md#create-a-chat-client) and prepare the account or bot for the messaging provider you want to use. Then open the integration in the chat client settings in the dashboard, or use **Edit Web Chat Client Integrations** in the API reference.
 
-The webhook URL appears after the integration is saved for the first time. Then finish the setup on the provider's side, as described below.
+Save the integration before completing the provider-specific steps below: its webhook URL appears after the first save. Each API update changes one integration, and only the fields you send are replaced. To disconnect a channel, remove its integration with **Delete Web Chat Client Integration**.
+
+After setup, send a message to the connected bot or number and check for a reply. If no reply arrives, check the provider's webhook configuration and the supported message types for your integration below.
 
 ### Telegram
 
@@ -93,7 +95,7 @@ The assistant receives text, images and stickers, audio, videos, PDF documents, 
 
 Each integration has its own webhook URL, which you copy from the integration settings in the dashboard. The URL contains a webhook key generated for that integration, so treat it as a secret.
 
-Use **Rotate webhook key** to replace the key. The previous URL stops working immediately, so update the URL in the provider right after rotating. For Telegram, rotating the key also updates the bot hooks.
+Use **Rotate webhook key** to replace the key. The previous URL stops working immediately. For Z-API, Evolution API, and Kapso, copy the new URL to the provider right after rotating. In the Telegram dashboard, rotating the key also updates the bot hooks; if you rotate it through the API, use **Update hooks** afterwards.
 
 Some providers can also prove that a request came from them:
 

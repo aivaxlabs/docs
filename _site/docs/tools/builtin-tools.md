@@ -68,7 +68,7 @@ Enable `WebSearch` to let the model search the internet for specific or real-tim
 
 You can choose between two search modes in the dashboard:
 
-- **Full**: inserts the entire content of each result into the conversation context.
+- **Full**: inserts individual results into the conversation context. The content provided for each result can vary; use [OpenUrl](#url-context) to read a page when needed.
 - **Summarized**: inserts an AI-generated summary of the results.
 
 `Full` can give more precise results but may consume more input tokens. See [Pricing and limits](#pricing-and-limits) before enabling internet search in production.

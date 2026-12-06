@@ -45,7 +45,7 @@ When the same setting comes from several places, the most specific one wins:
 3. The gateway configuration.
 4. The model's defaults.
 
-Account settings, such as [ZDR](/docs/inference/routing/zdr.md) or [special providers](/docs/inference/routing/special-providers.md), restrict the result regardless of these values.
+[ZDR](/docs/inference/routing/zdr.md) restricts eligible providers for integrated text inference. The [special providers](/docs/inference/routing/special-providers.md) setting can be overridden by explicit provider selection or the `Special` preference.
 
 ## Public keys
 

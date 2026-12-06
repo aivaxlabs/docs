@@ -10,14 +10,6 @@ For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing)
 
 An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
 
-## Why do we have limits?
-
-AIVAX accounts share processing capacity. Rate limits help keep that capacity available even when traffic is uneven:
-
-- **Contain abuse and runaway automation.** A flood of requests can come from deliberate misuse or from an application that retries every failure immediately. Throttling limits the impact of both.
-- **Keep access fair across accounts.** If one customer starts a large document-processing job, other customers still need to be able to search their collections or get chat responses. An account-wide limit keeps one workload from taking a disproportionate share of capacity.
-- **Manage the work behind each request.** A short question and a long conversation history each arrive as one request, but they ask the model to process different amounts of text. Limiting input tokens as well as requests helps keep the service responsive when many large prompts arrive together.
-
 ## How do these limits work?
 
 ### Which limit do you hit first?
