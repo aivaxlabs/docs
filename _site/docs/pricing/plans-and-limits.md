@@ -8,6 +8,43 @@ For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing)
 
 An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
 
+## Why do we have limits?
+
+AIVAX accounts share processing capacity. Rate limits help keep that capacity available even when traffic is uneven:
+
+- **Contain abuse and runaway automation.** A flood of requests can come from deliberate misuse or from an application that retries every failure immediately. Throttling limits the impact of both.
+- **Keep access fair across accounts.** If one customer starts a large document-processing job, other customers still need to be able to search their collections or get chat responses. An account-wide limit keeps one workload from taking a disproportionate share of capacity.
+- **Manage the work behind each request.** A short question and a long conversation history each arrive as one request, but they ask the model to process different amounts of text. Limiting input tokens as well as requests helps keep the service responsive when many large prompts arrive together.
+
+## How do these limits work?
+
+### Which limit do you hit first?
+
+A request must fit every applicable limit. For integrated text models, the plan can cap both requests per minute (RPM) and input tokens per minute (TPM). Some plans also limit requests per day. A request can exceed the token limit while there are still requests left in the minute, or exceed the daily limit even after the minute window clears.
+
+Take a Pro account using an integrated model in the `Common` [rate-limit group](#account-limits): **150 requests and 15 million input tokens per minute**. In each example, assume all requests fall within the same minute window, no other traffic uses the account, and each prompt fits the model's context window:
+
+- **Many short prompts.** At 1,000 input tokens each, 150 requests use only 150,000 tokens. The 151st request would hit the request limit, not the token limit.
+- **Fewer long prompts.** At 200,000 input tokens each, 75 requests use all 15 million tokens. Another request of that size would hit the token limit even though the account is below 150 requests.
+
+The unit depends on the operation. Sending ten documents in one [classification](#data-processing) request counts as ten documents, not one. And if two workers use different API keys on the same account, they still share the account's limits. [Public API keys](#public-api-keys) also have limits per key and per remote address.
+
+### Not every limit controls request rate
+
+A [context window](https://docs.aivax.net/docs/inference/chat-completions/limits.md#context-window) limits what fits in one model request, not how many input tokens you can send over a minute. Waiting won't make an oversized prompt fit. [Background work](#batch-and-agentic-tests) has separate limits: a batch workflow paused by its daily processing quota resumes after the window resets; an async generation above the hourly queueing limit is rejected at submission.
+
+[Storage quotas](#account-limits) measure how much data the account keeps, while retention periods determine how long records such as conversation logs remain available. Neither increases the rate at which you can send requests.
+
+[Daily service allowances](#included-daily-subscription-allowances) determine what's included in your plan, not how fast you can use it. Once a service's daily allowance runs out, further use is billed at normal rates. The [monthly subscription model quota](#monthly-subscription-model-quota) works differently: when it runs out, requests to subscription models return `429` instead of charging your credit balance.
+
+### What to do when you get a 429
+
+Read the error message before retrying. A rate limit, too many simultaneous generations, and an exhausted subscription model quota can all return `429 Too Many Requests`, but they require different responses:
+
+- **Rate limit:** Spread requests over time. If you're hitting the token limit, shorten prompts or send fewer long requests per minute. For a daily cap, wait until the daily window allows more requests. For automatic retries, honor `Retry-After` if present; otherwise, use increasing delays with a small random offset (jitter), and cap the number of retries.
+- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel.
+- **Monthly quota exhausted:** Wait for the quota to renew or explicitly choose another model. Regular models are billed to your credit balance; retrying the same subscription model won't restore its quota.
+
 ## Account limits
 
 | Limit | Free | Pro | Max | Ultimate |
@@ -98,20 +135,6 @@ The reranking request limit applies to the [reranking endpoint](https://docs.aiv
 | Semantic decision requests | 10/min | 30/min | 200/min | — |
 
 Classification, extraction, summarization, and segmentation limits count every item in the request's `documents` array; extraction, summarization, and instruction refinement share one quota. Translation, media description, and semantic decision limits count HTTP requests. See [Classification](https://docs.aivax.net/docs/data-processing/classification.md), [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md), [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md), [Instruction Refinement](https://docs.aivax.net/docs/data-processing/instruction-refinement.md), [Text segmentation](https://docs.aivax.net/docs/data-processing/text-segmentation.md), [Translations](https://docs.aivax.net/docs/data-processing/translations.md), [Media descriptions](https://docs.aivax.net/docs/data-processing/media-descriptions.md), and [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
-
-### Julia-1
-
-| Limit | Value |
-| --- | --- |
-| Questions per request | 1–32 |
-| Choices or score levels per question | 2–20 |
-| Boolean options | Exactly two: false and true |
-| Combined context per question | 1,024 tokens, including state, question, options, and special tokens |
-| Question and options budget | 256 tokens within the combined context |
-| Description of an individual option | At most 48 tokens |
-| Decision payload limit | 256 KiB |
-
-These limits interact: twenty options can exceed the question and options budget even if each description fits its individual limit. Inputs that exceed a limit are rejected, not truncated; shorten descriptions or reduce the option count.
 
 ### Speech
 
@@ -236,10 +259,9 @@ Every plan includes separate daily allowances for the services below. Each compa
 | --- | --- | --- | --- | --- |
 | RAG search and insertion embeddings | 10,000 tokens | 25× Free | 500× Free | 2,500× Free |
 | Reranking with Reflex | 2,000 input tokens | 4× Free | 20× Free | 50× Free |
-| Semantic decisions with eligible models | 20,000 input tokens | 2× Free | 3× Free | 5× Free |
 | Fetch and OCR extraction | 1,000 PUs | 8× Free | 25× Free | 50× Free |
 
-RAG searches and document insertions share the embedding allowance. It does not cover answer generation, media processing, extraction, summarization, classification, or segmentation. The semantic decision allowance covers only eligible decision models; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md#usage-and-cost).
+RAG searches and document insertions share the embedding allowance. It does not cover answer generation, media processing, extraction, summarization, classification, or segmentation.
 
 Usage beyond an allowance is billed at normal rates; see [Pricing](https://docs.aivax.net/docs/pricing/product-pricing.md). Allowances reset daily, and the dashboard shows current consumption. They do not cover text-model inference; subscription models use a separate [monthly quota](#monthly-subscription-model-quota). For a walkthrough, see [Free RAG API on AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
 

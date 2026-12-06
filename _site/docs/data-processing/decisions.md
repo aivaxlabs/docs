@@ -14,7 +14,7 @@ Use [structured responses](https://docs.aivax.net/docs/inference/structured-resp
 
 The available decision models, with their aliases, supported question types, context, and prices, are listed in the [Models catalog](https://aivax.net/models#decisions).
 
-Each response returns the canonical model name in `model`. You can also send a model alias, such as `@supersonic-labs/julia:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
+Each response returns the canonical model name in `model`. You can also send a model alias, such as `@typesafe/jev:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
 
 Limits and score interpretation differ between models, so validate a model on representative examples before switching production traffic. For a labeled 40-ticket comparison of four decision models, including how option order changed some answers, see [Gemini Decision 1 vs Jev vs OpenAI Decisions](https://aivax.net/blog/gemini-decision-1-vs-jev-vs-openai-decisions/).
 
@@ -38,7 +38,7 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. Price ties favor the newest release, then the lowest observed latency. For example, when you include a video, the router only considers models that accept video.
 
-The response's `model` field identifies the router you requested. Pricing and plan allowance follow the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
+The response's `model` field identifies the router you requested. Pricing follows the model that answers. If a compatible provider is temporarily unavailable, the router can try another compatible model.
 
 ## Write the questions
 
@@ -54,11 +54,11 @@ For `noul`, both criteria are required. Describe what counts as false as careful
 
 ## Evaluate a support request
 
-Send the following JSON body to `POST /api/v1/generations/decisions`. The example uses Julia-1; its state may be text, an object, or an array.
+Send the following JSON body to `POST /api/v1/generations/decisions`. The state may be text, an object, or an array.
 
 ```json
 {
-  "model": "@supersonic-labs/julia-1",
+  "model": "@typesafe/jev-1.14",
   "state": {
     "message": "I was charged twice. Please return the extra payment."
   },
@@ -107,7 +107,7 @@ Use `input` when the evidence is a chat between a customer and an agent, a bot t
 
 ```json
 {
-  "model": "@supersonic-labs/julia-1",
+  "model": "@typesafe/jev-1.14",
   "input": [
     { "role": "user", "content": "My order arrived damaged." },
     { "role": "assistant", "content": "Sorry about that. Do you want a refund or a replacement?" },
@@ -201,7 +201,7 @@ The success response is a JSON object directly, **without a `data` envelope**. I
 - `answers`: an object keyed by your question IDs.
 - `usage`: `input_tokens`, `output_tokens`, and the billed `cost`.
 
-For Julia-1, an illustrative `answers` object for the example above is shown below.
+An illustrative `answers` object for the example above is shown below.
 
 ```json
 {
@@ -239,7 +239,7 @@ For Julia-1, an illustrative `answers` object for the example above is shown bel
 }
 ```
 
-With Julia-1:
+How to read these fields:
 
 - `choice` is the selected caller-defined ID, not the option description.
 - `noul` is the probability assigned to the true criterion, not a JSON Boolean. Your application chooses the threshold and how to handle uncertain cases.
@@ -254,7 +254,7 @@ Add `"async": true` to queue the evaluation. The API answers with HTTP `202` and
 
 ```json
 {
-  "model": "@supersonic-labs/julia-1",
+  "model": "@typesafe/jev-1.14",
   "state": "I was charged twice. Please return the extra payment.",
   "questions": {
     "department": {
@@ -284,17 +284,15 @@ Most decision models are text-only. The `maxImages` field of the [model listing]
 
 For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
-See [Julia-1 limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#julia-1) for request and context limits. The literal `<mask>` is reserved and cannot appear in Julia-1 state, instructions, or option descriptions.
+Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request. Some models reserve literal markers that cannot appear in the state, instructions, or option descriptions.
 
 ## Usage and cost
 
 Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers)).
 
-For Julia-1, the shared state is counted again for each question, so input usage grows with the number of questions. Julia-1 does not generate text, so its `output_tokens` value is zero.
+Each model meters input differently, so input usage can grow with the number of questions. Models that do not generate text report an `output_tokens` value of zero.
 
-Julia-1 is eligible for the daily semantic decision allowance on every plan, shared across the account. Other decision models are billed normally. See [Plans and Limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) for relative plan capacity.
-
-Use the returned `usage.cost` for the billed amount; it is zero when the input is covered by the allowance.
+Use the returned `usage.cost` for the billed amount.
 
 ## Errors and reliable use
 

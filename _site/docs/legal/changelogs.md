@@ -12,10 +12,19 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Sunday, December 6th, 2026
+
+Breaking changes:
+
+- **Decisions — Julia-1 removed.** `@supersonic-labs/julia-1` and its `@supersonic-labs/julia:latest` alias are no longer in the semantic decision catalog, and requests that name them are rejected. Select another model from `GET /api/v1/information/decisions-models.json`, or send `@aivax/auto-lite` for automatic selection; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Plans — Daily semantic decision allowance removed.** Semantic decisions are now billed at normal per-input-token rates on every plan, and no decision model reports `subscriptionUsage: true`. The daily allowances for RAG embeddings, Reflex reranking, and Fetch and OCR extraction are unchanged; see [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+
 ## Saturday, December 5th, 2026
 
 Changes:
 
+- **Account — Notification tags.** Notifications in the dashboard notification panel now show a tag next to the title, such as Model discount, Pricing change, Breaking change, Legal document change, Deprecating service, Deprecating model, Offer, or Service invoice, so you can tell what kind of update each one is.
+- **Models — Qwen4 35B A3B.** Use `@qwen/qwen4-35b-a3b` for multimodal reasoning with text, image, and video input and a 1M-token context window; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Models — MiniMax M4.** Use `@minimax/m4` for multimodal reasoning with text, image, and video input, or choose `@aivax-subscription/minimax-m4` to use the subscription quota; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) and [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 
 ## Friday, December 4th, 2026
