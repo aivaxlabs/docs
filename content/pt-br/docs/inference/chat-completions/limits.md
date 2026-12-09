@@ -1,10 +1,10 @@
 ---
-{title: Limites de Inferência,linkTitle: Limites,weight: 140,group: Inference,sourceHash: 667255ac0aa28c20,aliases: [/docs/pt-br/inference/chat-completions/limits.html]}
+{title: Limites de Inferência,linkTitle: Limites,weight: 140,group: Inference,sourceHash: ab866df12766060c,aliases: [/docs/pt-br/inference/chat-completions/limits.html]}
 ---
 
 # Limites de inferência
 
-Esta página lista os limites que se aplicam às solicitações `chat/completions`. As taxas de solicitação e os limites do plano, em nível de conta, estão documentados em [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
+Esta página lista os limites aplicáveis às solicitações `chat/completions`. As taxas de solicitação e os limites do plano, em nível de conta, estão documentados em [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
 
 ## Limites de taxa
 
@@ -14,11 +14,11 @@ As solicitações contam para os limites do plano da conta para modelos integrad
 
 A janela de contexto é o tamanho máximo de entrada do modelo. Um gateway pode definir um limite inferior com `contextMaximumSize` e escolher o que acontece quando uma conversa excede esse limite; consulte [Truncamento de contexto](context-truncation.md).
 
-No plano Gratuito, o contexto de entrada é limitado a 64.000 tokens, mesmo quando o modelo ou o gateway permite mais. Contas [verificadas](/docs/pt-br/pricing/plans-and-limits.md#verified-accounts) e planos Coding não têm limite.
+Contas gratuitas não verificadas também possuem um limite de contexto de entrada em nível de plano, mesmo quando o modelo ou o gateway permite mais. Verifique [Contas verificadas](/docs/pt-br/pricing/plans-and-limits.md#verified-accounts) e [Planos de codificação](/docs/pt-br/pricing/coding-plans.md#plans) para limites específicos do plano.
 
-## Fontes remotas de instruções
+## Fontes de instrução remotas
 
-Cada resposta de fonte remota de instruções pode ter no máximo 5 MB. Consulte [Pipeline de processamento](processing-pipeline.md#instructions).
+Cada resposta de fonte de instrução remota pode ter no máximo 5 MB. Consulte [Pipeline de processamento](processing-pipeline.md#instructions).
 
 ## Comprimento da saída
 
@@ -46,15 +46,15 @@ Consulte [Entrada e multimodalidade](input-and-multimodality.md#media-requiremen
 
 ## Duração da solicitação
 
-Uma solicitação pode executar várias gerações e chamadas de ferramenta. Em `https://inference.aivax.net`, uma solicitação não sequencial (non-streaming) que excede o tempo limite do proxy retorna `524`. Use streaming ou envie solicitações longas para o host de inferência direto; consulte [Inferência de longa duração](concepts.md#long-running-inference).
+Uma solicitação pode executar várias gerações e chamadas de ferramentas. Em `https://inference.aivax.net`, uma solicitação não streaming que excede o tempo limite do proxy retorna `524`. Use streaming ou envie solicitações longas para o host de inferência direto; consulte [Inferência de longa duração](concepts.md#long-running-inference).
 
 ## Chaves de API públicas
 
-Chaves públicas são projetadas para código executado em um navegador. Com uma chave pública, `chat/completions`:
+Chaves públicas são projetadas para código executado em navegadores. Com uma chave pública, `chat/completions`:
 
 - aceita apenas o ID completo de um gateway em `model`, não slugs ou nomes de modelos integrados;
 - aceita apenas estes campos de solicitação: `model`, `messages`, `prompt`, `temperature`, `top_p`, `top_k`, `seed`, `tools`, `reasoning_effort`, `max_completion_tokens`, `stream`, `conversation_token` e `idempotency_key`. Qualquer outro campo retorna `400 Bad Request`;
 - não utiliza as fontes MCP do gateway, funções de protocolo, ferramentas embutidas, shell ou habilidades;
-- aplica limites de taxa de solicitação e tokens por chave e por endereço remoto. Consulte [Chaves de API públicas](/docs/pt-br/pricing/plans-and-limits.md#public-api-keys) para os valores.
+- aplica limites de taxa de solicitação e token por chave e por endereço remoto. Consulte [Chaves de API públicas](/docs/pt-br/pricing/plans-and-limits.md#public-api-keys) para os valores.
 
 Consulte [Autenticação](/docs/pt-br/authentication.md) antes de expor uma chave pública.

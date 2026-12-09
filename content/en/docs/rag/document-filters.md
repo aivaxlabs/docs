@@ -70,7 +70,7 @@ Ordering works on dates for `createdAt` and `updatedAt`, and on **numbers only**
 
 | Operator | Meaning | Fields | Example |
 | --- | --- | --- | --- |
-| `contains` | Includes the text; at least 3 characters | `name`, `content`, `reference`, text `metadata.<key>` | `content contains "late fee"` |
+| `contains` | Includes the text; see [Pricing and limits](#pricing-and-limits) for the minimum length | `name`, `content`, `reference`, text `metadata.<key>` | `content contains "late fee"` |
 | `startswith` | Begins with the text | Same | `name startswith "contract-"` |
 | `endswith` | Ends with the text | Same | `name endswith ".pdf"` |
 
@@ -221,7 +221,7 @@ Store metadata with consistent types per key, and prefer keys made of ASCII lett
 | `metadata.price > "100"` | `metadata.price > 100`, with the price stored as a number |
 | `createdAt >= "15/06/2025"` | `createdAt >= "2025-06-15"` |
 | `metadata.date >= "2025-06-15"` | `createdAt >= "2025-06-15"`, or a numeric metadata value |
-| `content contains "ai"` | A term with at least 3 characters |
+| `content contains "ai"` | A longer term such as `content contains "AI tools"` |
 | `"filters": [ ... ]` | `"filter": [ ... ]` |
 
 ## Where Filters Are Supported
@@ -272,9 +272,22 @@ Automatic gateway RAG, which searches before the model call, does not apply filt
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Answer%20generation&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-## Limits
+## Pricing and limits
 
-See [Document filters limits](/docs/pricing/plans-and-limits.md#document-filters).
+These limits apply to every filter, including filters used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
+
+## Limits
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 

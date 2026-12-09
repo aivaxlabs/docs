@@ -4,10 +4,10 @@
 
 # Privacy Policy
 
-Revision: 1.5
-Effective date: November 27, 2026
-Previous update: September 26, 2026
-Last updated: November 27, 2026
+Revision: 1.6
+Effective date: December 8, 2026
+Previous update: November 27, 2026
+Last updated: December 8, 2026
 
 ---
 
@@ -166,6 +166,14 @@ Subscription models, whose names start with `@aivax-subscription/`, are not zero
 
 ---
 
+### 10.1. AIVAX Partners and Managed Accounts
+
+A linked AIVAX Partner acts on behalf of the client under their commercial relationship. The client retains ownership of the account and normal access while the account is active, and can see the partner's identity and a summary of its permissions in **Account information**. Existing accounts require the account owner's approval before partner access becomes active. Newly created partner-managed accounts are linked immediately, and the client is notified by email with their login key and partner disclosure.
+
+From the partner console, the partner can review account status, update the account's display name, manage subscription plans, and view usage and billing reports and client invoices. A partner-initiated purchase of a paid plan or change to a paid plan may charge the client's saved payment method. The partner cannot suspend or reactivate the client account. A dedicated partner integration API key provides access to inference, generations, resources, and reporting, including access to stored conversations through the API, but not account-level management. To unlink the account, the client requests removal directly from the partner. Unlinking revokes the partner integration key while leaving the client account intact. See [Partners](/docs/partners/partners.md).
+
+---
+
 ### 11. International Data Transfers
 
 Data may be processed or stored outside Brazil depending on the selected infrastructure, model provider, search provider, object storage provider, or payment provider. AIVAX applies technical safeguards appropriate to the service, including access controls, encryption in transit, minimization, and logical segregation where applicable, and may suspend routing to a provider as described in Section 10. AIVAX does not control the infrastructure or security of third parties.
@@ -263,6 +271,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.0 | 07/30/2025 | Initial version published |
 | 1.1 | 10/05/2025 | Added legal bases, rights, detailed retention, subprocessors, transfers, expanded security, incidents, automated decisions, cookies, sensitive data, versioning |
 | 1.5 | 11/27/2026 | Provider data-handling classifications described as provider-declared; provider suspension after security incidents; third-party incidents |
+| 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
 
 ---
 

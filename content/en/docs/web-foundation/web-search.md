@@ -18,7 +18,7 @@ Web Search retrieves current information from the internet for research, fact ch
 
 Write a focused query that includes the topic and any relevant date, product version, or location. For several independent questions, use separate searches rather than combining unrelated topics into one query.
 
-For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results (1–25 per direct API request) when recall matters, such as when surveying competing sources; otherwise, keep the default small count. For parameters of the built-in Web Search tool, see its [reference](/docs/tools/builtin-tools).
+For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results when recall matters, such as when surveying competing sources; otherwise, keep the default small count. See [Pricing and limits](#pricing-and-limits) for the accepted range. For parameters of the built-in Web Search tool, see its [reference](/docs/tools/builtin-tools).
 
 Search results help locate evidence; they do not guarantee that a source is accurate or current. Check publication dates, prefer primary sources, and fetch the relevant pages before relying on details that a result summary may omit. Keep source links with the answer so readers can verify the claims. For a pipeline that chains search and fetch and keeps the evidence, see [web search API vs. page fetch for LLM research](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
 
@@ -44,6 +44,6 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-See [Web and X search pricing](/docs/pricing/product-pricing.md#web-and-x-search) and [Web search limits](/docs/pricing/plans-and-limits.md#web-search).
+Direct API requests accept `topn` from 1 to 25. See [Web and X search pricing](/docs/pricing/product-pricing.md#web-and-x-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).

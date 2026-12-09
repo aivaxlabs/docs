@@ -1,5 +1,5 @@
 ---
-{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: 7095649cb41e6769}
+{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: cae186f6c69b7dfc}
 ---
 
 # Filtros Avançados
@@ -18,16 +18,16 @@ metadata.department = "finance" and createdAt >= now-30d
 
 ## Anatomia de um Filtro
 
-Um filtro é composto por uma ou mais **condições** unidas por `and`, `or` e `not`. Cada condição tem três partes:
+Um filtro é uma ou mais **condições** unidas por `and`, `or` e `not`. Cada condição tem três partes:
 
 ```text
 metadata.pages   >   10
 └── campo ──┘   └op┘ └valor┘
 ```
 
-- **Campo** — o que observar: `name`, `content`, `reference`, `tags`, `createdAt`, `updatedAt` ou `metadata.<key>`. Consulte [Campos](#campos).
-- **Operador** — como comparar: `=`, `>`, `contains`, `in`, `has`, `exists` e outros. Consulte [Operadores](#operadores).
-- **Valor** — um literal para comparação: uma string entre aspas, um número, `true`, `false`, `null`, uma data ou uma lista entre parênteses. Consulte [Valores](#valores).
+- **Campo** — o que observar: `name`, `content`, `reference`, `tags`, `createdAt`, `updatedAt` ou `metadata.<key>`. Consulte [Campos](#fields).
+- **Operador** — como comparar: `=`, `>`, `contains`, `in`, `has`, `exists` e outros. Consulte [Operadores](#operators).
+- **Valor** — um literal para comparação: uma string entre aspas, um número, `true`, `false`, `null`, uma data ou uma lista entre parênteses. Consulte [Valores](#values).
 
 O valor deve ser sempre um literal. Funções, aritmética, conversões de tipo e comparações entre dois campos não são suportadas. Palavras-chave, operadores e nomes de campos não diferenciam maiúsculas de minúsculas: `AND`, `And` e `and` são equivalentes.
 
@@ -43,18 +43,18 @@ O valor deve ser sempre um literal. Funções, aritmética, conversões de tipo 
 | `updatedAt` | data e hora | Quando o documento foi atualizado pela última vez. |
 | `metadata.<key>` | valor JSON | Um valor dentro dos metadados do documento (`__meta`). |
 
-Consulte [Documentos](documents.md#anatomia-de-um-documento) para saber como esses campos são definidos.
+Consulte [Documentos](documents.md#anatomy-of-a-document) para saber como esses campos são definidos.
 
 ## Operadores
 
-Cada operador funciona apenas com campos e tipos de valores específicos. Qualquer outra combinação, como `tags = "x"` ou `name > "a"`, será rejeitada.
+Cada operador funciona apenas com campos e tipos de valores específicos. Qualquer outra combinação, como `tags = "x"` ou `name > "a"`, é rejeitada.
 
 ### Igualdade
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `=` | Igual a | `name`, `content`, `reference`, `createdAt`, `updatedAt`, `metadata.<key>` | `name = "refund-policy"` |
-| `!=` | Diferente de; exatamente `not field = value` | Igual ao `=` | `metadata.lang != "en"` |
+| `=` | Igual | `name`, `content`, `reference`, `createdAt`, `updatedAt`, `metadata.<key>` | `name = "refund-policy"` |
+| `!=` | Diferente; exatamente `not field = value` | Igual ao `=` | `metadata.lang != "en"` |
 
 Para `metadata.<key>`, o valor pode ser texto, número, `true`, `false` ou `null`. A comparação de texto ignora maiúsculas/minúsculas e acentos; consulte [Strings](#strings).
 
@@ -62,19 +62,19 @@ Para `metadata.<key>`, o valor pode ser texto, número, `true`, `false` ou `null
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `>` `>=` `<` `<=` | Maior ou menor que | `createdAt`, `updatedAt`, `metadata.<key>` numérico | `metadata.pages > 10` |
+| `>` `>=` `<` `<=` | Maior ou menor que | `createdAt`, `updatedAt`, numérico `metadata.<key>` | `metadata.pages > 10` |
 
-A ordenação funciona com datas para `createdAt` e `updatedAt`, e apenas com **números** para metadados. Datas ou textos armazenados em metadados não podem ser ordenados; consulte [Metadados](#metadados).
+A ordenação funciona com datas para `createdAt` e `updatedAt`, e apenas com **números** para metadados. Datas ou textos armazenados em metadados não podem ser ordenados; consulte [Metadados](#metadata).
 
 ### Texto
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `contains` | Inclui o texto; no mínimo 3 caracteres | `name`, `content`, `reference`, texto `metadata.<key>` | `content contains "late fee"` |
+| `contains` | Inclui o texto; consulte [Preços e limites](#pricing-and-limits) para o comprimento mínimo | `name`, `content`, `reference`, texto `metadata.<key>` | `content contains "late fee"` |
 | `startswith` | Começa com o texto | Mesmo | `name startswith "contract-"` |
 | `endswith` | Termina com o texto | Mesmo | `name endswith ".pdf"` |
 
-Esses operadores fazem correspondência literal, sem curingas ou sinônimos. Use os termos de busca para significado e o filtro para restrições exatas.
+Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os termos de busca para significado e o filtro para restrições exatas.
 
 ### Listas
 
@@ -183,7 +183,7 @@ O último exemplo lê uma chave chamada `a.b`, não um caminho aninhado. Índice
 
 Portanto, `metadata.year = 2026` não corresponde a `{"year": "2026"}`, e `metadata.public = true` não corresponde a `{"public": "true"}`. Se seus dados misturarem tipos, liste ambos: `metadata.year in (2026, "2026")`.
 
-Operadores de ordenação funcionam apenas com números nos metadados. Datas armazenadas em metadados não podem ser comparadas como datas; use `createdAt` e `updatedAt`, ou armazene um número classificável, como um timestamp Unix ou `20260915`.
+Operadores de ordenação funcionam apenas com números nos metadados. Datas armazenadas nos metadados não podem ser comparadas como datas; use `createdAt` e `updatedAt`, ou armazene um número classificável, como um timestamp Unix ou `20260915`.
 
 Uma chave ausente nunca corresponde a uma condição positiva, então `metadata.lang != "en"` também corresponde a documentos sem `lang`. Para excluí-los, adicione `metadata.lang exists`.
 
@@ -221,7 +221,7 @@ Armazene metadados com tipos consistentes por chave e prefira chaves compostas p
 | `metadata.price > "100"` | `metadata.price > 100`, com o preço armazenado como número |
 | `createdAt >= "15/06/2025"` | `createdAt >= "2025-06-15"` |
 | `metadata.date >= "2025-06-15"` | `createdAt >= "2025-06-15"`, ou um valor numérico de metadado |
-| `content contains "ai"` | Um termo com pelo menos 3 caracteres |
+| `content contains "ai"` | Um termo mais longo, como `content contains "AI tools"` |
 | `"filters": [ ... ]` | `"filter": [ ... ]` |
 
 ## Onde os Filtros São Suportados
@@ -262,9 +262,9 @@ Um campo ausente ou `null` significa sem filtro. O nome do campo é `filter`; ou
 Modelos também podem enviar uma string de filtro no argumento opcional `filter` dessas ferramentas:
 
 - A ferramenta de busca do [Collections MCP](../mcp-utilities/collections-mcp.md#generated-tools).
-- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [estratégia de consulta](../inference/chat-completions/processing-pipeline.md#rag).
+- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [pipeline de processamento](../inference/chat-completions/processing-pipeline.md#rag).
 
-A ferramenta [`memory_search`](../tools/builtin-tools.md#search-memories) também aceita uma string de filtro; consulte sua referência para saber como ela se combina com `query`.
+A [`memory_search` tool](../tools/builtin-tools.md#search-memories) também aceita uma string de filtro; consulte sua referência para saber como ela se combina com `query`.
 
 A busca RAG automática do gateway, que pesquisa antes da chamada do modelo, não aplica filtros. Um filtro inválido em uma chamada de ferramenta é retornado ao modelo como um erro de ferramenta.
 
@@ -272,9 +272,22 @@ A busca RAG automática do gateway, que pesquisa antes da chamada do modelo, nã
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Answer%20generation&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-## Limites
+## Preços e limites
 
-Consulte [Limites de filtros de documento](/docs/pt-br/pricing/plans-and-limits.md#document-filters).
+Estes limites se aplicam a cada filtro, incluindo filtros usados pela busca de memória e pelo Collections MCP.
+
+| Limite | Valor |
+| --- | --- |
+| Comprimento do filtro | 2.048 caracteres por string |
+| Condições | 32 por string |
+| Aninhamento de parênteses e `not` | 8 níveis |
+| Valores em uma lista `in` | 100 |
+| Comprimento de um valor de texto ou chave de metadado | 256 caracteres |
+| Chaves em um caminho de metadado | 8 |
+| Comprimento mínimo de `contains` | 3 caracteres |
+| Tempo de execução | 10 segundos |
+
+## Limites
 
 Condições em `content`, `endswith` e tags levam mais tempo em grandes coleções. Se um filtro exceder o limite de tempo, a solicitação falhará e solicitará condições mais seletivas. Para manter os filtros rápidos:
 

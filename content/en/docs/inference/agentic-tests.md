@@ -212,7 +212,7 @@ Tuning guidance:
 
 See [Agentic Tests pricing](/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](/docs/pricing/plans-and-limits.md#agentic-test-configuration).
 
-New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff. Ultimate has no plan-imposed limit on new runs.
+New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 
 ## Direct API execution
 

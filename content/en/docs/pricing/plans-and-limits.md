@@ -111,8 +111,6 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 | Reranking requests | 30/min | 500/min | 3,000/min | — |
 | Reflex processing time | 30 minutes/day | 3 hours/day | 12 hours/day | — |
 | Document insertions | 500/day | 5,000/day | 50,000/day | — |
-| Documents per multipart JSONL import | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| Documents per WebSocket JSONL import | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
 | Media Injector files | 2/day | 20/day | 250/day | 1,000/day |
 
 The reranking request limit applies to the [reranking endpoint](../rag/reflex.md) and to RAG searches that use a reranker. If an import exceeds the per-import limit, split it into multiple imports. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](../rag/collections.md), [Documents](../rag/documents.md), and [Reflex](../rag/reflex.md).
@@ -183,7 +181,7 @@ Each request accepts up to 15,000 candidate documents and returns up to 50 ranke
 
 ### Web search
 
-Direct API requests return 1–25 results per request (`topn`).
+See [Web Search pricing and limits](../web-foundation/web-search.md#pricing-and-limits) for the per-request result limit.
 
 ### Fetch and OCR
 
@@ -222,18 +220,7 @@ Two limits apply to every session of the chat client, on all channels:
 
 ### Document filters
 
-These limits apply to every filter, including those used by memory search and the Collections MCP.
-
-| Limit | Value |
-| --- | --- |
-| Filter length | 2,048 characters per string |
-| Conditions | 32 per string |
-| Nesting of parentheses and `not` | 8 levels |
-| Values in one `in` list | 100 |
-| Length of a text value or metadata key | 256 characters |
-| Keys in a metadata path | 8 |
-| Minimum `contains` length | 3 characters |
-| Execution time | 10 seconds |
+See [Document filters pricing and limits](../rag/document-filters.md#pricing-and-limits).
 
 ### Shell
 
