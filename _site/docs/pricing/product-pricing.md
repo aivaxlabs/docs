@@ -208,9 +208,21 @@ Once the day's inference tax reaches the ceiling, further model inference that d
 
 BYOK usage is not affected by inference taxes. See [Image generation](#image-generation) for its exemption from the plan multiplier.
 
+## Pending subscription payments
+
+If a subscription checkout is pending, use the payment link shown in the account or Partners console to complete it. If the payment provider is already processing a subscription payment without a checkout link, check the account's invoices before starting another payment.
+
+## Subscription renewal
+
+Subscriptions on accounts suspended by AIVAX do not renew automatically while the account is suspended. Check your subscription after account access is restored.
+
+## Subscription welcome credit
+
+When your first paid AIVAX subscription is confirmed, you get US$1.00 in your regular account balance. Use it for any AIVAX usage normally charged to that balance. The credit is valid for 365 days, is awarded once per account, and does not generate a service invoice (nota fiscal). The subscription charge is billed separately.
+
 ## Credit top-ups
 
-Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. The dashboard shows the total before you confirm the payment.
+Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. The minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
 
 ## Taxes on payments
 

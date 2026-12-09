@@ -12,6 +12,28 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Wednesday, December 9th, 2026
+
+Breaking changes:
+
+- **Models — Step 5 Preview removed from subscription models.** `@aivax-subscription/step-5-preview` is no longer in the subscription model catalog and requests naming it are rejected. Use `@aivax-subscription/qwen4-max`, which shares the same monthly quota, or another subscription model; `@stepfun/step-5` remains available as a regular integrated model charged to the account balance. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
+Fixes:
+
+- **Models — Output limits for subscription models.** The model catalog reports the total window as 500,000 input tokens plus the model's output budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
+Changes:
+
+- **Console — Account verification status.** Check whether your account is verified under **My account → Account information → Account verification**. See [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) for eligibility.
+
+- **Partners — Managed client accounts.** Authorized partners can review client account status, manage plans, review reports and invoices, and earn commissions on eligible paid subscriptions while clients retain ownership. Partner-initiated paid plan purchases or changes may charge the client's saved payment method; see [Partners](https://docs.aivax.net/docs/partners/partners.md).
+- **Legal — Terms of Use and Privacy Policy updated (Revision 1.6).** Added clauses covering AIVAX Partners, managed client accounts, subscription management, and unlinking. See [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md) and [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md).
+- **Models — Pareto subscription model routers.** Use `@aivax-subscription/pareto-high` to prioritize capability or `@aivax-subscription/pareto-low` to prioritize cost efficiency. Both routers select subscription models and use the same monthly quota as the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Models — Qwen 4 Max in subscription models.** Use `@aivax-subscription/qwen4-max` to run Qwen 4 Max on the plan's monthly subscription model quota instead of the account balance. It shares the quota with the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Billing — Welcome credit for new subscribers.** After your first paid AIVAX subscription is confirmed, US$1.00 is added to your account balance for usage. The credit is not charged and does not generate a service invoice; see [Subscription welcome credit](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-welcome-credit).
+- **Billing — Credit top-up minimum.** The minimum is now the USD equivalent of R$5.00 before fees and taxes, instead of a fixed US$3.00. The dashboard shows the current minimum; see [Credit top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups).
+- **Inference — More routing options.** The Models page shows available routes and per-token prices for supported models. Some Gemini routes charge for input tokens, including cached input, with no charge for output tokens; see [Special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md) for how to select a route.
+
 ## Sunday, December 6th, 2026
 
 Breaking changes:

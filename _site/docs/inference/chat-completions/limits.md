@@ -12,7 +12,7 @@ Requests count toward the account's plan limits for integrated models or BYOK, a
 
 The context window is the model's maximum input size. A gateway can set a lower limit with `contextMaximumSize` and choose what happens when a conversation exceeds it; see [Context truncation](https://docs.aivax.net/docs/inference/chat-completions/context-truncation.md).
 
-On the Free plan, the input context is capped at 64,000 tokens, even when the model or the gateway allows more. [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) and Coding plans have no cap.
+Unverified Free accounts also have a plan-level input context cap, even when the model or gateway allows more. Check [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) and [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md#plans) for plan-specific limits.
 
 ## Remote instruction sources
 

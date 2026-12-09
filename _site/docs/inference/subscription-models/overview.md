@@ -6,11 +6,15 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
+Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both routers select subscription models and share the monthly quota with the other subscription models. Their context window depends on the selected model.
+
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
 
-| Model | Context window |
+Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
+
+| Model | Input budget |
 | --- | --- |
 | DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
@@ -20,8 +24,10 @@ All subscription models share the same quota. See [Monthly subscription model qu
 | MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
 | MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
-| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
+| Qwen 4 Max<br>`@aivax-subscription/qwen4-max` | 500K tokens |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
+| Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
+| Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
 
 As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 

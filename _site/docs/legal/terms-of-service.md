@@ -2,10 +2,10 @@ Source: https://docs.aivax.net/docs/legal/terms-of-service.html
 
 # Terms of Use
 
-Revision: 1.5
-Effective date: November 27, 2026
-Previous update: September 26, 2026
-Last updated: November 27, 2026
+Revision: 1.6
+Effective date: December 8, 2026
+Previous update: November 27, 2026
+Last updated: December 8, 2026
 
 ---
 
@@ -81,6 +81,14 @@ Before paying for credits, you can view applicable fees and refuse the payment b
 The refund will be processed using the same payment method within up to 15 (fifteen) business days after approval. The remaining account balance may be deducted or zeroed.
 
 **Service interruption for insufficient balance or storage:** The platform may deny new cost-incurring requests when the account has insufficient balance or exceeds storage quota. You are responsible for exporting or deleting stored data as needed and for maintaining enough balance and quota for continued service operation.
+
+#### 2.6. AIVAX Partners and Managed Accounts
+
+An account linked to an authorized AIVAX Partner remains the exclusive property of its client account holder, who retains normal account access while the account is active. The partner must obtain appropriate commercial authorization from the client and promptly unlink the account upon the client's request. For an existing account, partner access requires the account owner's approval. Unlinking revokes the partner integration key without deleting the client account.
+
+From the partner console, partners may review account status, update the client account's display name, manage subscription plans, and view reports and invoices. A partner-initiated purchase of a paid plan or change to a paid plan may charge the client's saved payment method. A dedicated partner integration API key may be used for inference, generations, resources, and reporting, but not account-level management. Partners may not suspend, reactivate, or delete the client account, accept legal documents or change data-collection consent on the client's behalf, change the client's email or login key, manage the client's personal API keys, authorize OAuth apps, or retain ownership of the account.
+
+Partner commissions apply only to eligible paid client subscription fees under the terms configured for the partner account. They do not change client pricing or the client's invoice obligations. See [Partners](https://docs.aivax.net/docs/partners/partners.md).
 
 ---
 
@@ -164,7 +172,7 @@ When AIVAX becomes aware of a security incident that directly or indirectly invo
 
 ### 5. Suspension and Termination
 
-AIVAX may suspend, restrict, terminate, or ban access to the Services for violations of these Terms, security risks, legal requirements, repeated non-payment, abuse, fraud, or risk to the platform or third parties. Suspensions may be temporary or permanent depending on the severity of the issue.
+AIVAX may suspend, restrict, terminate, or ban access to the Services for violations of these Terms, security risks, legal requirements, repeated non-payment, abuse, fraud, or risk to the platform or third parties. Suspensions may be temporary or permanent depending on the severity of the issue. Subscriptions on accounts suspended by AIVAX do not renew automatically while the account is suspended.
 
 ---
 

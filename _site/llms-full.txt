@@ -929,8 +929,6 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 | Reranking requests | 30/min | 500/min | 3,000/min | — |
 | Reflex processing time | 30 minutes/day | 3 hours/day | 12 hours/day | — |
 | Document insertions | 500/day | 5,000/day | 50,000/day | — |
-| Documents per multipart JSONL import | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| Documents per WebSocket JSONL import | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
 | Media Injector files | 2/day | 20/day | 250/day | 1,000/day |
 
 The reranking request limit applies to the [reranking endpoint](https://docs.aivax.net/docs/rag/reflex.md) and to RAG searches that use a reranker. If an import exceeds the per-import limit, split it into multiple imports. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](https://docs.aivax.net/docs/rag/collections.md), [Documents](https://docs.aivax.net/docs/rag/documents.md), and [Reflex](https://docs.aivax.net/docs/rag/reflex.md).
@@ -1001,7 +999,7 @@ Each request accepts up to 15,000 candidate documents and returns up to 50 ranke
 
 ### Web search
 
-Direct API requests return 1–25 results per request (`topn`).
+See [Web Search pricing and limits](https://docs.aivax.net/docs/web-foundation/web-search.md#pricing-and-limits) for the per-request result limit.
 
 ### Fetch and OCR
 
@@ -1040,18 +1038,7 @@ Two limits apply to every session of the chat client, on all channels:
 
 ### Document filters
 
-These limits apply to every filter, including those used by memory search and the Collections MCP.
-
-| Limit | Value |
-| --- | --- |
-| Filter length | 2,048 characters per string |
-| Conditions | 32 per string |
-| Nesting of parentheses and `not` | 8 levels |
-| Values in one `in` list | 100 |
-| Length of a text value or metadata key | 256 characters |
-| Keys in a metadata path | 8 |
-| Minimum `contains` length | 3 characters |
-| Execution time | 10 seconds |
+See [Document filters pricing and limits](https://docs.aivax.net/docs/rag/document-filters.md#pricing-and-limits).
 
 ### Shell
 
@@ -1385,9 +1372,21 @@ Once the day's inference tax reaches the ceiling, further model inference that d
 
 BYOK usage is not affected by inference taxes. See [Image generation](#image-generation) for its exemption from the plan multiplier.
 
+## Pending subscription payments
+
+If a subscription checkout is pending, use the payment link shown in the account or Partners console to complete it. If the payment provider is already processing a subscription payment without a checkout link, check the account's invoices before starting another payment.
+
+## Subscription renewal
+
+Subscriptions on accounts suspended by AIVAX do not renew automatically while the account is suspended. Check your subscription after account access is restored.
+
+## Subscription welcome credit
+
+When your first paid AIVAX subscription is confirmed, you get US$1.00 in your regular account balance. Use it for any AIVAX usage normally charged to that balance. The credit is valid for 365 days, is awarded once per account, and does not generate a service invoice (nota fiscal). The subscription charge is billed separately.
+
 ## Credit top-ups
 
-Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. The dashboard shows the total before you confirm the payment.
+Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. The minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
 
 ## Taxes on payments
 
@@ -1633,7 +1632,7 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 ### Batch import
 
-Use the **Index Documents (JSONL WebSocket)** endpoint for batch imports. It replaces the multipart **Index Documents (JSONL)** upload, which remains available only for existing integrations. The WebSocket import reports progress as it goes, accepts 10× the per-request document limit of the multipart upload, and lets you resume from the last committed line after a disconnection.
+Use the **Index Documents (JSONL WebSocket)** endpoint for batch imports. It replaces the multipart **Index Documents (JSONL)** upload, which remains available only for existing integrations. The WebSocket import reports progress as it goes and lets you resume from the last committed line after a disconnection. Compare the per-import document limits in [Pricing and limits](#pricing-and-limits) when sizing your batches.
 
 Each JSONL line represents one document:
 
@@ -1727,7 +1726,14 @@ When search results are poor, check the basics first:
 
 See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
-Daily document insertions, documents per JSONL import, and daily Media Injector files depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If an import exceeds the per-import limit, split it into multiple imports. If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+JSONL import limits depend on the plan:
+
+| Import | Free | Pro | Max | Ultimate |
+| --- | --- | --- | --- | --- |
+| Documents per multipart JSONL import | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| Documents per WebSocket JSONL import | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+
+If an import exceeds the per-import limit, split it into multiple imports. Daily document insertions and Media Injector files also depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
 ---
 
@@ -2038,7 +2044,7 @@ Ordering works on dates for `createdAt` and `updatedAt`, and on **numbers only**
 
 | Operator | Meaning | Fields | Example |
 | --- | --- | --- | --- |
-| `contains` | Includes the text; at least 3 characters | `name`, `content`, `reference`, text `metadata.<key>` | `content contains "late fee"` |
+| `contains` | Includes the text; see [Pricing and limits](#pricing-and-limits) for the minimum length | `name`, `content`, `reference`, text `metadata.<key>` | `content contains "late fee"` |
 | `startswith` | Begins with the text | Same | `name startswith "contract-"` |
 | `endswith` | Ends with the text | Same | `name endswith ".pdf"` |
 
@@ -2189,7 +2195,7 @@ Store metadata with consistent types per key, and prefer keys made of ASCII lett
 | `metadata.price > "100"` | `metadata.price > 100`, with the price stored as a number |
 | `createdAt >= "15/06/2025"` | `createdAt >= "2025-06-15"` |
 | `metadata.date >= "2025-06-15"` | `createdAt >= "2025-06-15"`, or a numeric metadata value |
-| `content contains "ai"` | A term with at least 3 characters |
+| `content contains "ai"` | A longer term such as `content contains "AI tools"` |
 | `"filters": [ ... ]` | `"filter": [ ... ]` |
 
 ## Where Filters Are Supported
@@ -2240,9 +2246,22 @@ Automatic gateway RAG, which searches before the model call, does not apply filt
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Answer%20generation)
 
-## Limits
+## Pricing and limits
 
-See [Document filters limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#document-filters).
+These limits apply to every filter, including filters used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
+
+## Limits
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 
@@ -3043,7 +3062,7 @@ Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/bu
 }
 ```
 
-You can create the token yourself and send it from the first request of the conversation; you do not need to wait for AIVAX to return one. Any non-empty string with 128 characters or less is accepted, with no required format, such as the ID your application already uses for the conversation. Tokens are scoped to your account, so another account can use the same value without sharing state with yours. When omitted, AIVAX generates a token and returns it, and you can reuse the returned value from the second request on.
+You can create the token yourself and send it from the first request of the conversation; you do not need to wait for AIVAX to return one. Use a non-empty string, such as the ID your application already uses for the conversation. There is no required format; see [Inference limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#conversation-token) for the maximum length. Tokens are scoped to your account, so another account can use the same value without sharing state with yours. When omitted, AIVAX generates a token and returns it, and you can reuse the returned value from the second request on.
 
 Every response returns two values:
 
@@ -4195,7 +4214,7 @@ Requests count toward the account's plan limits for integrated models or BYOK, a
 
 The context window is the model's maximum input size. A gateway can set a lower limit with `contextMaximumSize` and choose what happens when a conversation exceeds it; see [Context truncation](https://docs.aivax.net/docs/inference/chat-completions/context-truncation.md).
 
-On the Free plan, the input context is capped at 64,000 tokens, even when the model or the gateway allows more. [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) and Coding plans have no cap.
+Unverified Free accounts also have a plan-level input context cap, even when the model or gateway allows more. Check [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) and [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md#plans) for plan-specific limits.
 
 ## Remote instruction sources
 
@@ -5604,11 +5623,15 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
+Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both routers select subscription models and share the monthly quota with the other subscription models. Their context window depends on the selected model.
+
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
 
-| Model | Context window |
+Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
+
+| Model | Input budget |
 | --- | --- |
 | DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
@@ -5618,8 +5641,10 @@ All subscription models share the same quota. See [Monthly subscription model qu
 | MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
 | MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
 | Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
-| Step 5 Preview<br>`@aivax-subscription/step-5-preview` | 500K tokens |
+| Qwen 4 Max<br>`@aivax-subscription/qwen4-max` | 500K tokens |
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
+| Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
+| Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
 
 As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
 
@@ -5661,9 +5686,11 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 
 Every subscription model:
 
-- has a 500,000-token context window;
+- has an input budget of 500,000 tokens and an output budget of up to 262,144 tokens per generation, depending on the model; the total context window is the sum of both budgets;
 - accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
+
+For manual setup, use 500,000 for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
 
 See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](https://docs.aivax.net/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md).
 
@@ -6192,7 +6219,7 @@ Tuning guidance:
 
 See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration).
 
-New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff. Ultimate has no plan-imposed limit on new runs.
+New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 
 ## Direct API execution
 
@@ -7767,7 +7794,7 @@ Web Search retrieves current information from the internet for research, fact ch
 
 Write a focused query that includes the topic and any relevant date, product version, or location. For several independent questions, use separate searches rather than combining unrelated topics into one query.
 
-For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results (1–25 per direct API request) when recall matters, such as when surveying competing sources; otherwise, keep the default small count. For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
+For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results when recall matters, such as when surveying competing sources; otherwise, keep the default small count. See [Pricing and limits](#pricing-and-limits) for the accepted range. For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
 
 Search results help locate evidence; they do not guarantee that a source is accurate or current. Check publication dates, prefer primary sources, and fetch the relevant pages before relying on details that a result summary may omit. Keep source links with the answer so readers can verify the claims. For a pipeline that chains search and fetch and keeps the evidence, see [web search API vs. page fetch for LLM research](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
 
@@ -7793,7 +7820,7 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search) and [Web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#web-search).
+Direct API requests accept `topn` from 1 to 25. See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
@@ -10915,14 +10942,42 @@ The MCP tool returns the gateway response as text. Billing and rate limits are t
 
 ---
 
+Source: https://docs.aivax.net/docs/partners/partners.html
+
+# Partners
+
+## What is a partner?
+
+AIVAX Partners are strategic partners, such as digital marketing agencies, technology consultancies, software resellers, and systems integrators, who register and manage AIVAX accounts for their clients. Partners can review performance, usage, billing, and engagement reports across managed accounts, receive dedicated technical and commercial support, and earn commissions on eligible paid client subscription invoices. Commissions do not change the client's pricing or invoice obligations.
+
+A partner can create a new client account or invite an existing account to link. When a partner creates a new account, the link is active immediately, and AIVAX emails the client their login key along with the partner's identity, permitted actions, and account ownership information. When a partner invites an existing account, the link stays pending until the account owner accepts it in **Account information**; no partner access or integration key is active before approval. The client remains the sole owner of the account and retains normal access while the account is active. In **Account information**, the client can see the linked partner's name, logo, website, and a summary of the partner's permissions. To unlink an account, the client requests removal directly from the partner; unlinking revokes the partner integration key without deleting the account.
+
+### Operational access
+
+From the partner console, partners can review client account status, update display names, manage subscription plans, and view reports and invoices. A partner-initiated purchase of a paid plan or change to a paid plan may charge the client's saved payment method. Partners cannot suspend or reactivate client accounts.
+
+Partners cannot delete the client's account, accept legal documents or change data-collection consent on the client's behalf, change the client's email or login key, manage the client's API keys, authorize OAuth apps, or retain ownership of the account.
+
+### Integration access
+
+Each managed client account has a dedicated partner integration API key for inference, generations, resources, and reporting. The key can access stored conversations through the API. The key cannot be used for account-level management, cannot be deleted by either the client or the partner, and can be rotated by the partner at any time. When you rotate the key, the previous key stops working and the console displays the new key once. Copy it before closing the dialog. Unlinking the client revokes this key.
+
+## How to become a partner
+
+The AIVAX team enables partner status on an existing AIVAX account. The account keeps its normal plan, limits, and features while gaining partner privileges.
+
+Agencies, consultancies, resellers, and integrators can apply through the [contact page](https://aivax.net/contact/) or by emailing [wm@aivax.net](mailto:wm@aivax.net). To help the team review your application, include your organization's name, website, logo, and expected client profile.
+
+---
+
 Source: https://docs.aivax.net/docs/legal/privacy-policy.html
 
 # Privacy Policy
 
-Revision: 1.5
-Effective date: November 27, 2026
-Previous update: September 26, 2026
-Last updated: November 27, 2026
+Revision: 1.6
+Effective date: December 8, 2026
+Previous update: November 27, 2026
+Last updated: December 8, 2026
 
 ---
 
@@ -11081,6 +11136,14 @@ Subscription models, whose names start with `@aivax-subscription/`, are not zero
 
 ---
 
+### 10.1. AIVAX Partners and Managed Accounts
+
+A linked AIVAX Partner acts on behalf of the client under their commercial relationship. The client retains ownership of the account and normal access while the account is active, and can see the partner's identity and a summary of its permissions in **Account information**. Existing accounts require the account owner's approval before partner access becomes active. Newly created partner-managed accounts are linked immediately, and the client is notified by email with their login key and partner disclosure.
+
+From the partner console, the partner can review account status, update the account's display name, manage subscription plans, and view usage and billing reports and client invoices. A partner-initiated purchase of a paid plan or change to a paid plan may charge the client's saved payment method. The partner cannot suspend or reactivate the client account. A dedicated partner integration API key provides access to inference, generations, resources, and reporting, including access to stored conversations through the API, but not account-level management. To unlink the account, the client requests removal directly from the partner. Unlinking revokes the partner integration key while leaving the client account intact. See [Partners](https://docs.aivax.net/docs/partners/partners.md).
+
+---
+
 ### 11. International Data Transfers
 
 Data may be processed or stored outside Brazil depending on the selected infrastructure, model provider, search provider, object storage provider, or payment provider. AIVAX applies technical safeguards appropriate to the service, including access controls, encryption in transit, minimization, and logical segregation where applicable, and may suspend routing to a provider as described in Section 10. AIVAX does not control the infrastructure or security of third parties.
@@ -11178,6 +11241,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.0 | 07/30/2025 | Initial version published |
 | 1.1 | 10/05/2025 | Added legal bases, rights, detailed retention, subprocessors, transfers, expanded security, incidents, automated decisions, cookies, sensitive data, versioning |
 | 1.5 | 11/27/2026 | Provider data-handling classifications described as provider-declared; provider suspension after security incidents; third-party incidents |
+| 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
 
 ---
 
@@ -11202,10 +11266,10 @@ Source: https://docs.aivax.net/docs/legal/terms-of-service.html
 
 # Terms of Use
 
-Revision: 1.5
-Effective date: November 27, 2026
-Previous update: September 26, 2026
-Last updated: November 27, 2026
+Revision: 1.6
+Effective date: December 8, 2026
+Previous update: November 27, 2026
+Last updated: December 8, 2026
 
 ---
 
@@ -11281,6 +11345,14 @@ Before paying for credits, you can view applicable fees and refuse the payment b
 The refund will be processed using the same payment method within up to 15 (fifteen) business days after approval. The remaining account balance may be deducted or zeroed.
 
 **Service interruption for insufficient balance or storage:** The platform may deny new cost-incurring requests when the account has insufficient balance or exceeds storage quota. You are responsible for exporting or deleting stored data as needed and for maintaining enough balance and quota for continued service operation.
+
+#### 2.6. AIVAX Partners and Managed Accounts
+
+An account linked to an authorized AIVAX Partner remains the exclusive property of its client account holder, who retains normal account access while the account is active. The partner must obtain appropriate commercial authorization from the client and promptly unlink the account upon the client's request. For an existing account, partner access requires the account owner's approval. Unlinking revokes the partner integration key without deleting the client account.
+
+From the partner console, partners may review account status, update the client account's display name, manage subscription plans, and view reports and invoices. A partner-initiated purchase of a paid plan or change to a paid plan may charge the client's saved payment method. A dedicated partner integration API key may be used for inference, generations, resources, and reporting, but not account-level management. Partners may not suspend, reactivate, or delete the client account, accept legal documents or change data-collection consent on the client's behalf, change the client's email or login key, manage the client's personal API keys, authorize OAuth apps, or retain ownership of the account.
+
+Partner commissions apply only to eligible paid client subscription fees under the terms configured for the partner account. They do not change client pricing or the client's invoice obligations. See [Partners](https://docs.aivax.net/docs/partners/partners.md).
 
 ---
 
@@ -11364,7 +11436,7 @@ When AIVAX becomes aware of a security incident that directly or indirectly invo
 
 ### 5. Suspension and Termination
 
-AIVAX may suspend, restrict, terminate, or ban access to the Services for violations of these Terms, security risks, legal requirements, repeated non-payment, abuse, fraud, or risk to the platform or third parties. Suspensions may be temporary or permanent depending on the severity of the issue.
+AIVAX may suspend, restrict, terminate, or ban access to the Services for violations of these Terms, security risks, legal requirements, repeated non-payment, abuse, fraud, or risk to the platform or third parties. Suspensions may be temporary or permanent depending on the severity of the issue. Subscriptions on accounts suspended by AIVAX do not renew automatically while the account is suspended.
 
 ---
 
@@ -11574,6 +11646,28 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
+
+## Wednesday, December 9th, 2026
+
+Breaking changes:
+
+- **Models — Step 5 Preview removed from subscription models.** `@aivax-subscription/step-5-preview` is no longer in the subscription model catalog and requests naming it are rejected. Use `@aivax-subscription/qwen4-max`, which shares the same monthly quota, or another subscription model; `@stepfun/step-5` remains available as a regular integrated model charged to the account balance. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
+Fixes:
+
+- **Models — Output limits for subscription models.** The model catalog reports the total window as 500,000 input tokens plus the model's output budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
+Changes:
+
+- **Console — Account verification status.** Check whether your account is verified under **My account → Account information → Account verification**. See [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts) for eligibility.
+
+- **Partners — Managed client accounts.** Authorized partners can review client account status, manage plans, review reports and invoices, and earn commissions on eligible paid subscriptions while clients retain ownership. Partner-initiated paid plan purchases or changes may charge the client's saved payment method; see [Partners](https://docs.aivax.net/docs/partners/partners.md).
+- **Legal — Terms of Use and Privacy Policy updated (Revision 1.6).** Added clauses covering AIVAX Partners, managed client accounts, subscription management, and unlinking. See [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md) and [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md).
+- **Models — Pareto subscription model routers.** Use `@aivax-subscription/pareto-high` to prioritize capability or `@aivax-subscription/pareto-low` to prioritize cost efficiency. Both routers select subscription models and use the same monthly quota as the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Models — Qwen 4 Max in subscription models.** Use `@aivax-subscription/qwen4-max` to run Qwen 4 Max on the plan's monthly subscription model quota instead of the account balance. It shares the quota with the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Billing — Welcome credit for new subscribers.** After your first paid AIVAX subscription is confirmed, US$1.00 is added to your account balance for usage. The credit is not charged and does not generate a service invoice; see [Subscription welcome credit](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-welcome-credit).
+- **Billing — Credit top-up minimum.** The minimum is now the USD equivalent of R$5.00 before fees and taxes, instead of a fixed US$3.00. The dashboard shows the current minimum; see [Credit top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups).
+- **Inference — More routing options.** The Models page shows available routes and per-token prices for supported models. Some Gemini routes charge for input tokens, including cached input, with no charge for output tokens; see [Special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md) for how to select a route.
 
 ## Sunday, December 6th, 2026
 

@@ -22,32 +22,32 @@ Com um gateway configurado com instruções, uma coleção e uma função de pro
 
 | Área | Definido pelo gateway | A solicitação pode alterá-lo? |
 | --- | --- | --- |
-| Modelo e provedor | Modelo, endpoint BYOK, roteamento de modelos, roteamento de provedores | Roteamento de provedores, com [`routing_options`](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md#override-routing-per-request) |
+| Modelo e provedor | Modelo, endpoint BYOK, roteamento de modelo, roteamento de provedor | Roteamento de provedor, com [`routing_options`](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md#override-routing-per-request) |
 | Instruções | Instruções de sistema, fontes remotas, modelo de prompt, preenchimento inicial (prefill) | Não. A solicitação pode adicionar suas próprias mensagens `system`. |
 | Parâmetros | Temperatura, top-p, penalidades, stop, limite de saída, esforço de raciocínio, verbosidade, seed | Sim, exceto `frequency_penalty` |
-| Conhecimento | Coleções, estratégia de consulta, limites de resultados, reranker | Não |
+| Conhecimento | Coleções, estratégia de consulta, limites de resultado, reranker | Não |
 | Ferramentas | Ferramentas integradas, fontes MCP, funções de protocolo, habilidades, shell, ferramentas brutas | A solicitação pode adicionar `tools` e `builtin_tools`, mas não pode remover as ferramentas do gateway. |
 | Mídia | Mecanismos de pré-processamento multimodal, `DisableMultiModalInput` | Mecanismos, com `multimodal_resolver` |
-| Contexto | Janela de contexto, ação de transbordamento, truncamento de mensagens de ferramenta | Não |
-| Política | Moderação, trabalhadores | Não |
+| Contexto | Janela de contexto, ação de estouro, truncamento de mensagens de ferramenta | Não |
+| Política | Moderação, workers | Não |
 | Apresentação | Explicações de ferramentas, fuso horário | Sim |
 
 A lista completa de substituições de solicitação está em [Substituir valores do gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/using-an-ai-gateway.md#override-gateway-values). Os valores na solicitação aplicam-se apenas àquela solicitação e nunca alteram o gateway.
 
 ## Precedência
 
-Quando a mesma configuração vem de vários lugares, a mais específica prevalece:
+Quando a mesma configuração vem de vários lugares, a mais específica vence:
 
 1. O campo da solicitação, como `temperature` ou `routing_options`.
 2. Um sufixo no nome do modelo do gateway, para roteamento; consulte [Roteamento inline](https://docs.aivax.net/pt-br/docs/inference/routing/inline-routing.md).
 3. A configuração do gateway.
 4. Os padrões do modelo.
 
-As configurações da conta, como [ZDR](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) ou [provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md), restringem o resultado independentemente desses valores.
+O [ZDR](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) restringe os provedores elegíveis para inferência de texto integrada. A configuração de [provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) pode ser substituída pela seleção explícita de provedor ou pela preferência `Special`.
 
 ## Chaves públicas
 
-Chaves de API públicas só podem chamar gateways, por ID completo, e aceitam um conjunto reduzido de campos de solicitação. Com uma chave pública, as fontes MCP do gateway, funções de protocolo, ferramentas integradas, shell e habilidades não são usadas, portanto, a configuração do gateway é o único lugar onde seu comportamento é definido. Consulte [Limites](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#public-api-keys).
+Chaves de API públicas podem chamar apenas gateways, por ID completo, e aceitam um conjunto reduzido de campos de solicitação. Com uma chave pública, as fontes MCP do gateway, funções de protocolo, ferramentas integradas, shell e habilidades não são usadas, portanto, a configuração do gateway é o único local onde seu comportamento é definido. Consulte [Limites](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#public-api-keys).
 
 ## Quando mover configurações para um gateway
 

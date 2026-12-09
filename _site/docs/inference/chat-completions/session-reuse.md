@@ -46,7 +46,7 @@ Server-side tools, such as [built-in tools](https://docs.aivax.net/docs/tools/bu
 }
 ```
 
-You can create the token yourself and send it from the first request of the conversation; you do not need to wait for AIVAX to return one. Any non-empty string with 128 characters or less is accepted, with no required format, such as the ID your application already uses for the conversation. Tokens are scoped to your account, so another account can use the same value without sharing state with yours. When omitted, AIVAX generates a token and returns it, and you can reuse the returned value from the second request on.
+You can create the token yourself and send it from the first request of the conversation; you do not need to wait for AIVAX to return one. Use a non-empty string, such as the ID your application already uses for the conversation. There is no required format; see [Inference limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#conversation-token) for the maximum length. Tokens are scoped to your account, so another account can use the same value without sharing state with yours. When omitted, AIVAX generates a token and returns it, and you can reuse the returned value from the second request on.
 
 Every response returns two values:
 

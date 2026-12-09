@@ -11,11 +11,11 @@ O canal transporta apenas as mensagens. A inferência ainda é realizada pelo Ga
 
 ## Como as mensagens fluem
 
-1. O provedor envia cada nova mensagem para o [URL do webhook](#webhook-urls) da integração.
+1. O provedor envia cada nova mensagem para a [URL do webhook](#webhook-urls) da integração.
 2. O AIVAX encontra a sessão daquela conversa ou cria uma e adiciona a mensagem ao seu histórico. Mídia é baixada e tratada como [anexos do cliente web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md#attachments-and-audio).
 3. O gateway gera a resposta, que o AIVAX envia de volta por meio do provedor.
 
-Cada conversa no aplicativo é sua própria [sessão](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md), identificada pelo chat ou pelo número de telefone do usuário, dependendo do provedor. As sessões de integração duram três horas por padrão. Altere `sessionDuration`, em segundos, nas configurações da integração para mantê-las mais longas ou mais curtas. Uma sessão que ainda está em uso é estendida automaticamente, para que uma conversa ativa não expire no meio de uma troca.
+Cada conversa no aplicativo é sua própria [sessão](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md), identificada pelo chat ou pelo número de telefone do usuário, dependendo do provedor. As sessões de integração duram três horas por padrão. Altere `sessionDuration`, em segundos, nas configurações da integração para mantê-las mais longas ou mais curtas. Uma sessão que ainda está em uso é estendida automaticamente, portanto, uma conversa ativa não expira no meio de uma troca.
 
 No WhatsApp, o assistente escreve com formatação do WhatsApp, como `*negrito*` e `_itálico_`, porque o Markdown não é convertido.
 
@@ -23,9 +23,11 @@ As integrações respondem com texto e imagens. Respostas de áudio estão dispo
 
 ## Configurar uma integração
 
-Configure a integração nas configurações do cliente de chat no painel ou com **Editar Integrações do Cliente de Chat Web** na referência da API. Cada atualização altera uma integração, e apenas os campos enviados são substituídos. Para desconectar um canal, remova sua integração com **Excluir Integração do Cliente de Chat Web**.
+Primeiro, [crie um cliente de chat vinculado a um Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md#create-a-chat-client) e prepare a conta ou o bot para o provedor de mensagens que você deseja usar. Em seguida, abra a integração nas configurações do cliente de chat no painel ou use **Editar Integrações do Cliente de Chat Web** na referência da API.
 
-O URL do webhook aparece depois que a integração é salva pela primeira vez. Em seguida, conclua a configuração no lado do provedor, conforme descrito abaixo.
+Salve a integração antes de concluir as etapas específicas do provedor abaixo: sua URL do webhook aparece após o primeiro salvamento. Cada atualização da API altera uma integração e apenas os campos enviados são substituídos. Para desconectar um canal, remova sua integração com **Excluir Integração do Cliente de Chat Web**.
+
+Após a configuração, envie uma mensagem para o bot ou número conectado e verifique se há uma resposta. Se nenhuma resposta chegar, verifique a configuração do webhook do provedor e os tipos de mensagem suportados para sua integração abaixo.
 
 ### Telegram
 
@@ -38,7 +40,7 @@ O URL do webhook aparece depois que a integração é salva pela primeira vez. E
 | `botToken` | Sim | O token retornado pelo BotFather. |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-O bot recebe texto, fotos, mensagens de voz e áudio, vídeos e documentos PDF, incluindo legendas. Outros tipos de documento recebem uma resposta dizendo que o formato não é suportado; adesivos e outros tipos de mensagem são ignorados.
+O bot recebe texto, fotos, mensagens de voz e áudios, vídeos e documentos PDF, incluindo legendas. Outros tipos de documento recebem uma resposta dizendo que o formato não é suportado; adesivos e outros tipos de mensagem são ignorados.
 
 As respostas usam a formatação rica do Telegram, então Markdown, tabelas e fórmulas são renderizados no aplicativo. Em chats privados, a resposta aparece enquanto está sendo escrita. Cada usuário tem sua própria sessão, inclusive em grupos. Em grupos, o modo de privacidade do Telegram decide quais mensagens o bot recebe; veja `/setprivacy` no BotFather.
 
@@ -47,7 +49,7 @@ As respostas usam a formatação rica do Telegram, então Markdown, tabelas e f�
 1. No painel do [Z-API](https://www.z-api.io/), abra **Instâncias**, conecte seu número do WhatsApp a uma instância e copie seu **ID da Instância** e **Token da Instância**.
 2. Se você ativou o token de segurança da conta na aba **Segurança** do Z-API, copie-o também.
 3. No cliente de chat, abra a integração do Z-API, preencha os campos e salve.
-4. Nos webhooks da instância, cole o URL do webhook do AIVAX em **Ao receber**. Deixe **Notificar os enviados por mim também** desmarcado.
+4. Nos webhooks da instância, cole a URL do webhook do AIVAX em **Ao receber**. Deixe **Notificar também os enviados por mim** desmarcado.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -61,12 +63,12 @@ O assistente recebe texto, imagens com suas legendas e áudio. Outros tipos de m
 ### Evolution API
 
 1. No seu servidor [Evolution API](https://doc.evolution-api.com/), crie uma instância e conecte seu número do WhatsApp a ela.
-2. No cliente de chat, abra a integração da Evolution API e preencha o URL do servidor, o nome da instância e a chave da API. Salve.
-3. Nas configurações do webhook da instância, defina o URL do webhook do AIVAX, ative o evento `MESSAGES_UPSERT` e deixe **Webhook por Eventos** e **Webhook Base64** desativados.
+2. No cliente de chat, abra a integração da Evolution API e preencha a URL do servidor, o nome da instância e a chave da API. Salve.
+3. Nas configurações do webhook da instância, defina a URL do webhook do AIVAX, ative o evento `MESSAGES_UPSERT` e deixe **Webhook por Eventos** e **Webhook Base64** desativados.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| `endpointUrl` | Sim | O URL base do seu servidor Evolution API. |
+| `endpointUrl` | Sim | A URL base do seu servidor Evolution API. |
 | `instanceName` | Sim | O nome da instância conectada ao WhatsApp. |
 | `apiKey` | Sim | A chave da API que o AIVAX usa para chamar seu servidor, enviada no cabeçalho `apikey`. |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
@@ -75,9 +77,9 @@ A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagen
 
 ### Kapso
 
-1. No [Kapso](https://kapso.ai/), conecte seu número do WhatsApp Business e copie seu **ID do número de telefone**, o ID do número na API do Cloud do WhatsApp, não o número de telefone em si. Crie uma chave de API do projeto.
+1. No [Kapso](https://kapso.ai/), conecte seu número do WhatsApp Business e copie seu **ID do número de telefone**, o ID do número na API Cloud do WhatsApp, não o número de telefone em si. Crie uma chave de API do projeto.
 2. No cliente de chat, abra a integração do Kapso, preencha os campos e salve.
-3. No Kapso, crie um webhook para o número de telefone com o URL do webhook do AIVAX e inscreva-o em `whatsapp.message.received`. Defina uma chave secreta no webhook e insira o mesmo valor em **Chave secreta do webhook**.
+3. No Kapso, crie um webhook para o número de telefone com a URL do webhook do AIVAX e inscreva-o em `whatsapp.message.received`. Defina uma chave secreta no webhook e insira o mesmo valor em **Chave secreta do webhook**.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -87,21 +89,21 @@ A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagen
 | `continuedMessagesTemplateId` | Não | O nome do modelo do WhatsApp usado para [mensagens agendadas](#scheduled-messages-on-whatsapp-business). |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-O assistente recebe texto, imagens e adesivos, áudio, vídeos, documentos PDF e respostas a botões e listas interativas. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está habilitado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado. Localizações, reações e contatos são ignorados.
+O assistente recebe texto, imagens e adesivos, áudio, vídeos, documentos PDF e respostas a botões interativos e listas. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está habilitado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado. Localizações, reações e contatos são ignorados.
 
 ## URLs de Webhook
 
-Cada integração tem seu próprio URL de webhook, que você copia das configurações da integração no painel. O URL contém uma chave de webhook gerada para essa integração, então trate-a como um segredo.
+Cada integração tem sua própria URL de webhook, que você copia das configurações da integração no painel. A URL contém uma chave de webhook gerada para essa integração, portanto, trate-a como um segredo.
 
-Use **Rotacionar chave do webhook** para substituir a chave. O URL anterior deixa de funcionar imediatamente, então atualize o URL no provedor logo após a rotação. Para o Telegram, rotacionar a chave também atualiza os hooks do bot.
+Use **Rotacionar chave do webhook** para substituir a chave. A URL anterior deixa de funcionar imediatamente. Para Z-API, Evolution API e Kapso, copie a nova URL para o provedor logo após a rotação. No painel do Telegram, rotacionar a chave também atualiza os hooks do bot; se você rotacionar por meio da API, use **Atualizar hooks** depois.
 
 Alguns provedores também podem provar que uma solicitação veio deles:
 
 - **Telegram:** **Atualizar hooks** registra o webhook com um token secreto, e mensagens sem ele são rejeitadas.
 - **Kapso:** defina **Chave secreta do webhook** para o segredo do seu webhook do Kapso. Solicitações cuja assinatura não corresponde são rejeitadas.
-- **Z-API** e **Evolution API:** esses provedores não assinam solicitações de webhook, então a chave do webhook no URL é o que os autoriza.
+- **Z-API** e **Evolution API:** esses provedores não assinam solicitações de webhook, portanto, a chave do webhook na URL é o que os autoriza.
 
-URLs de webhook sem uma chave de webhook pararam de funcionar em 1º de dezembro de 2026 e agora são rejeitados. Se sua integração parou de receber mensagens, copie o URL atual do painel e atualize-o no provedor, ou use **Atualizar hooks** para o Telegram.
+URLs de webhook sem uma chave de webhook deixaram de funcionar em 1º de dezembro de 2026 e agora são rejeitadas. Se sua integração parou de receber mensagens, copie a URL atual do painel e atualize-a no provedor ou use **Atualizar hooks** para o Telegram.
 
 ## Comandos
 
@@ -120,7 +122,7 @@ Estas opções do cliente de chat ajustam como o assistente se comporta em aplic
 | `splitAnswerIntoMessageChunks` | Desligado | Envia uma resposta como várias mensagens mais curtas, divididas por tópico, com uma pausa curta entre elas, em vez de um bloco de texto. As respostas não são transmitidas enquanto estiver ligado. |
 | `showToolCalls` | Ligado | Envia uma mensagem de progresso curta enquanto o assistente usa ferramentas. |
 
-Quando um usuário envia uma mensagem enquanto uma resposta ainda está sendo gerada, o AIVAX a passa para a inferência em execução, para que o assistente possa levá-la em conta sem esperar por uma nova rodada. `/reset` e `/usage` são sempre tratados separadamente.
+Quando um usuário envia uma mensagem enquanto uma resposta ainda está sendo gerada, o AIVAX a passa para a inferência em execução, para que o assistente possa levá-la em consideração sem esperar por uma nova rodada. `/reset` e `/usage` são sempre tratados separadamente.
 
 ## Mensagens agendadas
 
@@ -139,23 +141,23 @@ Os horários são interpretados no fuso horário do gateway, definido em `parame
 
 ### O que acontece no horário agendado
 
-Quando uma mensagem vence, o AIVAX executa uma nova inferência com o mesmo Gateway de IA e o histórico de conversas do usuário, junto com o motivo e o contexto que o assistente salvou ao agendar. O assistente então escreve a mensagem e a envia pelo mesmo canal.
+Quando uma mensagem vence, o AIVAX executa uma nova inferência com o mesmo Gateway de IA e o histórico de conversas do usuário, juntamente com o motivo e o contexto que o assistente salvou ao agendar. O assistente então escreve a mensagem e a envia pelo mesmo canal.
 
 - **O assistente pode decidir não enviá-la.** Se, dada a conversa, a mensagem não for mais necessária, o assistente pode pulá-la e nada chega ao usuário.
 - **O timing é aproximado.** As mensagens são enviadas dentro de alguns minutos do horário agendado.
 - **A sessão pode ser nova.** Se a sessão do usuário expirou, a mensagem agendada inicia uma nova sessão sem o histórico anterior.
-- **É cobrado como uma inferência normal** na conta que possui o cliente de chat. Se a conta não tiver saldo disponível naquele momento, a mensagem não é enviada.
+- **É cobrado como uma inferência normal** na conta que possui o cliente de chat. Se a conta não tiver saldo disponível naquele momento, a mensagem não será enviada.
 - **Respostas longas são enviadas como uma mensagem.** `splitAnswerIntoMessageChunks` não se aplica a mensagens agendadas.
 
 ### Usuários inativos
 
-`maxScheduledIgnoredZone` impede que o assistente escreva para usuários que pararam de conversar com ele. Quando uma mensagem agendada vence, o AIVAX verifica quando o usuário enviou a última mensagem. Se foi há mais tempo do que este intervalo, a mensagem é pulada. O padrão é 3 dias; `0` desativa a verificação.
+`maxScheduledIgnoredZone` impede que o assistente escreva para usuários que pararam de conversar com ele. Quando uma mensagem agendada vence, o AIVAX verifica quando o usuário enviou uma mensagem pela última vez. Se foi há mais tempo do que este intervalo, a mensagem é pulada. O padrão é 3 dias; `0` desativa a verificação.
 
-Por exemplo, com o padrão, se o usuário escreveu pela última vez na segunda-feira às 10:00, uma mensagem agendada para quinta-feira às 09:00 é enviada, mas uma agendada para quinta-feira às 11:00 é pulada. Uma tarefa recorrente mantém seu agendamento, e suas mensagens são enviadas novamente assim que o usuário responde.
+Por exemplo, com o padrão, se o usuário escreveu pela última vez na segunda-feira às 10:00, uma mensagem agendada para quinta-feira às 09:00 é enviada, mas uma agendada para quinta-feira às 11:00 é pulada. Uma tarefa recorrente mantém seu agendamento, e suas mensagens são enviadas novamente assim que o usuário escrever de volta.
 
 ### Mensagens agendadas no WhatsApp Business
 
-O WhatsApp só aceita mensagens de texto livre de uma empresa dentro de 24 horas da última mensagem do usuário. Depois disso, a empresa deve usar um modelo de mensagem aprovado. Z-API e Evolution API não usam modelos, então uma mensagem agendada enviada fora dessa janela pode não ser entregue, dependendo do número e do provedor.
+O WhatsApp só aceita mensagens de texto livre de uma empresa dentro de 24 horas da última mensagem do usuário. Depois disso, a empresa deve usar um modelo de mensagem aprovado. Z-API e Evolution API não usam modelos, portanto, uma mensagem agendada enviada fora dessa janela pode não ser entregue, dependendo do número e do provedor.
 
 Com o Kapso, defina `continuedMessagesTemplateId` para o nome de um modelo aprovado. Quando definido, as mensagens agendadas são enviadas por meio desse modelo:
 
@@ -169,7 +171,7 @@ Sem um modelo, o Kapso envia mensagens agendadas como texto simples, o que só f
 
 Os usuários podem pedir ao assistente para listar ou cancelar suas mensagens agendadas. Você também pode revisá-las por cliente de chat na referência da API:
 
-- **Listar Agendamentos de Webhook** mostra mensagens pendentes, tarefas recorrentes e usuários que pararam de responder a mensagens agendadas.
+- **Listar Agendamentos de Hook** mostra mensagens pendentes, tarefas recorrentes e usuários que pararam de responder a mensagens agendadas.
 - **Obter Agendamento** mostra o resultado de uma mensagem, incluindo quando foi pulada.
 - **Cancelar Agendamento** e **Cancelar Tarefa Recorrente** removem uma mensagem ou uma tarefa.
 

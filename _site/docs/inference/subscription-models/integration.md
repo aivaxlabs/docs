@@ -14,9 +14,11 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 
 Every subscription model:
 
-- has a 500,000-token context window;
+- has an input budget of 500,000 tokens and an output budget of up to 262,144 tokens per generation, depending on the model; the total context window is the sum of both budgets;
 - accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
+
+For manual setup, use 500,000 for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
 
 See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](https://docs.aivax.net/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md).
 

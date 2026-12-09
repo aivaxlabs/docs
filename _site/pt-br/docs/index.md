@@ -117,10 +117,14 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 - [Geração de mídia MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/media-generation-mcp.md)
 - [Inferência MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/inference-mcp.md)
 
+## Parceiros
+
+- [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md)
+
 ## Documentos legais
 
 - [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md)
 - [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md)
 - [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md)
-- [Notas de versão](https://docs.aivax.net/pt-br/docs/legal/changelogs.md)
+- [Registros de alterações](https://docs.aivax.net/pt-br/docs/legal/changelogs.md)
 

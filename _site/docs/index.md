@@ -115,6 +115,10 @@ Source: https://docs.aivax.net/docs/index.html
 - [Media generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-generation-mcp.md)
 - [Inference MCP](https://docs.aivax.net/docs/mcp-utilities/inference-mcp.md)
 
+## Partners
+
+- [Partners](https://docs.aivax.net/docs/partners/partners.md)
+
 ## Legal documents
 
 - [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md)

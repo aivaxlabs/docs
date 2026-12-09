@@ -88,7 +88,7 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 ### Batch import
 
-Use the **Index Documents (JSONL WebSocket)** endpoint for batch imports. It replaces the multipart **Index Documents (JSONL)** upload, which remains available only for existing integrations. The WebSocket import reports progress as it goes, accepts 10× the per-request document limit of the multipart upload, and lets you resume from the last committed line after a disconnection.
+Use the **Index Documents (JSONL WebSocket)** endpoint for batch imports. It replaces the multipart **Index Documents (JSONL)** upload, which remains available only for existing integrations. The WebSocket import reports progress as it goes and lets you resume from the last committed line after a disconnection. Compare the per-import document limits in [Pricing and limits](#pricing-and-limits) when sizing your batches.
 
 Each JSONL line represents one document:
 
@@ -182,4 +182,11 @@ When search results are poor, check the basics first:
 
 See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
-Daily document insertions, documents per JSONL import, and daily Media Injector files depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If an import exceeds the per-import limit, split it into multiple imports. If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+JSONL import limits depend on the plan:
+
+| Import | Free | Pro | Max | Ultimate |
+| --- | --- | --- | --- | --- |
+| Documents per multipart JSONL import | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| Documents per WebSocket JSONL import | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+
+If an import exceeds the per-import limit, split it into multiple imports. Daily document insertions and Media Injector files also depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
