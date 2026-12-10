@@ -970,13 +970,13 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-The REST image generation API accepts up to 16 reference images per request when the model supports them. Each reference can be a public HTTP(S) URL or a data URI with up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels, and `quality` must be an integer from 1 to 100.
+See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors) for request limits.
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Media generation MCP
 
-The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call when the model supports references. Data URIs are not accepted. See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+See [Media Generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-generation-mcp.md#pricing-and-limits) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Batch and Agentic Tests
 
@@ -7974,7 +7974,7 @@ Control the output with these optional fields:
 
 Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
-Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
+Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-limits-and-errors) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
 Treat generated assets as drafts and review them for accuracy, brand suitability, and unintended content before release. When the first result is close but not right, iterate by tightening one element at a time — subject detail, composition, style constraint — rather than rewriting the whole prompt at once.
 
@@ -7996,9 +7996,11 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 }
 ```
 
-## Pricing, limits, and errors
+## Pricing and limits {#pricing-limits-and-errors}
 
-See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation).
+See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and the [shared daily limit](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
+
+The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Each data URI can contain up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100.
 
 If a request fails, revise the reported validation issue before retrying.
 
@@ -10782,7 +10784,7 @@ These are the operations the server can expose. Call one when the client needs a
 
 `list_models` lists the models available for image generation or speech generation. Use it before a generation call when the agent needs a valid model name, a description, or pricing.
 
-Each result includes the model's description and pricing. Image models also indicate whether they accept reference images.
+Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts at most four references, but the provider may reject requests that exceed the model's limit.
 
 Input:
 
@@ -10811,7 +10813,7 @@ Input:
 | `prompt` | string | Yes | A non-empty description of the image to generate. |
 | `model` | string | Yes | An image model name returned by `list_models` with `type` set to `image`. Case-insensitive. |
 | `count` | integer | No | How many images to generate, from 1 to 4. Defaults to 1. |
-| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp). |
+| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Pricing and limits](#pricing-and-limits). |
 | `size` | string | No | Output size as `<width>x<height>`, such as `1024x1024`. Each side from 64 to 4096 pixels. Defaults to 1080x1920. |
 | `format` | string | No | `png`, `jpeg` or `webp`. Defaults to the format produced by the model. |
 | `quality` | integer | No | Encoding quality from 1 to 100 for `jpeg` and `webp`. |
@@ -10866,6 +10868,8 @@ Unlike the Speech Generation API, the tool returns only an MP3 URL, not inline a
 Voices differ per speech model. For voice selection and text preparation guidance, see [Speech Generation](https://docs.aivax.net/docs/generations/speech.md).
 
 ## Pricing and limits
+
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references.
 
 Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 
@@ -10946,6 +10950,8 @@ Source: https://docs.aivax.net/docs/partners/partners.html
 
 # Partners
 
+Inference providers interested in offering models through AIVAX should see [Providers](https://docs.aivax.net/docs/partners/providers.md).
+
 ## What is a partner?
 
 AIVAX Partners are strategic partners, such as digital marketing agencies, technology consultancies, software resellers, and systems integrators, who register and manage AIVAX accounts for their clients. Partners can review performance, usage, billing, and engagement reports across managed accounts, receive dedicated technical and commercial support, and earn commissions on eligible paid client subscription invoices. Commissions do not change the client's pricing or invoice obligations.
@@ -10967,6 +10973,121 @@ Each managed client account has a dedicated partner integration API key for infe
 The AIVAX team enables partner status on an existing AIVAX account. The account keeps its normal plan, limits, and features while gaining partner privileges.
 
 Agencies, consultancies, resellers, and integrators can apply through the [contact page](https://aivax.net/contact/) or by emailing [wm@aivax.net](mailto:wm@aivax.net). To help the team review your application, include your organization's name, website, logo, and expected client profile.
+
+---
+
+Source: https://docs.aivax.net/docs/partners/providers.html
+
+# Providers
+
+AIVAX OpenProvider protocol lets inference providers describe their model endpoints and offers to AIVAX. This integration is for organizations that operate inference services; it is separate from the [managed client account partner program](https://docs.aivax.net/docs/partners/partners.md).
+
+## Apply
+
+To offer your models, contact the AIVAX team through the [contact page](https://aivax.net/contact/) or email [wm@aivax.net](mailto:wm@aivax.net). Include your organization, website, the models you serve, supported API transports, and contact information. The team will review the integration and coordinate onboarding. Applying or returning a valid catalog does not guarantee acceptance or publication.
+
+During onboarding, provide the complete HTTPS catalog URL and a provider-issued API key for AIVAX to use for both the catalog and inference requests. Keep the key confidential and coordinate changes to the URL or key with the AIVAX team. Do not embed credentials in any URL.
+
+AIVAX can restrict which provider tags, public AIVAX models, and hosts a partner may list. If a provider tag or a host in the provider profile is not allowed, its offers are omitted. An unapproved model or inference host only affects the corresponding model or endpoint.
+
+## Serve your catalog
+
+AIVAX requests the configured URL with `GET`, `Authorization: Bearer <provider-issued-key>`, and `Accept: application/json`. Return HTTP `200` with `Content-Type: application/json` and the complete catalog snapshot described below.
+
+Each successful snapshot replaces the preceding snapshot, rather than merging with it. Include every offer you want to keep. To withdraw all your offers, return a valid snapshot with `"models": []`.
+
+Each model `name` is matched against the model identifiers the AIVAX catalog asks for, so an offer appears on a model only when its name matches that model's identifier. Listing a new name does not add a new model to the catalog. Each model must have at least one endpoint. `modelName` optionally supplies the upstream model identifier sent to that endpoint; when omitted, it defaults to the integration identifier.
+
+The endpoint `url` must be an HTTPS API base URL without credentials, a query, or a fragment. The `transport` must be `chatcompletions` or `responses`.
+
+The [OpenProvider v1 JSON Schema](https://docs.aivax.net/schemas/openproviders/v1.json) describes the structural contract. In addition, pricing thresholds must start at zero and increase strictly, and routing tags must be unique per model. JSON Schema validation alone cannot check these cross-field rules.
+
+Answer within 20 seconds and keep the whole snapshot at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
+
+## Inference requests
+
+AIVAX sends inference traffic to the endpoint `url` with the same provider-issued key: `Authorization: Bearer <provider-issued-key>` and `Content-Type: application/json`. For `chatcompletions`, AIVAX posts an OpenAI Chat Completions body to `<url>/chat/completions`; for `responses`, it posts an OpenAI Responses body to `<url>/responses`. When the `url` already ends with that path, AIVAX uses it as it is. Requests can be redirected, so answer the configured URL directly.
+
+## How your offers are selected
+
+Once AIVAX activates an approved offer, clients can include its routing tag in their [allowed providers](https://docs.aivax.net/docs/inference/routing/setup-routing.md) list. Each endpoint is addressable by a routing tag: `openproviders.<uniqueTag>` for an endpoint without a `tag`, and `openproviders.<uniqueTag>.<tag>` for a tagged endpoint, such as `openproviders.example-provider.priority`. The endpoint must also be eligible for the request's routing preference.
+
+The tags `flex` and `batch` use flexible, economy routing. The tags `priority`, `fast`, `ultrafast`, and `lowlatency` use priority-tier routing.
+
+## Example snapshot
+
+```json
+{
+  "provider": {
+    "name": "Example Provider",
+    "uniqueTag": "example-provider",
+    "websiteUrl": "https://example.com/",
+    "iconUrl": "https://example.com/icon.svg",
+    "legalDocuments": {
+      "privacyPolicy": "https://example.com/privacy",
+      "usageTerms": "https://example.com/terms",
+      "dataSharing": "https://example.com/data-sharing",
+      "dataProcessingAgreement": "https://example.com/dpa"
+    },
+    "usageData": {
+      "availableCredits": 12.5
+    }
+  },
+  "models": [
+    {
+      "name": "<approved-model-identifier>",
+      "endpoints": [
+        {
+          "url": "https://api.example.com/v1",
+          "transport": "chatcompletions",
+          "dataCollection": "Unknown",
+          "tag": "priority",
+          "performanceMetrics": {
+            "throughput": 125.2,
+            "latency": 2.42,
+            "uptime": 0.9941
+          },
+          "technicalInformation": {
+            "inputContextWindow": 500000,
+            "outputContextWindow": 131072,
+            "quantization": "int4",
+            "region": "us"
+          },
+          "pricing": [
+            {
+              "inputTokensThreshold": 0,
+              "discount": 0.2,
+              "pricing": {
+                "inputPerMillionTokens": 0.1,
+                "outputPerMillionTokens": 0.5,
+                "cachedInputPerMillionTokens": 0.01,
+                "audioPricingPerMillionTokens": 0.2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+This example assumes a catalog URL on `https://api.example.com`, such as `https://api.example.com/catalog`. Replace the example URLs and model identifier with your own values. The provider name, unique tag, website, icon, privacy policy, and usage terms identify your service. The name is at most 100 characters and cannot contain a colon or control characters. The unique tag is at most 64 characters and uses lowercase letters, digits, and single hyphens between them. Model identifiers are at most 256 characters without whitespace. `dataSharing` and `dataProcessingAgreement` are optional legal-document URLs. `usageData` and its `availableCredits` balance are optional; the balance is in the provider's currency, not necessarily USD.
+
+## Endpoint metadata
+
+- `dataCollection` is your declared data-handling classification: `Zero`, `PromptNoTraining`, `PromptWithTraining`, `PromptWithPublishing`, or `Unknown`. Omit it or use `null` when not declared. Declare `Zero` only if the endpoint does not retain prompts. AIVAX uses that declaration to make the endpoint eligible for zero-data-retention (ZDR) routing.
+- `tag` is an optional endpoint label: `batch`, `flex`, `priority`, `fast`, `ultrafast`, or `lowlatency`. It may also be `null`. The `batch` tag selects the Flex group; it does not change the endpoint's transport to a batch API. An omitted or null tag produces the routing tag `openproviders.<uniqueTag>`; another tag produces `openproviders.<uniqueTag>.<tag>`. Resulting tags must be unique within each model.
+- `technicalInformation.inputContextWindow` and `outputContextWindow` are independent positive token limits, not values to add together. `quantization` and `region` are optional strings or `null`; quantization is at most 64 characters and region is a two-letter ASCII country code.
+- `performanceMetrics` is optional, and each metric may be omitted. `throughput` is output tokens per second, `latency` is seconds until the first token, and `uptime` is a fraction from 0 to 1. Supply measurements that represent your current service.
+
+All URLs in the snapshot use HTTPS and must not contain credentials.
+
+## Pricing
+
+Each endpoint has a `pricing` array of tiers. All prices are non-negative USD amounts per million tokens before discount. `inputPerMillionTokens` and `outputPerMillionTokens` are required. `cachedInputPerMillionTokens` and `audioPricingPerMillionTokens` are optional and may be `null`: an omitted or null price means it was not provided, not that the price is zero.
+
+`inputTokensThreshold` is an inclusive integer input-token threshold. The first tier starts at `0`; each subsequent threshold must be strictly greater than the previous one. The applicable tier is the one with the highest threshold not exceeding the input token count. `discount` is a fraction from `0` to `1` applied to every price in that tier: for example, `0.2` applies a 20% discount to the listed prices. Send the full prices and the discount separately.
 
 ---
 
@@ -11646,6 +11767,23 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
+
+## Thursday, December 10th, 2026
+
+Breaking changes:
+
+- **Model catalog — Legacy free flag and rate-limit group removed.** The model catalog no longer includes `flags.isFree` or `rateLimitGroup`. To identify a free offer, check the applicable pricing tier of an available provider for explicit zero input and output prices and no nonzero cached-input or audio prices.
+
+Changes:
+
+- **Inference — Free model offers.** Zero-priced provider routes remain listed, and the console marks models with a free offer. Requests routed to a zero-priced tier are subject to 10% of the usual request rate limit.
+
+- **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](https://docs.aivax.net/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
+
+- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors).
+- **Image generation — New models.** Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
+- **Audio transcription — New models.** Use Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
+- **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](https://docs.aivax.net/docs/generations/speech.md).
 
 ## Wednesday, December 9th, 2026
 

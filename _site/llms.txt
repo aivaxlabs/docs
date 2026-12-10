@@ -125,7 +125,8 @@ Embedded API references are represented by endpoint links in Markdown; their rem
 
 ## Partners
 
-- [Partners](https://docs.aivax.net/docs/partners/partners.md): Partners What is a partner? # AIVAX Partners are strategic partners, such as digital marketing agencies, technology consultancies, software resellers, and …
+- [Partners](https://docs.aivax.net/docs/partners/partners.md): Partners Inference providers interested in offering models through AIVAX should see Providers. What is a partner? # AIVAX Partners are strategic partners, such …
+- [Providers](https://docs.aivax.net/docs/partners/providers.md): Providers AIVAX OpenProvider protocol lets inference providers describe their model endpoints and offers to AIVAX. This integration is for organizations that …
 
 ## Legal documents
 

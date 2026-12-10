@@ -12,6 +12,23 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Thursday, December 10th, 2026
+
+Breaking changes:
+
+- **Model catalog — Legacy free flag and rate-limit group removed.** The model catalog no longer includes `flags.isFree` or `rateLimitGroup`. To identify a free offer, check the applicable pricing tier of an available provider for explicit zero input and output prices and no nonzero cached-input or audio prices.
+
+Changes:
+
+- **Inference — Free model offers.** Zero-priced provider routes remain listed, and the console marks models with a free offer. Requests routed to a zero-priced tier are subject to 10% of the usual request rate limit.
+
+- **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](https://docs.aivax.net/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
+
+- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors).
+- **Image generation — New models.** Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
+- **Audio transcription — New models.** Use Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
+- **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](https://docs.aivax.net/docs/generations/speech.md).
+
 ## Wednesday, December 9th, 2026
 
 Breaking changes:
