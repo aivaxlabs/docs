@@ -158,7 +158,7 @@ See [Built-in tools and web search](#built-in-tools-and-web-search) for the shar
 
 ### Media generation MCP
 
-See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md#pricing-and-limits) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Batch and Agentic Tests
 

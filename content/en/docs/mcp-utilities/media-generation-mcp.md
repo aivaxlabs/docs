@@ -162,7 +162,7 @@ Unlike the Speech Generation API, the tool returns only an MP3 URL, not inline a
 
 Voices differ per speech model. For voice selection and text preparation guidance, see [Speech Generation](/docs/generations/speech).
 
-## Pricing and limits
+## Pricing and limits {#pricing-and-limits}
 
 The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references.
 
