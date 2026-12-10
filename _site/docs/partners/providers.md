@@ -18,7 +18,7 @@ AIVAX requests the configured URL with `GET`, `Authorization: Bearer <provider-i
 
 Each successful snapshot replaces the preceding snapshot, rather than merging with it. Include every offer you want to keep. To withdraw all your offers, return a valid snapshot with `"models": []`.
 
-Each model `name` is matched against the model identifiers the AIVAX catalog asks for, so an offer appears on a model only when its name matches that model's identifier. Listing a new name does not add a new model to the catalog. Each model must have at least one endpoint. `modelName` optionally supplies the upstream model identifier sent to that endpoint; when omitted, it defaults to the integration identifier.
+For each model `name`, use the integration identifier AIVAX provides during onboarding. It may differ from both the public AIVAX model ID and the ID your endpoint accepts. A name that does not match an integration identifier does not add a model or an offer. Each model must have at least one endpoint. Set `modelName` if your endpoint accepts a different ID; otherwise AIVAX sends the integration identifier.
 
 The endpoint `url` must be an HTTPS API base URL without credentials, a query, or a fragment. The `transport` must be `chatcompletions` or `responses`.
 
@@ -57,7 +57,7 @@ The tags `flex` and `batch` use flexible, economy routing. The tags `priority`, 
   },
   "models": [
     {
-      "name": "<approved-model-identifier>",
+      "name": "<aivax-integration-model-identifier>",
       "endpoints": [
         {
           "url": "https://api.example.com/v1",
@@ -94,7 +94,7 @@ The tags `flex` and `batch` use flexible, economy routing. The tags `priority`, 
 }
 ```
 
-This example assumes a catalog URL on `https://api.example.com`, such as `https://api.example.com/catalog`. Replace the example URLs and model identifier with your own values. The provider name, unique tag, website, icon, privacy policy, and usage terms identify your service. The name is at most 100 characters and cannot contain a colon or control characters. The unique tag is at most 64 characters and uses lowercase letters, digits, and single hyphens between them. Model identifiers are at most 256 characters without whitespace. `dataSharing` and `dataProcessingAgreement` are optional legal-document URLs. `usageData` and its `availableCredits` balance are optional; the balance is in the provider's currency, not necessarily USD.
+This example assumes a catalog URL on `https://api.example.com`, such as `https://api.example.com/catalog`. Replace the example URLs with your own URLs and the model placeholder with the integration identifier supplied by AIVAX. The provider name, unique tag, website, icon, privacy policy, and usage terms identify your service. The name is at most 100 characters and cannot contain a colon or control characters. The unique tag is at most 64 characters and uses lowercase letters, digits, and single hyphens between them. Model identifiers are at most 256 characters without whitespace. `dataSharing` and `dataProcessingAgreement` are optional legal-document URLs. `usageData` and its `availableCredits` balance are optional; the balance is in the provider's currency, not necessarily USD.
 
 ## Endpoint metadata
 
