@@ -1,14 +1,14 @@
 ---
-{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: 980d62d11455a3b5}
+{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: 14a1de5504dea2e5}
 ---
 
 # Modelos de assinatura
 
-Os modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate, bem como nos [planos de codificação](/docs/pt-br/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles utilizam a [cota mensal do modelo de assinatura](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto, uma solicitação a um deles nunca debita seus créditos.
+Os modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate e nos [planos de codificação](/docs/pt-br/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles utilizam a [cota mensal do modelo de assinatura](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto, uma solicitação a um deles nunca debita seus créditos.
 
 Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas cotidianas. Os planos Free e Custom não incluem a cota.
 
-O Pareto High prioriza a capacidade, enquanto o Pareto Low prioriza a eficiência de custos. Ambos os roteadores selecionam modelos de assinatura e compartilham a cota mensal com os outros modelos de assinatura. A janela de contexto depende do modelo selecionado.
+O Pareto High prioriza a capacidade, enquanto o Pareto Low prioriza a eficiência de custos. O modelo por trás de cada alias pode mudar ao longo do tempo. Ambos os roteadores compartilham a cota mensal com os outros modelos de assinatura. A janela de contexto depende do modelo selecionado.
 
 ## Modelos disponíveis
 
@@ -37,17 +37,17 @@ A janela de cota começa com a primeira solicitação que a utiliza e dura um m�
 
 ## Disponibilidade
 
-Um modelo de assinatura executa o modelo que ele nomeia. Se uma solicitação falhar, tente novamente mais tarde ou use outro modelo de assinatura ou um modelo integrado regular.
+Se você precisar de um modelo de assinatura específico, use seu ID de modelo em vez de um alias do Pareto. Se uma solicitação falhar, tente novamente mais tarde ou use outro modelo de assinatura ou um modelo integrado regular.
 
 ## Quando a cota se esgota
 
-Quando a cota se esgota, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo às suas taxas.
+Quando a cota se esgota, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada no saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; os modelos regulares são cobrados no saldo conforme suas taxas.
 
 ## Retenção de dados
 
-Os modelos de assinatura não têm retenção zero de dados. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
+Os modelos de assinatura não têm retenção de dados zero. As prompts enviadas a eles são coletadas e mantidas por um período indeterminado. De acordo com os termos dos provedores, elas não são usadas para treinamento.
 
-Com apenas [provedores de retenção zero de dados](/docs/pt-br/inference/routing/zdr.md) habilitados, as solicitações aos modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](/docs/pt-br/legal/third-party-processors.md#inference).
+Com apenas [provedores de retenção de dados zero](/docs/pt-br/inference/routing/zdr.md) habilitados, as solicitações aos modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](/docs/pt-br/legal/third-party-processors.md#inference).
 
 ## Identificar modelos de assinatura
 

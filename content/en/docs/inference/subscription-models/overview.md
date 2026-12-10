@@ -8,7 +8,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both routers select subscription models and share the monthly quota with the other subscription models. Their context window depends on the selected model.
+Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. The model behind either alias can change over time. Both routers share the monthly quota with the other subscription models. Their context window depends on the selected model.
 
 ## Available models
 
@@ -37,7 +37,7 @@ The quota window starts with the first request that uses it and lasts one month:
 
 ## Availability
 
-A subscription model runs the model it names. If a request fails, retry it later or use another subscription model or a regular integrated model.
+If you need a specific subscription model, use its model ID instead of a Pareto alias. If a request fails, retry it later or use another subscription model or a regular integrated model.
 
 ## When the quota is exhausted
 

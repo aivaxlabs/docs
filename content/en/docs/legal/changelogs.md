@@ -22,13 +22,15 @@ Breaking changes:
 
 Changes:
 
+- **Models — Pareto subscription routing.** `@aivax-subscription/pareto-high` prioritizes capability and `@aivax-subscription/pareto-low` prioritizes cost efficiency; after this routing update, either alias may select a different subscription model for the same request. If you need a specific model, use its model ID instead of the alias. See [Subscription models](/docs/inference/subscription-models/overview.md).
+
 - **Inference — Free model offers.** Zero-priced provider routes remain listed, and the console marks models with a free offer. Requests routed to a zero-priced tier are subject to 10% of the usual request rate limit.
 
 - **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
 
 - **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](/docs/generations/images.md#pricing-limits-and-errors).
-- **Image generation — New models.** Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](/docs/generations/images.md).
-- **Audio transcription — New models.** Use Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](/docs/generations/audio-transcriptions.md).
+- **Image generation — New models.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](/docs/generations/images.md).
+- **Audio transcription — New models.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](/docs/generations/audio-transcriptions.md).
 - **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](/docs/generations/speech.md).
 
 ## Wednesday, December 9th, 2026
@@ -47,7 +49,6 @@ Changes:
 
 - **Partners — Managed client accounts.** Authorized partners can review client account status, manage plans, review reports and invoices, and earn commissions on eligible paid subscriptions while clients retain ownership. Partner-initiated paid plan purchases or changes may charge the client's saved payment method; see [Partners](/docs/partners/partners.md).
 - **Legal — Terms of Use and Privacy Policy updated (Revision 1.6).** Added clauses covering AIVAX Partners, managed client accounts, subscription management, and unlinking. See [Terms of Use](/docs/legal/terms-of-service.md) and [Privacy Policy](/docs/legal/privacy-policy.md).
-- **Models — Pareto subscription model routers.** Use `@aivax-subscription/pareto-high` to prioritize capability or `@aivax-subscription/pareto-low` to prioritize cost efficiency. Both routers select subscription models and use the same monthly quota as the other subscription models; see [Subscription models](/docs/inference/subscription-models/overview.md).
 - **Models — Qwen 4 Max in subscription models.** Use `@aivax-subscription/qwen4-max` to run Qwen 4 Max on the plan's monthly subscription model quota instead of the account balance. It shares the quota with the other subscription models; see [Subscription models](/docs/inference/subscription-models/overview.md).
 - **Billing — Welcome credit for new subscribers.** After your first paid AIVAX subscription is confirmed, US$1.00 is added to your account balance for usage. The credit is not charged and does not generate a service invoice; see [Subscription welcome credit](/docs/pricing/product-pricing.md#subscription-welcome-credit).
 - **Billing — Credit top-up minimum.** The minimum is now the USD equivalent of R$5.00 before fees and taxes, instead of a fixed US$3.00. The dashboard shows the current minimum; see [Credit top-ups](/docs/pricing/product-pricing.md#credit-top-ups).
