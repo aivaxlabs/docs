@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.aivax.net/schemas/openproviders/v1.json",
+  "title": "OpenProvider catalog v1",
+  "description": "Complete snapshot. Thresholds must begin at zero and increase strictly, and routing tags must be unique per model.",
+  "type": "object",
+  "required": ["provider", "models"],
+  "properties": {
+    "provider": { "$ref": "#/$defs/provider" },
+    "models": { "type": "array", "items": { "$ref": "#/$defs/model" } }
+  },
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#@]+(?:[/?#]|$)",
+      "description": "HTTPS URL without embedded credentials."
+    },
+    "identifier": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^\\S+$" },
+    "provider": {
+      "type": "object",
+      "required": ["name", "uniqueTag", "websiteUrl", "iconUrl", "legalDocuments"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^(?=[^\\r\\n]*\\S)[^:\\u0000-\\u001f\\u007f]+$" },
+        "uniqueTag": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "websiteUrl": { "$ref": "#/$defs/httpsUrl" },
+        "iconUrl": { "$ref": "#/$defs/httpsUrl" },
+        "legalDocuments": {
+          "type": "object",
+          "required": ["privacyPolicy", "usageTerms"],
+          "properties": {
+            "privacyPolicy": { "$ref": "#/$defs/httpsUrl" },
+            "usageTerms": { "$ref": "#/$defs/httpsUrl" },
+            "dataSharing": { "$ref": "#/$defs/httpsUrl" },
+            "dataProcessingAgreement": { "$ref": "#/$defs/httpsUrl" }
+          }
+        },
+        "usageData": {
+          "type": "object",
+          "properties": {
+            "availableCredits": { "type": "number", "description": "Available balance in the provider's currency." }
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["name", "endpoints"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "endpoints": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/endpoint" } }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["url", "transport", "technicalInformation", "pricing"],
+      "properties": {
+        "url": {
+          "allOf": [
+            { "$ref": "#/$defs/httpsUrl" },
+            { "pattern": "^[^?#]+$" }
+          ],
+          "description": "HTTPS API base URL; no query or fragment."
+        },
+        "modelName": { "$ref": "#/$defs/identifier", "description": "Upstream model identifier; defaults to models[].name when omitted." },
+        "transport": { "enum": ["chatcompletions", "responses"] },
+        "dataCollection": { "enum": ["Zero", "PromptNoTraining", "PromptWithTraining", "PromptWithPublishing", "Unknown", null], "description": "Zero declares zero data retention and makes the endpoint eligible for ZDR routing." },
+        "tag": { "enum": ["batch", "flex", "priority", "fast", "ultrafast", "lowlatency", null], "description": "batch and flex use Flex routing. priority, fast, ultrafast, and lowlatency use Priority routing." },
+        "performanceMetrics": {
+          "type": "object",
+          "properties": {
+            "throughput": { "type": "number", "minimum": 0, "description": "Output tokens per second." },
+            "latency": { "type": "number", "minimum": 0, "description": "Seconds until the first token." },
+            "uptime": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "technicalInformation": {
+          "type": "object",
+          "required": ["inputContextWindow", "outputContextWindow"],
+          "properties": {
+            "inputContextWindow": { "$ref": "#/$defs/positiveInt32" },
+            "outputContextWindow": { "$ref": "#/$defs/positiveInt32" },
+            "quantization": { "type": ["string", "null"], "maxLength": 64 },
+            "region": { "type": ["string", "null"], "pattern": "^[A-Za-z]{2}$" }
+          }
+        },
+        "pricing": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Tiers ordered by strictly increasing inputTokensThreshold, beginning at zero.",
+          "prefixItems": [
+            { "allOf": [ { "$ref": "#/$defs/pricingTier" }, { "properties": { "inputTokensThreshold": { "const": 0 } } } ] }
+          ],
+          "items": { "$ref": "#/$defs/pricingTier" }
+        }
+      }
+    },
+    "positiveInt32": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "pricingTier": {
+      "type": "object",
+      "required": ["inputTokensThreshold", "discount", "pricing"],
+      "properties": {
+        "inputTokensThreshold": { "type": "integer", "minimum": 0, "maximum": 2147483647, "description": "Inclusive input token threshold." },
+        "discount": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pricing": {
+          "type": "object",
+          "required": ["inputPerMillionTokens", "outputPerMillionTokens"],
+          "properties": {
+            "inputPerMillionTokens": { "$ref": "#/$defs/price" },
+            "outputPerMillionTokens": { "$ref": "#/$defs/price" },
+            "cachedInputPerMillionTokens": { "anyOf": [ { "$ref": "#/$defs/price" }, { "type": "null" } ] },
+            "audioPricingPerMillionTokens": { "anyOf": [ { "$ref": "#/$defs/price" }, { "type": "null" } ] }
+          }
+        }
+      }
+    },
+    "price": { "type": "number", "minimum": 0, "description": "USD per million tokens before discount." }
+  }
+}

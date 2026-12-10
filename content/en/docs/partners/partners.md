@@ -4,6 +4,8 @@
 
 # Partners
 
+Inference providers interested in offering models through AIVAX should see [Providers](/docs/partners/providers.md).
+
 ## What is a partner?
 
 AIVAX Partners are strategic partners, such as digital marketing agencies, technology consultancies, software resellers, and systems integrators, who register and manage AIVAX accounts for their clients. Partners can review performance, usage, billing, and engagement reports across managed accounts, receive dedicated technical and commercial support, and earn commissions on eligible paid client subscription invoices. Commissions do not change the client's pricing or invoice obligations.

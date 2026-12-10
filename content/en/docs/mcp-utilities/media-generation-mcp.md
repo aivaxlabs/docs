@@ -79,7 +79,7 @@ These are the operations the server can expose. Call one when the client needs a
 
 `list_models` lists the models available for image generation or speech generation. Use it before a generation call when the agent needs a valid model name, a description, or pricing.
 
-Each result includes the model's description and pricing. Image models also indicate whether they accept reference images.
+Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts at most four references, but the provider may reject requests that exceed the model's limit.
 
 Input:
 
@@ -108,7 +108,7 @@ Input:
 | `prompt` | string | Yes | A non-empty description of the image to generate. |
 | `model` | string | Yes | An image model name returned by `list_models` with `type` set to `image`. Case-insensitive. |
 | `count` | integer | No | How many images to generate, from 1 to 4. Defaults to 1. |
-| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Media generation MCP limits](../pricing/plans-and-limits.md#media-generation-mcp). |
+| `reference_images` | array of strings | No | Public image URLs that guide the result on models that support references. See [Pricing and limits](#pricing-and-limits). |
 | `size` | string | No | Output size as `<width>x<height>`, such as `1024x1024`. Each side from 64 to 4096 pixels. Defaults to 1080x1920. |
 | `format` | string | No | `png`, `jpeg` or `webp`. Defaults to the format produced by the model. |
 | `quality` | integer | No | Encoding quality from 1 to 100 for `jpeg` and `webp`. |
@@ -163,6 +163,8 @@ Unlike the Speech Generation API, the tool returns only an MP3 URL, not inline a
 Voices differ per speech model. For voice selection and text preparation guidance, see [Speech Generation](/docs/generations/speech).
 
 ## Pricing and limits
+
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references.
 
 Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 

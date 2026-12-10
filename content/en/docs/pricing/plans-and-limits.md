@@ -152,13 +152,13 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-The REST image generation API accepts up to 16 reference images per request when the model supports them. Each reference can be a public HTTP(S) URL or a data URI with up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels, and `quality` must be an integer from 1 to 100.
+See [Image Generation](../generations/images.md#pricing-limits-and-errors) for request limits.
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Media generation MCP
 
-The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call when the model supports references. Data URIs are not accepted. See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md#pricing-and-limits) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Batch and Agentic Tests
 
