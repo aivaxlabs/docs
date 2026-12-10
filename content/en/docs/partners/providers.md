@@ -32,11 +32,59 @@ Answer within 20 seconds and keep the whole snapshot at or below 3 MiB. Each lis
 
 AIVAX sends inference traffic to the endpoint `url` with the same provider-issued key: `Authorization: Bearer <provider-issued-key>` and `Content-Type: application/json`. For `chatcompletions`, AIVAX posts an OpenAI Chat Completions body to `<url>/chat/completions`; for `responses`, it posts an OpenAI Responses body to `<url>/responses`. When the `url` already ends with that path, AIVAX uses it as it is. Requests can be redirected, so answer the configured URL directly.
 
+## Request fields and streaming
+
+AIVAX always requests a stream from your endpoint, even when the client asks AIVAX for a non-streaming response. Implement streaming for every endpoint you list.
+
+| Transport | Fields AIVAX sends |
+|---|---|
+| `chatcompletions` | `stream: true` and `stream_options: { "include_usage": true }`. Include token usage in the final usage chunk when available. |
+| `responses` | `stream: true` and `store: false`, without `stream_options`. Include token usage in `response.completed` when available. |
+
+Return `text/event-stream`. Put each JSON payload on a single `data:` line; AIVAX does not reassemble JSON split across SSE lines. Send the normal end-of-stream marker or completion event for your transport, then close the response body. A Chat Completions `[DONE]` marker does not close the body by itself. Include cached-token counts when available. If token counts are missing, AIVAX may estimate usage.
+
+Tools and structured output appear only when the request calls for them. Tool-enabled requests can include `tools` and `tool_choice: "auto"`. A structured output schema uses `response_format` in Chat Completions and `text.format` in Responses. On reasoning requests, Responses can receive `reasoning.effort` with `reasoning.summary: "auto"` instead of `reasoning_effort`.
+
 ## How your offers are selected
 
 Once AIVAX activates an approved offer, clients can include its routing tag in their [allowed providers](/docs/inference/routing/setup-routing.md) list. Each endpoint is addressable by a routing tag: `openproviders.<uniqueTag>` for an endpoint without a `tag`, and `openproviders.<uniqueTag>.<tag>` for a tagged endpoint, such as `openproviders.example-provider.priority`. The endpoint must also be eligible for the request's routing preference.
 
-The tags `flex` and `batch` use flexible, economy routing. The tags `priority`, `fast`, `ultrafast`, and `lowlatency` use priority-tier routing.
+## Flex and Priority tiers
+
+| Tier | When to use it | Catalog `tag` |
+|---|---|---|
+| Standard | Your regular online service, with the price and performance most clients should get by default. | Omit `tag` or set it to `null`. |
+| Flex | A lower-priced offer for workloads that can tolerate more variable latency or capacity. | `flex` (`batch` is an alias). |
+| Priority | A separate offer for latency-sensitive workloads, for example an endpoint with reserved capacity or faster responses. | `priority` (`fast`, `ultrafast`, and `lowlatency` are aliases). |
+
+Within each step of the client's allowed-provider list, `Balanced` prefers eligible Standard endpoints. It considers Flex or Priority when no eligible Standard endpoint matches that step. Clients can also list a tier's full routing tag explicitly. Other routing preferences can select either tier: `Cheapest` can favor a lower-priced Flex offer, while `Fastest` ranks by throughput first and does not guarantee that a Priority offer wins.
+
+A tier tag does not add `service_tier` to the request body or change the transport. In particular, `batch` is still an online streaming endpoint, not a batch-job API. Configure the endpoint URL or upstream `modelName` so requests reach the service tier you advertised.
+
+## Provider errors
+
+Use an HTTP status that describes what went wrong if you can reject the request before streaming starts. Return a clear JSON error rather than returning `200` with an error message as model output. Once streaming has started, report a generation failure using the transport's error format, not as assistant text.
+
+| HTTP status | When to return it | Effect on provider quality |
+|---|---|---|
+| `400` | The request is malformed or contains invalid or unsupported parameters. | No automatic penalty. |
+| `413` | The request body is too large. | No automatic penalty. |
+| `401`, `403` | The credential is missing or invalid (`401`), or it is valid but not allowed to use this endpoint or model (`403`). | Penalized. |
+| `402` | The calling account has insufficient credit to use the service. | Penalized. |
+| `429` | The provider has reached a rate, quota, or concurrency limit. | Penalized, even if the limit is temporary. |
+| `5xx` | The provider cannot serve a valid request, for example because of a server failure, temporary outage, or upstream timeout. | Penalized. |
+| `404`, `405`, `410` | The route or model is missing (`404`), the method is not supported (`405`), or the resource is permanently withdrawn (`410`). Remove withdrawn offers from your catalog. | No automatic penalty from the status alone. |
+| `408`, `423`, `424`, `426`, `498` | Use `408` if the client did not finish sending the request in time. Use `423`, `424`, or `426` only for a locked resource, failed dependency, or required protocol upgrade, respectively. `498` is nonstandard; use `401` for invalid credentials. | No automatic penalty from the status alone. |
+
+A stream can fail even after an HTTP `200`. An idle timeout or a provider error before the first token can lower the endpoint's quality; a stream error that clearly identifies invalid input is treated differently. If AIVAX detects an error message presented as model output, it can rule out the endpoint for the current request without lowering its quality for other requests. AIVAX can try another eligible endpoint before a response has started; do not rely on failover to replace content already streamed to the client.
+
+### Traffic monitoring, offline status, and uptime
+
+AIVAX monitors whether inference requests complete successfully. An HTTP `2xx` does not guarantee a successful response if the stream fails. A failed request does not always lower the endpoint's routing quality.
+
+Repeated provider failures can cause an endpoint to stop receiving new requests temporarily, even while its offer remains in the catalog.
+
+`performanceMetrics.uptime` is the availability fraction you report for the endpoint. Report a representative share of successful service checks over your measurement period (`0.9941` means `99.41%`), or omit it if you do not have a reliable measurement. AIVAX can use the reported value when comparing eligible offers. This figure is separate from the availability AIVAX observes on its own traffic. High reported uptime does not prevent AIVAX from temporarily treating the endpoint as offline.
 
 ## Example snapshot
 
