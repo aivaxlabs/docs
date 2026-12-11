@@ -18,11 +18,15 @@ No upcoming changes are announced.
 
 Breaking changes:
 
+- **Models — Pareto subscription routing.** The offer behind each alias can change, so supported inputs and settings may change with it; if your integration requires a specific capability, use a model ID that supports it instead of the alias. Both aliases can favor better value for the same quota based on observed response times and model quality. See [Subscription models](/docs/inference/subscription-models/overview.md).
+
 - **Model catalog — Legacy free flag and rate-limit group removed.** The model catalog no longer includes `flags.isFree` or `rateLimitGroup`. To identify a free offer, check the applicable pricing tier of an available provider for explicit zero input and output prices and no nonzero cached-input or audio prices.
 
-Changes:
+Fixes:
 
-- **Models — Pareto subscription routing.** `@aivax-subscription/pareto-high` prioritizes capability and `@aivax-subscription/pareto-low` prioritizes cost efficiency; after this routing update, either alias may select a different subscription model for the same request. If you need a specific model, use its model ID instead of the alias. See [Subscription models](/docs/inference/subscription-models/overview.md).
+- **Inference — Provider fallback for rejected input.** When an integrated provider rejects a request with `422`, AIVAX can try another eligible provider for that request without affecting routing for other requests. See [Provider routing](/docs/inference/routing/setup-routing.md).
+
+Changes:
 
 - **Inference — Free model offers.** Zero-priced provider routes remain listed, and the console marks models with a free offer. Requests routed to a zero-priced tier are subject to 10% of the usual request rate limit.
 
