@@ -63,10 +63,11 @@ A tier tag does not add `service_tier` to the request body or change the transpo
 
 Use an HTTP status that describes what went wrong if you can reject the request before streaming starts. Return a clear JSON error rather than returning `200` with an error message as model output. Once streaming has started, report a generation failure using the transport's error format, not as assistant text.
 
-| HTTP status | When to return it | Effect on provider quality |
+| HTTP status | When to return it | Effect on routing |
 |---|---|---|
 | `400` | The request is malformed or contains invalid or unsupported parameters. | No automatic penalty. |
 | `413` | The request body is too large. | No automatic penalty. |
+| `422` | The request is well formed, but this endpoint cannot process its input, for example because it does not support an attached media type. | AIVAX skips this endpoint for the current request and can try another eligible endpoint. This does not lower the endpoint's routing quality for other requests. |
 | `401`, `403` | The credential is missing or invalid (`401`), or it is valid but not allowed to use this endpoint or model (`403`). | Penalized. |
 | `402` | The calling account has insufficient credit to use the service. | Penalized. |
 | `429` | The provider has reached a rate, quota, or concurrency limit. | Penalized, even if the limit is temporary. |

@@ -5623,7 +5623,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. The model behind either alias can change over time. Both routers share the monthly quota with the other subscription models. Their context window depends on the selected model.
+Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both can favor better value for the same quota when quality and observed response times are comparable. The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
 
@@ -11041,10 +11041,11 @@ A tier tag does not add `service_tier` to the request body or change the transpo
 
 Use an HTTP status that describes what went wrong if you can reject the request before streaming starts. Return a clear JSON error rather than returning `200` with an error message as model output. Once streaming has started, report a generation failure using the transport's error format, not as assistant text.
 
-| HTTP status | When to return it | Effect on provider quality |
+| HTTP status | When to return it | Effect on routing |
 |---|---|---|
 | `400` | The request is malformed or contains invalid or unsupported parameters. | No automatic penalty. |
 | `413` | The request body is too large. | No automatic penalty. |
+| `422` | The request is well formed, but this endpoint cannot process its input, for example because it does not support an attached media type. | AIVAX skips this endpoint for the current request and can try another eligible endpoint. This does not lower the endpoint's routing quality for other requests. |
 | `401`, `403` | The credential is missing or invalid (`401`), or it is valid but not allowed to use this endpoint or model (`403`). | Penalized. |
 | `402` | The calling account has insufficient credit to use the service. | Penalized. |
 | `429` | The provider has reached a rate, quota, or concurrency limit. | Penalized, even if the limit is temporary. |
@@ -11820,11 +11821,15 @@ No upcoming changes are announced.
 
 Breaking changes:
 
+- **Models — Pareto subscription routing.** The offer behind each alias can change, so supported inputs and settings may change with it; if your integration requires a specific capability, use a model ID that supports it instead of the alias. Both aliases can favor better value for the same quota based on observed response times and model quality. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
 - **Model catalog — Legacy free flag and rate-limit group removed.** The model catalog no longer includes `flags.isFree` or `rateLimitGroup`. To identify a free offer, check the applicable pricing tier of an available provider for explicit zero input and output prices and no nonzero cached-input or audio prices.
 
-Changes:
+Fixes:
 
-- **Models — Pareto subscription routing.** `@aivax-subscription/pareto-high` prioritizes capability and `@aivax-subscription/pareto-low` prioritizes cost efficiency; after this routing update, either alias may select a different subscription model for the same request. If you need a specific model, use its model ID instead of the alias. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Inference — Provider fallback for rejected input.** When an integrated provider rejects a request with `422`, AIVAX can try another eligible provider for that request without affecting routing for other requests. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
+Changes:
 
 - **Inference — Free model offers.** Zero-priced provider routes remain listed, and the console marks models with a free offer. Requests routed to a zero-priced tier are subject to 10% of the usual request rate limit.
 
