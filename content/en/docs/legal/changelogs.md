@@ -14,6 +14,26 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Friday, December 11th, 2026
+
+Breaking changes:
+
+- **Billing — Unpaid invoices in account history.** Your invoice history shows unpaid invoices only for the first three days after creation; paid invoices remain visible. If an unpaid invoice is no longer listed, contact support before paying or retrying the payment.
+
+Fixes:
+
+- **Billing — Token price tiers.** For models with input-size pricing tiers, each model call with reported token usage is priced by its own input size, including when tools trigger multiple calls in one generation.
+
+Changes:
+
+- **Models — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` for text, image, and file input with a 1,050,000-token context window. The `@model-router/openai:frontier` alias now selects GPT-6.3 Astra; use `@openai/gpt-6.2-astra` to stay on the previous version. See [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+- **Billing — Payment details and exchange rate.** New checkout links identify what you are paying for and show the USD-to-BRL exchange rate used for the charge. See [Taxes on payments](/docs/pricing/product-pricing.md#taxes-on-payments).
+
+- **Models — Abliterated variants.** The catalog lists the following variants with the `Uncensored` capability: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated`, and `@qwen/qwen3.8-27b-abliterated`. Check each model's available providers before use, and select [Special routing](/docs/inference/routing/special-providers.md) if it lists only special providers.
+
+- **Data processing — Translation and instruction refinement models.** [Translation](/docs/data-processing/translations.md) and [Instruction Refinement](/docs/data-processing/instruction-refinement.md) use a new set of models, so wording and suggestions may differ. The API formats stay the same, and charges still depend on the model and tokens used.
+
 ## Thursday, December 10th, 2026
 
 Breaking changes:

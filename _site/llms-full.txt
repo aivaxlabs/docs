@@ -4331,6 +4331,14 @@ To keep sensitive content away from providers that retain data, you control whic
 - Restrict the eligible providers with `allowed_providers`; see [Setup provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 - Review the provider policies listed on the Models page before sending personal, confidential, or regulated data. See also [Data Processors](https://docs.aivax.net/docs/legal/third-party-processors.md#inference).
 
+## Abliterated models
+
+An **abliterated model** is a version of a language model modified to reduce or remove some of its built-in safety restrictions. It may answer requests that the original model would refuse. This places greater responsibility on you to control what the model can access and how its responses are used.
+
+By using an abliterated model, you declare that you will use it **only for lawful, authorized purposes and in a controlled environment**. Limit access to authorized users and give the model only the data and tools needed for the task. For example, if the model drafts a reply to a customer, check that the reply contains no other customer's personal data before sending it.
+
+A model's willingness to answer does not give you permission to use or disclose the information in its response. The [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md#18-use-limitations-and-prohibited-content), the [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md), and the provider's [data collection policy](#data-collection) still apply.
+
 ## Lower-cost providers
 
 Some providers offer a model at a lower cost than usual, through special agreements or dedicated hardware.
@@ -11144,10 +11152,10 @@ Source: https://docs.aivax.net/docs/legal/privacy-policy.html
 
 # Privacy Policy
 
-Revision: 1.6
-Effective date: December 8, 2026
-Previous update: November 27, 2026
-Last updated: December 8, 2026
+Revision: 1.7
+Effective date: Upon publication of revision 1.7
+Previous update: December 8, 2026
+Last updated: December 11, 2026
 
 ---
 
@@ -11371,6 +11379,10 @@ AIVAX does not require sensitive data to use the platform. The Account Manager s
 
 It is prohibited to use the platform to store or process illegal content, rights-infringing material, malware, defamatory material, or content that infringes third-party rights. AIVAX may suspend, restrict, or block keys upon reasonable suspicion of violation, preserving logs necessary for investigation.
 
+By using an [abliterated model](https://docs.aivax.net/docs/inference/providers.md#abliterated-models), the Account Manager declares that they will use it only for lawful, authorized purposes and in a controlled environment. These models may respond to requests that the original model would refuse, so the Account Manager must take extra care to prevent unauthorized access to or disclosure of personal data.
+
+The Account Manager remains responsible for establishing a legal basis for processing personal data, limiting access to authorized users, and reviewing responses before sharing them. A model's response does not grant permission to process or disclose personal data beyond the authorized purpose.
+
 ---
 
 ### 19. Aggregated Data
@@ -11412,6 +11424,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.1 | 10/05/2025 | Added legal bases, rights, detailed retention, subprocessors, transfers, expanded security, incidents, automated decisions, cookies, sensitive data, versioning |
 | 1.5 | 11/27/2026 | Provider data-handling classifications described as provider-declared; provider suspension after security incidents; third-party incidents |
 | 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
+| 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
 
 ---
 
@@ -11816,6 +11829,26 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
+
+## Friday, December 11th, 2026
+
+Breaking changes:
+
+- **Billing — Unpaid invoices in account history.** Your invoice history shows unpaid invoices only for the first three days after creation; paid invoices remain visible. If an unpaid invoice is no longer listed, contact support before paying or retrying the payment.
+
+Fixes:
+
+- **Billing — Token price tiers.** For models with input-size pricing tiers, each model call with reported token usage is priced by its own input size, including when tools trigger multiple calls in one generation.
+
+Changes:
+
+- **Models — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` for text, image, and file input with a 1,050,000-token context window. The `@model-router/openai:frontier` alias now selects GPT-6.3 Astra; use `@openai/gpt-6.2-astra` to stay on the previous version. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+- **Billing — Payment details and exchange rate.** New checkout links identify what you are paying for and show the USD-to-BRL exchange rate used for the charge. See [Taxes on payments](https://docs.aivax.net/docs/pricing/product-pricing.md#taxes-on-payments).
+
+- **Models — Abliterated variants.** The catalog lists the following variants with the `Uncensored` capability: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated`, and `@qwen/qwen3.8-27b-abliterated`. Check each model's available providers before use, and select [Special routing](https://docs.aivax.net/docs/inference/routing/special-providers.md) if it lists only special providers.
+
+- **Data processing — Translation and instruction refinement models.** [Translation](https://docs.aivax.net/docs/data-processing/translations.md) and [Instruction Refinement](https://docs.aivax.net/docs/data-processing/instruction-refinement.md) use a new set of models, so wording and suggestions may differ. The API formats stay the same, and charges still depend on the model and tokens used.
 
 ## Thursday, December 10th, 2026
 

@@ -22,6 +22,14 @@ To keep sensitive content away from providers that retain data, you control whic
 - Restrict the eligible providers with `allowed_providers`; see [Setup provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 - Review the provider policies listed on the Models page before sending personal, confidential, or regulated data. See also [Data Processors](https://docs.aivax.net/docs/legal/third-party-processors.md#inference).
 
+## Abliterated models
+
+An **abliterated model** is a version of a language model modified to reduce or remove some of its built-in safety restrictions. It may answer requests that the original model would refuse. This places greater responsibility on you to control what the model can access and how its responses are used.
+
+By using an abliterated model, you declare that you will use it **only for lawful, authorized purposes and in a controlled environment**. Limit access to authorized users and give the model only the data and tools needed for the task. For example, if the model drafts a reply to a customer, check that the reply contains no other customer's personal data before sending it.
+
+A model's willingness to answer does not give you permission to use or disclose the information in its response. The [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md#18-use-limitations-and-prohibited-content), the [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md), and the provider's [data collection policy](#data-collection) still apply.
+
 ## Lower-cost providers
 
 Some providers offer a model at a lower cost than usual, through special agreements or dedicated hardware.
