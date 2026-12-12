@@ -1712,52 +1712,54 @@ Source: https://docs.aivax.net/pt-br/docs/rag/collections.html
 
 # Coleções
 
-A AIVAX oferece um serviço de RAG (Geração Aumentada por Recuperação) para armazenar conhecimento e recuperá-lo posteriormente por meio de busca semântica. Uma coleção é uma base de conhecimento de propriedade da conta: ela agrupa os [documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) que pertencem juntos e é a unidade que você pesquisa, anexa a um Gateway de IA e mantém.
+A AIVAX fornece um serviço de RAG (Retrieval-Augmented Generation) para armazenar conhecimento e recuperá-lo posteriormente por meio de busca semântica. Uma coleção é uma base de conhecimento de propriedade da conta: ela agrupa os [documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) que pertencem juntos e é a unidade que você pesquisa, anexa a um AI Gateway e mantém.
 
-Compare o armazenamento vetorial com o pipeline de ingestão e recuperação circundante em [RAG vs banco de dados vetorial](https://aivax.net/blog/a-vector-database-is-not-a-rag-system/).
+Compare o armazenamento vetorial com o pipeline de ingestão e recuperação ao redor em [RAG vs banco de dados vetorial](https://aivax.net/blog/a-vector-database-is-not-a-rag-system/).
 
 ## Quando criar uma coleção
 
-Use coleções para separar conhecimentos que pertencem a diferentes bases de conhecimento, produtos, inquilinos, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas do centro de ajuda, uma coleção jurídica pode conter cláusulas contratuais e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
+Use coleções para separar conhecimentos que pertencem a diferentes bases de conhecimento, produtos, tenants, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas da central de ajuda, uma coleção jurídica pode conter cláusulas de contrato e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
 
-Prefira várias coleções focadas a uma única coleção grande quando o conteúdo for pesquisado por diferentes públicos ou aplicativos. Uma pesquisa pode incluir várias coleções ao mesmo tempo, enquanto os limites da coleção mantêm conteúdos não relacionados fora dos resultados, simplificam a manutenção e mantêm os [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) rápidos.
+Prefira várias coleções focadas a uma única coleção grande quando o conteúdo for pesquisado por diferentes públicos ou aplicações. Uma busca pode incluir várias coleções ao mesmo tempo, enquanto um limite de coleção mantém conteúdo não relacionado fora dos resultados, simplifica a manutenção e mantém os [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) rápidos.
 
 ## O que uma coleção contém
 
 Cada coleção possui:
 
-- Um ID de coleção exclusivo.
+- Um ID de coleção único.
 - Um nome.
-- Contexto e tags contextuais opcionais.
+- Contexto opcional e tags contextuais.
 - Um conjunto de documentos e seu estado de indexação.
-- Estatísticas de uso baseadas nas pesquisas realizadas nela.
+- Estatísticas de uso com base nas buscas realizadas nela.
 
-O **contexto da coleção** descreve a base de conhecimento para um Gateway de IA quando a coleção é usada para RAG, por exemplo, o público-alvo, o escopo e como o conteúdo deve ser usado. Mantenha-o durável e amplo para a coleção; as orientações de importação específicas da fonte pertencem à própria importação.
+O **contexto da coleção** descreve a base de conhecimento para um AI Gateway quando a coleção é usada para RAG, por exemplo, o público, o escopo e como o conteúdo deve ser usado. Mantenha-o durável e em nível de coleção; a orientação de importação específica da fonte pertence à própria importação.
 
 ## Usar uma coleção
 
+Se você já possui documentos em formato JSONL, use a [Importação em lote](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) para transmiti-los via WebSocket ou manter uma integração multipart existente.
+
 Após adicionar e indexar documentos, você pode:
 
-- Pesquisar diretamente com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md), opcionalmente restringida com [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) e reordenada com um [reranker](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
-- Anexá-la a um [Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) para que os documentos recuperados sejam inseridos automaticamente no contexto do modelo.
-- Expor aos clientes MCP por meio do [Collections and RAG MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md).
+- Pesquisá-la diretamente com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md), opcionalmente restrita com [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) e reordenada com um [reranker](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
+- Anexá-la a um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) para que os documentos recuperados sejam inseridos automaticamente no contexto do modelo.
+- Expô-la a clientes MCP por meio do [MCP de Coleções e RAG](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md).
 - Monitorar sua qualidade de recuperação e histórico de buscas no Console; consulte [Observabilidade de RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
 
 ## Manter uma coleção
 
 As configurações da coleção no Console também fornecem ações de manutenção:
 
-- **Atualizar documentos desatualizados** regenera vetores para documentos indexados com um modelo de incorporação diferente do modelo atual da coleção. A regeneração de vetores incorre em custos de incorporação de documentos.
+- **Atualizar documentos desatualizados** regenera vetores para documentos indexados com um modelo de embedding diferente do modelo atual da coleção. Regenerar vetores incorre em cobranças de embedding de documentos.
 - **Redefinir coleção** remove os documentos da coleção, mantendo a própria coleção.
 - **Excluir coleção** remove a coleção e seus documentos.
 
-Redefinir e excluir não podem ser desfeitos. Exporte a coleção como JSONL por meio da API primeiro se precisar de seus documentos novamente.
+Redefinir e excluir não podem ser desfeitos. Se você puder precisar dos documentos novamente, exporte a coleção como JSONL pela API primeiro. A exportação não inclui metadados de documentos; preserve-os separadamente antes de prosseguir.
 
 ## Desduplicador
 
-O desduplicador de coleções remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo sob novos nomes de documento ou gerar documentos com o [Media Injector](https://docs.aivax.net/pt-br/docs/rag/documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento pode existir mais de uma vez e poluir os resultados da busca com correspondências quase idênticas.
+O desduplicador de coleção remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo com novos nomes de documento ou gerar documentos com o [Media Injector](https://docs.aivax.net/pt-br/docs/rag/documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento pode existir mais de uma vez e lotar os resultados de busca com correspondências quase idênticas.
 
-Inicie-o nas configurações da coleção no Console, em **Configurações avançadas > Desduplicar coleção**, ou por meio da API. Escolha quão agressiva deve ser a comparação:
+Inicie-o a partir das configurações da coleção no Console, em **Configurações avançadas > Desduplicar coleção**, ou pela API. Escolha o nível de agressividade da comparação:
 
 | Nível | Comportamento |
 | --- | --- |
@@ -1765,11 +1767,11 @@ Inicie-o nas configurações da coleção no Console, em **Configurações avan�
 | Médio | Padrão recomendado. Equilibra recall e segurança. |
 | Alto | Correspondência semântica mais agressiva; pode remover documentos que são apenas muito semelhantes. |
 
-O desduplicador remove cópias exatas primeiro, depois documentos cuja similaridade excede o nível selecionado, mantendo um documento de cada grupo de duplicatas. Aguarde a conclusão da indexação antes de executá-lo, porque os documentos ainda aguardando indexação são verificados apenas quanto a cópias exatas.
+O desduplicador remove primeiro as cópias exatas e, em seguida, os documentos cuja similaridade excede o nível selecionado, mantendo um documento de cada grupo de duplicatas. Aguarde a indexação terminar antes de executá-lo, pois documentos ainda aguardando indexação são verificados apenas quanto a cópias exatas.
 
-Antes de iniciar, o Console mostra uma estimativa das unidades de processamento (PUs) e do custo para o número atual de documentos. A tarefa é executada em segundo plano, uma por coleção por vez, e a conta recebe uma notificação quando termina ou falha.
+Antes de iniciar, o Console mostra uma estimativa das unidades de processamento (PUs) e do custo para o número atual de documentos. A tarefa é executada em segundo plano, uma por coleção por vez, e a conta recebe uma notificação quando ela termina ou falha.
 
-Os documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups em JSONL com seu nome, texto, referência e tags, vinculados na notificação de conclusão. Os backups não incluem metadados, portanto, exporte a coleção primeiro se precisar dela.
+Documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups JSONL com seu nome, texto, referência e tags, vinculados a partir da notificação de conclusão. Nem esses backups nem a exportação da coleção incluem metadados de documentos. Preserve os metadados separadamente antes de iniciar, se puder precisar deles posteriormente.
 
 O desduplicador é cobrado pelo tempo de processamento, em PUs. O multiplicador do plano se aplica.
 
@@ -1777,19 +1779,19 @@ O desduplicador é cobrado pelo tempo de processamento, em PUs. O multiplicador 
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Start%20Collection%20De-duplication)
 
-## Gerenciar coleções por meio da API
+## Gerenciar coleções pela API
 
-As coleções podem ser criadas, listadas, inspecionadas, editadas, redefinidas, exportadas e excluídas por meio da API. Consulte a [referência da API](https://inference.aivax.net/apidocs) para os endpoints de Coleções.
+Coleções podem ser criadas, listadas, inspecionadas, editadas, redefinidas, exportadas e excluídas pela API. Consulte a [referência da API](https://inference.aivax.net/apidocs) para os endpoints de Coleções.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Create%20Collection)
 
 ## Preços e limites
 
-Consulte [preços de coleções RAG](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#rag-collections).
+Consulte [Preços de coleções RAG](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#rag-collections).
 
-Todo plano inclui uma cota diária de incorporação compartilhada por buscas e inserções de documentos; consulte [Cotas diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Contas com [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) habilitado recebem um desconto nas incorporações de consulta elegíveis. Reordenação e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md#pricing-and-limits) são cobrados separadamente.
+Todos os planos incluem uma cota diária de embedding compartilhada por buscas e inserções de documentos; consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Contas com [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) ativado recebem um desconto em embeddings de consulta elegíveis. Reranking e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md#pricing-and-limits) são cobrados separadamente.
 
-O número de coleções, buscas, solicitações de reordenação e inserções de documentos depende do plano; consulte [Limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections). Solicitações acima de um limite retornam `429 Too Many Requests`.
+O número de coleções, buscas, solicitações de reranking e inserções de documentos depende do plano; consulte [Limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections). Solicitações acima de um limite retornam `429 Too Many Requests`.
 
 ---
 
@@ -1797,48 +1799,48 @@ Source: https://docs.aivax.net/pt-br/docs/rag/documents.html
 
 # Documentos
 
-Um documento é a unidade que o AIVAX indexa e recupera dentro de uma [coleção](https://docs.aivax.net/pt-br/docs/rag/collections.md). Cada documento armazena texto, uma referência opcional, tags opcionais, metadados opcionais e os vetores gerados pelo trabalho de indexação. A qualidade da busca depende muito do quão claro, focado e autossuficiente é cada documento.
+Um documento é a unidade que o AIVAX indexa e recupera dentro de uma [coleção](https://docs.aivax.net/pt-br/docs/rag/collections.md). Cada documento armazena texto, uma referência opcional, tags opcionais, metadados opcionais e os vetores gerados pelo trabalho de indexação. A qualidade da busca depende muito de quão claro, focado e autossuficiente cada documento é.
 
 ## Anatomia de um documento
 
 | Campo | Descrição |
 | --- | --- |
-| Nome | Identificador estável obrigatório, com até 256 caracteres. Documentos existentes são correspondidos por nome, então reutilize o mesmo nome para atualizar um documento. |
-| Conteúdo | Texto obrigatório que é incorporado e buscado semanticamente. |
+| Nome | Identificador estável obrigatório, com até 256 caracteres. Documentos existentes são correspondidos pelo nome, portanto reutilize o mesmo nome para atualizar um documento. |
+| Conteúdo | Texto obrigatório que é incorporado e pesquisado semanticamente. |
 | Referência | ID opcional, com até 64 caracteres, que agrupa trechos pertencentes à mesma fonte lógica. |
-| Tags | Rótulos opcionais para filtragem, navegação e manutenção, com até 128 por documento. |
+| Tags | Rótulos opcionais para filtragem, navegação e manutenção, até 128 por documento. |
 | Metadados | Objeto opcional retornado com os resultados, como URL da fonte, versão, autor ou data de publicação. |
 
-Apenas o conteúdo é incorporado. Metadados e tags são retornados com os resultados e podem ser usados em [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md), mas não influenciam a correspondência semântica. Se os usuários puderem buscar por "política de reembolso", essas palavras devem aparecer no conteúdo, não apenas em uma tag.
+Apenas o conteúdo é incorporado. Metadados e tags são retornados com os resultados e podem ser usados em [filtros avançados](https://docs.aivax.net/pt-br/docs/rag/document-filters.md), mas não influenciam a correspondência semântica. Se os usuários puderem pesquisar por "política de reembolso", essas palavras devem aparecer no conteúdo, não apenas em uma tag.
 
-Use referências quando vários documentos representam partes da mesma fonte, como seções de um contrato, cláusulas de uma política ou trechos de um PDF. Quando uma busca permite a expansão por referência, um documento correspondente pode trazer os outros documentos que compartilham sua referência.
+Use referências quando vários documentos representarem partes da mesma fonte, como seções de um contrato, cláusulas de uma política ou trechos de um PDF. Quando uma busca ativa a expansão de referência, um documento correspondente pode trazer os outros documentos que compartilham sua referência.
 
 ## Escreva bons documentos
 
-Um documento deve representar uma única peça limitada de conhecimento. Como meta prática, mantenha a maioria dos documentos entre 20 e 700 palavras. Esta não é uma regra da API, mas geralmente fornece ao modelo de incorporação contexto suficiente sem misturar tópicos não relacionados. Divida conteúdos mais longos em limites lógicos, como seções, cláusulas, entradas de FAQ ou descrições de produtos.
+Um documento deve representar uma única peça limitada de conhecimento. Como meta prática, mantenha a maioria dos documentos entre 20 e 700 palavras. Esta não é uma regra da API, mas geralmente dá ao modelo de incorporação contexto suficiente sem misturar tópicos não relacionados. Divida conteúdos mais longos em limites lógicos, como seções, cláusulas, entradas de FAQ ou descrições de produtos.
 
 Faça:
 
-- Dê a cada documento um nome claro e um texto focado.
-- Coloque o assunto perto do início do documento.
-- Use linguagem natural semelhante à maneira como os usuários fazem perguntas.
+- Dê a cada documento um nome claro e texto focado.
+- Coloque o assunto próximo ao início do documento.
+- Use linguagem natural semelhante à forma como os usuários fazem perguntas.
 - Repita identificadores importantes, nomes de produtos, nomes de políticas, siglas e termos quando forem relevantes.
 - Inclua contexto suficiente para que o texto seja compreendido por si só.
 
 Evite:
 
 - Documentos vazios, minúsculos ou apenas com título.
-- PDFs inteiros, capítulos, logs ou manuais como um único documento.
-- Múltiplos assuntos não relacionados em um documento.
-- Texto que dependa de páginas vizinhas para fazer sentido.
-- Idiomas misturados no mesmo documento, a menos que se espere que os usuários busquem dessa forma.
-- JSON bruto, código, tabelas ou logs sem uma breve explicação em linguagem natural.
-- Pronomes como "ele" ou "o produto" quando o documento não identifica o sujeito.
+- PDFs inteiros, capítulos, registros ou manuais inteiros como um único documento.
+- Vários assuntos não relacionados em um único documento.
+- Texto que depende de páginas ao redor para fazer sentido.
+- Idiomas misturados dentro do mesmo documento, a menos que os usuários devam pesquisar dessa forma.
+- JSON bruto, código, tabelas ou registros sem uma breve explicação em linguagem natural.
+- Pronomes como "ele" ou "o produto" quando o documento não identifica o assunto.
 
 Por exemplo, prefira:
 
 ```text
-A cor do Honda Civic 2015 registrado no registro de frota CAR-123 é amarela.
+A cor do Honda Civic 2015 registrado no registro da frota CAR-123 é amarela.
 ```
 
 em vez de:
@@ -1847,144 +1849,159 @@ em vez de:
 O carro é amarelo.
 ```
 
-A primeira versão pode ser recuperada e entendida sem contexto externo.
+A primeira versão pode ser recuperada e compreendida sem contexto externo.
 
-### Segmentação de fontes maiores
+### Fragmentação de fontes maiores
 
-Ao importar PDFs, planilhas, páginas da web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos, rodapés, menus de navegação, tabelas quebradas, textos genéricos e avisos irrelevantes repetidos sempre que possível.
+Ao importar PDFs, planilhas, páginas web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos, rodapés, menus de navegação, tabelas quebradas, texto padrão e avisos irrelevantes repetidos quando possível.
 
-Um bom trecho inclui um título ou cabeçalho de origem, o contexto imediato da seção e a regra completa, resposta ou explicação. Um trecho ruim contém metade de uma linha de tabela, uma frase que depende da página anterior ou várias políticas misturadas.
+Um bom trecho inclui um título ou cabeçalho da fonte, o contexto imediato da seção e a regra, resposta ou explicação completa. Um trecho ruim contém metade de uma linha de tabela, uma frase que depende da página anterior ou várias políticas misturadas.
 
-A [Segmentação de Texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md) pode dividir o texto da fonte em segmentos coesos antes da importação. Para um script de ponta a ponta que converte um PDF com Fetch, segmenta-o e grava JSONL com valores `docid` estáveis, consulte [como converter um PDF para Markdown para RAG e dividi-lo em trechos](https://aivax.net/blog/pdf-to-markdown-for-rag-chunks-jsonl/).
+[Segmentação de Texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md) pode dividir o texto de origem em segmentos coesos antes da importação. Para um script de ponta a ponta que converte um PDF com Fetch, segmenta-o e grava JSONL com valores estáveis de `docid`, consulte [como converter um PDF para Markdown para RAG e dividi-lo em trechos](https://aivax.net/blog/pdf-to-markdown-for-rag-chunks-jsonl/).
 
 ### Tamanho do documento
 
-Documentos muito pequenos, abaixo de cerca de 32 tokens, podem não ser recuperados de forma confiável. Documentos acima de cerca de 4.096 tokens são indexados, mas um único vetor representa seu texto com menos precisão, e o texto além desse tamanho é truncado. Divida documentos grandes.
+Documentos muito pequenos, abaixo de cerca de 32 tokens, podem não ser recuperados de forma confiável. Documentos acima de cerca de 4.096 tokens são indexados, mas um único vetor representa seu texto com menos precisão, e texto muito além desse tamanho é truncado. Divida documentos grandes.
 
 ## Importar documentos
 
-O AIVAX oferece várias maneiras de adicionar documentos. Todos eles colocam novos ou alterados na fila para indexação; um documento torna-se pesquisável após seu estado mudar de **Em Fila** para **Indexado**.
+O AIVAX suporta várias maneiras de adicionar documentos. Todas elas colocam novos documentos ou documentos alterados na fila para indexação; um documento se torna pesquisável depois que seu estado muda de **Na fila** para **Indexado**.
 
 | Método | Use quando |
 | --- | --- |
-| Criar ou atualizar um documento | Seu aplicativo gerencia documentos um de cada vez, como uma tela de administração que salva uma entrada de FAQ. |
-| Importação em lote via WebSocket | Você tem muitos documentos preparados, como trechos gerados a partir de PDFs, catálogos, políticas ou artigos de centro de ajuda. |
-| Importar de arquivos com Media Injector | Você tem arquivos-fonte cujo conhecimento ainda não foi dividido em texto pronto para recuperação. |
+| Criar ou atualizar um documento | Sua aplicação gerencia documentos um de cada vez, como uma tela de administração que salva uma entrada de FAQ. |
+| Importação em lote via WebSocket | Você tem muitos documentos preparados, como trechos gerados a partir de PDFs, catálogos, políticas ou artigos da central de ajuda. |
+| Importar de arquivos com Media Injector | Você tem arquivos de origem cujo conhecimento ainda não foi dividido em texto pronto para recuperação. |
 
 ### Atualizações e reindexação
 
-Os documentos são correspondidos por nome. Um novo documento é colocado na fila para indexação; quando seu conteúdo muda, ele é colocado na fila novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
+Documentos são correspondidos pelo nome. Um novo documento é colocado na fila para indexação; quando seu conteúdo muda, ele é colocado na fila novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
 
-- **Atualização de documento único:** altera a referência, tags ou metadados sem reindexação. Campos omitidos mantêm seus valores atuais.
-- **Importação em lote:** atualiza apenas os metadados sem reindexação. A referência e as tags são atualizadas junto com o conteúdo alterado, substituídas pelos valores enviados.
+- **Atualização de documento único:** altera a referência, as tags ou os metadados sem reindexar. Campos omitidos mantêm seus valores atuais.
+- **Importação em lote:** atualiza apenas os metadados sem reindexar. A referência e as tags são atualizadas junto com o conteúdo alterado, substituídas pelos valores enviados.
 
 > [!WARNING]
-> A indexação incorre em custo baseado nos tokens do texto do documento quando os documentos são criados ou quando seu conteúdo muda.
+> A indexação incorre em custo com base nos tokens de texto do documento quando documentos são criados ou quando seu conteúdo muda.
 
 ### Importação em lote
 
-Use o endpoint **Indexar Documentos (JSONL WebSocket)** para importações em lote. Ele substitui o upload multipart **Indexar Documentos (JSONL)**, que permanece disponível apenas para integrações existentes. A importação via WebSocket relata o progresso enquanto ocorre e permite retomar a partir da última linha confirmada após uma desconexão. Compare os limites de documentos por importação em [Preços e limites](#precos-e-limites) ao dimensionar seus lotes.
+Use **WebSocket (v2)** para novas integrações. Ele relata o progresso e tem um limite de linhas 10 vezes maior que o do **upload multipart (v1)** obsoleto. Consulte [Preços e limites](#pricing-and-limits) para o seu plano.
 
-Cada linha JSONL representa um documento:
+Ambos aceitam JSONL com um documento por linha. Use nomes estáveis para que importações posteriores atualizem os mesmos documentos:
 
-| Propriedade | Obrigatório | Descrição |
+```jsonl
+{"docId":"returns","text":"Return unused items within 30 days.","__tags":["orders"],"__meta":{"language":"en"}}
+{"docId":"shipping","text":"Orders ship within two business days."}
+```
+
+| Propriedade | Obrigatória | Descrição |
 | --- | --- | --- |
-| `docid` | Sim | Nome do documento. Documentos existentes são correspondidos por este valor. |
+| `docId` | Sim | Nome do documento. Documentos existentes são correspondidos por este valor. |
 | `text` | Sim | Conteúdo a ser indexado. |
 | `__ref` | Não | ID de referência. |
-| `__tags` | Não | Tags. Veja [filtragem de metadados RAG](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para saber como tags, metadados e datas pré-filtram os resultados da busca. |
-| `__meta` | Não | Objeto de metadados. |
+| `__tags` | Não | Tags. Consulte [filtragem de metadados de RAG](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para saber como tags, metadados e datas pré-filtram os resultados de busca. |
+| `__meta` | Não | Objeto de metadados. Omita-o ou envie `null` para manter os metadados existentes. |
 
-A importação funciona da seguinte maneira:
+> [!WARNING]
+> Por padrão, ambos os métodos mantêm documentos ausentes da importação. Use `insert-mode=sync` apenas ao enviar a **coleção inteira**. Uma sincronização pode excluir documentos ausentes dessa solicitação. Nunca divida uma sincronização entre solicitações nem a repita apenas com as linhas restantes.
 
-1. Abra um WebSocket para o endpoint. Navegadores podem autenticar com o parâmetro de consulta `api-key`. Adicione `insert-mode=sync` para excluir documentos da coleção cujos nomes não foram enviados.
-2. Envie mensagens de texto com linhas JSONL completas separadas por `\n`. Uma mensagem pode conter uma ou muitas linhas; mantenha a conexão ativa entre as mensagens.
-3. O AIVAX confirma as linhas em blocos, coloca os documentos na fila para indexação e envia uma mensagem `progress` com o número de linhas confirmadas.
-4. Envie uma linha contendo apenas `END`. O AIVAX salva as linhas restantes, aplica `insert-mode=sync` quando solicitado e envia uma mensagem `completed` antes de fechar a conexão.
+#### Enviar JSONL via WebSocket (v2)
 
-Se a conexão for fechada antes de `END`, as linhas não confirmadas serão descartadas, enquanto os blocos confirmados permanecerão na fila. A mensagem `error` relata a contagem de linhas confirmadas, para que você possa reenviar apenas as linhas restantes. Apenas uma importação é executada por coleção por vez; uma importação simultânea falha com `409 Conflict`. Um `__meta` omitido mantém os metadados existentes.
+1. Abra um WebSocket autenticado. Para uma sincronização completa, adicione `insert-mode=sync` à string de consulta. Se outra importação via WebSocket estiver em execução para esta coleção, a conexão aguarda até 30 segundos antes de retornar `409 Conflict`.
+2. Envie mensagens de texto UTF-8 com no máximo 30 segundos de intervalo. Cada mensagem deve conter linhas JSONL completas separadas por `\n`. Linhas em branco não contam.
+3. Salve a contagem `committed` de cada mensagem `progress`. Continue enviando linhas sem aguardar uma resposta para cada mensagem.
+4. Envie `END` em uma linha sozinha. O AIVAX salva o bloco final e, em seguida, aplica qualquer sincronização solicitada. Documentos criados ou atualizados desde o início da importação estão protegidos contra exclusão por sincronização.
+5. Aguarde `completed` e verifique `received`, `updated`, `skipped` e `removed`. Isso confirma a importação, não a conclusão da indexação.
+
+Se a conexão fechar antes de `END`, os blocos confirmados permanecem salvos, mas o AIVAX descarta linhas não salvas e ignora a exclusão. Uma mensagem `error` inclui `message`, `line` e `committed`. Corrija o erro antes de reconectar. Para uma **importação padrão**, retome após a última contagem `committed` confirmada (por exemplo, comece na linha não em branco 301 após 300). Para **sincronização**, reenvie a coleção inteira.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Index%20Documents%20(JSONL%20WebSocket))
 
+#### Enviar um arquivo JSONL (v1, obsoleto)
+
+Para integrações existentes, envie um POST `multipart/form-data` com o arquivo JSONL no campo `documents`. Para uma sincronização completa, adicione `insert-mode` como um campo de formulário separado com o valor `sync`. Não anexe `END` ao arquivo. Verifique a resposta HTTP em vez de aguardar eventos do WebSocket.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Index%20Documents%20(JSONL))
+
 ### Importar de arquivos com Media Injector
 
-O Media Injector transforma um arquivo-fonte em documentos focados e autossuficientes. Ele examina a fonte, identifica o conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os coloca na fila para indexação. Use a importação direta quando precisar de redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou controle de metadados pelo aplicativo.
+O Media Injector transforma um arquivo de origem em documentos focados e autossuficientes. Ele examina a fonte, identifica conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os coloca na fila para indexação. Use a importação direta quando precisar da redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou metadados controlados pela aplicação.
 
-O Media Injector é útil para PDFs que contêm vários tópicos independentes, imagens ou páginas digitalizadas cujo conteúdo visível deve se tornar pesquisável, e áudio ou vídeo cujos fatos devem estar disponíveis por meio do RAG. Ele não preserva a fonte como um único documento pesquisável. Revise os documentos gerados quando a redação, cobertura, fidelidade legal ou tratamento de dados sensíveis forem importantes.
+O Media Injector é útil para PDFs que contêm vários tópicos independentes, imagens ou páginas digitalizadas cujo conteúdo visível deve se tornar pesquisável, e áudio ou vídeo cujos fatos devem estar disponíveis via RAG. Ele não preserva a fonte como um único documento pesquisável. Revise os documentos gerados quando redação, cobertura, fidelidade legal ou tratamento de dados sensíveis forem importantes.
 
 No Console:
 
 1. Abra a coleção de destino e escolha **Importar de arquivos**.
-2. Selecione um ou mais arquivos-fonte.
-3. Opcionalmente, forneça contexto de processamento. O mesmo contexto é aplicado a todos os arquivos selecionados.
+2. Selecione um ou mais arquivos de origem.
+3. Opcionalmente, forneça contexto de processamento. O mesmo contexto é aplicado a cada arquivo selecionado.
 4. Confirme a importação. O AIVAX cria um trabalho por arquivo.
 5. Acompanhe os trabalhos em **Lote > Processamento de Mídia**.
-6. Após a conclusão de cada trabalho, revise os documentos gerados e aguarde a indexação antes de testar a [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md).
+6. Após cada trabalho concluir, revise os documentos gerados e aguarde a indexação antes de testar a [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md).
 
-Um trabalho pode estar `queued` (na fila), `processing` (processando), `completed` (concluído), `failed` (falhou) ou `cancelled` (cancelado). Trabalhos falhados ou cancelados podem ser retryados. Se nenhum trabalho aparecer, tente novamente o upload e verifique o erro exibido.
+Um trabalho pode estar `queued`, `processing`, `completed`, `failed` ou `cancelled`. Trabalhos com falha ou cancelados podem ser repetidos. Se nenhum trabalho aparecer, repita o envio e verifique o erro exibido.
 
 | Grupo de origem | Comportamento de processamento |
 | --- | --- |
 | Documentos PDF | Lê a estrutura do documento, o texto e o conteúdo visual relevante. |
 | Imagens | Interpreta o texto e o conteúdo visíveis. |
-| Áudio | Interpreta o conteúdo falado e outro conteúdo auditivo relevante; arquivos grandes são segmentados automaticamente. |
-| Vídeo | Interpreta o conteúdo visual e auditivo relevante; arquivos grandes são segmentados automaticamente. |
+| Áudio | Interpreta o conteúdo falado e outro conteúdo audível relevante; arquivos grandes são segmentados automaticamente. |
+| Vídeo | Interpreta o conteúdo visual e audível relevante; arquivos grandes são segmentados automaticamente. |
 
 Use a extensão de arquivo original e precisa, pois ela identifica o tipo de mídia. Se um arquivo de áudio ou vídeo falhar, converta-o para um formato comum e tente novamente.
 
-O **contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Não é tratado como uma fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público-alvo, os tópicos relevantes, terminologia ambígua e conteúdo a ser despriorizado:
+**Contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Ele não é tratado como uma fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público, os tópicos que importam, a terminologia ambígua e o conteúdo a ser despriorizado:
 
 ```text
-Esta é a política de suporte de 2026 para clientes da Acme Cloud no Brasil. Priorize regras de elegibilidade, prazos, diferenças de planos, exceções e os passos que um agente de suporte deve comunicar. Ignore cabeçalhos de página repetidos e blocos de assinatura.
+This is the 2026 support policy for Acme Cloud customers in Brazil. Prioritize eligibility rules, deadlines, plan differences, exceptions, and the steps a support agent must communicate. Ignore repeated page headers and signature blocks.
 ```
 
-Não peça que ele infira conclusões, forneça informações ausentes ou calcule valores que a fonte não reporta.
+Não peça para inferir conclusões, fornecer informações ausentes ou calcular valores que a fonte não relata.
 
 Documentos gerados:
 
-- Priorizam a identidade da fonte, escopo, fatos principais, relacionamentos e exceções.
+- Priorizam identidade da fonte, escopo, fatos principais, relações e exceções.
 - Combinam fatos intimamente relacionados.
 - Ignoram texto decorativo e paginação.
-- Preservam o idioma, a terminologia, as datas e os formatos numéricos da fonte.
+- Preservam o idioma, a terminologia, as datas e os formatos de número da fonte.
 - São marcados como conteúdo produzido automaticamente e indexados como outros documentos.
 
-Inspecione os documentos gerados a partir de tabelas, digitalizações e layouts repetidos antes de confiá-los em produção. Para um procedimento de amostragem que avalia cada documento gerado contra fatos que você anotou anteriormente, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
+Inspecione documentos gerados a partir de tabelas, digitalizações e layouts repetidos antes de confiar neles em produção. Para um procedimento de amostragem que avalia cada documento gerado em relação a fatos que você anotou previamente, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
 
 ## Gerenciar documentos
 
-Você pode gerenciar documentos no Console, na aba **Navegar documentos** da coleção ou por meio da API. As capacidades de gerenciamento incluem:
+Você pode gerenciar documentos no Console, na aba **Navegar documentos** da coleção ou pela API. Os recursos de gerenciamento incluem:
 
-- **Navegar e filtrar** por tag, referência, conteúdo, nome ou ID, pelo estado de indexação (na fila ou indexado) e classificados por data de criação, atualização ou indexação.
-- **Inspecionar** o conteúdo, referência, tags, metadados, carimbos de data/hora e contagem aproximada de tokens de um documento. O editor do Console também avisa quando um documento tem muitas ou poucas palavras.
+- **Navegar e filtrar** por tag, referência, conteúdo, nome ou ID, por estado de indexação (na fila ou indexado) e ordenados por data de criação, atualização ou indexação.
+- **Inspecionar** o conteúdo, a referência, as tags, os metadados, os carimbos de data/hora e a contagem aproximada de tokens de um documento. O editor do Console também avisa quando um documento tem palavras demais ou de menos.
 - **Editar** conteúdo, referência, tags e metadados. Alterar o conteúdo reindexa o documento.
 - **Excluir** documentos individuais ou remover documentos que não foram enviados em uma importação em lote sincronizada com `insert-mode=sync`.
 - **Exportar** todos os documentos de uma coleção como JSONL.
-- **Remover duplicatas** com o [deduplicador de coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md#de-duplicator).
+- **Remover duplicatas** com o [desduplicador de coleção](https://docs.aivax.net/pt-br/docs/rag/collections.md#de-duplicator).
 
-Veja os grupos Documentos e Coleções da [referência da API](https://inference.aivax.net/apidocs) para os endpoints, incluindo **Criar ou Atualizar Documento**, **Navegar Documentos**, **Obter Documento**, **Excluir Documento** e **Exportar Coleção**.
+Consulte os grupos Documentos e Coleções da [referência da API](https://inference.aivax.net/apidocs) para os endpoints, incluindo **Criar ou Atualizar Documento**, **Navegar Documentos**, **Obter Documento**, **Excluir Documento** e **Exportar Coleção**.
 
 ## Solucionar problemas de recuperação
 
-Quando os resultados da busca são ruins, verifique o básico primeiro:
+Quando os resultados da busca forem ruins, verifique primeiro o básico:
 
-- Confirme se os documentos estão indexados.
-- Teste a coleção com a [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) ou o playground do Console antes de testar por meio de um Gateway de IA.
+- Confirme que os documentos estão indexados.
+- Teste a coleção com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) ou o playground do Console antes de testar via um AI Gateway.
 - Tente uma pergunta completa em vez de palavras-chave isoladas e compare o idioma da consulta com o idioma do documento.
-- Verifique se a resposta está dividida em muitos documentos pequenos ou enterrada em um muito grande.
-- Verifique o histórico de buscas e a cobertura da consulta em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
+- Verifique se a resposta está dividida entre muitos documentos pequenos ou enterrada dentro de um documento muito grande.
+- Verifique o histórico de busca e a cobertura de consultas em [Observabilidade de RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
 
 ## Preços e limites
 
-Veja [preço do Media Injector](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#media-injector).
+Consulte [preços do Media Injector](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#media-injector).
 
-Os limites de importação JSONL dependem do plano:
+Mantenha arquivos multipart **abaixo** do limite listado, contando linhas em branco. Por exemplo, um arquivo do plano Free pode conter no máximo 999 linhas. Importações via WebSocket aceitam **até e incluindo** o número listado de linhas de documento não em branco, excluindo `END`.
 
-| Importação | Grátis | Pro | Max | Ultimate |
+| Importação | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Documentos por importação JSONL multipart | 1.000 | 5.000 | 100.000 | 1.000.000 |
-| Documentos por importação JSONL WebSocket | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
+| Linhas JSONL multipart (menos de) | 1.000 | 5.000 | 100.000 | 1.000.000 |
+| Linhas JSONL WebSocket (até) | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
 
-Se uma importação exceder o limite por importação, divida-a em múltiplas importações. As inserções diárias de documentos e os arquivos do Media Injector também dependem do plano; veja [limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections). Se a conta atingir o limite diário de inserção, aguarde a janela ser resetada ou faça upgrade do plano.
+Se uma importação exceder o limite por importação, divida-a em várias importações. Inserções diárias de documentos e arquivos do Media Injector também dependem do plano; consulte [limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections). Se a conta atingir o limite diário de inserção, aguarde a janela ser reiniciada ou faça upgrade do plano.
 
 ---
 
@@ -11408,7 +11425,7 @@ Atualização anterior: 8 de dezembro de 2026
 
 ---
 
-Bem-vindo à AIVAX. Esta Política de Privacidade descreve como a AIVAX coleta, utiliza, armazena, compartilha e protege informações em seus serviços de inferência de IA. Ela foi elaborada para transparência e clareza técnica, e não constitui aconselhamento jurídico. Os Gerentes de Conta devem analisá-la com seu próprio departamento jurídico quando necessário.
+Bem-vindo à AIVAX. Esta Política de Privacidade descreve como a AIVAX coleta, utiliza, armazena, compartilha e protege informações em seus serviços de inferência de IA. Ela é redigida para transparência e clareza técnica, e não constitui aconselhamento jurídico. Os Gerentes de Conta devem revisá-la com seu próprio consultor jurídico quando necessário.
 
 Ao utilizar os serviços da AIVAX, o Gerente de Conta reconhece e concorda com os termos desta política.
 
@@ -11420,11 +11437,11 @@ Ao utilizar os serviços da AIVAX, o Gerente de Conta reconhece e concorda com o
 - **Dados da Conta:** Dados de registro e administrativos, como nome, e-mail, empresa, função, identificadores internos, preferências e configurações de chave de API.
 - **Dados de Cobrança:** Dados necessários para faturas, recibos, saldo da conta, créditos, eventos de pagamento e processamento de pagamentos por meio de processadores terceirizados.
 - **Dados de Inferência:** Entradas enviadas aos modelos e saídas resultantes. Nos Termos de Uso, isso corresponde ao Conteúdo de Entrada e ao Conteúdo Gerado.
-- **Dados Semânticos de Treinamento:** Conteúdo elegível de RAG e de reranking anonimizado coletado após o Gerente de Conta ativar a coleta de dados semânticos, conforme descrito em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos estão excluídos.
+- **Dados Semânticos de Treinamento:** Conteúdo anonimizado elegível de RAG e reranking coletado após o Gerente de Conta ativar a coleta de dados semânticos, conforme descrito em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos estão excluídos.
 - **Conversas:** Sequências armazenadas de interações de inferência, incluindo mensagens, metadados, nome do modelo, objeto de uso, ferramentas, recursos e informações de erro quando o registro de conversas estiver ativado.
 - **Metadados Técnicos:** Registros de inferência e de acesso, endereços IP ou informações de encaminhamento, strings de user-agent, carimbos de data/hora, latência, identificadores de sessão, uso de tokens, códigos de resposta, identificadores de solicitação e sinais de segurança ou abuso.
-- **Operador:** AIVAX quando processa dados de acordo com as instruções do Gerente de Conta.
-- **Controlador:** AIVAX quando define finalidades para dados de conta, cobrança, segurança e conformidade.
+- **Operador:** A AIVAX quando processa dados de acordo com as instruções do Gerente de Conta.
+- **Controlador:** A AIVAX quando define finalidades para dados de conta, cobrança, segurança e conformidade.
 - **Suboperador:** Terceiro contratado ou configurado pela AIVAX para apoiar o processamento, como infraestrutura, e-mail, cobrança, provedores de modelos, provedores de busca ou armazenamento de objetos.
 
 ---
@@ -11437,7 +11454,7 @@ Ao utilizar os serviços da AIVAX, o Gerente de Conta reconhece e concorda com o
 | Dados de Cobrança | Controlador para fins legais, contratuais e operacionais de cobrança | Fornece e verifica |
 | Dados de Inferência / Conversas | Operador para processamento direcionado pelo cliente; Controlador para segurança, prevenção de abuso e registros operacionais quando aplicável | Controlador do conteúdo e da finalidade |
 | Dados Semânticos de Treinamento | Controlador para desenvolvimento de modelos e sistemas semânticos com base no consentimento do Gerente de Conta | Controlador do conteúdo de origem e responsável pela base legal e pelos avisos necessários aos usuários finais |
-| Metadados Técnicos | Controlador para segurança, confiabilidade, prevenção de abuso e operações da plataforma; Operador quando gerados como parte da execução do serviço | Controlador do contexto de origem da aplicação |
+| Metadados Técnicos | Controlador para segurança, confiabilidade, prevenção de abuso e operações da plataforma; Operador quando gerados como parte da execução do serviço | Controlador do contexto da aplicação de origem |
 
 Ao atuar como Operador, a AIVAX segue as instruções do Gerente de Conta expressas por meio de chamadas de API, configurações do painel, seleção de modelo e integrações configuradas.
 
@@ -11451,7 +11468,7 @@ Para consistência contratual, os Dados de Inferência nesta política correspon
 2. **Gerados pelo uso:** Metadados técnicos, registros de uso, contagens de tokens, latência, uso de modelos, recursos de solicitação, informações de erro e eventos de cobrança.
 3. **Dados de Inferência e Conversas:** Texto e outro conteúdo enviados aos modelos e saídas dos modelos são processados para executar solicitações. O conteúdo das conversas e o histórico de mensagens são coletados e registrados somente quando o Gerente de Conta ativa o recurso de observabilidade ("Conversas") para a solicitação ou globalmente para a conta, conforme descrito na Seção 5.
 4. **Dados Semânticos de Treinamento:** Termos de consulta de RAG anonimizados, conteúdos e pontuações de relevância de documentos retornados por uma busca, reranker selecionado, consultas de reranking, documentos enviados e resultados de classificação coletados enquanto a coleta de dados semânticos estiver ativada. A indexação e o armazenamento de documentos não são coletados. Esses registros anonimizados excluem identificadores de conta, chave de API, solicitação, coleta e documento, nomes de documentos, dados de cobrança e carimbos de data/hora de coleta.
-5. **Suporte e Comunicação:** Mensagens de tickets, e-mails enviados ao suporte ou aos canais de contato e comunicações operacionais.
+5. **Suporte e Comunicação:** Mensagens de tickets, e-mails enviados ao suporte ou canais de contato e comunicações operacionais.
 6. **Cobrança:** Dados fiscais, de pagamento, de fatura, de crédito, de saldo da conta, de intenção de pagamento e de webhook de pagamento.
 7. **Dados Agregados ou Anonimizados:** Métricas derivadas que não identificam o Gerente de Conta ou os usuários finais.
 
@@ -11466,8 +11483,8 @@ A AIVAX não exige categorias especiais de dados pessoais sensíveis. Se o Geren
 | Dados da Conta | Criação de conta, autenticação, gerenciamento de conta, comunicações operacionais | Execução de contrato / interesse legítimo | Enquanto a conta estiver ativa; contas desativadas ou inativas podem ser excluídas por limpeza programada de acordo com as regras da plataforma |
 | Dados de Cobrança | Faturas, créditos, confirmação de pagamento, prevenção de fraude, registros fiscais e contábeis | Obrigações legais / execução de contrato | De acordo com requisitos legais, contábeis e contratuais |
 | Metadados Técnicos | Segurança, prevenção de abuso, depuração, confiabilidade, limitação de taxa, contabilidade de custos | Interesse legítimo / execução de contrato | Registros de inferência e de acesso e metadados, incluindo endereços IP e strings de user-agent, são retidos por até 1 ano |
-| Dados de Inferência | Execução da inferência solicitada e das integrações configuradas | Execução de contrato | Processados para a solicitação e podem ser armazenados em Conversas quando o registro de conversas estiver ativado |
-| Dados Semânticos de Treinamento | Desenvolver, treinar, ajustar, avaliar, testar e melhorar modelos e sistemas semânticos de recuperação ou classificação | Consentimento | Retidos na forma anonimizada enquanto forem razoavelmente necessários para essas finalidades, obrigações legais, segurança e auditorias; depois excluídos |
+| Dados de Inferência | Execução da inferência solicitada e integrações configuradas | Execução de contrato | Processados para a solicitação e podem ser armazenados dentro de Conversas quando o registro de conversas estiver ativado |
+| Dados Semânticos de Treinamento | Desenvolver, treinar, ajustar, avaliar, testar e melhorar modelos e sistemas semânticos de recuperação ou classificação | Consentimento | Retidos na forma anonimizada enquanto razoavelmente necessário para essas finalidades, obrigações legais, segurança e auditorias; depois excluídos |
 | Conversas | Monitoramento, suporte, exportação, depuração, revisão de uso e histórico voltado ao usuário | Interesse legítimo / execução de contrato | Visíveis/exportáveis de acordo com a retenção do plano: Free até 2 horas, Pro até 2 dias, Max até 14 dias, Ultimate até 30 dias |
 | Suporte | Resolver dúvidas, incidentes e solicitações de conformidade | Execução de contrato / interesse legítimo | Retidos conforme necessário para resolver a solicitação e manter registros comerciais |
 | Dados Agregados ou Anonimizados | Planejamento de capacidade, confiabilidade, prevenção de abuso, melhoria do serviço | Fora do escopo da LGPD quando irreversivelmente anonimizados | Indeterminado enquanto anonimizados |
@@ -11488,14 +11505,14 @@ O Gerente de Conta autenticado pode listar, visualizar, exportar e excluir conve
 
 ### 6. RAG, Memórias e Armazenamento
 
-A AIVAX pode armazenar coleções de RAG, documentos, embeddings, metadados de documentos, memórias de usuários, descrições de mídia, dados de sessão de chat web e arquivos de workspace de shell quando esses recursos forem utilizados.
+A AIVAX pode armazenar coleções de RAG, documentos, embeddings, metadados de documentos, memórias de usuário, descrições de mídia, dados de sessão de chat web e arquivos de workspace de shell quando esses recursos forem utilizados.
 
 A contabilidade atual de armazenamento inclui:
 
 - Texto de documentos de RAG e bytes de embedding.
 - Informações persistentes do usuário.
 - Descrições de mídia.
-- Mensagens, contexto adicional e metadados de sessão de chat web.
+- Mensagens de sessão de chat web, contexto adicional e metadados.
 - Arquivos de shell da conta.
 
 As cotas de armazenamento são baseadas no plano. O armazenamento incluído atual é de 30 MB para Free, 2 GB para Pro, 10 GB para Max e 20 GB para Ultimate.
@@ -11504,27 +11521,27 @@ As cotas de armazenamento são baseadas no plano. O armazenamento incluído atua
 
 ### 7. Coleta Opcional de Dados Semânticos e Treinamento de Modelos
 
-Por padrão, a AIVAX não utiliza Dados de Inferência ou Conversas do Gerente de Conta para treinar modelos proprietários da AIVAX. Quando um Gerente de Conta autorizado ativa a coleta de dados semânticos, a AIVAX pode utilizar registros elegíveis anonimizados de RAG e reranking gerados enquanto a configuração estiver ativada para as finalidades descritas em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos de RAG não estão incluídos e não recebem desconto de programa.
+Por padrão, a AIVAX não utiliza Dados de Inferência ou Conversas do Gerente de Conta para treinar modelos proprietários da AIVAX. Quando um Gerente de Conta autorizado ativa a coleta de dados semânticos, a AIVAX pode utilizar registros anonimizados elegíveis de RAG e reranking gerados enquanto a configuração estiver ativada para as finalidades descritas em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos de RAG não estão incluídos e não recebem desconto no programa.
 
-Antes do armazenamento, a AIVAX anonimiza esses registros removendo a relação com a conta e excluindo identificadores operacionais, nomes de documentos, dados de cobrança e carimbos de data/hora de coleta. A conta é consultada apenas para verificar o consentimento e aplicar o desconto elegível. A AIVAX não mantém um mapeamento entre conta e registro.
+Antes do armazenamento, a AIVAX anonimiza esses registros removendo a relação com a conta e excluindo identificadores operacionais, nomes de documentos, dados de cobrança e carimbos de data/hora de coleta. A conta é consultada apenas para verificar o consentimento e aplicar o desconto elegível. A AIVAX não retém um mapeamento entre conta e registro.
 
 A configuração está desativada por padrão. Desativá-la interrompe novas coletas, mas não exclui automaticamente registros coletados enquanto o consentimento estava ativo nem reverte treinamentos já concluídos. Como mapeamentos entre conta e registro não são armazenados, a AIVAX não pode localizar um registro de treinamento apenas a partir de um ID de conta. O Gerente de Conta permanece responsável pela base legal, avisos e permissões necessários para dados pessoais enviados por seus usuários finais. Solicitações relativas a dados pessoais presentes dentro de conteúdo semântico podem ser enviadas para **privacy@aivax.net** ou **wm@aivax.net** com informações suficientes para localizar o conteúdo quando aplicável.
 
-Provedores e agregadores de modelos terceirizados podem ter seus próprios termos de processamento, termos de retenção e políticas de melhoria de modelos, independentemente deste programa opcional. O Gerente de Conta deve revisar a política do provedor selecionado antes de enviar dados pessoais ou sensíveis.
+Provedores e agregadores de modelos de terceiros podem ter seus próprios termos de processamento, termos de retenção e políticas de melhoria de modelos independentemente deste programa opcional. O Gerente de Conta deve revisar a política do provedor selecionado antes de enviar dados pessoais ou sensíveis.
 
 ---
 
 ### 7.1. Ordens Judiciais e Solicitações de Autoridades Estrangeiras
 
-Para divulgação judicial de dados da conta, a AIVAX executa apenas ordens emitidas por tribunais brasileiros competentes. Ordens emitidas em outros países devem ser apresentadas por meio dos tribunais brasileiros e resultar em uma ordem judicial brasileira antes que a AIVAX divulgue dados. Uma ordem estrangeira, por si só, não autoriza a divulgação.
+Para divulgação judicial de dados de conta, a AIVAX executa apenas ordens emitidas por tribunais brasileiros competentes. Ordens emitidas em outros países devem ser apresentadas por meio dos tribunais brasileiros e resultar em uma ordem judicial brasileira antes que a AIVAX divulgue dados. Uma ordem estrangeira, por si só, não autoriza a divulgação.
 
 Autoridades judiciais estrangeiras podem solicitar a preservação de registros existentes por até 1 ano enquanto prosseguem com os procedimentos aplicáveis por meio dos tribunais brasileiros. A preservação não é divulgação e não autoriza a coleta ou reconstrução de conteúdo de conversas que não foi registrado.
 
 Para cumprir uma ordem judicial brasileira, a AIVAX pode fornecer os seguintes dados, limitados ao escopo da ordem e aos registros efetivamente disponíveis:
 
 - **Registros e metadados técnicos:** Até 1 ano de registros de inferência e de acesso e metadados, incluindo endereços IP e strings de user-agent. Esses registros não implicam que o conteúdo das conversas foi coletado.
-- **Conversas armazenadas:** Apenas conversas coletadas enquanto o Gerente de Conta tinha "Conversas" ativado para a solicitação ou globalmente para a conta, e que permanecem disponíveis. A AIVAX fornece essas conversas às autoridades apenas sob ordem judicial brasileira; não pode fornecer conversas que nunca foram coletadas.
-- **Outras informações da conta e recursos armazenados:** Informações da conta, memórias de usuários, gateways de IA e suas configurações, coleções e documentos de RAG e outros recursos armazenados da conta. Os registros disponíveis podem incluir backups de até 3 meses atrás, conforme descrito na Seção 21.
+- **Conversas armazenadas:** Apenas conversas coletadas enquanto o Gerente de Conta tinha "Conversas" ativado para a solicitação ou globalmente para a conta, e que permanecem disponíveis. A AIVAX fornece essas conversas às autoridades apenas sob uma ordem judicial brasileira; não pode fornecer conversas que nunca foram coletadas.
+- **Outras informações da conta e recursos armazenados:** Informações da conta, memórias de usuário, gateways de IA e suas configurações, coleções e documentos de RAG e outros recursos armazenados da conta. Os registros disponíveis podem incluir backups de até 3 meses atrás, conforme descrito na Seção 21.
 
 Esses períodos descrevem os limites da retenção disponível, não uma garantia de que cada registro exista durante todo o período. Uma solicitação de preservação não restaura registros que nunca foram coletados ou que não estão mais disponíveis.
 
@@ -11532,7 +11549,7 @@ Esses períodos descrevem os limites da retenção disponível, não uma garanti
 
 ### 8. Direitos dos Titulares dos Dados (Art. 18, LGPD)
 
-Quando a AIVAX atua como Controladora, os titulares dos dados podem solicitar confirmação de processamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informações sobre compartilhamento, revogação de consentimento quando aplicável, oposição ao processamento com base em interesse legítimo e revisão de decisões automatizadas quando aplicável.
+Quando a AIVAX atua como Controladora, os titulares dos dados podem solicitar confirmação de processamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informações sobre compartilhamento, revogação do consentimento quando aplicável, oposição ao processamento com base em interesse legítimo e revisão de decisões automatizadas quando aplicável.
 
 Canal: **privacy@aivax.net** ou **wm@aivax.net** (Encarregado de Proteção de Dados). Podemos solicitar verificação de identidade. Para dados em que a AIVAX atua como Operadora, a AIVAX pode direcionar o titular dos dados ao Gerente de Conta Controlador.
 
@@ -11553,7 +11570,7 @@ A AIVAX utiliza serviços de terceiros para infraestrutura, armazenamento de obj
 
 Ao selecionar um modelo ou ativar uma ferramenta, o Gerente de Conta pode fazer com que o conteúdo seja enviado ao provedor de modelo, agregador ou provedor de ferramenta selecionado. A AIVAX não controla as políticas de terceiros e recomenda revisão prévia.
 
-As classificações de tratamento de dados que a AIVAX mostra para um provedor ou modelo, incluindo "retenção zero de dados" e não utilizar prompts para treinamento, reproduzem o que o provedor ou agregador declara. A AIVAX não audita, verifica ou garante essas declarações. Cada terceiro trata os dados sob seus próprios termos e práticas de segurança e, na máxima medida permitida por lei, a AIVAX não é responsável pela falha de um terceiro em cumpri-los ou por incidentes de segurança que ocorram nos sistemas de um terceiro.
+As classificações de tratamento de dados que a AIVAX mostra para um provedor ou modelo, incluindo "retenção zero de dados" e não utilizar prompts para treinamento, reproduzem o que o provedor ou agregador declara. A AIVAX não audita, verifica ou garante essas declarações. Cada terceiro trata os dados sob seus próprios termos e práticas de segurança e, na máxima medida permitida por lei, a AIVAX não é responsável pelo descumprimento deles por um terceiro ou por incidentes de segurança que ocorram nos sistemas de um terceiro.
 
 Quando a AIVAX toma conhecimento de um incidente de segurança que envolva direta ou indiretamente um provedor de modelo ou ferramenta, a AIVAX pode suspender o roteamento para esse provedor até que o provedor esclareça o incidente. Modelos ou recursos que dependem desse provedor podem ficar indisponíveis durante a suspensão.
 
@@ -11567,13 +11584,13 @@ Modelos de assinatura, cujos nomes começam com `@aivax-subscription/`, não tê
 
 Um Parceiro AIVAX vinculado atua em nome do cliente sob sua relação comercial. O cliente mantém a propriedade da conta e o acesso normal enquanto a conta estiver ativa, e pode ver a identidade do parceiro e um resumo de suas permissões em **Informações da conta**. Contas existentes exigem a aprovação do proprietário da conta antes que o acesso do parceiro se torne ativo. Contas gerenciadas por parceiro recém-criadas são vinculadas imediatamente, e o cliente é notificado por e-mail com sua chave de login e divulgação do parceiro.
 
-A partir do console do parceiro, o parceiro pode revisar o status da conta, atualizar o nome de exibição da conta, gerenciar planos de assinatura e visualizar relatórios de uso e cobrança e faturas do cliente. Uma compra de plano pago ou alteração de plano pago iniciada pelo parceiro pode cobrar o método de pagamento salvo do cliente. O parceiro não pode suspender ou reativar a conta do cliente. Uma chave de API de integração dedicada do parceiro fornece acesso a inferência, gerações, recursos e relatórios, incluindo acesso a conversas armazenadas por meio da API, mas não gerenciamento em nível de conta. Para desvincular a conta, o cliente solicita a remoção diretamente ao parceiro. A desvinculação revoga a chave de integração do parceiro, mantendo a conta do cliente intacta. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
+A partir do console do parceiro, o parceiro pode revisar o status da conta, atualizar o nome de exibição da conta, gerenciar planos de assinatura e visualizar relatórios de uso e cobrança e faturas de clientes. Uma compra de plano pago ou alteração de plano pago iniciada pelo parceiro pode cobrar o método de pagamento salvo do cliente. O parceiro não pode suspender ou reativar a conta do cliente. Uma chave de API de integração dedicada do parceiro fornece acesso a inferência, gerações, recursos e relatórios, incluindo acesso a conversas armazenadas por meio da API, mas não gerenciamento em nível de conta. Para desvincular a conta, o cliente solicita a remoção diretamente ao parceiro. A desvinculação revoga a chave de integração do parceiro, mantendo a conta do cliente intacta. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
 
 ---
 
 ### 11. Transferências Internacionais de Dados
 
-Os dados podem ser processados ou armazenados fora do Brasil, dependendo da infraestrutura selecionada, provedor de modelo, provedor de busca, provedor de armazenamento de objetos ou provedor de pagamento. A AIVAX aplica salvaguardas técnicas apropriadas ao serviço, incluindo controles de acesso, criptografia em trânsito, minimização e segregação lógica quando aplicável, e pode suspender o roteamento para um provedor conforme descrito na Seção 10. A AIVAX não controla a infraestrutura ou a segurança de terceiros.
+Os dados podem ser processados ou armazenados fora do Brasil, dependendo da infraestrutura selecionada, do provedor de modelo, do provedor de busca, do provedor de armazenamento de objetos ou do provedor de pagamento. A AIVAX aplica salvaguardas técnicas apropriadas ao serviço, incluindo controles de acesso, criptografia em trânsito, minimização e segregação lógica quando aplicável, e pode suspender o roteamento para um provedor conforme descrito na Seção 10. A AIVAX não controla a infraestrutura ou a segurança de terceiros.
 
 ---
 
@@ -11585,18 +11602,18 @@ As principais medidas incluem:
 - Autenticação por chave de API e autorização com escopo de conta.
 - Acesso administrativo baseado em funções.
 - Limitação de taxa para inferência, busca de RAG, inserção de documentos, ferramentas e operações de pagamento.
-- Verificações de saldo, saldo mínimo e cota de armazenamento antes de operações que geram custos.
+- Verificações de saldo, saldo mínimo e cota de armazenamento antes de operações que geram custo.
 - Registros operacionais e relatórios de erro para solução de problemas e prevenção de abuso.
 - Separação entre recursos de propriedade da conta, como coleções, documentos, conversas, memórias e arquivos de shell.
 - Tratamento seguro de credenciais de serviço.
 
-Nenhuma medida de segurança é absoluta; a AIVAX mantém um processo contínuo de melhoria.
+Nenhuma medida de segurança é absoluta; a AIVAX mantém um processo de melhoria contínua.
 
 ---
 
 ### 13. Gerenciamento de Incidentes
 
-Incidentes de segurança relevantes são avaliados com base no impacto, na natureza dos dados e no risco para os titulares dos dados. Quando necessário, a AIVAX notificará os Gerentes de Conta afetados e as autoridades competentes com as informações disponíveis sobre o evento, as categorias de dados afetadas, as etapas de mitigação e as ações recomendadas. Para incidentes originados em um provedor terceiro, a AIVAX depende das informações divulgadas por esse provedor e pode suspender o roteamento para esse provedor conforme descrito na Seção 10.
+Incidentes de segurança relevantes são avaliados com base no impacto, na natureza dos dados e no risco para os titulares dos dados. Quando necessário, a AIVAX notificará Gerentes de Conta afetados e autoridades competentes com as informações disponíveis sobre o evento, categorias de dados afetadas, medidas de mitigação e ações recomendadas. Para incidentes originados em um provedor terceiro, a AIVAX depende das informações divulgadas por esse provedor e pode suspender o roteamento para esse provedor conforme descrito na Seção 10.
 
 ---
 
@@ -11614,7 +11631,7 @@ As interfaces do painel podem utilizar cookies estritamente necessários ou arma
 
 ### 16. Crianças, Adolescentes e Menores Emancipados
 
-Os serviços não são destinados a pessoas com menos de 18 anos, exceto menores legalmente emancipados com 16 anos ou mais sob a lei brasileira. O Gerente de Conta é responsável por implementar verificações apropriadas quando seu caso de uso puder envolver menores.
+Os serviços não são destinados a pessoas menores de 18 anos, exceto menores legalmente emancipados com 16 anos ou mais sob a lei brasileira. O Gerente de Conta é responsável por implementar verificações apropriadas quando seu caso de uso puder envolver menores.
 
 ---
 
@@ -11626,17 +11643,17 @@ A AIVAX não exige dados sensíveis para utilizar a plataforma. O Gerente de Con
 
 ### 18. Limitações de Uso e Conteúdo Proibido
 
-É proibido utilizar a plataforma para armazenar ou processar conteúdo ilegal, material que infrinja direitos, malware, material difamatório ou conteúdo que infrinja direitos de terceiros. A AIVAX pode suspender, restringir ou bloquear chaves mediante suspeita razoável de violação, preservando os registros necessários para investigação.
+É proibido utilizar a plataforma para armazenar ou processar conteúdo ilegal, material que infrinja direitos, malware, material difamatório ou conteúdo que infrinja direitos de terceiros. A AIVAX pode suspender, restringir ou bloquear chaves mediante suspeita razoável de violação, preservando registros necessários para investigação.
 
-Ao utilizar um [modelo abliterado](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models), o Gerente de Conta declara que o utilizará apenas para finalidades lícitas e autorizadas e em ambiente controlado. Esses modelos podem responder a solicitações que o modelo original recusaria, portanto o Gerente de Conta deve tomar cuidado extra para evitar acesso não autorizado a dados pessoais ou sua divulgação.
+Ao utilizar um [modelo abliterado](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models), o Gerente de Conta declara que o utilizará apenas para finalidades lícitas e autorizadas e em um ambiente controlado. Esses modelos podem responder a solicitações que o modelo original recusaria, portanto o Gerente de Conta deve tomar cuidado extra para evitar acesso não autorizado a dados pessoais ou divulgação deles.
 
-O Gerente de Conta permanece responsável por estabelecer uma base legal para o processamento de dados pessoais, limitar o acesso a usuários autorizados e revisar as respostas antes de compartilhá-las. A resposta de um modelo não concede permissão para processar ou divulgar dados pessoais além da finalidade autorizada.
+O Gerente de Conta permanece responsável por estabelecer uma base legal para o processamento de dados pessoais, limitar o acesso a usuários autorizados e revisar respostas de modelos abliterados antes de compartilhá-las. A resposta de um modelo não concede permissão para processar ou divulgar dados pessoais além da finalidade autorizada.
 
 ---
 
 ### 19. Dados Agregados
 
-A AIVAX pode gerar estatísticas agregadas, como volume de tokens, taxa de erro, distribuição de modelos, uso de armazenamento e latência. As estatísticas agregadas são utilizadas para planejamento de capacidade, confiabilidade, cobrança e prevenção de abuso.
+A AIVAX pode gerar estatísticas agregadas, como volume de tokens, taxa de erro, distribuição de modelos, uso de armazenamento e latência. Estatísticas agregadas são utilizadas para planejamento de capacidade, confiabilidade, cobrança e prevenção de abuso.
 
 ---
 
@@ -11648,7 +11665,7 @@ A AIVAX fornece APIs para exportar o histórico de conversas em JSON ou JSONL de
 
 ### 21. Backups e Recuperação de Desastres
 
-A AIVAX mantém backups para continuidade operacional e recuperação de desastres, com cópias históricas de até 3 meses atrás. Esses backups podem conter informações da conta e recursos armazenados, incluindo memórias de usuários, gateways de IA e coleções e documentos de RAG. Dados de produção excluídos podem permanecer em backups dentro desse período até que a rotação de backups seja concluída. Dados de backup disponíveis podem ser fornecidos para cumprir uma ordem judicial brasileira sob a Seção 7.1. Backups não contêm conversas que nunca foram coletadas porque "Conversas" não estava ativado.
+A AIVAX mantém backups para continuidade operacional e recuperação de desastres, com cópias históricas de até 3 meses atrás. Esses backups podem conter informações da conta e recursos armazenados, incluindo memórias de usuário, gateways de IA e coleções e documentos de RAG. Dados de produção excluídos podem permanecer em backups dentro desse período até que a rotação de backups seja concluída. Dados de backup disponíveis podem ser fornecidos para cumprir uma ordem judicial brasileira sob a Seção 7.1. Backups não contêm conversas que nunca foram coletadas porque "Conversas" não estava ativado.
 
 ---
 
@@ -11688,7 +11705,7 @@ Utilize sempre canais oficiais para evitar engenharia social.
 
 ### 26. Disposições Finais
 
-Se qualquer cláusula desta política for considerada inválida, as demais disposições permanecem em pleno vigor. Em caso de conflito entre esta política e termos específicos de produto, prevalecerá a disposição mais protetiva para os titulares dos dados, a menos que se aplique uma obrigação legal diferente.
+Se qualquer cláusula desta política for considerada inválida, as demais disposições permanecem em pleno vigor. Em caso de conflito entre esta política e termos específicos de produto, prevalecerá a disposição mais protetiva para os titulares dos dados, a menos que uma obrigação legal diferente se aplique.
 
 > Observação: Esta política pode ser complementada por um Acordo de Processamento de Dados (DPA) específico entre a AIVAX e o Gerente de Conta, quando aplicável.
 
@@ -12077,7 +12094,19 @@ Esta página lista as alterações dos últimos 14 dias. Entradas mais antigas s
 
 Alterações anunciadas que entram em vigor em uma data futura e podem exigir ação.
 
-Nenhuma alteração futura foi anunciada.
+Nenhuma próxima alteração foi anunciada.
+
+## Sábado, 12 de dezembro de 2026
+
+Correções:
+
+- **Assinaturas — Crédito de upgrade.** Seja você ou seu parceiro a alterar seu plano, o preço do upgrade credita a parte não utilizada de cada pagamento de assinatura no mês atual, incluindo upgrades anteriores. Consulte [Preços dos produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Cobrança — Confirmação de pagamento.** Recargas de crédito e faturas únicas pagas próximo ao vencimento do checkout ainda podem ser confirmadas se a notificação de pagamento estiver atrasada. O prazo do checkout permanece o mesmo. Consulte [Preços dos produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Parceiros — Datas dos relatórios.** Relatórios de portfólio e uso de clientes mostram o intervalo de datas selecionado desde o primeiro carregamento, com a semana passada selecionada por padrão. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
+
+Alterações:
+
+- **Modelos — Nex N2.5 Mini está obsoleto.** Se suas solicitações ou gateways usam `@nex-agi/nex-n2.5-mini`, mude para um modelo ativo que suporte sua carga de trabalho.
 
 ## Sexta-feira, 11 de dezembro de 2026
 
@@ -12093,17 +12122,17 @@ Alterações:
 
 - **Modelos — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` para entrada de texto, imagem e arquivo com uma janela de contexto de 1.050.000 tokens. O alias `@model-router/openai:frontier` agora seleciona o GPT-6.3 Astra; use `@openai/gpt-6.2-astra` para permanecer na versão anterior. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
-- **Cobrança — Detalhes de pagamento e taxa de câmbio.** Novos links de checkout identificam pelo que você está pagando e mostram a taxa de câmbio de USD para BRL usada na cobrança. Consulte [Impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments).
+- **Cobrança — Detalhes do pagamento e taxa de câmbio.** Novos links de checkout identificam pelo que você está pagando e mostram a taxa de câmbio de USD para BRL usada na cobrança. Consulte [Impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments).
 
 - **Modelos — Variantes Abliterated.** O catálogo lista as seguintes variantes com a capacidade `Uncensored`: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated` e `@qwen/qwen3.8-27b-abliterated`. Verifique os provedores disponíveis de cada modelo antes de usar e selecione [Roteamento especial](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) se ele listar apenas provedores especiais.
 
-- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, portanto o texto e as sugestões podem diferir. Os formatos da API permanecem os mesmos e as cobranças ainda dependem do modelo e dos tokens utilizados.
+- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, portanto a redação e as sugestões podem diferir. Os formatos da API permanecem os mesmos e as cobranças ainda dependem do modelo e dos tokens utilizados.
 
 ## Quinta-feira, 10 de dezembro de 2026
 
 Alterações disruptivas:
 
-- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, portanto as entradas e configurações suportadas também podem mudar com ela; se a sua integração exige uma capacidade específica, use um ID de modelo que a suporte em vez do alias. Ambos os aliases podem priorizar melhor custo-benefício para a mesma cota com base nos tempos de resposta observados e na qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, portanto as entradas e configurações suportadas também podem mudar; se sua integração exige uma capacidade específica, use um ID de modelo que a suporte em vez do alias. Ambos os aliases podem priorizar melhor custo-benefício para a mesma cota com base em tempos de resposta observados e qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
 - **Catálogo de modelos — Sinalizador gratuito legado e grupo de limite de taxa removidos.** O catálogo de modelos não inclui mais `flags.isFree` ou `rateLimitGroup`. Para identificar uma oferta gratuita, verifique a faixa de preço aplicável de um provedor disponível para preços explícitos de entrada e saída zero e nenhum preço diferente de zero para entrada em cache ou áudio.
 
@@ -12113,11 +12142,11 @@ Correções:
 
 Alterações:
 
-- **Inferência — Ofertas de modelos gratuitos.** Rotas de provedor com preço zero permanecem listadas, e o console marca modelos com uma oferta gratuita. Solicitações roteadas para uma faixa de preço zero estão sujeitas a 10% do limite de taxa de solicitação usual.
+- **Inferência — Ofertas de modelos gratuitos.** Rotas de provedor com preço zero permanecem listadas e o console marca modelos com uma oferta gratuita. Solicitações roteadas para uma faixa de preço zero estão sujeitas a 10% do limite de taxa de solicitação usual.
 
-- **Parceiros — Ofertas de provedor.** Provedores de inferência interessados em oferecer modelos podem entrar em contato com a AIVAX para uma análise de integração. O [Guia de Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md) descreve como se candidatar e o que o catálogo deve conter; a candidatura não ativa o roteamento.
+- **Parceiros — Ofertas de provedores.** Provedores de inferência interessados em oferecer modelos podem entrar em contato com a AIVAX para uma revisão de integração. O [Guia de Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md) descreve como se candidatar e o que o catálogo deve conter; a candidatura não ativa o roteamento.
 
-- **Geração de imagem — Limites de referência específicos por modelo.** O catálogo de modelos relata `maxReferenceImages` para ajudar os clientes a permanecer dentro do limite de imagens de referência suportado por cada modelo. Consulte [Limites de geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-limits-and-errors).
+- **Geração de imagem — Limites de referência específicos do modelo.** O catálogo de modelos relata `maxReferenceImages` para ajudar os clientes a permanecer dentro do limite de imagens de referência suportado por cada modelo. Consulte [Limites de geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-limits-and-errors).
 - **Geração de imagem — Novos modelos.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core e Lightning Image Turbo estão disponíveis para geração de imagem. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
 - **Transcrição de áudio — Novos modelos.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano e Whisper Large V3 Turbo para transcrição de áudio. Consulte [Transcrição de áudio](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
 - **Síntese de voz — Novos modelos.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 e 2.1 Flash, Deepgram Flux TTS e Aura 2, e MiniMax Speech 2.8 HD e Turbo. Consulte [Síntese de voz](https://docs.aivax.net/pt-br/docs/generations/speech.md).
@@ -12134,21 +12163,21 @@ Correções:
 
 Alterações:
 
-- **Console — Status de verificação da conta.** Verifique se a sua conta está verificada em **Minha conta → Informações da conta → Verificação da conta**. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts) para elegibilidade.
+- **Console — Status de verificação da conta.** Verifique se sua conta está verificada em **Minha conta → Informações da conta → Verificação da conta**. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts) para elegibilidade.
 
-- **Parceiros — Contas de cliente gerenciadas.** Parceiros autorizados podem revisar o status da conta do cliente, gerenciar planos, revisar relatórios e faturas e ganhar comissões em assinaturas pagas elegíveis enquanto os clientes mantêm a propriedade. Compras ou alterações de plano pago iniciadas pelo parceiro podem cobrar o método de pagamento salvo do cliente; consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
-- **Jurídico — Termos de Uso e Política de Privacidade atualizados (Revisão 1.6).** Adicionadas cláusulas cobrindo Parceiros AIVAX, contas de cliente gerenciadas, gerenciamento de assinatura e desvinculação. Consulte [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) e [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
-- **Modelos — Qwen 4 Max em modelos de assinatura.** Use `@aivax-subscription/qwen4-max` para executar o Qwen 4 Max na cota mensal de modelos de assinatura do plano em vez do saldo da conta. Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Parceiros — Contas de clientes gerenciadas.** Parceiros autorizados podem revisar o status da conta do cliente, gerenciar planos, revisar relatórios e faturas e ganhar comissões sobre assinaturas pagas elegíveis enquanto os clientes mantêm a propriedade. Compras ou alterações de planos pagos iniciadas pelo parceiro podem cobrar o método de pagamento salvo do cliente; consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
+- **Jurídico — Termos de Uso e Política de Privacidade atualizados (Revisão 1.6).** Adicionadas cláusulas cobrindo Parceiros AIVAX, contas de clientes gerenciadas, gerenciamento de assinatura e desvinculação. Consulte [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) e [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
+- **Modelos — Qwen 4 Max nos modelos de assinatura.** Use `@aivax-subscription/qwen4-max` para executar o Qwen 4 Max na cota mensal de modelos de assinatura do plano em vez do saldo da conta. Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Cobrança — Crédito de boas-vindas para novos assinantes.** Após a confirmação da sua primeira assinatura paga da AIVAX, US$ 1,00 são adicionados ao saldo da sua conta para uso. O crédito não é cobrado e não gera uma fatura de serviço; consulte [Crédito de boas-vindas de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#subscription-welcome-credit).
-- **Cobrança — Valor mínimo de recarga de crédito.** O mínimo agora é o equivalente em USD a R$ 5,00 antes de taxas e impostos, em vez de um valor fixo de US$ 3,00. O painel mostra o mínimo atual; consulte [Recargas de crédito](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
-- **Inferência — Mais opções de roteamento.** A página Modelos mostra rotas disponíveis e preços por token para modelos suportados. Algumas rotas Gemini cobram por tokens de entrada, incluindo entrada em cache, sem cobrança por tokens de saída; consulte [Provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) para saber como selecionar uma rota.
+- **Cobrança — Mínimo de recarga de crédito.** O mínimo agora é o equivalente em USD a R$ 5,00 antes de taxas e impostos, em vez de um US$ 3,00 fixo. O painel mostra o mínimo atual; consulte [Recargas de crédito](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
+- **Inferência — Mais opções de roteamento.** A página Modelos mostra rotas disponíveis e preços por token para modelos suportados. Algumas rotas do Gemini cobram por tokens de entrada, incluindo entrada em cache, sem cobrança por tokens de saída; consulte [Provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) para saber como selecionar uma rota.
 
 ## Domingo, 6 de dezembro de 2026
 
 Alterações disruptivas:
 
-- **Decisões — Julia-1 removido.** `@supersonic-labs/julia-1` e seu alias `@supersonic-labs/julia:latest` não estão mais no catálogo de decisões semânticas, e solicitações que os nomeiam são rejeitadas. Selecione outro modelo em `GET /api/v1/information/decisions-models.json`, ou envie `@aivax/auto-lite` para seleção automática; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Planos — Limite diário de decisões semânticas removido.** Decisões semânticas agora são cobradas às taxas normais por token de entrada em todos os planos, e nenhum modelo de decisão relata `subscriptionUsage: true`. Os limites diários para embeddings de RAG, reranking Reflex e extração Fetch e OCR permanecem inalterados; consulte [Limites diários de assinatura incluídos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+- **Decisões — Julia-1 removido.** `@supersonic-labs/julia-1` e seu alias `@supersonic-labs/julia:latest` não estão mais no catálogo de decisões semânticas e solicitações que os nomeiam são rejeitadas. Selecione outro modelo em `GET /api/v1/information/decisions-models.json` ou envie `@aivax/auto-lite` para seleção automática; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Planos — Cota diária de decisões semânticas removida.** Decisões semânticas agora são cobradas às taxas normais por token de entrada em todos os planos e nenhum modelo de decisão relata `subscriptionUsage: true`. As cotas diárias para embeddings de RAG, reranking de Reflex e extração de Fetch e OCR permanecem inalteradas; consulte [Cotas diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
 
 Alterações:
 
@@ -12164,7 +12193,7 @@ Alterações:
 
 Alterações disruptivas:
 
-- **Modelos — Roteador MiniMax latest atualizado.** `@model-router/minimax:latest` agora seleciona o MiniMax M4 em vez do MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Roteador mais recente do MiniMax atualizado.** `@model-router/minimax:latest` agora seleciona o MiniMax M4 em vez do MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Correções:
 
@@ -12173,8 +12202,8 @@ Correções:
 Alterações:
 
 - **Conta — Uso por chave de API.** Em **Minha conta → Chaves de API**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês civil atual; cobranças não atribuídas à chave não são incluídas. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
-- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Free; uploads além dessas cotas continuam sendo aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
-- **RAG — Limites de documentos por plano.** Pro permite 100× o limite de documentos por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
+- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Free; uploads além dessas cotas permanecem aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+- **RAG — Limites de documentos por plano.** O Pro permite 100× o limite de documentos por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
 
 ## Quinta-feira, 3 de dezembro de 2026
 
@@ -12186,7 +12215,7 @@ Alterações:
 Alterações disruptivas:
 
 - **Clientes de chat — URLs de webhook de mensagens anteriores param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitadas para Telegram, Z-API, Evolution API e Kapso. Copie a URL atual das configurações de integração e atualize-a no provedor, ou use **Atualizar hooks** para o Telegram; consulte [URLs de webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
-- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de token `null` porque o modelo selecionado determina o preço. Se o seu cliente exige preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
+- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de tokens `null` porque o modelo selecionado determina o preço. Se seu cliente exige preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
 
 Correções:
 
@@ -12196,7 +12225,7 @@ Correções:
 
 Alterações disruptivas:
 
-- **Modelos — Nomes de modelos anteriores rejeitados.** Nomes de modelos substituídos na renomeação de 1º de novembro de 2026, aliases de decisão sem `:latest`, `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` agora são rejeitados, e gateways de IA salvos que ainda armazenam um nome de modelo de linguagem anterior falham até serem atualizados. Gateways que armazenam um nome de modelo de imagem anterior não podem mais ser salvos, e sua ferramenta de imagem de chat muda para `@black-forest-labs/flux-schnell`; substitua os nomes anteriores pelos retornados pelos catálogos de modelos, conforme mostrado na [entrada de 1º de novembro de 2026](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Solicitações de voz, transcrição, tempo real e geração de imagem também aceitam apenas o nome público do catálogo.
+- **Modelos — Nomes de modelos anteriores rejeitados.** Nomes de modelos substituídos na renomeação de 1º de novembro de 2026, aliases de decisão sem `:latest`, `@x-ai/grok-imagine-pro` e `@microsoft/mai-image-2.5-flash` agora são rejeitados, e gateways de IA salvos que ainda armazenam um nome de modelo de linguagem anterior falham até serem atualizados. Gateways que armazenam um nome de modelo de imagem anterior não podem mais ser salvos e sua ferramenta de imagem de chat muda para `@black-forest-labs/flux-schnell`; substitua os nomes anteriores pelos retornados pelos catálogos de modelos, conforme mostrado na [entrada de 1º de novembro de 2026](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Solicitações de voz, transcrição, tempo real e geração de imagem também aceitam apenas o nome público do catálogo.
 
 Correções:
 
@@ -12214,59 +12243,59 @@ Alterações disruptivas:
 
 Correções:
 
-- **Modelos — Consulta de modelo Claude.** O **Preenchimento automático** de Avi e o filtro `name` em `GET /api/v1/information/models.json` aceitam `claude-sonnet-5.5` e `claude-sonnet-5-5` para `@anthropic/claude-5.5-sonnet`. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Pesquisa de modelo Claude.** O **Preenchimento automático** do Avi e o filtro `name` em `GET /api/v1/information/models.json` aceitam `claude-sonnet-5.5` e `claude-sonnet-5-5` para `@anthropic/claude-5.5-sonnet`. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Alterações:
 
 - **Conta — Notificações estruturadas.** As notificações agora mostram detalhes estruturados em um modal do painel, que abre automaticamente quando há notificações não lidas disponíveis. Abrir o modal marca as notificações da lista como lidas.
-- **Decisões — Seleção automática de modelo.** Use `@aivax/auto-lite` para o modelo disponível de menor preço que aceita sua entrada, ou `@aivax/auto` para priorizar um preço de entrada próximo de US$ 0,50 por milhão de tokens. O uso segue o preço e o limite do modelo selecionado. Consulte [Seleção automática de modelo](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#automatic-model-selection).
+- **Decisões — Seleção automática de modelo.** Use `@aivax/auto-lite` para o modelo disponível de menor preço que aceita sua entrada, ou `@aivax/auto` para priorizar um preço de entrada próximo de US$ 0,50 por milhão de tokens. O uso segue o preço e a cota do modelo selecionado. Consulte [Seleção automática de modelo](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#automatic-model-selection).
 
 ## Domingo, 29 de novembro de 2026
 
 Alterações:
 
-- **Modelos — Novas tentativas de modelos de assinatura.** Quando o provedor que atende modelos de assinatura falha antes de começar a responder, a AIVAX tenta esse provedor novamente antes de retornar o erro, em vez de falhar a solicitação imediatamente. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Modelos — Novas tentativas de modelos de assinatura.** Quando o provedor que atende modelos de assinatura falha antes de começar a responder, a AIVAX tenta novamente esse provedor antes de retornar o erro, em vez de falhar a solicitação imediatamente. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Modelos — Novos modelos de assinatura.** Adiciona `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` e `@aivax-subscription/gpt-6-luna` ao catálogo de modelos de assinatura. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Decisões — Bison 1.** Adiciona `@baseten/bison-1`, com contexto de 32K, entrada de imagem e perguntas de sim/não, múltipla escolha e pontuação. Consulte [Descobrir modelos programaticamente](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
-- **Conta — Contagens de tokens para modelos de assinatura.** A página Uso mostra os tokens de entrada, tokens em cache e tokens de saída de cada modelo junto com sua participação no uso de assinatura quando o provedor relata o uso de tokens.
+- **Conta — Contagens de tokens para modelos de assinatura.** A página Uso mostra os tokens de entrada, tokens em cache e tokens de saída de cada modelo junto com sua participação no uso da assinatura quando o provedor relata o uso de tokens.
 
 ## Sábado, 28 de novembro de 2026
 
 Alterações disruptivas:
 
-- **RAG — Atualizações de documentos impõem limites de referência e tags.** Atualizar um documento com **Criar ou Atualizar Documento** ou o upload **Indexar Documentos (JSONL)** agora retorna um erro de validação quando sua referência excede 64 caracteres ou tem mais de 128 tags, e um upload com uma linha inválida não salva nenhum de seus documentos. Envie a referência e as tags dentro desses limites em cada atualização; consulte [Anatomia de um documento](https://docs.aivax.net/pt-br/docs/rag/documents.md#anatomy-of-a-document).
+- **RAG — Atualizações de documentos impõem limites de referência e tags.** Atualizar um documento com **Criar ou Atualizar Documento** ou o upload **Indexar Documentos (JSONL)** agora retorna um erro de validação quando sua referência excede 64 caracteres ou tem mais de 128 tags, e um upload com uma linha inválida não salva nenhum de seus documentos. Envie a referência e as tags dentro desses limites com cada atualização; consulte [Anatomia de um documento](https://docs.aivax.net/pt-br/docs/rag/documents.md#anatomy-of-a-document).
 
 ## Sexta-feira, 27 de novembro de 2026
 
 Alterações disruptivas:
 
-- **Planos — Cotas menores de modelos de assinatura em planos Enterprise.** A cota mensal de modelos de assinatura é reduzida em Pro, Max e Ultimate, com efeito imediato para o ciclo atual: cerca de 40% menos em Pro e Max e metade em Ultimate, que agora inclui 10× a cota Pro (era 12,5×) enquanto Max ainda inclui 5×. Consulte as estimativas atualizadas em [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#available-models). Solicitações acima da nova cota retornam `429 Too Many Requests`; para mais uso de modelos de assinatura, consulte os novos planos de codificação. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+- **Planos — Cotas menores de modelos de assinatura nos planos Enterprise.** A cota mensal de modelos de assinatura é reduzida no Pro, Max e Ultimate, com efeito imediato para o ciclo atual: cerca de 40% menos no Pro e no Max e metade no Ultimate, que agora inclui 10× a cota do Pro (era 12,5×) enquanto o Max ainda inclui 5×. Consulte as estimativas atualizadas em [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#available-models). Solicitações acima da nova cota retornam `429 Too Many Requests`; para mais uso de modelos de assinatura, consulte os novos planos de codificação. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 Alterações:
 
-- **Planos — Planos de codificação.** Coder Lite (US$ 8/mês) e Coder Plus (US$ 39/mês) incluem 3× e 15× a cota de modelos de assinatura Pro com limites de inferência maiores que o Free, sem taxa de serviço em recargas de crédito, e mantêm os limites Free para outros recursos; assine pela API de assinaturas e leia o tipo de plano em `planType` em `GET /api/v1/accounts`. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+- **Planos — Planos de codificação.** Coder Lite (US$ 8/mês) e Coder Plus (US$ 39/mês) incluem 3× e 15× a cota de modelos de assinatura do Pro com limites de inferência maiores que o Free, sem taxa de serviço em recargas de crédito, e mantêm os limites do Free para outros recursos; assine pela API de assinaturas e leia o tipo de plano em `planType` em `GET /api/v1/accounts`. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
 - **Planos — Contas verificadas.** Contas que tiveram um plano pago, ou que têm pelo menos 30 dias e adicionaram pelo menos US$ 10 em créditos, tornam-se verificadas e obtêm limites de inferência Free maiores e nenhum limite de contexto de entrada; `GET /api/v1/accounts` relata `isVerified`. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts).
 - **Documentação — Nova seção Preços.** Planos e limites, planos de codificação, preços de produtos e Compartilhamento de Dados agora estão agrupados em [Preços](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md); endereços de páginas anteriores redirecionam para os novos.
 - **Jurídico — Revisão 1.5 dos Termos de Uso e da Política de Privacidade.** Os [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) agora definem um limite agregado de responsabilidade, estendem a indenização à sua escolha de modelos, provedores e opções de roteamento, e permitem que a AIVAX suspenda o roteamento para um provedor após um incidente de segurança, o que pode tornar indisponíveis modelos que dependem dele. A [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md) e os [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md) afirmam que as classificações de tratamento de dados dos provedores, como retenção zero de dados, são declaradas por cada provedor.
 - **Modelos — Novo modelo de assinatura.** Adiciona `@aivax-subscription/glm-5.4`, o GLM-5.4 da Z.ai, ao catálogo de modelos de assinatura. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
-- **Planos — Limites maiores de embeddings de RAG.** O limite diário para embeddings de busca e inserção de RAG agora é 25× o limite Free em Pro (era 15×), 500× em Max (era 50×) e 2.500× em Ultimate (era 100×); o limite Free permanece inalterado. Consulte [Limites diários de assinatura incluídos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+- **Planos — Cotas maiores de embeddings de RAG.** A cota diária para embeddings de busca e inserção de RAG agora é 25× a cota do Free no Pro (era 15×), 500× no Max (era 50×) e 2.500× no Ultimate (era 100×); a cota do Free permanece inalterada. Consulte [Cotas diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
 - **Planos — Métricas ao vivo de modelos de assinatura.** A [página de Preços](https://aivax.net/pricing) agora mostra a taxa de transferência, latência, tempo de atividade e uso incluído estimado de cada modelo de assinatura por plano nas últimas 24 horas, com uma tendência para cada um, e permite escolher o plano para comparar.
 
 ## Quinta-feira, 26 de novembro de 2026
 
 Correções:
 
-- **Inferência — `prompt_tokens` inclui entrada em cache.** Em conclusões de chat, `usage.prompt_tokens` conta a entrada completa, incluindo `prompt_tokens_details.cached_tokens`, como no formato OpenAI, portanto `total_tokens` é igual a `prompt_tokens` mais `completion_tokens`. Se você adicionava `cached_tokens` a `prompt_tokens`, pare de adicioná-lo. Consulte [Cache](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md).
+- **Inferência — `prompt_tokens` inclui entrada em cache.** Em conclusões de chat, `usage.prompt_tokens` conta a entrada completa, incluindo `prompt_tokens_details.cached_tokens`, como no formato OpenAI, portanto `total_tokens` é igual a `prompt_tokens` mais `completion_tokens`. Se você adicionou `cached_tokens` a `prompt_tokens`, pare de adicioná-lo. Consulte [Cache](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md).
 
 Alterações:
 
-- **Modelos — Velocidade de modelos de assinatura.** Modelos de assinatura agora mostram sua taxa de transferência medida (tokens por segundo, incluindo raciocínio) e latência (segundos até o primeiro token) na [página Modelos](https://aivax.net/models) e no catálogo de modelos.
+- **Modelos — Velocidade dos modelos de assinatura.** Modelos de assinatura agora mostram sua taxa de transferência medida (tokens por segundo, incluindo raciocínio) e latência (segundos até o primeiro token) na [página Modelos](https://aivax.net/models) e no catálogo de modelos.
 
 ## Quarta-feira, 25 de novembro de 2026
 
 Alterações:
 
-- **Inferência — Gerações assíncronas.** Adicione `"async": true` a solicitações de conclusões de chat, Responses, Messages, processamento de dados, geração de imagem e voz, transcrição, Agentic Test, reranking, busca na web e busca na web (fetch) para enfileirá-las: a API responde com HTTP `202` e um ID, e você busca o resultado armazenado ou recebe um webhook quando estiver pronto. Gerencie itens enfileirados em `/api/v1/async-generations`; solicitações de streaming e chaves de API públicas não podem ser enfileiradas. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
+- **Inferência — Gerações assíncronas.** Adicione `"async": true` a solicitações de conclusões de chat, Responses, Messages, processamento de dados, geração de imagem e voz, transcrição, Teste Agêntico, reranking, busca na web e busca na web para enfileirá-las: a API responde com HTTP `202` e um ID, e você busca o resultado armazenado ou recebe um webhook quando estiver pronto. Gerencie itens enfileirados em `/api/v1/async-generations`; solicitações de streaming e chaves de API públicas não podem ser enfileiradas. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
 
 ## Terça-feira, 24 de novembro de 2026
 
@@ -12277,15 +12306,15 @@ Alterações disruptivas:
 Alterações:
 
 - **Geração de imagem — Novos modelos.** Adiciona `@microsoft/mai-image-2.7` (US$ 0,029 por imagem de saída mais US$ 0,025 por imagem de referência por saída), `@microsoft/mai-image-2.7-flash` (US$ 0,008 mais US$ 0,008), `@bytedance/seedream-5.5` (US$ 0,035 mais US$ 0,008), `@minimax/minimax-h3-image` (US$ 0,004 mais US$ 0,006) e `@minimax/minimax-h3-image-highspeed` (US$ 0,008 mais US$ 0,013). Todos eles suportam edição com imagem de referência. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
-- **Geração de imagem — Modelos mais antigos descontinuados.** `@microsoft/mai-image-2.6`, `@microsoft/mai-image-2.6-flash` e `@openai/gpt-image-2` agora estão marcados como descontinuados. Eles continuam funcionando por enquanto; migre para `@microsoft/mai-image-2.7`, `@microsoft/mai-image-2.7-flash` ou `@openai/gpt-image-2.6-flare`.
+- **Geração de imagem — Modelos mais antigos obsoletos.** `@microsoft/mai-image-2.6`, `@microsoft/mai-image-2.6-flash` e `@openai/gpt-image-2` agora estão marcados como obsoletos. Eles continuam funcionando por enquanto; migre para `@microsoft/mai-image-2.7`, `@microsoft/mai-image-2.7-flash` ou `@openai/gpt-image-2.6-flare`.
 - **Geração de imagem — Atualização de preço do Qwen Image 2.1.** `@qwen/qwen-image-2.1` agora custa US$ 0,042 por imagem de saída, abaixo de US$ 0,06, mais US$ 0,035 por imagem de referência por saída, abaixo de US$ 0,13.
 
 ## Segunda-feira, 23 de novembro de 2026
 
 Alterações:
 
-- **Inferência — Endpoints Responses e Anthropic Messages.** Adiciona `POST /v1/responses` (também `/api/v1/responses`), seguindo a especificação Open Responses e compatível com clientes da API OpenAI Responses, e `POST /v1/messages` (também `/api/v1/messages`), compatível com a API Anthropic Messages, seus SDKs e o Claude Code. Ambos aceitam um nome de modelo integrado ou um AI Gateway como `model`, suportam streaming, ferramentas de função, imagens, arquivos e raciocínio, e são cobrados como conclusões de chat. O endpoint Responses não tem estado, portanto envie a conversa completa em `input`. O cabeçalho `x-api-key` também é aceito para autenticação.
-- **Observabilidade — Busca de conversas aprimorada.** A busca de texto livre agora pode ser combinada com filtros em `GET /api/v1/conversations`, que também aceita filtros `--id`, `--token` e `--rid` e retorna `conversationToken` e `requestId`. O comando CLI `conversations list` adiciona `--search`, `--id`, `--token` e `--request-id`.
+- **Inferência — Endpoints de Responses e Anthropic Messages.** Adiciona `POST /v1/responses` (também `/api/v1/responses`), seguindo a especificação Open Responses e compatível com clientes da API OpenAI Responses, e `POST /v1/messages` (também `/api/v1/messages`), compatível com a API Anthropic Messages, seus SDKs e o Claude Code. Ambos aceitam um nome de modelo integrado ou um AI Gateway como `model`, suportam streaming, ferramentas de função, imagens, arquivos e raciocínio, e são cobrados como conclusões de chat. O endpoint Responses não tem estado, portanto envie a conversa completa em `input`. O cabeçalho `x-api-key` também é aceito para autenticação.
+- **Observabilidade — Pesquisa de conversas aprimorada.** A pesquisa de texto livre agora pode ser combinada com filtros em `GET /api/v1/conversations`, que também aceita filtros `--id`, `--token` e `--rid` e retorna `conversationToken` e `requestId`. O comando `conversations list` da CLI adiciona `--search`, `--id`, `--token` e `--request-id`.
 
 ## Sexta-feira, 20 de novembro de 2026
 

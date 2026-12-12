@@ -231,7 +231,7 @@ It is prohibited to use the platform to store or process illegal content, rights
 
 By using an [abliterated model](https://docs.aivax.net/docs/inference/providers.md#abliterated-models), the Account Manager declares that they will use it only for lawful, authorized purposes and in a controlled environment. These models may respond to requests that the original model would refuse, so the Account Manager must take extra care to prevent unauthorized access to or disclosure of personal data.
 
-The Account Manager remains responsible for establishing a legal basis for processing personal data, limiting access to authorized users, and reviewing responses before sharing them. A model's response does not grant permission to process or disclose personal data beyond the authorized purpose.
+The Account Manager remains responsible for establishing a legal basis for processing personal data, limiting access to authorized users, and reviewing responses from abliterated models before sharing them. A model's response does not grant permission to process or disclose personal data beyond the authorized purpose.
 
 ---
 

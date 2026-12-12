@@ -88,28 +88,43 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 ### Batch import
 
-Use the **Index Documents (JSONL WebSocket)** endpoint for batch imports. It replaces the multipart **Index Documents (JSONL)** upload, which remains available only for existing integrations. The WebSocket import reports progress as it goes and lets you resume from the last committed line after a disconnection. Compare the per-import document limits in [Pricing and limits](#pricing-and-limits) when sizing your batches.
+Use **WebSocket (v2)** for new integrations. It reports progress and has a line limit 10 times that of the deprecated **multipart upload (v1)**. See [Pricing and limits](#pricing-and-limits) for your plan.
 
-Each JSONL line represents one document:
+Both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
+
+```jsonl
+{"docId":"returns","text":"Return unused items within 30 days.","__tags":["orders"],"__meta":{"language":"en"}}
+{"docId":"shipping","text":"Orders ship within two business days."}
+```
 
 | Property | Required | Description |
 | --- | --- | --- |
-| `docid` | Yes | Document name. Existing documents are matched by this value. |
+| `docId` | Yes | Document name. Existing documents are matched by this value. |
 | `text` | Yes | Contents to index. |
 | `__ref` | No | Reference ID. |
 | `__tags` | No | Tags. See [RAG metadata filtering](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) for how tags, metadata, and dates pre-filter search results. |
-| `__meta` | No | Metadata object. |
+| `__meta` | No | Metadata object. Omit it or send `null` to keep existing metadata. |
 
-The import works as follows:
+> [!WARNING]
+> By default, both methods keep documents missing from the import. Use `insert-mode=sync` only when sending the **entire collection**. A sync can delete documents absent from that request. Never split a sync across requests or retry it with only the remaining lines.
 
-1. Open a WebSocket to the endpoint. Browsers can authenticate with the `api-key` query parameter. Add `insert-mode=sync` to delete collection documents whose names were not sent.
-2. Send text messages with complete JSONL lines separated by `\n`. A message can contain one or many lines; keep the connection active between messages.
-3. AIVAX commits the lines in blocks, queues the documents for indexing, and sends a `progress` message with the number of committed lines.
-4. Send a line containing only `END`. AIVAX saves the remaining lines, applies `insert-mode=sync` when requested, and sends a `completed` message before closing the connection.
+#### Stream JSONL over WebSocket (v2)
 
-If the connection closes before `END`, uncommitted lines are discarded, while committed blocks remain queued. The `error` message reports the committed line count, so you can resend only the remaining lines. Only one import runs per collection at a time; a concurrent import fails with `409 Conflict`. An omitted `__meta` keeps the existing metadata.
+1. Open an authenticated WebSocket. For a full sync, add `insert-mode=sync` to the query string. If another WebSocket import is running for this collection, the connection waits up to 30 seconds before returning `409 Conflict`.
+2. Send UTF-8 text messages no more than 30 seconds apart. Each message must contain complete JSONL lines separated by `\n`. Blank lines do not count.
+3. Save the `committed` count from each `progress` message. Continue sending lines without waiting for a reply to each message.
+4. Send `END` on a line by itself. AIVAX saves the final block, then applies any requested sync. Documents created or updated since the import started are protected from sync deletion.
+5. Wait for `completed` and check `received`, `updated`, `skipped`, and `removed`. This confirms the import, not the completion of indexing.
+
+If the connection closes before `END`, committed blocks remain saved, but AIVAX discards unsaved lines and skips deletion. An `error` message includes `message`, `line`, and `committed`. Fix the error before reconnecting. For a **default import**, resume after the last confirmed `committed` count (for example, start at nonblank line 301 after 300). For **sync**, resend the entire collection.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Index%20Documents%20(JSONL%20WebSocket))
+
+#### Upload a JSONL file (v1, deprecated)
+
+For existing integrations, send a `multipart/form-data` POST with the JSONL file in the `documents` field. For a full sync, add `insert-mode` as a separate form field with the value `sync`. Do not append `END` to the file. Check the HTTP response instead of waiting for WebSocket events.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Index%20Documents%20(JSONL))
 
 ### Import from files with Media Injector
 
@@ -182,11 +197,11 @@ When search results are poor, check the basics first:
 
 See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
-JSONL import limits depend on the plan:
+Keep multipart files **below** the listed limit, counting blank lines. For example, a Free plan file can contain at most 999 lines. WebSocket imports accept **up to and including** the listed number of nonblank document lines, excluding `END`.
 
 | Import | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Documents per multipart JSONL import | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| Documents per WebSocket JSONL import | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+| Multipart JSONL lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| WebSocket JSONL lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
 
 If an import exceeds the per-import limit, split it into multiple imports. Daily document insertions and Media Injector files also depend on the plan; see [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.

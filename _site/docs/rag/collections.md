@@ -26,6 +26,8 @@ The **collection context** describes the knowledge base to an AI Gateway when th
 
 ## Use a collection
 
+If you already have documents in JSONL format, use [Batch import](https://docs.aivax.net/docs/rag/documents.md#batch-import) to stream them over WebSocket or maintain an existing multipart integration.
+
 After adding and indexing documents, you can:
 
 - Search it directly with [Search](https://docs.aivax.net/docs/rag/semantic-search.md), optionally narrowed with [advanced filters](https://docs.aivax.net/docs/rag/document-filters.md) and reordered with a [reranker](https://docs.aivax.net/docs/rag/reranking.md).
@@ -41,7 +43,7 @@ Collection settings in the Console also provide maintenance actions:
 - **Reset collection** removes the collection's documents while keeping the collection itself.
 - **Delete collection** removes the collection and its documents.
 
-Reset and delete cannot be undone. Export the collection as JSONL through the API first when you may need its documents again.
+Reset and delete cannot be undone. If you may need the documents again, export the collection as JSONL through the API first. The export does not include document metadata; preserve it separately before proceeding.
 
 ## De-duplicator
 
@@ -59,7 +61,7 @@ The de-duplicator removes exact copies first, then documents whose similarity ex
 
 Before starting, the Console shows an estimate of the processing units (PUs) and cost for the current number of documents. The task runs in the background, one per collection at a time, and the account receives a notification when it finishes or fails.
 
-Removed documents are deleted. Before deletion, AIVAX saves them as JSONL backups with their name, text, reference, and tags, linked from the completion notification. Backups do not include metadata, so export the collection first when you need it.
+Removed documents are deleted. Before deletion, AIVAX saves them as JSONL backups with their name, text, reference, and tags, linked from the completion notification. Neither these backups nor the collection export include document metadata. Preserve metadata separately before starting if you may need it later.
 
 The de-duplicator is billed by processing time, in PUs. The plan multiplier applies.
 
