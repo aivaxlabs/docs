@@ -28,6 +28,8 @@ The **collection context** describes the knowledge base to an AI Gateway when th
 
 ## Use a collection
 
+If you already have documents in JSONL format, use [Batch import](documents.md#batch-import) to stream them over WebSocket or maintain an existing multipart integration.
+
 After adding and indexing documents, you can:
 
 - Search it directly with [Search](semantic-search.md), optionally narrowed with [advanced filters](document-filters.md) and reordered with a [reranker](reranking.md).
