@@ -4,10 +4,10 @@
 
 # Privacy Policy
 
-Revision: 1.6
-Effective date: December 8, 2026
-Previous update: November 27, 2026
-Last updated: December 8, 2026
+Revision: 1.7
+Effective date: Upon publication of revision 1.7
+Previous update: December 8, 2026
+Last updated: December 11, 2026
 
 ---
 
@@ -231,6 +231,10 @@ AIVAX does not require sensitive data to use the platform. The Account Manager s
 
 It is prohibited to use the platform to store or process illegal content, rights-infringing material, malware, defamatory material, or content that infringes third-party rights. AIVAX may suspend, restrict, or block keys upon reasonable suspicion of violation, preserving logs necessary for investigation.
 
+By using an [abliterated model](/docs/inference/providers.md#abliterated-models), the Account Manager declares that they will use it only for lawful, authorized purposes and in a controlled environment. These models may respond to requests that the original model would refuse, so the Account Manager must take extra care to prevent unauthorized access to or disclosure of personal data.
+
+The Account Manager remains responsible for establishing a legal basis for processing personal data, limiting access to authorized users, and reviewing responses from abliterated models before sharing them. A model's response does not grant permission to process or disclose personal data beyond the authorized purpose.
+
 ---
 
 ### 19. Aggregated Data
@@ -272,6 +276,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.1 | 10/05/2025 | Added legal bases, rights, detailed retention, subprocessors, transfers, expanded security, incidents, automated decisions, cookies, sensitive data, versioning |
 | 1.5 | 11/27/2026 | Provider data-handling classifications described as provider-declared; provider suspension after security incidents; third-party incidents |
 | 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
+| 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
 
 ---
 
