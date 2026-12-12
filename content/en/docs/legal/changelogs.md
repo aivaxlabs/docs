@@ -14,6 +14,18 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Saturday, December 12th, 2026
+
+Fixes:
+
+- **Subscriptions — Upgrade credit.** Whether you or your partner changes your plan, the upgrade price credits the unused portion of each subscription payment in the current month, including earlier upgrades. See [Product pricing](/docs/pricing/product-pricing.md).
+- **Billing — Payment confirmation.** Credit top-ups and one-time invoices paid near checkout expiry can still be confirmed if the payment notification is delayed. The checkout deadline stays the same. See [Product pricing](/docs/pricing/product-pricing.md).
+- **Partners — Report dates.** Portfolio reports and client usage show the selected date range from the first load, with the past week selected by default. See [Partners](/docs/partners/partners.md).
+
+Changes:
+
+- **Models — Nex N2.5 Mini is deprecated.** If your requests or gateways use `@nex-agi/nex-n2.5-mini`, switch to an active model that supports your workload.
+
 ## Friday, December 11th, 2026
 
 Breaking changes:
