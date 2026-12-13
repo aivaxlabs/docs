@@ -115,14 +115,7 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 
 The reranking request limit applies to the [reranking endpoint](../rag/reflex.md) and to RAG searches that use a reranker. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](../rag/collections.md), [Documents](../rag/documents.md), and [Reflex](../rag/reflex.md).
 
-| JSONL import | Free | Pro | Max | Ultimate |
-| --- | --- | --- | --- | --- |
-| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
-
-Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
-
-If a default import exceeds the per-import limit, split it into multiple imports. Never split a sync across requests: each sync must contain the entire collection, because it can delete documents absent from that request. If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+For JSONL limits per import, see [Documents](../rag/documents.md#pricing-and-limits). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
 ### Data processing
 

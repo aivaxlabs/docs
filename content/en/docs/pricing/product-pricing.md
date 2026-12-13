@@ -187,9 +187,9 @@ Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the includ
 
 ## Request cost header
 
-API responses include a `Consumed-Credits` header with the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes the plan multiplier and every item charged during the request. The header is omitted when nothing was charged; treat a missing header as zero.
+When available, the `Consumed-Credits` response header reports the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes the plan multiplier and every item charged during the request.
 
-Streamed responses and asynchronous work, such as [Batch](../inference/batch/workflows.md), do not include this header. Use your account usage records as the source of truth for billing.
+A missing header does not necessarily mean the request was free. Streamed responses and asynchronous work, such as [Batch](../inference/batch/workflows.md), do not include this header. Use your account usage records as the source of truth for billing.
 
 ## Data Sharing discount
 

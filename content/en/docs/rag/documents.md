@@ -90,7 +90,7 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 ### Batch import
 
-Use **WebSocket (v2)** for new integrations. It reports progress. See [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections) for JSONL import limits.
+Use **WebSocket (v2)** for new integrations. It reports progress. See [Pricing and limits](#pricing-and-limits) for JSONL import limits.
 
 Both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
 
@@ -199,4 +199,13 @@ When search results are poor, check the basics first:
 
 See [Media Injector pricing](/docs/pricing/product-pricing.md#media-injector).
 
-See [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections) for JSONL imports, daily document insertions, and Media Injector files.
+| JSONL import | Free | Pro | Max | Ultimate |
+| --- | --- | --- | --- | --- |
+| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+
+Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
+
+If a default import exceeds the per-import limit, split it into multiple imports. Never split a sync across requests: each sync must contain the entire collection, because it can delete documents absent from that request.
+
+See [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections) for daily document insertions and Media Injector files.
