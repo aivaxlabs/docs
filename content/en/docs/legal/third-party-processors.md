@@ -20,6 +20,8 @@ The data protection law column summarizes the principal frameworks identified in
 | [netcup](https://www.netcup.com/) | Compute infrastructure and hosting | [GDPR and BDSG](https://www.netcup.com/en/contact/data-privacy) |
 | [Backblaze](https://www.backblaze.com/) | Object and file storage for generated media, uploaded media, generated documents, exposed files, and error artifacts | [EU/UK GDPR and CCPA/CPRA](https://www.backblaze.com/company/privacy) |
 | [Brevo](https://www.brevo.com/) | Transactional email and notifications | [GDPR, French Data Protection Act, CCPA/CPRA, PIPEDA, and LGPD](https://www.brevo.com/legal/privacypolicy/) |
+| [Despacho](https://despacho.dev.br/) | Transactional email and notifications | [LGPD](https://despacho.dev.br/privacidade) |
+| [Resend](https://resend.com/) | Transactional email and notifications | [Privacy policy](https://resend.com/legal/privacy-policy) |
 | [Mixtic](https://mixtic.com.br/) | Payment links, saved payment methods, credit and subscription charges, and payment confirmation | [LGPD (Brazilian Law No. 13,709/2018)](https://mixtic.com.br/privacidade) |
 | [Twitter/X](https://developer.x.com/) | Built-in X/Twitter search and post reading tools | [EU/UK GDPR, Swiss FADP, CCPA, and LGPD](https://x.com/en/privacy) |
 | [Linkup](https://www.linkup.so/) | Web search for context enrichment | [GDPR, French Data Protection Act, ePrivacy Directive, and CCPA/CPRA](https://www.linkup.so/privacy-policy) |
@@ -98,7 +100,7 @@ When a setting changes the level, the Collection Policy column lists each condit
 | Billing and payments | 🟡 Partial | Invoices, credits, receipts, and payment records are kept according to legal, accounting, and contractual requirements. Payments are processed by Mixtic. |
 | Usage and technical logs | 🟡 Partial | Usage records with model, quantity, cost, and linked resources, and inference and access logs with metadata such as IP addresses and user-agent strings. |
 | Account logs | 🟡 Partial | Operational warnings and errors shown in the account logs. |
-| Notifications | 🟡 Partial | Account notifications are stored for the dashboard. Email notifications are delivered through Brevo. |
+| Notifications | 🟡 Partial | Account notifications are stored for the dashboard. Brevo, Despacho or Resend may process your email address and message content to deliver account emails and notifications. |
 
 ## Data Handling Notes
 
