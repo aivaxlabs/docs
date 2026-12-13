@@ -1,6 +1,21 @@
 import { initSearch } from './search.js';
 import { initLearn } from './learn.js';
 
+if (location.origin === 'https://docs.aivax.net' && document.cookie.split('; ').includes('aivax_consent=yes')) {
+    const frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = 'https://aivax.net/measurement.html';
+    frame.addEventListener('load', () => {
+        frame.contentWindow.postMessage({
+            event: 'page_view',
+            path: location.pathname,
+            language: document.documentElement.lang
+        }, 'https://aivax.net');
+    }, { once: true });
+    document.body.append(frame);
+}
+
 const root = document.documentElement;
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 
