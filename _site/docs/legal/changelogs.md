@@ -21,6 +21,7 @@ Fixes:
 
 Changes:
 
+- **Privacy — Account email delivery.** In addition to Brevo, Despacho and Resend may process your email address and message content to deliver sign-in links, account recovery emails and notifications. See [Data Processors](https://docs.aivax.net/docs/legal/third-party-processors.md).
 - **Privacy — Optional analytics.** You can accept, reject or change analytics for the website, documentation and console registration in [Cookie settings](https://aivax.net/#cookie-settings). See the [privacy policy](https://docs.aivax.net/docs/legal/privacy-policy.md).
 
 ## Saturday, December 12th, 2026
