@@ -8,9 +8,9 @@ Um documento é a unidade que o AIVAX indexa e recupera dentro de uma [coleção
 
 | Campo | Descrição |
 | --- | --- |
-| Nome | Identificador estável obrigatório, com até 256 caracteres. Documentos existentes são correspondidos pelo nome, portanto reutilize o mesmo nome para atualizar um documento. |
+| Nome | Identificador estável obrigatório, de até 256 caracteres. Documentos existentes são correspondidos pelo nome, portanto reutilize o mesmo nome para atualizar um documento. |
 | Conteúdo | Texto obrigatório que é incorporado e pesquisado semanticamente. |
-| Referência | ID opcional, com até 64 caracteres, que agrupa trechos pertencentes à mesma fonte lógica. |
+| Referência | ID opcional, de até 64 caracteres, que agrupa trechos pertencentes à mesma fonte lógica. |
 | Tags | Rótulos opcionais para filtragem, navegação e manutenção, até 128 por documento. |
 | Metadados | Objeto opcional retornado com os resultados, como URL da fonte, versão, autor ou data de publicação. |
 
@@ -33,9 +33,9 @@ Faça:
 Evite:
 
 - Documentos vazios, minúsculos ou apenas com título.
-- PDFs inteiros, capítulos, registros ou manuais inteiros como um único documento.
-- Vários assuntos não relacionados em um único documento.
-- Texto que depende de páginas ao redor para fazer sentido.
+- PDFs inteiros, capítulos, registros ou manuais como um único documento.
+- Vários assuntos não relacionados em um documento.
+- Texto que depende das páginas ao redor para fazer sentido.
 - Idiomas misturados dentro do mesmo documento, a menos que os usuários devam pesquisar dessa forma.
 - JSON bruto, código, tabelas ou registros sem uma breve explicação em linguagem natural.
 - Pronomes como "ele" ou "o produto" quando o documento não identifica o assunto.
@@ -43,10 +43,10 @@ Evite:
 Por exemplo, prefira:
 
 ```text
-A cor do Honda Civic 2015 registrado no registro da frota CAR-123 é amarela.
+A cor do Honda Civic 2015 registrado no registro de frota CAR-123 é amarela.
 ```
 
-em vez de:
+a:
 
 ```text
 O carro é amarelo.
@@ -56,7 +56,7 @@ A primeira versão pode ser recuperada e compreendida sem contexto externo.
 
 ### Fragmentação de fontes maiores
 
-Ao importar PDFs, planilhas, páginas web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos, rodapés, menus de navegação, tabelas quebradas, texto padrão e avisos irrelevantes repetidos quando possível.
+Ao importar PDFs, planilhas, páginas web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos, rodapés, menus de navegação, tabelas quebradas, texto padrão e avisos irrelevantes sempre que possível.
 
 Um bom trecho inclui um título ou cabeçalho da fonte, o contexto imediato da seção e a regra, resposta ou explicação completa. Um trecho ruim contém metade de uma linha de tabela, uma frase que depende da página anterior ou várias políticas misturadas.
 
@@ -68,7 +68,7 @@ Documentos muito pequenos, abaixo de cerca de 32 tokens, podem não ser recupera
 
 ## Importar documentos
 
-O AIVAX suporta várias maneiras de adicionar documentos. Todas elas colocam novos documentos ou documentos alterados na fila para indexação; um documento se torna pesquisável depois que seu estado muda de **Na fila** para **Indexado**.
+O AIVAX suporta várias maneiras de adicionar documentos. Todas elas enfileiram documentos novos ou alterados para indexação; um documento se torna pesquisável depois que seu estado muda de **Na fila** para **Indexado**.
 
 | Método | Use quando |
 | --- | --- |
@@ -78,17 +78,17 @@ O AIVAX suporta várias maneiras de adicionar documentos. Todas elas colocam nov
 
 ### Atualizações e reindexação
 
-Documentos são correspondidos pelo nome. Um novo documento é colocado na fila para indexação; quando seu conteúdo muda, ele é colocado na fila novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
+Documentos são correspondidos pelo nome. Um novo documento é enfileirado para indexação; quando seu conteúdo muda, ele é enfileirado novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
 
 - **Atualização de documento único:** altera a referência, as tags ou os metadados sem reindexar. Campos omitidos mantêm seus valores atuais.
 - **Importação em lote:** atualiza apenas os metadados sem reindexar. A referência e as tags são atualizadas junto com o conteúdo alterado, substituídas pelos valores enviados.
 
 > [!WARNING]
-> A indexação incorre em custo com base nos tokens de texto do documento quando documentos são criados ou quando seu conteúdo muda.
+> A indexação incorre em custo com base nos tokens do texto do documento quando documentos são criados ou quando seu conteúdo muda.
 
 ### Importação em lote
 
-Use **WebSocket (v2)** para novas integrações. Ele relata o progresso e tem um limite de linhas 10 vezes maior que o do **upload multipart (v1)** obsoleto. Consulte [Preços e limites](#pricing-and-limits) para o seu plano.
+Use **WebSocket (v2)** para novas integrações. Ele relata o progresso. Consulte [Preços e limites](#pricing-and-limits) para limites de importação JSONL.
 
 Ambos aceitam JSONL com um documento por linha. Use nomes estáveis para que importações posteriores atualizem os mesmos documentos:
 
@@ -108,7 +108,7 @@ Ambos aceitam JSONL com um documento por linha. Use nomes estáveis para que imp
 > [!WARNING]
 > Por padrão, ambos os métodos mantêm documentos ausentes da importação. Use `insert-mode=sync` apenas ao enviar a **coleção inteira**. Uma sincronização pode excluir documentos ausentes dessa solicitação. Nunca divida uma sincronização entre solicitações nem a repita apenas com as linhas restantes.
 
-#### Enviar JSONL via WebSocket (v2)
+#### Transmitir JSONL via WebSocket (v2)
 
 1. Abra um WebSocket autenticado. Para uma sincronização completa, adicione `insert-mode=sync` à string de consulta. Se outra importação via WebSocket estiver em execução para esta coleção, a conexão aguarda até 30 segundos antes de retornar `409 Conflict`.
 2. Envie mensagens de texto UTF-8 com no máximo 30 segundos de intervalo. Cada mensagem deve conter linhas JSONL completas separadas por `\n`. Linhas em branco não contam.
@@ -128,7 +128,7 @@ Para integrações existentes, envie um POST `multipart/form-data` com o arquivo
 
 ### Importar de arquivos com Media Injector
 
-O Media Injector transforma um arquivo de origem em documentos focados e autossuficientes. Ele examina a fonte, identifica conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os coloca na fila para indexação. Use a importação direta quando precisar da redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou metadados controlados pela aplicação.
+O Media Injector transforma um arquivo de origem em documentos focados e autossuficientes. Ele examina a fonte, identifica conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os enfileira para indexação. Use a importação direta quando precisar da redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou metadados controlados pela aplicação.
 
 O Media Injector é útil para PDFs que contêm vários tópicos independentes, imagens ou páginas digitalizadas cujo conteúdo visível deve se tornar pesquisável, e áudio ou vídeo cujos fatos devem estar disponíveis via RAG. Ele não preserva a fonte como um único documento pesquisável. Revise os documentos gerados quando redação, cobertura, fidelidade legal ou tratamento de dados sensíveis forem importantes.
 
@@ -145,14 +145,14 @@ Um trabalho pode estar `queued`, `processing`, `completed`, `failed` ou `cancell
 
 | Grupo de origem | Comportamento de processamento |
 | --- | --- |
-| Documentos PDF | Lê a estrutura do documento, o texto e o conteúdo visual relevante. |
-| Imagens | Interpreta o texto e o conteúdo visíveis. |
-| Áudio | Interpreta o conteúdo falado e outro conteúdo audível relevante; arquivos grandes são segmentados automaticamente. |
-| Vídeo | Interpreta o conteúdo visual e audível relevante; arquivos grandes são segmentados automaticamente. |
+| Documentos PDF | Lê estrutura do documento, texto e conteúdo visual relevante. |
+| Imagens | Interpreta texto e conteúdo visíveis. |
+| Áudio | Interpreta conteúdo falado e outro conteúdo audível relevante; arquivos grandes são segmentados automaticamente. |
+| Vídeo | Interpreta conteúdo visual e audível relevante; arquivos grandes são segmentados automaticamente. |
 
 Use a extensão de arquivo original e precisa, pois ela identifica o tipo de mídia. Se um arquivo de áudio ou vídeo falhar, converta-o para um formato comum e tente novamente.
 
-**Contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Ele não é tratado como uma fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público, os tópicos que importam, a terminologia ambígua e o conteúdo a ser despriorizado:
+**Contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Ele não é tratado como fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público, os tópicos que importam, terminologia ambígua e conteúdo a ser despriorizado:
 
 ```text
 This is the 2026 support policy for Acme Cloud customers in Brazil. Prioritize eligibility rules, deadlines, plan differences, exceptions, and the steps a support agent must communicate. Ignore repeated page headers and signature blocks.
@@ -168,13 +168,13 @@ Documentos gerados:
 - Preservam o idioma, a terminologia, as datas e os formatos de número da fonte.
 - São marcados como conteúdo produzido automaticamente e indexados como outros documentos.
 
-Inspecione documentos gerados a partir de tabelas, digitalizações e layouts repetidos antes de confiar neles em produção. Para um procedimento de amostragem que avalia cada documento gerado em relação a fatos que você anotou previamente, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
+Inspecione documentos gerados a partir de tabelas, digitalizações e layouts repetidos antes de confiar neles em produção. Para um procedimento de amostragem que avalia cada documento gerado em relação a fatos que você anotou de antemão, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
 
 ## Gerenciar documentos
 
 Você pode gerenciar documentos no Console, na aba **Navegar documentos** da coleção ou pela API. Os recursos de gerenciamento incluem:
 
-- **Navegar e filtrar** por tag, referência, conteúdo, nome ou ID, por estado de indexação (na fila ou indexado) e ordenados por data de criação, atualização ou indexação.
+- **Navegar e filtrar** por tag, referência, conteúdo, nome ou ID, por estado de indexação (na fila ou indexado) e ordenado por data de criação, atualização ou indexação.
 - **Inspecionar** o conteúdo, a referência, as tags, os metadados, os carimbos de data/hora e a contagem aproximada de tokens de um documento. O editor do Console também avisa quando um documento tem palavras demais ou de menos.
 - **Editar** conteúdo, referência, tags e metadados. Alterar o conteúdo reindexa o documento.
 - **Excluir** documentos individuais ou remover documentos que não foram enviados em uma importação em lote sincronizada com `insert-mode=sync`.
@@ -190,18 +190,20 @@ Quando os resultados da busca forem ruins, verifique primeiro o básico:
 - Confirme que os documentos estão indexados.
 - Teste a coleção com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) ou o playground do Console antes de testar via um AI Gateway.
 - Tente uma pergunta completa em vez de palavras-chave isoladas e compare o idioma da consulta com o idioma do documento.
-- Verifique se a resposta está dividida entre muitos documentos pequenos ou enterrada dentro de um documento muito grande.
+- Verifique se a resposta está dividida entre muitos documentos pequenos ou enterrada dentro de um muito grande.
 - Verifique o histórico de busca e a cobertura de consultas em [Observabilidade de RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md).
 
 ## Preços e limites
 
 Consulte [preços do Media Injector](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#media-injector).
 
-Mantenha arquivos multipart **abaixo** do limite listado, contando linhas em branco. Por exemplo, um arquivo do plano Free pode conter no máximo 999 linhas. Importações via WebSocket aceitam **até e incluindo** o número listado de linhas de documento não em branco, excluindo `END`.
-
-| Importação | Free | Pro | Max | Ultimate |
+| Importação JSONL | Grátis | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Linhas JSONL multipart (menos de) | 1.000 | 5.000 | 100.000 | 1.000.000 |
-| Linhas JSONL WebSocket (até) | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
+| Linhas multipart (menos de) | 1.000 | 5.000 | 100.000 | 1.000.000 |
+| Linhas WebSocket (até) | 10.000 | 50.000 | 1.000.000 | 10.000.000 |
 
-Se uma importação exceder o limite por importação, divida-a em várias importações. Inserções diárias de documentos e arquivos do Media Injector também dependem do plano; consulte [limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections). Se a conta atingir o limite diário de inserção, aguarde a janela ser reiniciada ou faça upgrade do plano.
+Importações multipart contam todas as linhas, incluindo linhas em branco, e devem permanecer **abaixo** do limite listado. Por exemplo, um arquivo do plano Grátis pode conter no máximo 999 linhas. Importações WebSocket contam linhas não em branco, incluindo linhas inválidas, mas excluindo `END`, e aceitam **até e incluindo** o limite listado.
+
+Se uma importação padrão exceder o limite por importação, divida-a em várias importações. Nunca divida uma sincronização entre solicitações: cada sincronização deve conter a coleção inteira, pois pode excluir documentos ausentes dessa solicitação.
+
+Consulte [limites de RAG e coleções](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections) para inserções diárias de documentos e arquivos do Media Injector.

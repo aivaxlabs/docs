@@ -2,10 +2,10 @@ Source: https://docs.aivax.net/docs/legal/privacy-policy.html
 
 # Privacy Policy
 
-Revision: 1.7
-Effective date: Upon publication of revision 1.7
-Previous update: December 8, 2026
-Last updated: December 11, 2026
+Revision: 1.8
+Effective date: Upon publication of revision 1.8
+Previous update: December 11, 2026
+Last updated: December 13, 2026
 
 ---
 
@@ -209,7 +209,11 @@ AIVAX uses automation for rate limiting, balance checks, storage quota checks, a
 
 ### 15. Cookies and Tracking Technologies
 
-Dashboard interfaces may use strictly necessary cookies or equivalent browser storage for sessions, authentication, and preferences. AIVAX does not use behavioral advertising cookies in the documented platform flow.
+AIVAX uses necessary cookies or equivalent browser storage for sessions, authentication and preferences. A first-party cookie remembers your analytics choice for 180 days across aivax.net, docs.aivax.net and console.aivax.net in this browser. Rejecting analytics does not prevent registration or use of the service.
+
+Only with your consent, where enabled, Google Analytics 4 uses browser and session identifiers to measure public page visits, referring sites, campaigns, link clicks, scrolling, section views and completed registrations. Google receives network and device information when the browser contacts its services. The registration event reports the signup method, not the contents of the registration form. AIVAX does not use these events for behavioral advertising.
+
+Analytics cookies may last up to two years and renew on visits. A separate first-party cookie retains the first qualifying campaign labels for 30 days. These labels may also be included in signup links. You can withdraw consent for future measurement at any time in [Cookie settings](https://aivax.net/#cookie-settings). Withdrawal does not erase data already received by Google.
 
 ---
 
@@ -275,6 +279,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.5 | 11/27/2026 | Provider data-handling classifications described as provider-declared; provider suspension after security incidents; third-party incidents |
 | 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
 | 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
+| 1.8 | Upon publication | Described optional analytics, campaign attribution and cookie choices |
 
 ---
 

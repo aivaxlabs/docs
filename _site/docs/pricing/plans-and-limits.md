@@ -111,7 +111,9 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 | Document insertions | 500/day | 5,000/day | 50,000/day | — |
 | Media Injector files | 2/day | 20/day | 250/day | 1,000/day |
 
-The reranking request limit applies to the [reranking endpoint](https://docs.aivax.net/docs/rag/reflex.md) and to RAG searches that use a reranker. If an import exceeds the per-import limit, split it into multiple imports. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](https://docs.aivax.net/docs/rag/collections.md), [Documents](https://docs.aivax.net/docs/rag/documents.md), and [Reflex](https://docs.aivax.net/docs/rag/reflex.md).
+The reranking request limit applies to the [reranking endpoint](https://docs.aivax.net/docs/rag/reflex.md) and to RAG searches that use a reranker. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](https://docs.aivax.net/docs/rag/collections.md), [Documents](https://docs.aivax.net/docs/rag/documents.md), and [Reflex](https://docs.aivax.net/docs/rag/reflex.md).
+
+For JSONL limits per import, see [Documents](https://docs.aivax.net/docs/rag/documents.md#pricing-and-limits). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
 ### Data processing
 

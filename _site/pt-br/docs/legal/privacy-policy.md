@@ -2,10 +2,10 @@ Source: https://docs.aivax.net/pt-br/docs/legal/privacy-policy.html
 
 # Política de Privacidade
 
-Revisão: 1.7
-Data de vigência: Após a publicação da revisão 1.7
-Atualização anterior: 8 de dezembro de 2026
-Última atualização: 11 de dezembro de 2026
+Revisão: 1.8
+Data de vigência: Após a publicação da revisão 1.8
+Atualização anterior: 11 de dezembro de 2026
+Última atualização: 13 de dezembro de 2026
 
 ---
 
@@ -21,7 +21,7 @@ Ao utilizar os serviços da AIVAX, o Gerente de Conta reconhece e concorda com o
 - **Dados da Conta:** Dados de registro e administrativos, como nome, e-mail, empresa, função, identificadores internos, preferências e configurações de chave de API.
 - **Dados de Cobrança:** Dados necessários para faturas, recibos, saldo da conta, créditos, eventos de pagamento e processamento de pagamentos por meio de processadores terceirizados.
 - **Dados de Inferência:** Entradas enviadas aos modelos e saídas resultantes. Nos Termos de Uso, isso corresponde ao Conteúdo de Entrada e ao Conteúdo Gerado.
-- **Dados Semânticos de Treinamento:** Conteúdo anonimizado elegível de RAG e reranking coletado após o Gerente de Conta ativar a coleta de dados semânticos, conforme descrito em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos estão excluídos.
+- **Dados Semânticos de Treinamento:** Conteúdo elegível de RAG e de reranking anonimizado coletado após o Gerente de Conta ativar a coleta de dados semânticos, conforme descrito em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos estão excluídos.
 - **Conversas:** Sequências armazenadas de interações de inferência, incluindo mensagens, metadados, nome do modelo, objeto de uso, ferramentas, recursos e informações de erro quando o registro de conversas estiver ativado.
 - **Metadados Técnicos:** Registros de inferência e de acesso, endereços IP ou informações de encaminhamento, strings de user-agent, carimbos de data/hora, latência, identificadores de sessão, uso de tokens, códigos de resposta, identificadores de solicitação e sinais de segurança ou abuso.
 - **Operador:** A AIVAX quando processa dados de acordo com as instruções do Gerente de Conta.
@@ -56,7 +56,7 @@ Para consistência contratual, os Dados de Inferência nesta política correspon
 6. **Cobrança:** Dados fiscais, de pagamento, de fatura, de crédito, de saldo da conta, de intenção de pagamento e de webhook de pagamento.
 7. **Dados Agregados ou Anonimizados:** Métricas derivadas que não identificam o Gerente de Conta ou os usuários finais.
 
-A AIVAX não exige categorias especiais de dados pessoais sensíveis. Se o Gerente de Conta enviar dados pessoais sensíveis nos Dados de Inferência, o Gerente de Conta é responsável por ter a base legal apropriada e os avisos necessários.
+A AIVAX não exige categorias especiais de dados pessoais sensíveis. Se o Gerente de Conta enviar dados pessoais sensíveis em Dados de Inferência, o Gerente de Conta é responsável por ter a base legal apropriada e os avisos necessários.
 
 ---
 
@@ -64,12 +64,12 @@ A AIVAX não exige categorias especiais de dados pessoais sensíveis. Se o Geren
 
 | Categoria | Finalidade Principal | Base Legal (LGPD) | Retenção ou Limite Técnico |
 | --- | --- | --- | --- |
-| Dados da Conta | Criação de conta, autenticação, gerenciamento de conta, comunicações operacionais | Execução de contrato / interesse legítimo | Enquanto a conta estiver ativa; contas desativadas ou inativas podem ser excluídas por limpeza programada de acordo com as regras da plataforma |
-| Dados de Cobrança | Faturas, créditos, confirmação de pagamento, prevenção de fraude, registros fiscais e contábeis | Obrigações legais / execução de contrato | De acordo com requisitos legais, contábeis e contratuais |
+| Dados da Conta | Criação de conta, autenticação, gerenciamento de conta, comunicações operacionais | Execução de contrato / interesse legítimo | Enquanto a conta estiver ativa; contas desativadas ou inativas podem ser excluídas por limpeza programada conforme as regras da plataforma |
+| Dados de Cobrança | Faturas, créditos, confirmação de pagamento, prevenção de fraude, registros fiscais e contábeis | Obrigações legais / execução de contrato | Conforme requisitos legais, contábeis e contratuais |
 | Metadados Técnicos | Segurança, prevenção de abuso, depuração, confiabilidade, limitação de taxa, contabilidade de custos | Interesse legítimo / execução de contrato | Registros de inferência e de acesso e metadados, incluindo endereços IP e strings de user-agent, são retidos por até 1 ano |
-| Dados de Inferência | Execução da inferência solicitada e integrações configuradas | Execução de contrato | Processados para a solicitação e podem ser armazenados dentro de Conversas quando o registro de conversas estiver ativado |
-| Dados Semânticos de Treinamento | Desenvolver, treinar, ajustar, avaliar, testar e melhorar modelos e sistemas semânticos de recuperação ou classificação | Consentimento | Retidos na forma anonimizada enquanto razoavelmente necessário para essas finalidades, obrigações legais, segurança e auditorias; depois excluídos |
-| Conversas | Monitoramento, suporte, exportação, depuração, revisão de uso e histórico voltado ao usuário | Interesse legítimo / execução de contrato | Visíveis/exportáveis de acordo com a retenção do plano: Free até 2 horas, Pro até 2 dias, Max até 14 dias, Ultimate até 30 dias |
+| Dados de Inferência | Execução da inferência solicitada e das integrações configuradas | Execução de contrato | Processados para a solicitação e podem ser armazenados em Conversas quando o registro de conversas estiver ativado |
+| Dados Semânticos de Treinamento | Desenvolver, treinar, ajustar, avaliar, testar e melhorar modelos e sistemas semânticos de recuperação ou classificação | Consentimento | Retidos em forma anonimizada enquanto razoavelmente necessário para essas finalidades, obrigações legais, segurança e auditorias; depois excluídos |
+| Conversas | Monitoramento, suporte, exportação, depuração, revisão de uso e histórico voltado ao usuário | Interesse legítimo / execução de contrato | Visíveis/exportáveis conforme a retenção do plano: Free até 2 horas, Pro até 2 dias, Max até 14 dias, Ultimate até 30 dias |
 | Suporte | Resolver dúvidas, incidentes e solicitações de conformidade | Execução de contrato / interesse legítimo | Retidos conforme necessário para resolver a solicitação e manter registros comerciais |
 | Dados Agregados ou Anonimizados | Planejamento de capacidade, confiabilidade, prevenção de abuso, melhoria do serviço | Fora do escopo da LGPD quando irreversivelmente anonimizados | Indeterminado enquanto anonimizados |
 
@@ -81,7 +81,7 @@ Os períodos de exportação de conversas são de 2 horas, 1 dia, 7 dias e 30 di
 
 A AIVAX coleta e registra conversas somente quando o Gerente de Conta ativa o recurso de observabilidade ("Conversas"), seja para a solicitação individual ou globalmente para a conta. Se não estiver ativado para a solicitação ou por meio da configuração em toda a conta, a AIVAX não coleta, registra ou armazena o conteúdo da conversa dessa solicitação. O processamento de entradas e saídas para executar a inferência não cria um registro de conversa armazenado.
 
-A AIVAX não pode recuperar ou fornecer conversas que não foram coletadas porque esse recurso não estava ativado, inclusive em resposta a uma ordem judicial. Os registros técnicos e metadados descritos na Seção 4 são separados do conteúdo das conversas. A divulgação de conversas armazenadas às autoridades está sujeita aos requisitos de ordem judicial da Seção 7.1.
+A AIVAX não pode recuperar ou fornecer conversas que não foram coletadas porque esse recurso não estava ativado, inclusive em resposta a uma ordem judicial. Registros técnicos e metadados descritos na Seção 4 são separados do conteúdo das conversas. A divulgação de conversas armazenadas às autoridades está sujeita aos requisitos de ordem judicial da Seção 7.1.
 
 O Gerente de Conta autenticado pode listar, visualizar, exportar e excluir conversas armazenadas por meio da API de conversas, sujeito a autorização e janelas de retenção. A exclusão de uma conversa remove o registro de conversa correspondente para aquela conta do armazenamento de produção.
 
@@ -107,7 +107,7 @@ As cotas de armazenamento são baseadas no plano. O armazenamento incluído atua
 
 Por padrão, a AIVAX não utiliza Dados de Inferência ou Conversas do Gerente de Conta para treinar modelos proprietários da AIVAX. Quando um Gerente de Conta autorizado ativa a coleta de dados semânticos, a AIVAX pode utilizar registros anonimizados elegíveis de RAG e reranking gerados enquanto a configuração estiver ativada para as finalidades descritas em [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md). A indexação e o armazenamento de documentos de RAG não estão incluídos e não recebem desconto no programa.
 
-Antes do armazenamento, a AIVAX anonimiza esses registros removendo a relação com a conta e excluindo identificadores operacionais, nomes de documentos, dados de cobrança e carimbos de data/hora de coleta. A conta é consultada apenas para verificar o consentimento e aplicar o desconto elegível. A AIVAX não retém um mapeamento entre conta e registro.
+Antes do armazenamento, a AIVAX anonimiza esses registros removendo a relação com a conta e excluindo identificadores operacionais, nomes de documentos, dados de cobrança e carimbos de data/hora de coleta. A conta é consultada apenas para verificar o consentimento e aplicar o desconto elegível. A AIVAX não mantém um mapeamento entre conta e registro.
 
 A configuração está desativada por padrão. Desativá-la interrompe novas coletas, mas não exclui automaticamente registros coletados enquanto o consentimento estava ativo nem reverte treinamentos já concluídos. Como mapeamentos entre conta e registro não são armazenados, a AIVAX não pode localizar um registro de treinamento apenas a partir de um ID de conta. O Gerente de Conta permanece responsável pela base legal, avisos e permissões necessários para dados pessoais enviados por seus usuários finais. Solicitações relativas a dados pessoais presentes dentro de conteúdo semântico podem ser enviadas para **privacy@aivax.net** ou **wm@aivax.net** com informações suficientes para localizar o conteúdo quando aplicável.
 
@@ -125,7 +125,7 @@ Para cumprir uma ordem judicial brasileira, a AIVAX pode fornecer os seguintes d
 
 - **Registros e metadados técnicos:** Até 1 ano de registros de inferência e de acesso e metadados, incluindo endereços IP e strings de user-agent. Esses registros não implicam que o conteúdo das conversas foi coletado.
 - **Conversas armazenadas:** Apenas conversas coletadas enquanto o Gerente de Conta tinha "Conversas" ativado para a solicitação ou globalmente para a conta, e que permanecem disponíveis. A AIVAX fornece essas conversas às autoridades apenas sob uma ordem judicial brasileira; não pode fornecer conversas que nunca foram coletadas.
-- **Outras informações da conta e recursos armazenados:** Informações da conta, memórias de usuário, gateways de IA e suas configurações, coleções e documentos de RAG e outros recursos armazenados da conta. Os registros disponíveis podem incluir backups de até 3 meses atrás, conforme descrito na Seção 21.
+- **Outras informações da conta e recursos armazenados:** Informações da conta, memórias de usuário, gateways de IA e suas configurações, coleções e documentos de RAG e outros recursos armazenados da conta. Registros disponíveis podem incluir backups de até 3 meses atrás, conforme descrito na Seção 21.
 
 Esses períodos descrevem os limites da retenção disponível, não uma garantia de que cada registro exista durante todo o período. Uma solicitação de preservação não restaura registros que nunca foram coletados ou que não estão mais disponíveis.
 
@@ -150,17 +150,17 @@ As funções incluem comunicação com titulares dos dados e com a ANPD, orienta
 
 ### 10. Suboperadores e Provedores Terceirizados
 
-A AIVAX utiliza serviços de terceiros para infraestrutura, armazenamento de objetos, e-mail transacional, cobrança, busca web, geração de imagens, reranking e inferência de modelos de IA. Os provedores de infraestrutura, pagamento, e-mail e busca estão listados em [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md). Os provedores disponíveis para cada modelo integrado são mostrados na [página de Modelos](https://aivax.net/models) com a classificação de tratamento de dados que cada um declara. A identidade de provedores especiais e de fornecedores de modelos de assinatura não é publicada.
+A AIVAX utiliza serviços de terceiros para infraestrutura, armazenamento de objetos, e-mail transacional, cobrança, busca web, geração de imagens, reranking e inferência de modelos de IA. Provedores de infraestrutura, pagamento, e-mail e busca estão listados em [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md). Os provedores disponíveis para cada modelo integrado são mostrados na [página de Modelos](https://aivax.net/models) com a classificação de tratamento de dados que cada um declara. A identidade de provedores especiais e de fornecedores de modelos de assinatura não é publicada.
 
-Ao selecionar um modelo ou ativar uma ferramenta, o Gerente de Conta pode fazer com que o conteúdo seja enviado ao provedor de modelo, agregador ou provedor de ferramenta selecionado. A AIVAX não controla as políticas de terceiros e recomenda revisão prévia.
+Ao selecionar um modelo ou ativar uma ferramenta, o Gerente de Conta pode fazer com que o conteúdo seja enviado ao provedor de modelo, agregador ou provedor de ferramenta selecionado. A AIVAX não controla políticas de terceiros e recomenda revisão prévia.
 
-As classificações de tratamento de dados que a AIVAX mostra para um provedor ou modelo, incluindo "retenção zero de dados" e não utilizar prompts para treinamento, reproduzem o que o provedor ou agregador declara. A AIVAX não audita, verifica ou garante essas declarações. Cada terceiro trata os dados sob seus próprios termos e práticas de segurança e, na máxima medida permitida por lei, a AIVAX não é responsável pelo descumprimento deles por um terceiro ou por incidentes de segurança que ocorram nos sistemas de um terceiro.
+Classificações de tratamento de dados que a AIVAX mostra para um provedor ou modelo, incluindo "retenção zero de dados" e não utilizar prompts para treinamento, reproduzem o que o provedor ou agregador declara. A AIVAX não audita, verifica ou garante essas declarações. Cada terceiro trata os dados sob seus próprios termos e práticas de segurança e, na máxima medida permitida por lei, a AIVAX não é responsável pela falha de um terceiro em cumpri-los ou por incidentes de segurança que ocorram nos sistemas de um terceiro.
 
 Quando a AIVAX toma conhecimento de um incidente de segurança que envolva direta ou indiretamente um provedor de modelo ou ferramenta, a AIVAX pode suspender o roteamento para esse provedor até que o provedor esclareça o incidente. Modelos ou recursos que dependem desse provedor podem ficar indisponíveis durante a suspensão.
 
 Provedores especiais não têm retenção zero de dados e podem manter os prompts e respostas que recebem. Consulte [Provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md#data-retention).
 
-Modelos de assinatura, cujos nomes começam com `@aivax-subscription/`, não têm retenção zero de dados. Seus fornecedores coletam prompts e os retêm por período indefinido para moderação e controle interno. De acordo com seus termos publicados, os fornecedores não utilizam prompts para treinamento. O Gerente de Conta não deve enviar dados pessoais, confidenciais ou regulados para esses modelos, a menos que essa retenção seja aceitável. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#data-retention).
+Modelos de assinatura, cujos nomes começam com `@aivax-subscription/`, não têm retenção zero de dados. Seus fornecedores coletam prompts e os retêm por período indefinido para moderação e controle interno. Conforme seus termos publicados, os fornecedores não utilizam prompts para treinamento. O Gerente de Conta não deve enviar dados pessoais, confidenciais ou regulados para esses modelos, a menos que essa retenção seja aceitável. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#data-retention).
 
 ---
 
@@ -191,7 +191,7 @@ As principais medidas incluem:
 - Separação entre recursos de propriedade da conta, como coleções, documentos, conversas, memórias e arquivos de shell.
 - Tratamento seguro de credenciais de serviço.
 
-Nenhuma medida de segurança é absoluta; a AIVAX mantém um processo de melhoria contínua.
+Nenhuma medida de segurança é absoluta; a AIVAX mantém um processo contínuo de melhoria.
 
 ---
 
@@ -209,13 +209,17 @@ A AIVAX utiliza automação para limitação de taxa, verificações de saldo, v
 
 ### 15. Cookies e Tecnologias de Rastreamento
 
-As interfaces do painel podem utilizar cookies estritamente necessários ou armazenamento equivalente no navegador para sessões, autenticação e preferências. A AIVAX não utiliza cookies de publicidade comportamental no fluxo documentado da plataforma.
+A AIVAX utiliza cookies necessários ou armazenamento equivalente no navegador para sessões, autenticação e preferências. Um cookie de primeira parte lembra sua escolha de análise por 180 dias em aivax.net, docs.aivax.net e console.aivax.net neste navegador. Rejeitar análises não impede o registro ou o uso do serviço.
+
+Somente com seu consentimento, quando ativado, o Google Analytics 4 utiliza identificadores de navegador e de sessão para medir visitas a páginas públicas, sites de referência, campanhas, cliques em links, rolagem, visualizações de seção e registros concluídos. O Google recebe informações de rede e do dispositivo quando o navegador entra em contato com seus serviços. O evento de registro informa o método de inscrição, não o conteúdo do formulário de registro. A AIVAX não utiliza esses eventos para publicidade comportamental.
+
+Cookies de análise podem durar até dois anos e são renovados nas visitas. Um cookie separado de primeira parte retém os primeiros rótulos de campanha qualificáveis por 30 dias. Esses rótulos também podem ser incluídos em links de inscrição. Você pode retirar o consentimento para medições futuras a qualquer momento em [Configurações de cookies](https://aivax.net/#cookie-settings). A retirada não apaga dados já recebidos pelo Google.
 
 ---
 
 ### 16. Crianças, Adolescentes e Menores Emancipados
 
-Os serviços não são destinados a pessoas menores de 18 anos, exceto menores legalmente emancipados com 16 anos ou mais sob a lei brasileira. O Gerente de Conta é responsável por implementar verificações apropriadas quando seu caso de uso puder envolver menores.
+Os serviços não são destinados a pessoas menores de 18 anos, exceto menores legalmente emancipados com 16 anos ou mais sob a lei brasileira. O Gerente de Conta é responsável por implementar verificações apropriadas quando seu caso de uso pode envolver menores.
 
 ---
 
@@ -229,7 +233,7 @@ A AIVAX não exige dados sensíveis para utilizar a plataforma. O Gerente de Con
 
 É proibido utilizar a plataforma para armazenar ou processar conteúdo ilegal, material que infrinja direitos, malware, material difamatório ou conteúdo que infrinja direitos de terceiros. A AIVAX pode suspender, restringir ou bloquear chaves mediante suspeita razoável de violação, preservando registros necessários para investigação.
 
-Ao utilizar um [modelo abliterado](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models), o Gerente de Conta declara que o utilizará apenas para finalidades lícitas e autorizadas e em um ambiente controlado. Esses modelos podem responder a solicitações que o modelo original recusaria, portanto o Gerente de Conta deve tomar cuidado extra para evitar acesso não autorizado a dados pessoais ou divulgação deles.
+Ao utilizar um [modelo abliterado](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models), o Gerente de Conta declara que o utilizará apenas para finalidades lícitas e autorizadas e em um ambiente controlado. Esses modelos podem responder a solicitações que o modelo original recusaria, portanto o Gerente de Conta deve tomar cuidado extra para evitar acesso não autorizado a dados pessoais ou sua divulgação.
 
 O Gerente de Conta permanece responsável por estabelecer uma base legal para o processamento de dados pessoais, limitar o acesso a usuários autorizados e revisar respostas de modelos abliterados antes de compartilhá-las. A resposta de um modelo não concede permissão para processar ou divulgar dados pessoais além da finalidade autorizada.
 
@@ -268,13 +272,14 @@ Se não estiver satisfeito, o titular dos dados pode recorrer à **ANPD** (Autor
 
 ### 24. Histórico de Revisões
 
-| Versão | Data de Vigência | Principais Alterações |
+| Versão | Data de Vigência | Alterações Principais |
 | --- | --- | --- |
 | 1.0 | 30/07/2025 | Versão inicial publicada |
 | 1.1 | 05/10/2025 | Adicionadas bases legais, direitos, retenção detalhada, suboperadores, transferências, segurança expandida, incidentes, decisões automatizadas, cookies, dados sensíveis, versionamento |
 | 1.5 | 27/11/2026 | Classificações de tratamento de dados de provedores descritas como declaradas pelo provedor; suspensão de provedor após incidentes de segurança; incidentes de terceiros |
 | 1.6 | 08/12/2026 | Adicionados acesso a dados de Parceiros AIVAX e contas de clientes gerenciadas, aprovação, gerenciamento de assinatura e disposições de desvinculação |
-| 1.7 | Após publicação | Esclarecidas as condições para uso de modelos abliterados e as responsabilidades do Gerente de Conta para proteger dados pessoais |
+| 1.7 | Após a publicação | Esclarecidas as condições para uso de modelos abliterados e as responsabilidades do Gerente de Conta pela proteção de dados pessoais |
+| 1.8 | Após a publicação | Descritas análises opcionais, atribuição de campanha e escolhas de cookies |
 
 ---
 
@@ -289,6 +294,6 @@ Utilize sempre canais oficiais para evitar engenharia social.
 
 ### 26. Disposições Finais
 
-Se qualquer cláusula desta política for considerada inválida, as demais disposições permanecem em pleno vigor. Em caso de conflito entre esta política e termos específicos de produto, prevalecerá a disposição mais protetiva para os titulares dos dados, a menos que uma obrigação legal diferente se aplique.
+Se qualquer cláusula desta política for considerada inválida, as demais disposições permanecem em pleno vigor. Em caso de conflito entre esta política e termos específicos do produto, prevalecerá a disposição mais protetiva para os titulares dos dados, a menos que se aplique uma obrigação legal diferente.
 
 > Observação: Esta política pode ser complementada por um Acordo de Processamento de Dados (DPA) específico entre a AIVAX e o Gerente de Conta, quando aplicável.

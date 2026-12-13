@@ -12,6 +12,17 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Sunday, December 13th, 2026
+
+Fixes:
+
+- **Accounts — Registration confirmation.** The console shows the [login key instructions](https://docs.aivax.net/docs/authentication.md#console-sign-in) only after the service confirms registration.
+- **Models — Discount badges.** The [console catalog](https://console.aivax.net/dashboard/models) and model picker show the smallest available discount. The Relay badge compares the lowest Relay output price with the model’s base output price.
+
+Changes:
+
+- **Privacy — Optional analytics.** You can accept, reject or change analytics for the website, documentation and console registration in [Cookie settings](https://aivax.net/#cookie-settings). See the [privacy policy](https://docs.aivax.net/docs/legal/privacy-policy.md).
+
 ## Saturday, December 12th, 2026
 
 Fixes:
