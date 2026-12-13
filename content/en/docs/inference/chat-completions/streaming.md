@@ -4,7 +4,7 @@
 
 # Streaming
 
-Set `stream: true` to receive the response as server-sent events (SSE) while it is generated. Each event is a `data:` line with a JSON `chat.completion.chunk`, and the stream ends with `data: [DONE]`. OpenAI-compatible SDKs parse this format directly.
+Set `stream: true` to receive the response as server-sent events (SSE) while it is generated. Response chunks are sent as `data:` lines with JSON `chat.completion.chunk` objects, and the stream ends with `data: [DONE]`. [Keep-alive events](#keep-alive) contain `%ping%` instead, and [streaming with `json_only`](#streaming-with-json_only) sends raw JSON rather than a chunk. OpenAI-compatible SDKs parse this format directly.
 
 Use streaming for user-facing chats, so the user sees progress while reasoning and tools run. Streaming also keeps data flowing, so long requests rarely hit proxy timeouts.
 
