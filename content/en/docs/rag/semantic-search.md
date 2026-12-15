@@ -166,7 +166,7 @@ Do not use `include: ["references"]` as a substitute for this window: reference 
 
 ## Filter results
 
-Filters narrow the documents a search can return, using exact conditions on document fields rather than semantic similarity. Use them when the answer must come from a known subset, such as one product, tenant, language, document type, or period.
+Filters narrow the primary documents a search can return, using exact conditions on document fields rather than semantic similarity. Use them when the answer must come from a known subset, such as one product, tenant, language, document type, or period.
 
 | Filter on | Example | Use for |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ How filters combine:
 - When `filter` is a list, every expression must match.
 - A filter set on a collection item is combined with the top-level `filter` for that collection.
 - Filters run before the search terms are embedded.
-- Only matching documents are ranked, so results never include documents outside the filter.
+- Only matching documents are ranked. However, [reference expansion](#retrieve-neighboring-chunks) can attach documents that do not match the filter.
 - When no document matches, a query returns an empty result at no charge.
 
 Filters do not replace good document text. The meaning a user searches for must appear in the contents. See [Advanced filters](document-filters.md) for the complete syntax, operators, limits, and errors, or [How to filter RAG results by metadata, tags and date](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) for a worked guide.
