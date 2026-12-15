@@ -8,7 +8,9 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both can favor better value for the same quota when quality and observed response times are comparable. The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
+Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Each router considers both factors, so they can select the same model.
+
+The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
 
@@ -18,7 +20,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 | Model | Input budget |
 | --- | --- |
-| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
+| DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
+| DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
 | GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
 | GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
@@ -31,7 +34,9 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
 | Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
 
-As with the other plans, the included usage on the [Coding plans](/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
+As with the other plans, the included usage on the [Coding plans](/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
+
+Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
 
 The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
