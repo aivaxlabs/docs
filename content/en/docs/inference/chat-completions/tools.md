@@ -8,7 +8,7 @@ Tools let the model request actions and data. AIVAX supports two execution model
 
 | | Client-side tools | Server-side tools |
 | --- | --- | --- |
-| Defined by | `tools` in the request or in the gateway | Gateway MCP sources, protocol functions, skills, shell, and built-in tools; `builtin_tools` in the request |
+| Defined by | `tools` in the request or in the gateway | Gateway MCP sources, protocol functions, skills, shell, and built-in tools; `builtin_tools` and [`sandboxing`](/docs/tools/shell.md#enable-virtual-bash-for-one-request) in the request |
 | Executed by | Your application | AIVAX |
 | Returned to you | As `tool_calls`, which end the response | As `servertool` events while streaming; the final answer includes their effect |
 | Results | Your application sends them back as `tool` messages | AIVAX adds them to the conversation and continues |
@@ -87,7 +87,7 @@ In one request, AIVAX runs the server-side tools the model calls and continues g
 ## Requirements
 
 - The model must support function calling. For a model without reliable native tool calling, a gateway can use a [tool handler](/docs/inference/ai-gateways/concepts.md#tool-handler).
-- Tool names must be unique across all tools of the request. The names `shell` and `read_skill` are reserved when the gateway uses the shell.
+- Tool names must be unique across all tools of the request. The names `shell` and `read_skill` are reserved when the shell is enabled.
 - Public API keys can send `tools`, but the gateway's server-side tools are not used; see [Limits](limits.md#public-api-keys).
 
 Every tool adds its name, description, and schema to the input of each request. Expose only the tools the task needs, and give them specific names and restrictive schemas; see [Choosing the function name](/docs/tools/mcp.md#choosing-the-function-name).

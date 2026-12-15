@@ -14,6 +14,8 @@ Use a direct call for simple tasks, tests, internal routines, and integrations w
 
 Use an AI Gateway when behavior needs to be stable, auditable, and reusable. Gateways are better for support assistants, chat bots, RAG agents, permanent tools, workers, skills, and configurations shared by multiple clients. See [Inference with AI Gateways](ai-gateways.md) for how a gateway changes a request.
 
+With a private API key, you can [search collections with `knowledge`](processing-pipeline.md#rag) or [enable virtual Bash with `sandboxing`](/docs/tools/shell.md#enable-virtual-bash-for-one-request) on a direct call or a gateway request. Both fields go alongside `model` and `messages`. Neither changes the saved gateway.
+
 ## How a request runs
 
 One request can involve several model generations. AIVAX prepares the context, calls the model, runs any server-side tools the model requests, calls the model again with their results, and repeats until the model produces a final answer or requests a tool your client must run.

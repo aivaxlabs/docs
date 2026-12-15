@@ -27,8 +27,8 @@ With a gateway configured with instructions, a collection, and a protocol functi
 | Model and provider | Model, BYOK endpoint, model routing, provider routing | Provider routing, with [`routing_options`](/docs/inference/routing/setup-routing.md#override-routing-per-request) |
 | Instructions | System instructions, remote sources, prompt template, prefill | No. The request can add its own `system` messages. |
 | Parameters | Temperature, top-p, penalties, stop, output limit, reasoning effort, verbosity, seed | Yes, except `frequency_penalty` |
-| Knowledge | Collections, query strategy, result limits, reranker | No |
-| Tools | Built-in tools, MCP sources, protocol functions, skills, shell, raw tools | The request can add `tools` and `builtin_tools`, but cannot remove gateway tools. |
+| Knowledge | Collections, query strategy, result limits, reranker | [`knowledge`](processing-pipeline.md#rag) adds collections and overrides search settings. It cannot remove gateway collections. |
+| Tools | Built-in tools, MCP sources, protocol functions, skills, shell, raw tools | The request can add `tools` and `builtin_tools` and enable or configure virtual Bash with [`sandboxing`](/docs/tools/shell.md#enable-virtual-bash-for-one-request). |
 | Media | Multimodal pre-processing engines, `DisableMultiModalInput` | Engines, with `multimodal_resolver` |
 | Context | Context window, overflow action, tool message truncation | No |
 | Policy | Moderation, workers | No |
