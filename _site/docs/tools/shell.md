@@ -6,7 +6,34 @@ AIVAX offers a virtual shell environment that can be used by agent assistants to
 
 The shell environment allows moving selected model tools to the shell side, turning them into CLI commands. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use through command-line arguments and pipes.
 
-When enabled in an AI Gateway, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
+When you enable virtual Bash in an AI Gateway or a Chat Completions request, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
+
+## Enable virtual Bash for one request
+
+With a private API key, add `sandboxing` to a [Chat Completions request](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#endpoint). The required `mode` accepts only `virtualbash`. This example gives the model a temporary workspace without network commands:
+
+```json
+{
+    "model": "@openai/gpt-6-luna",
+    "messages": [
+        { "role": "user", "content": "Use the shell to sort these names: Zoe, Ana, Luca." }
+    ],
+    "sandboxing": {
+        "mode": "virtualbash",
+        "options": { "allowInternetAccess": false }
+    }
+}
+```
+
+If `model` names an AI Gateway, omit `options` to keep its shell settings. Supplying `options` replaces those settings for this request. For example, if the gateway disables network commands and you send only `culture`, network commands are enabled again by default. Include `allowInternetAccess: false` to keep them disabled.
+
+| Field in `sandboxing.options` | Default | Effect |
+| --- | --- | --- |
+| `allowInternetAccess` | `true` | Enables [network commands](#internet-access). |
+| `allowDataPersistence` | `false` | Set to `true` and send a nonempty top-level `user` to [keep files](#data-persistence) across requests for that user. |
+| `toolList` | `[]` | Matches server-side tool names, ignoring case. Use `*` for any sequence of characters and `?` for one character. |
+| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
+| `culture` | `""` (invariant) | Sets the language for day and month names, for example `pt-BR`. |
 
 ## Design for the limits
 
@@ -43,7 +70,7 @@ Enable persistence only for data the user expects to survive — working documen
 
 ## Internet access
 
-By default, the shell has internet access through `curl`, `wget` and `ping`. Set `bashOptions.allowInternetAccess` to `false` to remove the network commands and run fully offline.
+By default, the shell has internet access through `curl`, `wget` and `ping`. To remove these commands, set `sandboxing.options.allowInternetAccess` to `false` in the request or `bashOptions.allowInternetAccess` to `false` in the gateway. `toolList` controls which tools move into the shell, not which native commands are available.
 
 ## Pricing and limits
 

@@ -12,6 +12,23 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Monday, December 14th, 2026
+
+Fixes:
+
+- **Subscription models — Throughput.** Performance estimates in [AIVAX Coder](https://coder.aivax.net/#models) reflect recent model performance; billing and quota usage are unaffected.
+
+Changes:
+
+- **Console — Usage and limits in Account.** View your current plan, balance, storage and subscription usage in the Usage and limits tab of your account. The previous Usage page now opens that tab. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
+- **AIVAX Coder — 48-hour model history.** Expand a model in the [comparison table](https://coder.aivax.net/#models) to compare throughput, latency, failed availability checks and savings for the selected plan over the last 48 hours. The charts mark [estimated values](https://docs.aivax.net/docs/inference/subscription-models/overview.md) with **≈**.
+- **Chat Completions — Collection search and virtual Bash.** With a private API key, you can [search collections with `knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) and [enable virtual Bash with `sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request) for a single request, with or without an AI Gateway. Collection search requires `RagRead` permission.
+- **Subscription models — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` with your [subscription quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md). The 1017 version remains available under its existing ID.
+- **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now weigh model intelligence and value for the same quota together, with High prioritizing intelligence and Low prioritizing value. Both can select the same model, so use a specific model ID if you need particular capabilities.
+- **Models — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` and `@model-router/deepseek:budget` now select `@deepseek/deepseek-v4.1-flash-1214` for [chat completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). To keep the previous version and its pricing, specify `@deepseek/deepseek-v4.1-flash-1017`.
+- **Models — DeepSeek V4.1 Flash 1214 Abliterated.** The catalog lists `@deepseek/deepseek-v4.1-flash-1214-abliterated` separately with the `Uncensored` capability. Check for an available [provider route](https://docs.aivax.net/docs/inference/routing/special-providers.md) before sending requests.
+- **RAG — WebSocket import validation.** [JSONL imports](https://docs.aivax.net/docs/rag/documents.md#batch-import) can report document creation errors when a block reaches 300 nonblank lines or when you send `END`, rather than after each message. Use `progress.committed` to track saved lines and wait for `completed` before treating the import as successful.
+
 ## Sunday, December 13th, 2026
 
 Fixes:

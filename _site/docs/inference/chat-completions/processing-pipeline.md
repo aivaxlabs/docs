@@ -57,16 +57,36 @@ Steps 1 to 6 run once per request. Steps 7 to 12 form the agentic loop and run a
 
 ## RAG
 
-The RAG step adds knowledge from your documents to the model context. It links [collections](https://docs.aivax.net/docs/rag/collections.md) to an AI Gateway. The gateway controls:
+Use `knowledge` in a [Chat Completions request](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#endpoint) to search [collections](https://docs.aivax.net/docs/rag/collections.md) without setting up a gateway. Any `knowledge` object requires a private API key with `RagRead` permission, including when `collections` is empty. Replace `<collection-id>` with the UUID of a collection containing your return policy.
 
-- Collections included in retrieval.
-- Maximum number of retrieved documents.
-- Minimum score.
-- Reranker name.
-- Whether chunk references are included.
-- Query strategy.
+```json
+{
+    "model": "@openai/gpt-6-luna",
+    "messages": [
+        { "role": "user", "content": "How long do I have to return an order?" }
+    ],
+    "knowledge": {
+        "collections": ["<collection-id>"],
+        "max_results": 3,
+        "min_score": 0.4
+    }
+}
+```
 
-When a gateway has knowledge collections and the latest user message contains text, AIVAX can retrieve matching documents before the model call. For injection strategies, the retrieved context is inserted at the beginning of the last user message. If a linked collection has its own context text, that collection context is added to system instructions.
+This request searches for up to three matches with a score of at least 0.4. If `model` names an AI Gateway, `knowledge.collections` adds to its collections without duplicates. The array is required whenever you send `knowledge`. Use `"collections": []` to adjust the search without adding or removing collections.
+
+Other fields override the gateway for this request only. Omit a field to keep the gateway setting. For direct calls, the defaults are:
+
+| Field in `knowledge` | Default | How to use it |
+| --- | --- | --- |
+| `query_strategy` | `Plain` | Choose how to form the query or let the model decide when to search. See the strategies below. |
+| `query_strategy_options` | Both sizes default to `3` | Set `concatenateContextSize` for `Concatenate` or `rewriteContextSize` for `UserRewrite` and `FullRewrite`. Supplying this object replaces the gateway's strategy options. |
+| `max_results` | `5` | Set the maximum number of matches to an integer from `1` to `99`. |
+| `min_score` | `0.2` | Set a score threshold from `0` to `1`, inclusive. |
+| `use_references` | `false` | Set to `true` to include documents referenced by matching chunks. |
+| `reranker` | Reflex | Choose a [reranker](https://docs.aivax.net/docs/rag/reranking.md) by name, or use `none` to disable reranking. |
+
+When the latest user message contains text, AIVAX can retrieve matching documents before the model call. For injection strategies, the retrieved context is inserted at the beginning of the last user message. If a linked collection has its own context text, that collection context is added to system instructions.
 
 Query strategies:
 

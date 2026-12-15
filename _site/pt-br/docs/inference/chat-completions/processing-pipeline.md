@@ -2,116 +2,136 @@ Source: https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-
 
 # Pipeline de processamento
 
-Quando uma solicitação utiliza um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md), o AIVAX executa uma sequência fixa de etapas antes, durante e após a geração de cada modelo. Cada etapa pode adicionar contexto, alterar a conversa, expor ferramentas ou interromper a solicitação. Conhecer a ordem ajuda você a prever o que cada etapa pode ver: por exemplo, a moderação vê os documentos recuperados pelo RAG, mas não as descrições produzidas pelo pré-processamento multimodal.
+Quando uma solicitação usa um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md), o AIVAX executa uma sequência fixa de etapas antes, durante e depois de cada geração do modelo. Cada etapa pode adicionar contexto, alterar a conversa, expor ferramentas ou interromper a solicitação. Conhecer a ordem ajuda a prever o que cada etapa pode ver: por exemplo, a moderação vê os documentos recuperados pelo RAG, mas não as descrições produzidas pelo pré-processamento multimodal.
 
-A maioria das etapas é configurada nos parâmetros do gateway. Solicitações enviadas com uma chave privada podem substituir algumas delas; consulte [Inferência com AI Gateways](https://docs.aivax.net/pt-br/docs/inference/chat-completions/ai-gateways.md).
+A maioria das etapas é configurada nos parâmetros do gateway. Solicitações enviadas com uma chave privada podem substituir algumas delas; consulte [Inference with AI Gateways](https://docs.aivax.net/pt-br/docs/inference/chat-completions/ai-gateways.md).
 
 ## Ordem de execução
 
 ```mermaid
 flowchart TD
-    A[Solicitação recebida] --> B[Preparação: habilidades e recuperação de RAG]
-    B --> C[Resolver modelo, provedor, ferramentas e instruções]
-    C --> D[Aplicar substituições da solicitação]
+    A[Request received] --> B[Prepare: skills and RAG retrieval]
+    B --> C[Resolve model, provider, tools and instructions]
+    C --> D[Apply request overrides]
     D --> E[Worker: message.received]
-    E --> F[Restaurar contexto do lado do servidor]
-    F --> G[Moderação]
-    G --> H[Construir instruções do sistema]
-    H --> I[Verificação da janela de contexto e truncamento]
-    I --> J[Pré-processamento multimodal]
-    J --> K[Truncamento de mensagens de ferramenta, modelo de prompt, preenchimento inicial]
-    K --> L[Montar ferramentas]
-    L --> M[Geração do modelo]
-    M -->|chamadas de ferramentas do lado do servidor| N[Worker: tool.called, depois executar ferramentas]
+    E --> F[Restore server-side context]
+    F --> G[Moderation]
+    G --> H[Build system instructions]
+    H --> I[Context window check and truncation]
+    I --> J[Multimodal pre-processing]
+    J --> K[Tool message truncation, prompt template, prefill]
+    K --> L[Assemble tools]
+    L --> M[Model generation]
+    M -->|server-side tool calls| N[Worker: tool.called, then run tools]
     N --> H
-    M -->|resposta final ou chamadas de ferramentas do cliente| O[Saída estruturada, uso e registro da conversa]
+    M -->|final answer or client tool calls| O[Structured output, usage and conversation record]
 ```
 
-As etapas 1 a 6 são executadas uma vez por solicitação. As etapas 7 a 12 formam o loop agêntico e são executadas novamente sempre que o modelo chama uma ferramenta do lado do servidor. A etapa 13 é executada uma vez, após a última geração.
+As etapas 1 a 6 são executadas uma vez por solicitação. As etapas 7 a 12 formam o loop agêntico e são executadas novamente toda vez que o modelo chama uma ferramenta do lado do servidor. A etapa 13 é executada uma vez, após a última geração.
 
 | # | Etapa | Execução | O que faz |
 | --- | --- | --- | --- |
-| 1 | [Preparar](#rag) | Uma vez | Carrega as habilidades do gateway. Para estratégias de injeção de consulta, pesquisa nas coleções vinculadas e insere os resultados na última mensagem do usuário. Os contextos das coleções são adicionados às instruções do sistema. |
-| 2 | Resolver | Uma vez | Resolve o modelo e o provedor através do [roteamento](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md), busca [fontes de instrução remotas](#instructions), carrega funções de protocolo, fontes de funções de protocolo, ferramentas MCP e ferramentas integradas do gateway, e aplica os [parâmetros](#parameterization) do gateway. |
-| 3 | Substituições da solicitação | Uma vez | Aplica campos da solicitação como `temperature`, `tools`, `builtin_tools`, `multimodal_resolver` e `response_format`. |
-| 4 | [Worker `message.received`](https://docs.aivax.net/pt-br/docs/inference/workers.md#messagereceived) | Uma vez | Chama seu worker, que pode interromper a solicitação ou alterar mensagens, instruções, ferramentas e fontes MCP. |
-| 5 | Contexto do lado do servidor | Uma vez | Restaura o [contexto do lado do servidor](https://docs.aivax.net/pt-br/docs/inference/chat-completions/server-side-context.md) das rodadas anteriores quando a [reutilização de sessão](https://docs.aivax.net/pt-br/docs/inference/chat-completions/session-reuse.md) se aplica. |
-| 6 | [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md) | Uma vez | Avalia o texto da conversa e o bloqueia, ou adiciona instruções de autoavaliação e a ferramenta de recusa. |
-| 7 | Instruções do sistema | Cada iteração | Junta instruções do gateway, fontes remotas, contextos de coleção, mensagens `system` da solicitação, lista de habilidades e diretrizes de explicação de ferramentas. |
-| 8 | [Truncamento de contexto](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md) | Cada iteração | Compara o tamanho aproximado de entrada com `contextMaximumSize` e aplica `contextOverflowAction`. |
-| 9 | [Pré-processamento multimodal](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) | Cada iteração | Substitui mídia por descrições textuais usando os motores configurados. |
-| 10 | Reescrita de mensagens | Cada iteração | Aplica [truncamento de mensagens de ferramenta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md#tool-message-truncation), o [modelo de prompt do usuário](#instructions) e, apenas na primeira iteração, o [preenchimento inicial do assistente](#instructions). |
-| 11 | Montagem de ferramentas | Cada iteração | Junta ferramentas da solicitação e ferramentas do lado do servidor. A solicitação é rejeitada quando duas ferramentas diferentes compartilham o mesmo nome. Com um [interpretador de função](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md), a seleção de ferramentas ocorre aqui em vez de na chamada do provedor. |
-| 12 | Geração e ferramentas | Cada iteração | Chama o provedor. Chamadas de ferramentas do lado do servidor passam pelo [evento `tool.called` do worker](https://docs.aivax.net/pt-br/docs/inference/workers.md#toolcalled), são executadas dentro do AIVAX, passam pelo [evento `tool.fetched` do worker](https://docs.aivax.net/pt-br/docs/inference/workers.md#toolfetched) e retornam à etapa 7 com seus resultados. |
-| 13 | Finalização | Uma vez | Valida ou corrige [saída estruturada](https://docs.aivax.net/pt-br/docs/inference/chat-completions/structured-output.md), registra o uso, armazena a conversa quando o log está habilitado e notifica o [evento `message.completed` do worker](https://docs.aivax.net/pt-br/docs/inference/workers.md#messagecompleted). |
+| 1 | [Prepare](#rag) | Uma vez | Carrega as skills do gateway. Para estratégias de consulta de injeção, pesquisa nas coleções vinculadas e insere os resultados na última mensagem do usuário. Contextos de coleção são adicionados às instruções do sistema. |
+| 2 | Resolve | Uma vez | Resolve o modelo e o provedor por meio de [roteamento](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md), busca [fontes de instruções remotas](#instructions), carrega funções de protocolo, fontes de funções de protocolo, ferramentas MCP e ferramentas integradas do gateway, e aplica os [parâmetros](#parameterization) do gateway. |
+| 3 | Request overrides | Uma vez | Aplica campos da solicitação, como `temperature`, `tools`, `builtin_tools`, `multimodal_resolver` e `response_format`. |
+| 4 | [Worker `message.received`](https://docs.aivax.net/pt-br/docs/inference/workers.md#messagereceived) | Uma vez | Chama o seu worker, que pode interromper a solicitação ou alterar mensagens, instruções, ferramentas e fontes MCP. |
+| 5 | Server-side context | Uma vez | Restaura o [contexto do lado do servidor](https://docs.aivax.net/pt-br/docs/inference/chat-completions/server-side-context.md) de turnos anteriores quando o [reuso de sessão](https://docs.aivax.net/pt-br/docs/inference/chat-completions/session-reuse.md) se aplica. |
+| 6 | [Moderation](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md) | Uma vez | Avalia o texto da conversa e o bloqueia, ou adiciona instruções de autoavaliação e a ferramenta de recusa. |
+| 7 | System instructions | Cada iteração | Junta instruções do gateway, fontes remotas, contextos de coleção, as mensagens `system` da solicitação, a lista de skills e orientações de explicação de ferramentas. |
+| 8 | [Context truncation](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md) | Cada iteração | Compara o tamanho aproximado da entrada com `contextMaximumSize` e aplica `contextOverflowAction`. |
+| 9 | [Multimodal pre-processing](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) | Cada iteração | Substitui mídia por descrições textuais usando os mecanismos configurados. |
+| 10 | Message rewriting | Cada iteração | Aplica [truncamento de mensagens de ferramenta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md#tool-message-truncation), o [modelo de prompt do usuário](#instructions) e, apenas na primeira iteração, o [prefill do assistente](#instructions). |
+| 11 | Tool assembly | Cada iteração | Junta ferramentas da solicitação e ferramentas do lado do servidor. A solicitação é rejeitada quando duas ferramentas diferentes compartilham um nome. Com um [interpretador de funções](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md), a seleção de ferramentas acontece aqui em vez da chamada ao provedor. |
+| 12 | Generation and tools | Cada iteração | Chama o provedor. Chamadas de ferramentas do lado do servidor passam pelo evento [worker `tool.called`](https://docs.aivax.net/pt-br/docs/inference/workers.md#toolcalled), são executadas dentro do AIVAX, passam pelo evento [worker `tool.fetched`](https://docs.aivax.net/pt-br/docs/inference/workers.md#toolfetched) e retornam à etapa 7 com seus resultados. |
+| 13 | Finalization | Uma vez | Valida ou corrige a [saída estruturada](https://docs.aivax.net/pt-br/docs/inference/chat-completions/structured-output.md), registra o uso, armazena a conversa quando o registro está ativado e notifica o evento [worker `message.completed`](https://docs.aivax.net/pt-br/docs/inference/workers.md#messagecompleted). |
 
 ### O que a ordem significa na prática
 
-- **Workers são executados antes da moderação.** Um worker pode bloquear uma solicitação sem gastar recursos de moderação, e a moderação avalia a conversa após o worker alterá-la.
-- **A moderação vê documentos recuperados.** Os resultados do RAG são inseridos na última mensagem do usuário antes que a moderação seja executada, para que a salvaguarda os avalie junto com o texto do usuário.
-- **A moderação não vê mídia.** O pré-processamento multimodal é executado após a moderação, portanto, as descrições de mídia não são moderadas.
-- **A moderação é executada uma vez por solicitação.** Resultados de ferramentas produzidos durante o loop agêntico não são moderados.
-- **O truncamento pode ocorrer no meio de uma solicitação.** A verificação de contexto é executada em cada iteração, então grandes resultados de ferramentas podem causar a remoção de mensagens mais antigas ou um erro `Throw`, após algumas ferramentas já terem sido executadas.
-- **O tamanho do contexto é medido antes do pré-processamento.** A mídia é contada por sua estimativa de tamanho original, não pelo tamanho de sua descrição textual.
-- **O modelo de prompt se aplica a cada mensagem do usuário,** incluindo mensagens que carregam documentos RAG recuperados.
+- **Workers são executados antes da moderação.** Um worker pode bloquear uma solicitação sem gastar moderação, e a moderação avalia a conversa depois que o worker a alterou.
+- **A moderação vê os documentos recuperados.** Os resultados do RAG são inseridos na última mensagem do usuário antes da moderação ser executada, portanto a salvaguarda os avalia junto com o texto do usuário.
+- **A moderação não vê mídia.** O pré-processamento multimodal é executado após a moderação, portanto as descrições de mídia não são moderadas.
+- **A moderação é executada uma vez por solicitação.** Os resultados de ferramentas produzidos durante o loop agêntico não são moderados.
+- **O truncamento pode acontecer no meio de uma solicitação.** A verificação de contexto é executada em cada iteração, portanto resultados grandes de ferramentas podem fazer com que mensagens mais antigas sejam removidas, ou um erro `Throw`, depois que algumas ferramentas já foram executadas.
+- **O tamanho do contexto é medido antes do pré-processamento.** A mídia é contada pela sua estimativa de tamanho original, não pelo tamanho da sua descrição textual.
+- **O modelo de prompt se aplica a cada mensagem do usuário,** incluindo mensagens que contêm documentos RAG recuperados.
 
 ## RAG
 
-A etapa de RAG adiciona conhecimento dos seus documentos ao contexto do modelo. Ela vincula [coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md) a um AI Gateway. O gateway controla:
+Use `knowledge` em uma [solicitação Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#endpoint) para pesquisar [coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md) sem configurar um gateway. Qualquer objeto `knowledge` requer uma chave de API privada com permissão `RagRead`, inclusive quando `collections` está vazio. Substitua `<collection-id>` pelo UUID de uma coleção que contenha sua política de devolução.
 
-- Coleções incluídas na recuperação.
-- Número máximo de documentos recuperados.
-- Pontuação mínima.
-- Nome do reranker.
-- Se referências de chunk estão incluídas.
-- Estratégia de consulta.
+```json
+{
+    "model": "@openai/gpt-6-luna",
+    "messages": [
+        { "role": "user", "content": "How long do I have to return an order?" }
+    ],
+    "knowledge": {
+        "collections": ["<collection-id>"],
+        "max_results": 3,
+        "min_score": 0.4
+    }
+}
+```
 
-Quando um gateway possui coleções de conhecimento e a última mensagem do usuário contém texto, o AIVAX pode recuperar documentos correspondentes antes da chamada do modelo. Para estratégias de injeção, o contexto recuperado é inserido no início da última mensagem do usuário. Se uma coleção vinculada tiver seu próprio texto de contexto, esse contexto da coleção é adicionado às instruções do sistema.
+Esta solicitação pesquisa até três correspondências com uma pontuação de pelo menos 0.4. Se `model` nomear um AI Gateway, `knowledge.collections` adiciona às suas coleções sem duplicatas. O array é obrigatório sempre que você enviar `knowledge`. Use `"collections": []` para ajustar a pesquisa sem adicionar ou remover coleções.
+
+Outros campos substituem o gateway apenas para esta solicitação. Omita um campo para manter a configuração do gateway. Para chamadas diretas, os padrões são:
+
+| Campo em `knowledge` | Padrão | Como usar |
+| --- | --- | --- |
+| `query_strategy` | `Plain` | Escolha como formar a consulta ou deixe o modelo decidir quando pesquisar. Consulte as estratégias abaixo. |
+| `query_strategy_options` | Ambos os tamanhos padrão para `3` | Defina `concatenateContextSize` para `Concatenate` ou `rewriteContextSize` para `UserRewrite` e `FullRewrite`. Fornecer este objeto substitui as opções de estratégia do gateway. |
+| `max_results` | `5` | Defina o número máximo de correspondências como um inteiro de `1` a `99`. |
+| `min_score` | `0.2` | Defina um limite de pontuação de `0` a `1`, inclusive. |
+| `use_references` | `false` | Defina como `true` para incluir documentos referenciados por chunks correspondentes. |
+| `reranker` | Reflex | Escolha um [reranker](https://docs.aivax.net/pt-br/docs/rag/reranking.md) pelo nome, ou use `none` para desativar a reranqueação. |
+
+Quando a última mensagem do usuário contém texto, o AIVAX pode recuperar documentos correspondentes antes da chamada ao modelo. Para estratégias de injeção, o contexto recuperado é inserido no início da última mensagem do usuário. Se uma coleção vinculada tiver seu próprio texto de contexto, esse contexto de coleção é adicionado às instruções do sistema.
 
 Estratégias de consulta:
 
-- `Plain`: Usa a última mensagem do usuário como a consulta de pesquisa.
-- `Concatenate`: Junta as últimas mensagens configuradas do usuário linha por linha e pesquisa com o texto combinado.
+- `Plain`: Usa a última mensagem do usuário como consulta de pesquisa.
+- `Concatenate`: Junta o número mais recente configurado de mensagens do usuário linha por linha e pesquisa com o texto combinado.
 - `UserRewrite`: Reescreve mensagens recentes do usuário em uma ou mais consultas de pesquisa usando um modelo de resolução.
 - `FullRewrite`: Reescreve mensagens recentes do usuário e do assistente em uma ou mais consultas de pesquisa usando um modelo de resolução.
-- `QueryFunction`: Adiciona uma função de consulta ao modelo. O modelo decide quando pesquisar nas coleções vinculadas, e os resultados da pesquisa são retornados como respostas de ferramenta. O modelo pode restringir uma pesquisa com um [filtro de documento](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) opcional.
+- `QueryFunction`: Adiciona uma função de consulta ao modelo. O modelo decide quando pesquisar nas coleções vinculadas, e os resultados da pesquisa são retornados como respostas de ferramenta. O modelo pode refinar uma pesquisa com um [filtro de documento](https://docs.aivax.net/pt-br/docs/rag/document-filters.md) opcional.
 
-Estratégias de reescrita adicionam custo (consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)) e latência do modelo de resolução. Elas são úteis quando perguntas de acompanhamento dependem de rodadas anteriores.
+Estratégias de reescrita adicionam custo do modelo de resolução (consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)) e latência. Elas são úteis quando perguntas de acompanhamento dependem de turnos anteriores.
 
-Definir muitos resultados de RAG aumenta o uso de tokens de entrada e pode aumentar o custo final de inferência (consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)). Comece com uma pequena contagem de resultados e aumente-a apenas quando o modelo não tiver evidências suficientes.
+Definir muitos resultados de RAG aumenta o uso de tokens de entrada e pode aumentar o custo final de inferência (consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)). Comece com uma contagem pequena de resultados e aumente-a apenas quando o modelo não tiver evidências suficientes.
 
-## Instruções
+## Instructions
 
 As configurações de instrução moldam o prompt voltado ao provedor:
 
-- **Instruções do sistema**: Adicionadas ao conjunto de instruções do sistema.
-- **Fontes de instrução do sistema remotas**: Buscadas de URLs configuradas e adicionadas ao conjunto de instruções do sistema.
-- **Modelo de prompt do usuário**: Substitui `{prompt}` pelo texto de cada mensagem do usuário antes de enviá-lo ao modelo. A mensagem modelada é enviada apenas como texto, portanto, a mídia anexada às mensagens do usuário não é enviada ao modelo quando um modelo está definido.
-- **Preenchimento inicial do assistente**: Adiciona conteúdo inicial do assistente antes da geração quando o modelo suporta prefill.
+- **System instructions**: Adicionadas ao conjunto de instruções do sistema.
+- **Remote system instruction sources**: Buscadas de URLs configuradas e adicionadas ao conjunto de instruções do sistema.
+- **User prompt template**: Substitui `{prompt}` pelo texto de cada mensagem do usuário antes de enviá-la ao modelo. A mensagem com modelo é enviada apenas como texto, portanto mídia anexada às mensagens do usuário não é enviada ao modelo quando um modelo está definido.
+- **Assistant prefill**: Adiciona conteúdo inicial do assistente antes da geração quando o modelo suporta prefill.
 
-Fontes de instrução remotas são buscadas como texto, e cada resposta tem um limite de tamanho; consulte [Limites de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#remote-instruction-sources). Sua duração de cache é configurável de 0 (sem cache) a 86.400 segundos; o padrão é 600 segundos. Cabeçalhos configurados em uma fonte são enviados com cada busca, então uma fonte pode exigir um token. Para manter um prompt editável no git e servi-lo por meio de um gateway, consulte [onde os objetos de prompt podem viver após o encerramento da OpenAI](https://aivax.net/blog/openai-prompt-objects-agent-builder-shutdown-what-you-lose/).
+Fontes de instruções remotas são buscadas como texto, e cada resposta tem um limite de tamanho; consulte [Limites de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#remote-instruction-sources). A duração do cache delas é configurável de 0 (sem cache) a 86.400 segundos; o padrão é 600 segundos. Cabeçalhos configurados em uma fonte são enviados com cada busca, portanto uma fonte pode exigir um token. Para manter um prompt editável no git e servi-lo por meio de um gateway, consulte [onde objetos de prompt podem ficar após o encerramento da OpenAI](https://aivax.net/blog/openai-prompt-objects-agent-builder-shutdown-what-you-lose/).
 
-Se uma fonte não puder ser lida (resposta acima do limite, falha na solicitação ou URL insegura), ela não contribui com texto e a própria solicitação não falha.
+Se uma fonte não puder ser lida (resposta acima do limite, solicitação com falha ou URL insegura), ela não contribui com texto e a própria solicitação não falha.
 
-Alguns modelos não suportam preenchimento inicial do assistente, temperatura, sequências de parada ou esforço de raciocínio. A validação integrada do modelo rejeita configurações incompatíveis do gateway quando essas limitações são conhecidas.
+Alguns modelos não suportam prefill do assistente, temperatura, sequências de parada ou esforço de raciocínio. A validação integrada de modelos rejeita configurações de gateway incompatíveis quando essas limitações são conhecidas.
 
-## Habilidades
+## Skills
 
-Habilidades são pacotes de instrução sob demanda disponíveis para o modelo. Use-os para instruções especializadas que apenas algumas tarefas precisam. Quando um gateway habilita habilidades, o AIVAX carrega as habilidades da conta configuradas no gateway e pode expor funções integradas relacionadas às habilidades.
+Skills são pacotes de instruções sob demanda disponíveis para o modelo. Use-as para instruções especializadas que apenas algumas tarefas precisam. Quando um gateway ativa skills, o AIVAX carrega as skills da conta configuradas no gateway e pode expor funções integradas relacionadas a skills.
 
-Leia mais sobre [habilidades](https://docs.aivax.net/pt-br/docs/inference/skills.md).
+Leia mais sobre [skills](https://docs.aivax.net/pt-br/docs/inference/skills.md).
 
-## Pré-processamento multimodal
+## Multimodal pre-processing
 
-O pré-processamento multimodal converte conteúdo de mídia selecionado em texto antes da chamada principal do modelo. Cada tipo de conteúdo (imagens, áudio, vídeo e arquivos) usa seu próprio motor: um modelo multimodal menor (`InferenceLow`) ou maior (`InferenceHigh`), OCR para imagens e arquivos, ou fala-para-texto para áudio. Consulte [Pré-processamento multimodal](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) para os motores aceitos.
+O pré-processamento multimodal converte conteúdo de mídia selecionado em texto antes da chamada principal ao modelo. Cada tipo de conteúdo (imagens, áudio, vídeo e arquivos) usa seu próprio mecanismo: um modelo multimodal menor (`InferenceLow`) ou maior (`InferenceHigh`), OCR para imagens e arquivos, ou conversão de fala em texto para áudio. Consulte [Multimodal pre-processing](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) para os mecanismos aceitos.
 
-A configuração do gateway `multimodalResolverParameters` substitui as sinalizações `enabledMultimodalFeatures` obsoletas. Gateways que ainda usam as sinalizações continuarão funcionando com os motores equivalentes até que `multimodalResolverParameters` seja definido.
+A configuração do gateway `multimodalResolverParameters` substitui as flags obsoletas `enabledMultimodalFeatures`. Gateways que ainda usam as flags continuam funcionando com os mecanismos equivalentes até que `multimodalResolverParameters` seja definido.
 
-Use o pré-processamento quando o modelo principal for focado em texto ou quando você quiser que o AIVAX normalize a mídia em contexto textual. Para modelos multimodais diretos, envie a mídia original sem pré-processamento para que o modelo possa inspecioná-la diretamente.
+Use o pré-processamento quando o modelo principal é voltado para texto ou quando você quer que o AIVAX normalize mídia em contexto textual. Para modelos multimodais diretos, envie a mídia original sem pré-processamento para que o modelo possa inspecioná-la diretamente.
 
-## Parametrização
+## Parameterization
 
-O gateway define opções padrão de solicitação do modelo, como:
+O gateway define opções padrão de solicitação de modelo, como:
 
 - `temperature`
 - `top_p`
@@ -124,33 +144,33 @@ O gateway define opções padrão de solicitação do modelo, como:
 
 Valores em nível de solicitação podem substituir valores do gateway quando o endpoint suporta o parâmetro. `seed` é aceito apenas por solicitação. `frequency_penalty` é configurado apenas no gateway e não é substituído por solicitação. Alguns modelos integrados rejeitam parâmetros específicos, e provedores BYOK podem ter suas próprias restrições.
 
-## Truncamento de contexto
+## Context truncation
 
-`contextMaximumSize`, `contextOverflowAction` e `toolContextCount` mantêm conversas longas dentro de um tamanho máximo de entrada. Consulte [Truncamento de contexto](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md).
+`contextMaximumSize`, `contextOverflowAction` e `toolContextCount` mantêm conversas longas dentro de um tamanho máximo de entrada. Consulte [Context truncation](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md).
 
-## Moderação
+## Moderation
 
-A moderação de entrada bloqueia solicitações inseguras ou fora da política antes que o modelo principal as responda. Consulte [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md).
+A moderação de entrada bloqueia solicitações inseguras ou fora da política antes que o modelo principal as responda. Consulte [Moderation](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md).
 
-## Ferramentas do lado do servidor
+## Server-side tools
 
 Ferramentas do lado do servidor são funções internas executadas pelo AIVAX durante a inferência. Elas podem vir de:
 
 - Ferramentas integradas.
 - Funções de protocolo.
-- Fontes de funções de protocolo remotas.
+- Fontes remotas de funções de protocolo.
 - Fontes MCP.
 - RAG QueryFunction.
-- Habilidades.
+- Skills.
 - Ambiente bash opcional.
 
-Eventos de ferramentas do lado do servidor podem ser transmitidos para clientes como atualizações `servertool`.
+Eventos de ferramentas do lado do servidor podem ser transmitidos aos clientes como atualizações `servertool`.
 
-## Ferramentas integradas
+## Built-in tools
 
-Ferramentas integradas podem ser configuradas em um gateway ou fornecidas por solicitação com `builtin_tools`. As sinalizações de ferramentas integradas disponíveis incluem:
+Ferramentas integradas podem ser configuradas em um gateway ou fornecidas por solicitação com `builtin_tools`. As flags de ferramentas integradas disponíveis incluem:
 
-- `DateTime` — data e hora atuais através de `get_date_time`, no fuso horário do gateway (`parameters.timeZone`, padrão `America/Sao_Paulo`).
+- `DateTime` — data e hora atuais por meio de `get_date_time`, no fuso horário do gateway (`parameters.timeZone`, padrão `America/Sao_Paulo`).
 - `WebSearch`
 - `OpenUrl`
 - `Code`
@@ -161,18 +181,20 @@ Ferramentas integradas podem ser configuradas em um gateway ou fornecidas por so
 - `XPostsSearch`
 - `ImageGeneration`
 
-Consulte [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md).
+Consulte [Built-in tools](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md).
 
-## MCP e funções de protocolo
+## MCP and protocol functions
 
-Ferramentas listadas por uma fonte MCP ficam disponíveis para o modelo com seus esquemas declarados. Resultados de ferramentas MCP podem incluir texto, imagens e áudio; resultados de mídia são anexados à conversa como mensagens adicionais quando suportados.
+Ferramentas listadas por uma fonte MCP ficam disponíveis para o modelo com seus esquemas declarados. Resultados de ferramentas MCP podem incluir texto, imagens e áudio; resultados de mídia são anexados à conversa como mensagens adicionais quando suportado.
 
-Consulte [Funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) e [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md).
+Funções de protocolo expõem callbacks HTTP ou URLs de callback do AIVAX como ferramentas chamáveis pelo modelo. Fontes remotas de funções de protocolo são buscadas e armazenadas em cache antes que suas ferramentas fiquem disponíveis para o modelo.
 
-## Interpretador de função
+Consulte [Protocol functions](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) e [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md).
 
-O interpretador de função está obsoleto. Consulte [Interpretador de função](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md).
+## Function interpreter
+
+O interpretador de funções está obsoleto. Consulte [Function interpreter](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md).
 
 ## Workers
 
-Workers chamam seu endpoint externo durante eventos do gateway, para que seu próprio código possa permitir, interromper ou alterar a solicitação. Configure eventos de worker e detalhes do endpoint nos parâmetros do gateway e implemente o comportamento do evento no seu endpoint. Consulte [AI Workers](https://docs.aivax.net/pt-br/docs/inference/workers.md).
+Workers chamam seu endpoint externo durante eventos do gateway, para que seu próprio código possa permitir, interromper ou alterar a solicitação. Configure eventos de worker e detalhes do endpoint nos parâmetros do gateway, e implemente o comportamento do evento no seu endpoint. Consulte [AI Workers](https://docs.aivax.net/pt-br/docs/inference/workers.md).

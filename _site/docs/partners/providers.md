@@ -10,7 +10,7 @@ To offer your models, contact the AIVAX team through the [contact page](https://
 
 During onboarding, provide the complete HTTPS catalog URL and a provider-issued API key for AIVAX to use for both the catalog and inference requests. Keep the key confidential and coordinate changes to the URL or key with the AIVAX team. Do not embed credentials in any URL.
 
-AIVAX can restrict which provider tags, public AIVAX models, and hosts a partner may list. If a provider tag or a host in the provider profile is not allowed, its offers are omitted. An unapproved model or inference host only affects the corresponding model or endpoint.
+AIVAX can restrict which provider tags, exact partner catalog model names, and hosts a partner may list. Model filtering matches `models[].name` exactly—the catalog identifier agreed with AIVAX—not the public AIVAX model name or `endpoints[].modelName`. Clients continue using the unchanged public model names. If a provider tag or a host in the provider profile is not allowed, its offers are omitted. An unapproved model or inference host only affects the corresponding model or endpoint.
 
 ## Serve your catalog
 
@@ -18,7 +18,7 @@ AIVAX requests the configured URL with `GET`, `Authorization: Bearer <provider-i
 
 Each successful snapshot replaces the preceding snapshot, rather than merging with it. Include every offer you want to keep. To withdraw all your offers, return a valid snapshot with `"models": []`.
 
-For each model `name`, use the integration identifier AIVAX provides during onboarding. It may differ from both the public AIVAX model ID and the ID your endpoint accepts. A name that does not match an integration identifier does not add a model or an offer. Each model must have at least one endpoint. Set `modelName` if your endpoint accepts a different ID; otherwise AIVAX sends the integration identifier.
+For each model `name`, use the exact catalog identifier agreed with AIVAX during onboarding. It may differ from both the public AIVAX model name and the ID your endpoint accepts. When model filtering is enabled, AIVAX ignores offers whose catalog names are not on the approved list. Each model must have at least one endpoint. Set `modelName` if your endpoint accepts a different ID; otherwise AIVAX sends the catalog identifier.
 
 The endpoint `url` must be an HTTPS API base URL without credentials, a query, or a fragment. The `transport` must be `chatcompletions` or `responses`.
 

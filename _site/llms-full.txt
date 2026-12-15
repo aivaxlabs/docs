@@ -2727,6 +2727,8 @@ Requests sent with a private key can override supported gateway values for that 
 | `temperature`, `top_p`, `seed`, `presence_penalty` | Sampling parameters. |
 | `reasoning_effort`, `verbosity` | Reasoning and verbosity settings, when the model supports them. |
 | `max_completion_tokens`, `stop` | Output length and stop sequences. |
+| `knowledge` | Adds [collections and search settings](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) without removing gateway collections. |
+| `sandboxing` | Enables [virtual Bash](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request). If supplied, `options` replaces the gateway's shell settings. |
 | `tools` | Adds client-side tools to the gateway tools. |
 | `builtin_tools` | Enables additional [built-in tools](https://docs.aivax.net/docs/inference/chat-completions/built-in-tools.md). |
 | `response_schema`, `response_format` | [Structured output](https://docs.aivax.net/docs/inference/chat-completions/structured-output.md). |
@@ -2737,7 +2739,7 @@ Requests sent with a private key can override supported gateway values for that 
 
 To compare how the same `reasoning_effort` level behaves on OpenAI, Claude and Gemini models, see [how to set reasoning effort across OpenAI, Anthropic and Gemini](https://aivax.net/blog/reasoning-is-a-protocol-not-just-a-model-setting/).
 
-`frequency_penalty` is configured only on the gateway. Instructions, RAG, MCP sources, protocol functions, skills, workers, and moderation cannot be overridden per request.
+`frequency_penalty` is configured only on the gateway. Instructions, MCP sources, protocol functions, skills, workers, and moderation cannot be overridden per request.
 
 Public API keys accept only a small set of request fields and reject the others; see [Limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#public-api-keys).
 
@@ -2900,6 +2902,8 @@ Use a direct call for simple tasks, tests, internal routines, and integrations w
 
 Use an AI Gateway when behavior needs to be stable, auditable, and reusable. Gateways are better for support assistants, chat bots, RAG agents, permanent tools, workers, skills, and configurations shared by multiple clients. See [Inference with AI Gateways](https://docs.aivax.net/docs/inference/chat-completions/ai-gateways.md) for how a gateway changes a request.
 
+With a private API key, you can [search collections with `knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) or [enable virtual Bash with `sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request) on a direct call or a gateway request. Both fields go alongside `model` and `messages`. Neither changes the saved gateway.
+
 ## How a request runs
 
 One request can involve several model generations. AIVAX prepares the context, calls the model, runs any server-side tools the model requests, calls the model again with their results, and repeats until the model produces a final answer or requests a tool your client must run.
@@ -3001,7 +3005,7 @@ Before each generation, AIVAX can add context that your request did not contain:
 | Context | Source | Returned to you |
 | --- | --- | --- |
 | System instructions and remote instruction sources | [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md#instructions) | No |
-| Retrieved documents | Gateway [RAG](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) collections | No, unless the model quotes them |
+| Retrieved documents | Collections from the gateway or the request's [`knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) field | No, unless the model quotes them |
 | Skill instructions | [Skills](https://docs.aivax.net/docs/inference/skills.md) the model loads | No |
 | Tool definitions | Gateway tools, MCP sources, protocol functions, `builtin_tools` | No |
 | Descriptions of media | [Multimodal pre-processing](https://docs.aivax.net/docs/inference/chat-completions/multimodal-pre-processing.md) | No |
@@ -3143,8 +3147,8 @@ With a gateway configured with instructions, a collection, and a protocol functi
 | Model and provider | Model, BYOK endpoint, model routing, provider routing | Provider routing, with [`routing_options`](https://docs.aivax.net/docs/inference/routing/setup-routing.md#override-routing-per-request) |
 | Instructions | System instructions, remote sources, prompt template, prefill | No. The request can add its own `system` messages. |
 | Parameters | Temperature, top-p, penalties, stop, output limit, reasoning effort, verbosity, seed | Yes, except `frequency_penalty` |
-| Knowledge | Collections, query strategy, result limits, reranker | No |
-| Tools | Built-in tools, MCP sources, protocol functions, skills, shell, raw tools | The request can add `tools` and `builtin_tools`, but cannot remove gateway tools. |
+| Knowledge | Collections, query strategy, result limits, reranker | [`knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) adds collections and overrides search settings. It cannot remove gateway collections. |
+| Tools | Built-in tools, MCP sources, protocol functions, skills, shell, raw tools | The request can add `tools` and `builtin_tools` and enable or configure virtual Bash with [`sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request). |
 | Media | Multimodal pre-processing engines, `DisableMultiModalInput` | Engines, with `multimodal_resolver` |
 | Context | Context window, overflow action, tool message truncation | No |
 | Policy | Moderation, workers | No |
@@ -3232,16 +3236,36 @@ Steps 1 to 6 run once per request. Steps 7 to 12 form the agentic loop and run a
 
 ## RAG
 
-The RAG step adds knowledge from your documents to the model context. It links [collections](https://docs.aivax.net/docs/rag/collections.md) to an AI Gateway. The gateway controls:
+Use `knowledge` in a [Chat Completions request](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#endpoint) to search [collections](https://docs.aivax.net/docs/rag/collections.md) without setting up a gateway. Any `knowledge` object requires a private API key with `RagRead` permission, including when `collections` is empty. Replace `<collection-id>` with the UUID of a collection containing your return policy.
 
-- Collections included in retrieval.
-- Maximum number of retrieved documents.
-- Minimum score.
-- Reranker name.
-- Whether chunk references are included.
-- Query strategy.
+```json
+{
+    "model": "@openai/gpt-6-luna",
+    "messages": [
+        { "role": "user", "content": "How long do I have to return an order?" }
+    ],
+    "knowledge": {
+        "collections": ["<collection-id>"],
+        "max_results": 3,
+        "min_score": 0.4
+    }
+}
+```
 
-When a gateway has knowledge collections and the latest user message contains text, AIVAX can retrieve matching documents before the model call. For injection strategies, the retrieved context is inserted at the beginning of the last user message. If a linked collection has its own context text, that collection context is added to system instructions.
+This request searches for up to three matches with a score of at least 0.4. If `model` names an AI Gateway, `knowledge.collections` adds to its collections without duplicates. The array is required whenever you send `knowledge`. Use `"collections": []` to adjust the search without adding or removing collections.
+
+Other fields override the gateway for this request only. Omit a field to keep the gateway setting. For direct calls, the defaults are:
+
+| Field in `knowledge` | Default | How to use it |
+| --- | --- | --- |
+| `query_strategy` | `Plain` | Choose how to form the query or let the model decide when to search. See the strategies below. |
+| `query_strategy_options` | Both sizes default to `3` | Set `concatenateContextSize` for `Concatenate` or `rewriteContextSize` for `UserRewrite` and `FullRewrite`. Supplying this object replaces the gateway's strategy options. |
+| `max_results` | `5` | Set the maximum number of matches to an integer from `1` to `99`. |
+| `min_score` | `0.2` | Set a score threshold from `0` to `1`, inclusive. |
+| `use_references` | `false` | Set to `true` to include documents referenced by matching chunks. |
+| `reranker` | Reflex | Choose a [reranker](https://docs.aivax.net/docs/rag/reranking.md) by name, or use `none` to disable reranking. |
+
+When the latest user message contains text, AIVAX can retrieve matching documents before the model call. For injection strategies, the retrieved context is inserted at the beginning of the last user message. If a linked collection has its own context text, that collection context is added to system instructions.
 
 Query strategies:
 
@@ -3541,7 +3565,7 @@ Tools let the model request actions and data. AIVAX supports two execution model
 
 | | Client-side tools | Server-side tools |
 | --- | --- | --- |
-| Defined by | `tools` in the request or in the gateway | Gateway MCP sources, protocol functions, skills, shell, and built-in tools; `builtin_tools` in the request |
+| Defined by | `tools` in the request or in the gateway | Gateway MCP sources, protocol functions, skills, shell, and built-in tools; `builtin_tools` and [`sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request) in the request |
 | Executed by | Your application | AIVAX |
 | Returned to you | As `tool_calls`, which end the response | As `servertool` events while streaming; the final answer includes their effect |
 | Results | Your application sends them back as `tool` messages | AIVAX adds them to the conversation and continues |
@@ -3620,7 +3644,7 @@ In one request, AIVAX runs the server-side tools the model calls and continues g
 ## Requirements
 
 - The model must support function calling. For a model without reliable native tool calling, a gateway can use a [tool handler](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md#tool-handler).
-- Tool names must be unique across all tools of the request. The names `shell` and `read_skill` are reserved when the gateway uses the shell.
+- Tool names must be unique across all tools of the request. The names `shell` and `read_skill` are reserved when the shell is enabled.
 - Public API keys can send `tools`, but the gateway's server-side tools are not used; see [Limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#public-api-keys).
 
 Every tool adds its name, description, and schema to the input of each request. Expose only the tools the task needs, and give them specific names and restrictive schemas; see [Choosing the function name](https://docs.aivax.net/docs/tools/mcp.md#choosing-the-function-name).
@@ -5652,7 +5676,9 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Pareto High prioritizes capability, while Pareto Low prioritizes cost efficiency. Both can favor better value for the same quota when quality and observed response times are comparable. The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
+Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Each router considers both factors, so they can select the same model.
+
+The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
 
@@ -5662,7 +5688,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 | Model | Input budget |
 | --- | --- |
-| DeepSeek V4.1 Flash<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
+| DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
+| DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
 | GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
 | GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
@@ -5675,7 +5702,9 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
 | Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
 
-As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each model.
+As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
+
+Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
 
 The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
@@ -10114,7 +10143,34 @@ AIVAX offers a virtual shell environment that can be used by agent assistants to
 
 The shell environment allows moving selected model tools to the shell side, turning them into CLI commands. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use through command-line arguments and pipes.
 
-When enabled in an AI Gateway, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
+When you enable virtual Bash in an AI Gateway or a Chat Completions request, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
+
+## Enable virtual Bash for one request
+
+With a private API key, add `sandboxing` to a [Chat Completions request](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#endpoint). The required `mode` accepts only `virtualbash`. This example gives the model a temporary workspace without network commands:
+
+```json
+{
+    "model": "@openai/gpt-6-luna",
+    "messages": [
+        { "role": "user", "content": "Use the shell to sort these names: Zoe, Ana, Luca." }
+    ],
+    "sandboxing": {
+        "mode": "virtualbash",
+        "options": { "allowInternetAccess": false }
+    }
+}
+```
+
+If `model` names an AI Gateway, omit `options` to keep its shell settings. Supplying `options` replaces those settings for this request. For example, if the gateway disables network commands and you send only `culture`, network commands are enabled again by default. Include `allowInternetAccess: false` to keep them disabled.
+
+| Field in `sandboxing.options` | Default | Effect |
+| --- | --- | --- |
+| `allowInternetAccess` | `true` | Enables [network commands](#internet-access). |
+| `allowDataPersistence` | `false` | Set to `true` and send a nonempty top-level `user` to [keep files](#data-persistence) across requests for that user. |
+| `toolList` | `[]` | Matches server-side tool names, ignoring case. Use `*` for any sequence of characters and `?` for one character. |
+| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
+| `culture` | `""` (invariant) | Sets the language for day and month names, for example `pt-BR`. |
 
 ## Design for the limits
 
@@ -10151,7 +10207,7 @@ Enable persistence only for data the user expects to survive — working documen
 
 ## Internet access
 
-By default, the shell has internet access through `curl`, `wget` and `ping`. Set `bashOptions.allowInternetAccess` to `false` to remove the network commands and run fully offline.
+By default, the shell has internet access through `curl`, `wget` and `ping`. To remove these commands, set `sandboxing.options.allowInternetAccess` to `false` in the request or `bashOptions.allowInternetAccess` to `false` in the gateway. `toolList` controls which tools move into the shell, not which native commands are available.
 
 ## Pricing and limits
 
@@ -11017,7 +11073,7 @@ To offer your models, contact the AIVAX team through the [contact page](https://
 
 During onboarding, provide the complete HTTPS catalog URL and a provider-issued API key for AIVAX to use for both the catalog and inference requests. Keep the key confidential and coordinate changes to the URL or key with the AIVAX team. Do not embed credentials in any URL.
 
-AIVAX can restrict which provider tags, public AIVAX models, and hosts a partner may list. If a provider tag or a host in the provider profile is not allowed, its offers are omitted. An unapproved model or inference host only affects the corresponding model or endpoint.
+AIVAX can restrict which provider tags, exact partner catalog model names, and hosts a partner may list. Model filtering matches `models[].name` exactly—the catalog identifier agreed with AIVAX—not the public AIVAX model name or `endpoints[].modelName`. Clients continue using the unchanged public model names. If a provider tag or a host in the provider profile is not allowed, its offers are omitted. An unapproved model or inference host only affects the corresponding model or endpoint.
 
 ## Serve your catalog
 
@@ -11025,7 +11081,7 @@ AIVAX requests the configured URL with `GET`, `Authorization: Bearer <provider-i
 
 Each successful snapshot replaces the preceding snapshot, rather than merging with it. Include every offer you want to keep. To withdraw all your offers, return a valid snapshot with `"models": []`.
 
-For each model `name`, use the integration identifier AIVAX provides during onboarding. It may differ from both the public AIVAX model ID and the ID your endpoint accepts. A name that does not match an integration identifier does not add a model or an offer. Each model must have at least one endpoint. Set `modelName` if your endpoint accepts a different ID; otherwise AIVAX sends the integration identifier.
+For each model `name`, use the exact catalog identifier agreed with AIVAX during onboarding. It may differ from both the public AIVAX model name and the ID your endpoint accepts. When model filtering is enabled, AIVAX ignores offers whose catalog names are not on the approved list. Each model must have at least one endpoint. Set `modelName` if your endpoint accepts a different ID; otherwise AIVAX sends the catalog identifier.
 
 The endpoint `url` must be an HTTPS API base URL without credentials, a query, or a fragment. The `transport` must be `chatcompletions` or `responses`.
 
@@ -11858,6 +11914,23 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
+
+## Monday, December 14th, 2026
+
+Fixes:
+
+- **Subscription models — Throughput.** Performance estimates in [AIVAX Coder](https://coder.aivax.net/#models) reflect recent model performance; billing and quota usage are unaffected.
+
+Changes:
+
+- **Console — Usage and limits in Account.** View your current plan, balance, storage and subscription usage in the Usage and limits tab of your account. The previous Usage page now opens that tab. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
+- **AIVAX Coder — 48-hour model history.** Expand a model in the [comparison table](https://coder.aivax.net/#models) to compare throughput, latency, failed availability checks and savings for the selected plan over the last 48 hours. The charts mark [estimated values](https://docs.aivax.net/docs/inference/subscription-models/overview.md) with **≈**.
+- **Chat Completions — Collection search and virtual Bash.** With a private API key, you can [search collections with `knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) and [enable virtual Bash with `sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request) for a single request, with or without an AI Gateway. Collection search requires `RagRead` permission.
+- **Subscription models — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` with your [subscription quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md). The 1017 version remains available under its existing ID.
+- **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now weigh model intelligence and value for the same quota together, with High prioritizing intelligence and Low prioritizing value. Both can select the same model, so use a specific model ID if you need particular capabilities.
+- **Models — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` and `@model-router/deepseek:budget` now select `@deepseek/deepseek-v4.1-flash-1214` for [chat completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). To keep the previous version and its pricing, specify `@deepseek/deepseek-v4.1-flash-1017`.
+- **Models — DeepSeek V4.1 Flash 1214 Abliterated.** The catalog lists `@deepseek/deepseek-v4.1-flash-1214-abliterated` separately with the `Uncensored` capability. Check for an available [provider route](https://docs.aivax.net/docs/inference/routing/special-providers.md) before sending requests.
+- **RAG — WebSocket import validation.** [JSONL imports](https://docs.aivax.net/docs/rag/documents.md#batch-import) can report document creation errors when a block reaches 300 nonblank lines or when you send `END`, rather than after each message. Use `progress.committed` to track saved lines and wait for `completed` before treating the import as successful.
 
 ## Sunday, December 13th, 2026
 

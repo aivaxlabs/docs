@@ -39,6 +39,8 @@ Requests sent with a private key can override supported gateway values for that 
 | `temperature`, `top_p`, `seed`, `presence_penalty` | Sampling parameters. |
 | `reasoning_effort`, `verbosity` | Reasoning and verbosity settings, when the model supports them. |
 | `max_completion_tokens`, `stop` | Output length and stop sequences. |
+| `knowledge` | Adds [collections and search settings](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) without removing gateway collections. |
+| `sandboxing` | Enables [virtual Bash](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request). If supplied, `options` replaces the gateway's shell settings. |
 | `tools` | Adds client-side tools to the gateway tools. |
 | `builtin_tools` | Enables additional [built-in tools](https://docs.aivax.net/docs/inference/chat-completions/built-in-tools.md). |
 | `response_schema`, `response_format` | [Structured output](https://docs.aivax.net/docs/inference/chat-completions/structured-output.md). |
@@ -49,7 +51,7 @@ Requests sent with a private key can override supported gateway values for that 
 
 To compare how the same `reasoning_effort` level behaves on OpenAI, Claude and Gemini models, see [how to set reasoning effort across OpenAI, Anthropic and Gemini](https://aivax.net/blog/reasoning-is-a-protocol-not-just-a-model-setting/).
 
-`frequency_penalty` is configured only on the gateway. Instructions, RAG, MCP sources, protocol functions, skills, workers, and moderation cannot be overridden per request.
+`frequency_penalty` is configured only on the gateway. Instructions, MCP sources, protocol functions, skills, workers, and moderation cannot be overridden per request.
 
 Public API keys accept only a small set of request fields and reject the others; see [Limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#public-api-keys).
 
