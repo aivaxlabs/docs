@@ -166,7 +166,7 @@ See [Web and X search](#web-and-x-search) for search charges. The [plan multipli
 
 ## Included daily allowances
 
-Every plan includes daily allowances for RAG embeddings, Reflex reranking, semantic decisions, and Fetch/OCR extraction. Usage beyond the allowance is charged at the product rates. Compare the allowances in [Plans and limits](plans-and-limits.md#included-daily-subscription-allowances). These allowances do not cover text-model inference; see [Subscription models](#subscription-models).
+Every plan includes daily allowances for RAG embeddings, Reflex reranking, and Fetch/OCR extraction. Usage beyond the allowance is charged at the product rates. Compare the allowances in [Plans and limits](plans-and-limits.md#included-daily-subscription-allowances). These allowances do not cover text-model inference; see [Subscription models](#subscription-models).
 
 ## Subscription models
 
