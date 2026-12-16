@@ -1,12 +1,12 @@
 ---
-{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: cae186f6c69b7dfc}
+{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: 9e2f43fa63a1625a}
 ---
 
 # Filtros Avançados
 
-Um filtro avançado, também chamado de filtro de documento, restringe uma busca RAG aos documentos que atendem a uma condição, como uma tag, um valor de metadado ou um intervalo de datas. Apenas os documentos que passam pelo filtro são classificados por similaridade semântica, portanto, os resultados nunca incluem documentos fora do filtro. Para um tutorial orientado a tarefas, consulte [Como filtrar resultados RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/).
+Um filtro avançado, também chamado de filtro de documento, restringe uma busca RAG aos documentos que correspondem a uma condição, como uma tag, um valor de metadado ou um intervalo de datas. Apenas os documentos que passam pelo filtro são classificados por similaridade semântica. No entanto, a [expansão de referência](semantic-search.md#retrieve-neighboring-chunks) pode anexar documentos que não correspondem ao filtro. Para um passo a passo orientado a tarefas, consulte [Como filtrar resultados de RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/).
 
-Os filtros são aplicados **antes** que os termos de busca sejam incorporados (embedded). Quando nenhum documento corresponde ao filtro, a solicitação retorna um resultado vazio sem custo.
+Os filtros são aplicados **antes** que os termos de busca sejam incorporados. Quando nenhum documento corresponde ao filtro, a solicitação retorna um resultado vazio sem custo.
 
 Alguns exemplos de filtros:
 
@@ -22,12 +22,12 @@ Um filtro é uma ou mais **condições** unidas por `and`, `or` e `not`. Cada co
 
 ```text
 metadata.pages   >   10
-└── campo ──┘   └op┘ └valor┘
+└── field ──┘   └op┘ └value┘
 ```
 
 - **Campo** — o que observar: `name`, `content`, `reference`, `tags`, `createdAt`, `updatedAt` ou `metadata.<key>`. Consulte [Campos](#fields).
 - **Operador** — como comparar: `=`, `>`, `contains`, `in`, `has`, `exists` e outros. Consulte [Operadores](#operators).
-- **Valor** — um literal para comparação: uma string entre aspas, um número, `true`, `false`, `null`, uma data ou uma lista entre parênteses. Consulte [Valores](#values).
+- **Valor** — um literal para comparar: uma string entre aspas, um número, `true`, `false`, `null`, uma data ou uma lista entre parênteses. Consulte [Valores](#values).
 
 O valor deve ser sempre um literal. Funções, aritmética, conversões de tipo e comparações entre dois campos não são suportadas. Palavras-chave, operadores e nomes de campos não diferenciam maiúsculas de minúsculas: `AND`, `And` e `and` são equivalentes.
 
@@ -37,7 +37,7 @@ O valor deve ser sempre um literal. Funções, aritmética, conversões de tipo 
 | --- | --- | --- |
 | `name` | texto | O nome do documento (`docid` em importações JSONL). |
 | `content` | texto | O texto do documento indexado. |
-| `reference` | texto | A referência do documento que agrupa documentos relacionados, como trechos de uma única fonte. Documentos sem referência nunca correspondem a uma condição positiva sobre ela. |
+| `reference` | texto | A referência do documento que agrupa documentos relacionados, como chunks de uma mesma fonte. Documentos sem referência nunca correspondem a uma condição positiva sobre ela. |
 | `tags` | lista de texto | As tags do documento (`__tags`). |
 | `createdAt` | data e hora | Quando o documento foi criado. |
 | `updatedAt` | data e hora | Quando o documento foi atualizado pela última vez. |
@@ -47,22 +47,22 @@ Consulte [Documentos](documents.md#anatomy-of-a-document) para saber como esses 
 
 ## Operadores
 
-Cada operador funciona apenas com campos e tipos de valores específicos. Qualquer outra combinação, como `tags = "x"` ou `name > "a"`, é rejeitada.
+Cada operador funciona apenas com campos e tipos de valor específicos. Qualquer outra combinação, como `tags = "x"` ou `name > "a"`, é rejeitada.
 
 ### Igualdade
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `=` | Igual | `name`, `content`, `reference`, `createdAt`, `updatedAt`, `metadata.<key>` | `name = "refund-policy"` |
-| `!=` | Diferente; exatamente `not field = value` | Igual ao `=` | `metadata.lang != "en"` |
+| `=` | Igual a | `name`, `content`, `reference`, `createdAt`, `updatedAt`, `metadata.<key>` | `name = "refund-policy"` |
+| `!=` | Diferente de; exatamente `not field = value` | Os mesmos que `=` | `metadata.lang != "en"` |
 
-Para `metadata.<key>`, o valor pode ser texto, número, `true`, `false` ou `null`. A comparação de texto ignora maiúsculas/minúsculas e acentos; consulte [Strings](#strings).
+Para `metadata.<key>`, o valor pode ser texto, um número, `true`, `false` ou `null`. A comparação de texto ignora maiúsculas/minúsculas e acentos; consulte [Strings](#strings).
 
 ### Ordenação
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `>` `>=` `<` `<=` | Maior ou menor que | `createdAt`, `updatedAt`, numérico `metadata.<key>` | `metadata.pages > 10` |
+| `>` `>=` `<` `<=` | Maior ou menor que | `createdAt`, `updatedAt`, `metadata.<key>` numérico | `metadata.pages > 10` |
 
 A ordenação funciona com datas para `createdAt` e `updatedAt`, e apenas com **números** para metadados. Datas ou textos armazenados em metadados não podem ser ordenados; consulte [Metadados](#metadata).
 
@@ -70,9 +70,9 @@ A ordenação funciona com datas para `createdAt` e `updatedAt`, e apenas com **
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `contains` | Inclui o texto; consulte [Preços e limites](#pricing-and-limits) para o comprimento mínimo | `name`, `content`, `reference`, texto `metadata.<key>` | `content contains "late fee"` |
-| `startswith` | Começa com o texto | Mesmo | `name startswith "contract-"` |
-| `endswith` | Termina com o texto | Mesmo | `name endswith ".pdf"` |
+| `contains` | Inclui o texto; consulte [Preços e limites](#pricing-and-limits) para o comprimento mínimo | `name`, `content`, `reference`, `metadata.<key>` de texto | `content contains "late fee"` |
+| `startswith` | Começa com o texto | Os mesmos | `name startswith "contract-"` |
+| `endswith` | Termina com o texto | Os mesmos | `name endswith ".pdf"` |
 
 Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os termos de busca para significado e o filtro para restrições exatas.
 
@@ -80,10 +80,10 @@ Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os t
 
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
-| `in` | Igual a qualquer valor na lista | `name`, `content`, `reference`, `tags`, `metadata.<key>` | `metadata.region in ("latam", "emea")` |
-| `has` | A lista contém o valor | `tags`, array `metadata.<key>` | `tags has "finance"` |
+| `in` | Igual a qualquer valor da lista | `name`, `content`, `reference`, `tags`, `metadata.<key>` | `metadata.region in ("latam", "emea")` |
+| `has` | A lista contém o valor | `tags`, `metadata.<key>` de array | `tags has "finance"` |
 
-`field in (a, b, c)` é equivalente a `field = a or field = b or field = c`. Para `tags`, `in` corresponde a documentos que têm pelo menos uma das tags listadas. `has` é o único operador de estilo igualdade para `tags`; `tags = "x"` é rejeitado.
+`field in (a, b, c)` é equivalente a `field = a or field = b or field = c`. Para `tags`, `in` corresponde a documentos que têm pelo menos uma das tags listadas. `has` é o único operador de igualdade para `tags`; `tags = "x"` é rejeitado.
 
 ### Existência
 
@@ -91,7 +91,7 @@ Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os t
 | --- | --- | --- | --- |
 | `exists` | A chave de metadado está presente, mesmo quando seu valor é `null` | `metadata.<key>` | `metadata.reviewer exists` |
 
-`exists` não recebe valor. Para exigir um valor não nulo, combine-o com `!=`: `metadata.reviewer exists and metadata.reviewer != null`.
+`exists` não recebe valor. Para exigir um valor não nulo, combine com `!=`: `metadata.reviewer exists and metadata.reviewer != null`.
 
 ## Valores
 
@@ -99,11 +99,11 @@ Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os t
 
 Strings usam aspas duplas ou simples. Escape uma aspa dentro de uma string com uma barra invertida: `"say \"hi\""`, `'it\'s'`.
 
-As comparações de texto ignoram maiúsculas/minúsculas e acentos: `name = "relatorio"` corresponde a um documento chamado `Relatório`.
+Comparações de texto ignoram maiúsculas/minúsculas e acentos: `name = "relatorio"` corresponde a um documento chamado `Relatório`.
 
 ### Números
 
-Números usam ponto como separador decimal e podem usar expoente: `10`, `-2.5`, `1e3`. Números nunca são colocados entre aspas; `"100"` é uma string.
+Números usam ponto como separador decimal e podem usar expoente: `10`, `-2.5`, `1e3`. Números nunca são citados; `"100"` é uma string.
 
 ### Booleanos e null
 
@@ -113,7 +113,7 @@ Números usam ponto como separador decimal e podem usar expoente: `10`, `-2.5`, 
 
 `createdAt` e `updatedAt` aceitam datas absolutas e tempos relativos.
 
-**Datas absolutas** usam ISO 8601 dentro de aspas:
+**Datas absolutas** usam ISO 8601 entre aspas:
 
 ```text
 createdAt >= "2026-09-01"
@@ -123,10 +123,10 @@ createdAt >= "2026-09-01T03:00:00Z"
 ```
 
 - Uma data sem hora significa meia-noite.
-- Adicione `Z` ou um deslocamento quando precisar de um instante exato; um valor sem isso é lido no fuso horário do serviço AIVAX.
+- Adicione `Z` ou um deslocamento quando precisar de um instante exato; um valor sem um deles é interpretado no fuso horário do serviço AIVAX.
 - Outros formatos, como `15/06/2025`, são rejeitados.
 
-**Tempos relativos** usam `now`, opcionalmente seguido por `+` ou `-` e uma quantidade com uma unidade, sem aspas:
+**Tempos relativos** usam `now`, opcionalmente seguido de `+` ou `-` e uma quantidade com uma unidade, sem aspas:
 
 | Unidade | Significado |
 | --- | --- |
@@ -134,8 +134,8 @@ createdAt >= "2026-09-01T03:00:00Z"
 | `h` | horas |
 | `d` | dias |
 | `w` | semanas |
-| `mo` | meses civis |
-| `y` | anos civis |
+| `mo` | meses de calendário |
+| `y` | anos de calendário |
 
 ```text
 createdAt >= now-7d
@@ -150,7 +150,7 @@ Uma lista é um ou mais valores separados por vírgulas dentro de parênteses: `
 
 ## Combinando Condições
 
-Junte condições com `and`, `or` e `not`:
+Una condições com `and`, `or` e `not`:
 
 ```text
 not tags has "draft"
@@ -176,16 +176,16 @@ O último exemplo lê uma chave chamada `a.b`, não um caminho aninhado. Índice
 
 | Literal | Corresponde a valores armazenados do tipo |
 | --- | --- |
-| texto | String JSON |
-| número | Número JSON |
-| `true` / `false` | Booleano JSON |
+| texto | string JSON |
+| número | número JSON |
+| `true` / `false` | booleano JSON |
 | `null` | `null` JSON |
 
-Portanto, `metadata.year = 2026` não corresponde a `{"year": "2026"}`, e `metadata.public = true` não corresponde a `{"public": "true"}`. Se seus dados misturarem tipos, liste ambos: `metadata.year in (2026, "2026")`.
+Portanto, `metadata.year = 2026` não corresponde a `{"year": "2026"}`, e `metadata.public = true` não corresponde a `{"public": "true"}`. Se seus dados misturam tipos, liste ambos: `metadata.year in (2026, "2026")`.
 
-Operadores de ordenação funcionam apenas com números nos metadados. Datas armazenadas nos metadados não podem ser comparadas como datas; use `createdAt` e `updatedAt`, ou armazene um número classificável, como um timestamp Unix ou `20260915`.
+Operadores de ordenação funcionam apenas com números em metadados. Datas armazenadas em metadados não podem ser comparadas como datas; use `createdAt` e `updatedAt`, ou armazene um número ordenável, como um timestamp Unix ou `20260915`.
 
-Uma chave ausente nunca corresponde a uma condição positiva, então `metadata.lang != "en"` também corresponde a documentos sem `lang`. Para excluí-los, adicione `metadata.lang exists`.
+Uma chave ausente nunca corresponde a uma condição positiva, portanto `metadata.lang != "en"` também corresponde a documentos sem `lang`. Para excluí-los, adicione `metadata.lang exists`.
 
 Armazene metadados com tipos consistentes por chave e prefira chaves compostas por letras ASCII, dígitos, `-` e `_`.
 
@@ -198,14 +198,14 @@ Armazene metadados com tipos consistentes por chave e prefira chaves compostas p
 | Excluir rascunhos | `not tags has "draft"` |
 | Um documento específico | `name = "refund-policy"` |
 | Documentos de uma mesma família | `name startswith "manual-v2-"` |
-| Todos os trechos de uma fonte | `reference = "manual-v2"` |
-| Conteúdo mencionando um termo | `content contains "late fee"` |
+| Todos os chunks de uma mesma fonte | `reference = "manual-v2"` |
+| Conteúdo que menciona um termo | `content contains "late fee"` |
 | Criados nos últimos 30 dias | `createdAt >= now-30d` |
 | Atualizados em setembro de 2026 | `updatedAt >= "2026-09-01" and updatedAt < "2026-10-01"` |
 | Um valor de metadado | `metadata.department = "finance"` |
 | Vários valores de metadado | `metadata.author.name in ("Ana", "Bruno")` |
 | Intervalo numérico | `metadata.pages > 10 and metadata.pages <= 200` |
-| Sinalizador booleano | `metadata.public = true` |
+| Flag booleana | `metadata.public = true` |
 | Array de metadados contém | `metadata.languages has "pt-BR"` |
 | Chave presente e não nula | `metadata.reviewer exists and metadata.reviewer != null` |
 | Chave ausente | `not metadata.archived exists` |
@@ -216,7 +216,7 @@ Armazene metadados com tipos consistentes por chave e prefira chaves compostas p
 | Em vez de | Escreva |
 | --- | --- |
 | `name == "x"` | `name = "x"` |
-| `lower(name) = "x"` | `name = "x"` (já é insensível a maiúsculas/minúsculas) |
+| `lower(name) = "x"` | `name = "x"` (já não diferencia maiúsculas/minúsculas) |
 | `tags = "x"` | `tags has "x"` |
 | `metadata.price > "100"` | `metadata.price > 100`, com o preço armazenado como número |
 | `createdAt >= "15/06/2025"` | `createdAt >= "2025-06-15"` |
@@ -226,12 +226,12 @@ Armazene metadados com tipos consistentes por chave e prefira chaves compostas p
 
 ## Onde os Filtros São Suportados
 
-Envie o filtro no campo `filter` desses endpoints:
+Envie o filtro no campo `filter` destes endpoints:
 
-- [Consultar coleções](semantic-search.md#query-collections), [Encontrar documentos semelhantes](semantic-search.md#find-similar-documents) e [Navegar por documentos](semantic-search.md#browse-documents)
-- Geração de respostas (consulte a referência de endpoint abaixo)
+- [Consultar coleções](semantic-search.md#query-collections), [Encontrar documentos semelhantes](semantic-search.md#find-similar-documents) e [Navegar documentos](semantic-search.md#browse-documents)
+- Geração de respostas (consulte a referência do endpoint abaixo)
 
-O campo aceita uma string ou um array de strings. Os itens do array são combinados com `and`:
+O campo aceita uma string ou um array de strings. Itens do array são combinados com `and`:
 
 ```json
 {
@@ -257,16 +257,16 @@ Os endpoints de busca também aceitam um filtro para uma única coleção, combi
 }
 ```
 
-Um campo ausente ou `null` significa sem filtro. O nome do campo é `filter`; outros nomes, como `filters`, são ignorados e a busca é executada sem filtro.
+Um campo ausente ou `null` significa nenhum filtro. O nome do campo é `filter`; outros nomes, como `filters`, são ignorados e a busca é executada sem filtro.
 
-Modelos também podem enviar uma string de filtro no argumento opcional `filter` dessas ferramentas:
+Modelos também podem enviar uma string de filtro no argumento opcional `filter` destas ferramentas:
 
 - A ferramenta de busca do [Collections MCP](../mcp-utilities/collections-mcp.md#generated-tools).
-- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [pipeline de processamento](../inference/chat-completions/processing-pipeline.md#rag).
+- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [query](../inference/chat-completions/processing-pipeline.md#rag).
 
-A [`memory_search` tool](../tools/builtin-tools.md#search-memories) também aceita uma string de filtro; consulte sua referência para saber como ela se combina com `query`.
+A ferramenta [`memory_search`](../tools/builtin-tools.md#search-memories) também aceita uma string de filtro; consulte sua referência para saber como ela é combinada com `query`.
 
-A busca RAG automática do gateway, que pesquisa antes da chamada do modelo, não aplica filtros. Um filtro inválido em uma chamada de ferramenta é retornado ao modelo como um erro de ferramenta.
+O RAG automático de gateway, que busca antes da chamada ao modelo, não aplica filtros. Um filtro inválido em uma chamada de ferramenta é retornado ao modelo como um erro de ferramenta.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Query%20collections&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
@@ -274,7 +274,7 @@ A busca RAG automática do gateway, que pesquisa antes da chamada do modelo, nã
 
 ## Preços e limites
 
-Estes limites se aplicam a cada filtro, incluindo filtros usados pela busca de memória e pelo Collections MCP.
+Estes limites se aplicam a todo filtro, incluindo filtros usados pela busca de memória e pelo Collections MCP.
 
 | Limite | Valor |
 | --- | --- |
@@ -287,17 +287,17 @@ Estes limites se aplicam a cada filtro, incluindo filtros usados pela busca de m
 | Comprimento mínimo de `contains` | 3 caracteres |
 | Tempo de execução | 10 segundos |
 
-## Limites
+## Limitações
 
-Condições em `content`, `endswith` e tags levam mais tempo em grandes coleções. Se um filtro exceder o limite de tempo, a solicitação falhará e solicitará condições mais seletivas. Para manter os filtros rápidos:
+Condições sobre `content`, `endswith` e tags demoram mais em coleções grandes. Se um filtro exceder o limite de tempo, a solicitação falha e pede condições mais seletivas. Para manter os filtros rápidos:
 
-- Prefira condições em `name` e metadados.
+- Prefira condições sobre `name` e metadados.
 - Divida corpora muito grandes em coleções menores.
 - Reserve `content contains` para coleções onde ele permanece rápido.
 
 ## Erros
 
-Um filtro inválido retorna `400 Bad Request` com uma mensagem que nomeia o problema e a posição do caractere onde foi encontrado:
+Um filtro inválido retorna `400 Bad Request` com uma mensagem que indica o problema e a posição do caractere onde ele foi encontrado:
 
 ```json
 {
@@ -305,4 +305,4 @@ Um filtro inválido retorna `400 Bad Request` com uma mensagem que nomeia o prob
 }
 ```
 
-Para um array, a mensagem inclui o índice do item inválido, como `Invalid filter at index 1: ...`. Um `filter` que não é uma string ou um array de strings também é rejeitado.
+Para um array, a mensagem inclui o índice do item inválido, como `Invalid filter at index 1: ...`. Um `filter` que não seja uma string ou um array de strings também é rejeitado.

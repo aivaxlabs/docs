@@ -1,12 +1,12 @@
 ---
-{title: Streaming,linkTitle: Streaming,weight: 110,group: Inference,sourceHash: 64658b46fc78e903,aliases: [/docs/pt-br/inference/chat-completions/streaming.html]}
+{title: Streaming,linkTitle: Streaming,weight: 110,group: Inference,sourceHash: 1431ad1d3598fe44,aliases: [/docs/pt-br/inference/chat-completions/streaming.html]}
 ---
 
 # Streaming
 
-Defina `stream: true` para receber a resposta como eventos enviados pelo servidor (SSE) enquanto ela é gerada. Os fragmentos da resposta são enviados como linhas `data:` com objetos JSON `chat.completion.chunk`, e o stream termina com `data: [DONE]`. Os [eventos de keep-alive](#keep-alive) contêm `%ping%` em vez disso, e o [streaming com `json_only`](#streaming-with-json_only) envia JSON bruto em vez de um chunk. SDKs compatíveis com OpenAI analisam esse formato diretamente.
+Defina `stream: true` para receber a resposta como eventos enviados pelo servidor (SSE) enquanto ela é gerada. Os fragmentos da resposta são enviados como linhas `data:` com objetos JSON `chat.completion.chunk`, e o stream termina com `data: [DONE]`. [Eventos de keep-alive](#keep-alive) contêm `%ping%` em vez disso, e [streaming com `json_only`](#streaming-with-json_only) envia JSON bruto em vez de um chunk. SDKs compatíveis com OpenAI analisam esse formato diretamente.
 
-Use streaming para chats voltados ao usuário, para que o usuário veja o progresso enquanto o raciocínio e as ferramentas são executados. O streaming também mantém os dados fluindo, de modo que solicitações longas raramente atinjam timeouts de proxy.
+Use streaming para chats voltados ao usuário, para que o usuário veja o progresso enquanto o raciocínio e as ferramentas são executados. O streaming também mantém os dados fluindo, de modo que solicitações longas raramente atingem timeouts de proxy.
 
 ## Tipos de evento
 
@@ -15,7 +15,7 @@ Use streaming para chats voltados ao usuário, para que o usuário veja o progre
 | `choices[].delta.content` | Um fragmento do texto da resposta. |
 | `choices[].delta.reasoning` | Um fragmento do raciocínio do modelo, quando o modelo o retorna. |
 | `choices[].delta.tool_calls` | Uma chamada de [ferramenta do lado do cliente](tools.md). O stream então termina com `finish_reason: "tool_calls"`. |
-| `servertool` | Uma alteração de estado de [ferramenta do lado do servidor](#server-side-tool-events). `choices` está vazio. |
+| `servertool` | Uma mudança de estado de [ferramenta do lado do servidor](#server-side-tool-events). `choices` está vazio. |
 | `usage` | O último chunk antes de `[DONE]`, com `finish_reason` e uso de tokens. |
 | `error` | Uma falha após o início do stream; consulte [Erros durante um stream](#errors-during-a-stream). |
 
@@ -47,9 +47,9 @@ Enquanto o AIVAX executa uma ferramenta integrada, uma ferramenta MCP ou uma fun
 | `id` | ID da chamada da ferramenta. Todos os eventos de uma chamada compartilham esse ID. |
 | `contents` | Argumentos da ferramenta como uma string JSON. |
 | `state` | `Created` quando a chamada começa, depois `Completed` ou `Failed`. |
-| `explanation` | `{ "reason", "goal" }` quando as [explicações de ferramenta](/docs/pt-br/inference/response-rendering/tool-explanations.md) estão ativadas e o modelo as forneceu; caso contrário, `null`. |
+| `explanation` | `{ "reason", "goal" }` quando [explicações de ferramenta](/docs/pt-br/inference/response-rendering/tool-explanations.md) estão ativadas e o modelo as forneceu; caso contrário, `null`. |
 
-Para receber o raciocínio e a atividade de ferramenta como blocos de texto dentro de `delta.content` em vez de campos separados, use `rendering_mode: "textual_blocks"`; consulte [Orientação de apresentação do chat](/docs/pt-br/inference/response-rendering/chat-presentation-guidance.md).
+Para receber o raciocínio e a atividade da ferramenta como blocos de texto dentro de `delta.content` em vez de campos separados, use `rendering_mode: "textual_blocks"`; consulte [Orientação de apresentação do chat](/docs/pt-br/inference/response-rendering/chat-presentation-guidance.md).
 
 ## Chunk de uso
 
@@ -83,7 +83,11 @@ Para desativar o keep-alive, envie o cabeçalho de solicitação:
 Sse-Stream-Options: no-ping
 ```
 
-Desative-o apenas quando nada entre o seu cliente e o AIVAX fechar conexões ociosas.
+Desative-o apenas quando nada entre o seu cliente e o AIVAX fechar conexões ociosas. Para interromper uma solicitação de streaming, feche a conexão. O AIVAX cancela a geração pendente quando detecta a desconexão. Desativar os keep-alives pode atrasar a detecção.
+
+## Preços e limites
+
+Cada tentativa de chamar um modelo tem 180 segundos para começar a produzir texto, raciocínio ou uma chamada de ferramenta. Keep-alives e atualizações de uso não estendem esse prazo. O limite se aplica tanto a solicitações de streaming quanto às que não são de streaming. O limite de 180 segundos se aplica à primeira saída do modelo, não à duração total da solicitação.
 
 ## Erros durante um stream
 
