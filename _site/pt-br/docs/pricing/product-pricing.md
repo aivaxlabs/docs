@@ -168,7 +168,7 @@ Todos os planos incluem cotas diárias para embeddings RAG, reranking Reflex, de
 
 ## Modelos de assinatura
 
-Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; outros modelos são cobrados às suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; outros modelos são cobrados às suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
 ## Armazenamento
 

@@ -21,7 +21,19 @@
         {{- $href = $target.RelPermalink -}}
         {{- if .markdown }}{{ $href = ($target.OutputFormats.Get "markdown").Permalink }}{{ end -}}
         {{- with $url.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
-        {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+        {{- with $url.Fragment -}}
+            {{- $fragment := . -}}
+            {{- if and (eq $target.Lang "pt-br") (hasPrefix $path "/docs/pricing/") -}}
+                {{- /* 2026-12-16: Translations preserve source URLs, but Hugo derives IDs from localized headings. */ -}}
+                {{- $pricingAnchors := dict
+                    "subscription-renewal" "renovação-de-assinatura"
+                    "subscription-welcome-credit" "crédito-de-boas-vindas-da-assinatura"
+                    "monthly-subscription-model-quota" "cota-mensal-de-modelo-de-assinatura"
+                -}}
+                {{- with index $pricingAnchors $fragment }}{{ $fragment = . }}{{ end -}}
+            {{- end -}}
+            {{- $href = printf "%s#%s" $href $fragment -}}
+        {{- end -}}
     {{- else if or (hasSuffix $url.Path ".md") (hasPrefix $path "/docs/") -}}
         {{- warnf "%s: unresolved link %q" $page.Path $destination -}}
     {{- else if .markdown -}}

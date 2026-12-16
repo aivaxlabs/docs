@@ -2,7 +2,7 @@ Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview
 
 # Modelos de assinatura
 
-Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate e nos [planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto uma solicitação a um deles nunca debita seus créditos.
+Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate e nos [planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) do plano em vez do saldo da conta, portanto uma solicitação a um deles nunca debita seus créditos.
 
 Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
 
@@ -12,7 +12,7 @@ O modelo por trás de qualquer um dos aliases pode mudar ao longo do tempo, e su
 
 ## Modelos disponíveis
 
-Todos os modelos de assinatura compartilham a mesma cota. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) para uma comparação por plano.
+Todos os modelos de assinatura compartilham a mesma cota. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) para uma comparação por plano.
 
 Cada solicitação de assinatura tem um orçamento de entrada de 500.000 tokens antes de quaisquer limites de entrada específicos do plano. A janela de contexto total do catálogo soma o orçamento de saída do modelo a esse orçamento de entrada. A saída é limitada a 262.144 tokens por geração, ou ao limite de saída menor do modelo. O Pareto usa o limite de saída do modelo selecionado para a solicitação.
 
@@ -36,7 +36,7 @@ Como nos outros planos, o uso incluído nos [planos de Coding](https://docs.aiva
 
 Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a taxa de transferência mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
 
-A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
 ## Disponibilidade
 
@@ -44,7 +44,7 @@ Se você precisa de um modelo de assinatura específico, use o ID do modelo em v
 
 ## Quando a cota é esgotada
 
-Se você receber um `429` enquanto ainda tiver cota restante, verifique a mensagem de erro. Uma [renovação com falha](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#subscription-renewal) pausa o acesso mesmo durante o período de graça. Pague a fatura de renovação ou mude para outro plano que inclua modelos de assinatura.
+Se você receber um `429` enquanto ainda tiver cota restante, verifique a mensagem de erro. Uma [renovação com falha](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura) pausa o acesso mesmo durante o período de graça. Pague a fatura de renovação ou mude para outro plano que inclua modelos de assinatura.
 
 Quando a cota é esgotada, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada do saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; modelos regulares são cobrados do saldo pelas suas tarifas.
 

@@ -20,7 +20,7 @@ Uma conta possui apenas um plano por vez. Assinar um plano de codificação subs
 
 Um travessão (`—`) indica que o plano não impõe limite. As solicitações de modelos integrados não possuem limite diário.
 
-Os preços não incluem os [impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments). A cota funciona como a Empresarial: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura compartilham essa cota. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+Os preços não incluem os [impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments). A cota funciona como a Empresarial: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura compartilham essa cota. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
 O uso que uma cota de plano de codificação permite depende do modelo e dos prompts enviados. Uma cota completa vale sempre mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net) mostra o valor atual de cada plano em cada modelo de assinatura.
 

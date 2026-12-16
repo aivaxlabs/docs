@@ -48,4 +48,4 @@ Quando um provedor é suspeito de servir um modelo diferente, a AIVAX o verifica
 
 ## Provedores de modelos de assinatura
 
-[Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) são servidos por endpoints dedicados especiais de um pool interno de provedores. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) do seu plano e estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).
+[Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) são servidos por endpoints dedicados especiais de um pool interno de provedores. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) do seu plano e estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).

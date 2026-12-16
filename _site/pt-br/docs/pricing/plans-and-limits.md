@@ -35,7 +35,7 @@ Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, muitas ger
 
 - **Limite de taxa:** Distribua as solicitações ao longo do tempo. Se você estiver atingindo o limite de tokens, encurte os prompts ou envie menos solicitações longas por minuto. Para um limite diário, aguarde até que a janela diária permita mais solicitações. Para novas tentativas automáticas, respeite `Retry-After` se presente; caso contrário, use atrasos crescentes com um pequeno deslocamento aleatório (jitter) e limite o número de novas tentativas.
 - **Gerações simultâneas:** Deixe algumas gerações terminarem e reduza quantas você executa em paralelo.
-- **Cotas de assinatura pausadas:** Verifique seu [pagamento de renovação](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#subscription-renewal). Pague a fatura ou aguarde a mudança de plano entrar em vigor antes de tentar novamente.
+- **Cotas de assinatura pausadas:** Verifique seu [pagamento de renovação](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura). Pague a fatura ou aguarde a mudança de plano entrar em vigor antes de tentar novamente.
 - **Cota mensal esgotada:** Aguarde a renovação da cota ou escolha explicitamente outro modelo. Modelos regulares são cobrados do seu saldo de crédito; tentar novamente o mesmo modelo de assinatura não restaurará sua cota.
 
 ## Limites da conta
