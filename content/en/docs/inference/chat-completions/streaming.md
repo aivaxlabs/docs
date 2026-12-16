@@ -83,7 +83,11 @@ To disable the keep-alive, send the request header:
 Sse-Stream-Options: no-ping
 ```
 
-Disable it only when nothing between your client and AIVAX closes idle connections.
+Disable it only when nothing between your client and AIVAX closes idle connections. To stop a streaming request, close the connection. AIVAX cancels the pending generation when it detects the disconnect. Disabling keep-alives can delay detection.
+
+## Pricing and limits
+
+Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration.
 
 ## Errors during a stream
 
