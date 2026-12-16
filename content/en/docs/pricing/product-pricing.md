@@ -216,11 +216,21 @@ If a subscription checkout is pending, use the payment link shown in the account
 
 ## Subscription renewal
 
+If your renewal payment fails, all included quotas pause immediately, even during the grace period. Subscription models stop accepting requests without charging your balance. OCR, RAG embeddings and Reflex reranking are charged to your balance at normal rates.
+
+Pay the renewal invoice in your account to resume using your remaining quotas. If you change plans instead, the new plan's allowances apply once the change takes effect.
+
 Subscriptions on accounts suspended by AIVAX do not renew automatically while the account is suspended. Check your subscription after account access is restored.
 
 ## Subscription welcome credit
 
-When your first paid AIVAX subscription is confirmed, you get US$1.00 in your regular account balance. Use it for any AIVAX usage normally charged to that balance. The credit is valid for 365 days, is awarded once per account, and does not generate a service invoice (nota fiscal). The subscription charge is billed separately.
+When AIVAX confirms your first subscription payment, you receive a one-time credit in your regular account balance. The amount depends on that first plan:
+
+- **Coder Lite:** US$0.05
+- **Coder Plus:** US$0.50
+- **Enterprise plans (Pro, Max and Ultimate):** US$1.00
+
+You can use the credit for 365 days for any usage normally charged to your balance. Renewals and plan changes don't grant another credit. The credit does not generate a service invoice (nota fiscal). The subscription is billed separately.
 
 ## Credit top-ups
 

@@ -46,6 +46,8 @@ If you need a specific subscription model, use its model ID instead of a Pareto 
 
 ## When the quota is exhausted
 
+If you get a `429` while you still have quota left, check the error message. A [failed renewal](/docs/pricing/product-pricing.md#subscription-renewal) pauses access even during the grace period. Pay the renewal invoice or switch to another plan that includes subscription models.
+
 When the quota is exhausted, or the plan does not include it, a request to a subscription model returns `429 Too Many Requests`. The request is not routed to a model outside the subscription and is never charged to the account balance. To continue before the quota renews, select another model explicitly; regular models are charged to the balance at their rates.
 
 ## Data retention
