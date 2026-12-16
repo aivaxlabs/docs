@@ -10,7 +10,35 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
-No upcoming changes are announced.
+- **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Wednesday, December 16th, 2026
+
+Breaking changes:
+
+- **Subscriptions — Failed renewals.** If a renewal payment fails, subscription models stop accepting requests immediately and normal rates apply to OCR, RAG embeddings and Reflex reranking during the grace period. [Pay the renewal invoice or change plans](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal) to use the quotas included in your plan.
+- **Decisions — Latest aliases select newer models.** `@liquid/d:latest`, `@nace-ai/drex:latest`, `@perplexity/pplx-decider:latest`, and `@perplexity/pplx-decider-flash:latest` now select their respective newer models, with different pricing and capabilities. Pin a canonical model name to keep a specific version; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Models — Solar Mini 4.5 stable name.** Use `@upstage/solar-mini4.5` instead of `@upstage/solar-mini4.5-preview`. The previous name remains available until January 15th, 2027; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Decisions — Drex Max pricing and deprecation.** Input pricing for `@nace-ai/drex-max` increases from US$0.06 to US$0.12 per million tokens, and the model is deprecated. Review pricing and migrate to a suitable model; Drex Max v2 supports text only and is not a replacement for image inputs. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Models — Direct GPT OSS pricing.** Direct route prices per million input/output/cached input tokens increase from US$0.15/0.60/0.075 to US$0.33/0.71/0.17 for GPT OSS 120B, and from US$0.075/0.30/0.037 to US$0.17/0.36/0.09 for GPT OSS 20B. Review your route and budget or choose another model; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Reranking — Voyage context limits.** The context limit for Voyage Rerank 3 and 3 Lite decreases from 32,768 to 32,000 tokens. Shorten inputs that exceed the new limit; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).
+
+Fixes:
+
+- **Conversations — Separate reasoning.** The timeline shows reasoning stored in assistant messages separately from answers and tool calls. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+- **Chat Completions — Context limits.** Treat `context_too_large` and `context_length_exceeded` as the same request error. Shorten the request before retrying; see [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
+- **Chat Completions — Streaming token counts.** The final chunk includes available usage data when a response ends with tool calls. These tokens count toward applicable public API key limits. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+- **Models — Capabilities and lifecycle metadata.** Corrected model capabilities, reasoning-effort options, release dates and preview or deprecation labels; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Reranking — Model information.** Cohere route price ranges and Jina per-document limits are now described correctly; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).
+
+Changes:
+
+- **Billing — Welcome credit by plan.** The [one-time credit](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-welcome-credit) for your first paid subscription is now US$0.05 for Coder Lite and US$0.50 for Coder Plus. It remains US$1.00 for Pro, Max and Ultimate.
+- **Subscriptions — Daily usage charts.** In **Usage and limits**, compare daily token counts by model and track the percentage of your [monthly quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) used through each day of the current cycle.
+- **Conversations — Timeline view.** The timeline replaces Chat mode in the conversation inspector and renders messages as you scroll. To search the entire record, use **Export as JSON**. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+- **Decisions — New models and free options.** Added Liquid d1.3 and d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 and Flash v1.3, and Baseten Mammoth 1. The Ant Digital and Perplexity options have zero base token prices; an account balance is still required. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Decisions — More media options.** Added documented image, audio, video or document support to selected models. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Reranking — Amazon Rerank 1.0.** Use `@amazon/rerank-v1` for text reranking with up to 1,000 documents per request; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).
 
 ## Tuesday, December 15th, 2026
 
@@ -119,7 +147,6 @@ Changes:
 - **Partners — Managed client accounts.** Authorized partners can review client account status, manage plans, review reports and invoices, and earn commissions on eligible paid subscriptions while clients retain ownership. Partner-initiated paid plan purchases or changes may charge the client's saved payment method; see [Partners](https://docs.aivax.net/docs/partners/partners.md).
 - **Legal — Terms of Use and Privacy Policy updated (Revision 1.6).** Added clauses covering AIVAX Partners, managed client accounts, subscription management, and unlinking. See [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md) and [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md).
 - **Models — Qwen 4 Max in subscription models.** Use `@aivax-subscription/qwen4-max` to run Qwen 4 Max on the plan's monthly subscription model quota instead of the account balance. It shares the quota with the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
-- **Billing — Welcome credit for new subscribers.** After your first paid AIVAX subscription is confirmed, US$1.00 is added to your account balance for usage. The credit is not charged and does not generate a service invoice; see [Subscription welcome credit](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-welcome-credit).
 - **Billing — Credit top-up minimum.** The minimum is now the USD equivalent of R$5.00 before fees and taxes, instead of a fixed US$3.00. The dashboard shows the current minimum; see [Credit top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups).
 - **Inference — More routing options.** The Models page shows available routes and per-token prices for supported models. Some Gemini routes charge for input tokens, including cached input, with no charge for output tokens; see [Special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md) for how to select a route.
 
@@ -171,106 +198,3 @@ Breaking changes:
 Fixes:
 
 - **Batch — Rejected workflow items.** Items rejected because of their input finish with an execution error without pausing the workflow. See [Batch workflows](https://docs.aivax.net/docs/inference/batch/workflows.md).
-
-## Tuesday, December 1st, 2026
-
-Breaking changes:
-
-- **Models — Previous model names rejected.** Model names replaced in the November 1st, 2026 renaming, decision aliases without `:latest`, `@x-ai/grok-imagine-pro` and `@microsoft/mai-image-2.5-flash` are now rejected, and saved AI gateways that still store a previous language model name fail until updated. Gateways that store a previous image model name can no longer be saved, and their chat image tool switches to `@black-forest-labs/flux-schnell`; replace previous names with the ones returned by the model catalogs, as shown in the [November 1st, 2026 entry](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md#sunday-november-1st-2026). Speech, transcription, realtime, and image-generation requests also accept the public catalog name only.
-
-Fixes:
-
-- **Account — Reference dates for monthly usage invoices.** Invoices created from a monthly usage report show the billed month separately from the issue and payment dates.
-
-Changes:
-
-- **Account — Invoices for offline payments.** Manual invoices issued for payment outside AIVAX appear under **Analytics → Invoices** without an online payment link. After payment is recorded, look for **Receipt** next to the invoice.
-
-## Monday, November 30th, 2026
-
-Breaking changes:
-
-- **Models — OpenAI subscription models removed.** `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` are no longer available; requests and saved AI gateways that still use them fail until updated to another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) or to the integrated `@openai/gpt-6.2-astra`, `@openai/gpt-6.2-sol` and `@openai/gpt-6-luna` models.
-
-Fixes:
-
-- **Models — Claude model lookup.** Avi's **Auto fill** and the `name` filter on `GET /api/v1/information/models.json` accept `claude-sonnet-5.5` and `claude-sonnet-5-5` for `@anthropic/claude-5.5-sonnet`. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-Changes:
-
-- **Account — Structured notifications.** Notifications now show structured details in a dashboard modal, which opens automatically when unread notifications are available. Opening the modal marks the notifications in the list as read.
-- **Decisions — Automatic model selection.** Use `@aivax/auto-lite` for the lowest-priced available model that accepts your input, or `@aivax/auto` to prioritize an input price near $0.50 per million tokens. Usage follows the selected model’s pricing and allowance. See [Automatic model selection](https://docs.aivax.net/docs/data-processing/decisions.md#automatic-model-selection).
-
-## Sunday, November 29th, 2026
-
-Changes:
-
-- **Models — Subscription model retries.** When the provider that serves subscription models fails before it starts answering, AIVAX retries that provider before returning the error, instead of failing the request immediately. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
-- **Models — New subscription models.** Adds `@aivax-subscription/gpt-6.2-astra`, `@aivax-subscription/gpt-6.2-sol` and `@aivax-subscription/gpt-6-luna` to the subscription model catalog. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
-- **Decisions — Bison 1.** Adds `@baseten/bison-1`, with a 32K context, image input, and yes/no, multiple-choice, and score questions. See [Discover models programmatically](https://docs.aivax.net/docs/data-processing/decisions.md#discover-models-programmatically).
-- **Account — Token counts for subscription models.** The Usage page shows each model’s input tokens, cached tokens, and output tokens alongside its share of subscription usage when the provider reports token usage.
-
-## Saturday, November 28th, 2026
-
-Breaking changes:
-
-- **RAG — Document updates enforce reference and tag limits.** Updating a document with **Create or Update Document** or the **Index Documents (JSONL)** upload now returns a validation error when its reference exceeds 64 characters or it has more than 128 tags, and an upload with an invalid line saves none of its documents. Send the reference and tags within these limits with each update; see [Anatomy of a document](https://docs.aivax.net/docs/rag/documents.md#anatomy-of-a-document).
-
-## Friday, November 27th, 2026
-
-Breaking changes:
-
-- **Plans — Smaller subscription model quotas on Enterprise plans.** The monthly subscription model quota is reduced on Pro, Max, and Ultimate, effective immediately for the current cycle: about 40% less on Pro and Max and half on Ultimate, which now includes 10× the Pro quota (was 12.5×) while Max still includes 5×. See the updated estimates in [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#available-models). Requests above the new quota return `429 Too Many Requests`; for more subscription model usage, see the new coding plans. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
-
-Changes:
-
-- **Plans — Coding plans.** Coder Lite ($8/month) and Coder Plus ($39/month) include 3× and 15× the Pro subscription model quota with higher inference limits than Free, no service fee on credit top-ups, and keep the Free limits for other resources; subscribe through the subscriptions API, and read the plan type from `planType` in `GET /api/v1/accounts`. See [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).
-- **Plans — Verified accounts.** Accounts that have had a paid plan, or that are at least 30 days old and added at least $10 in credits, become verified and get higher Free inference limits and no input context cap; `GET /api/v1/accounts` reports `isVerified`. See [Verified accounts](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts).
-- **Documentation — New Pricing section.** Plans and limits, coding plans, product pricing, and Data Sharing are now grouped under [Pricing](https://docs.aivax.net/docs/pricing/plans-and-limits.md); previous page addresses redirect to the new ones.
-- **Legal — Terms of Use and Privacy Policy revision 1.5.** The [Terms of Use](https://docs.aivax.net/docs/legal/terms-of-service.md) now set an aggregate liability limit, extend indemnification to your choice of models, providers, and routing options, and allow AIVAX to suspend routing to a provider after a security incident, which can make models that depend on it unavailable. The [Privacy Policy](https://docs.aivax.net/docs/legal/privacy-policy.md) and [Data Processors](https://docs.aivax.net/docs/legal/third-party-processors.md) state that provider data-handling classifications, such as zero data retention, are declared by each provider.
-- **Models — New subscription model.** Adds `@aivax-subscription/glm-5.4`, Z.ai's GLM-5.4, to the subscription model catalog. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
-- **Plans — Larger RAG embedding allowances.** The daily allowance for RAG search and insertion embeddings is now 25× the Free allowance on Pro (was 15×), 500× on Max (was 50×), and 2,500× on Ultimate (was 100×); the Free allowance is unchanged. See [Included daily subscription allowances](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
-- **Plans — Live subscription model metrics.** The [Pricing page](https://aivax.net/pricing) now shows each subscription model's throughput, latency, uptime and estimated included usage per plan over the last 24 hours, with a trend for each, and lets you pick the plan to compare.
-
-## Thursday, November 26th, 2026
-
-Fixes:
-
-- **Inference — `prompt_tokens` includes cached input.** In chat completions, `usage.prompt_tokens` counts the full input, including `prompt_tokens_details.cached_tokens`, as in the OpenAI format, so `total_tokens` equals `prompt_tokens` plus `completion_tokens`. If you added `cached_tokens` to `prompt_tokens`, stop adding it. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md).
-
-Changes:
-
-- **Models — Speed of subscription models.** Subscription models now show their measured throughput (tokens per second, including reasoning) and latency (seconds to the first token) on the [Models page](https://aivax.net/models) and in the model catalog.
-
-## Wednesday, November 25th, 2026
-
-Changes:
-
-- **Inference — Async generations.** Add `"async": true` to chat completions, Responses, Messages, data processing, image and speech generation, transcription, Agentic Test, reranking, web search, and web fetch requests to queue them: the API answers with HTTP `202` and an ID, and you fetch the stored result or receive a webhook when it is done. Manage queued items under `/api/v1/async-generations`; streaming requests and public API keys cannot be queued. See [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md).
-
-## Tuesday, November 24th, 2026
-
-Breaking changes:
-
-- **Image generation — Grok Imagine Pro and MAI-Image-2.5 Flash removed.** `@x-ai/grok-imagine-pro` and `@microsoft/mai-image-2.5-flash` are no longer in the catalog. Until December 1st, 2026, requests and gateways that name them are served by `@x-ai/grok-imagine-image-2.0` and `@microsoft/mai-image-2.7-flash`, at those models' prices; update them before that date. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
-
-Changes:
-
-- **Image generation — New models.** Adds `@microsoft/mai-image-2.7` ($0.029 per output image plus $0.025 per reference image per output), `@microsoft/mai-image-2.7-flash` ($0.008 plus $0.008), `@bytedance/seedream-5.5` ($0.035 plus $0.008), `@minimax/minimax-h3-image` ($0.004 plus $0.006) and `@minimax/minimax-h3-image-highspeed` ($0.008 plus $0.013). All of them support reference-image editing. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
-- **Image generation — Older models deprecated.** `@microsoft/mai-image-2.6`, `@microsoft/mai-image-2.6-flash` and `@openai/gpt-image-2` are now marked as deprecated. They keep working for now; move to `@microsoft/mai-image-2.7`, `@microsoft/mai-image-2.7-flash` or `@openai/gpt-image-2.6-flare`.
-- **Image generation — Qwen Image 2.1 price update.** `@qwen/qwen-image-2.1` now costs $0.042 per output image, down from $0.06, plus $0.035 per reference image per output, down from $0.13.
-
-## Monday, November 23rd, 2026
-
-Changes:
-
-- **Inference — Responses and Anthropic Messages endpoints.** Adds `POST /v1/responses` (also `/api/v1/responses`), following the Open Responses specification and compatible with OpenAI Responses API clients, and `POST /v1/messages` (also `/api/v1/messages`), compatible with the Anthropic Messages API, its SDKs and Claude Code. Both accept an integrated model name or an AI Gateway as `model`, support streaming, function tools, images, files and reasoning, and are billed like chat completions. The Responses endpoint is stateless, so send the full conversation in `input`. The `x-api-key` header is also accepted for authentication.
-- **Observability — Improved conversation search.** Free-text search can now be combined with filters in `GET /api/v1/conversations`, which also accepts `--id`, `--token` and `--rid` filters and returns `conversationToken` and `requestId`. The CLI `conversations list` command adds `--search`, `--id`, `--token` and `--request-id`.
-
-## Friday, November 20th, 2026
-
-Changes:
-
-- **Account — Monthly subscription model quota renewal.** The monthly subscription model quota now renews one month after its first use in each cycle instead of on the 1st of each month. `resetAt` in the account balance response shows the next renewal.
-- **Models — New subscription models.** Adds `@aivax-subscription/qwen3.8-max`, `@aivax-subscription/step-5-preview`, and `@aivax-subscription/grok-4.7` to the subscription model catalog. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
-- **AI gateways — Internet access toggle for the virtual Bash tool.** AI gateway settings now include an **Allow internet access** option for the virtual Bash tool, enabled by default. Disable it to run commands fully offline.

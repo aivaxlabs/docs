@@ -35,6 +35,7 @@ Read the error message before retrying. A rate limit, too many simultaneous gene
 
 - **Rate limit:** Spread requests over time. If you're hitting the token limit, shorten prompts or send fewer long requests per minute. For a daily cap, wait until the daily window allows more requests. For automatic retries, honor `Retry-After` if present; otherwise, use increasing delays with a small random offset (jitter), and cap the number of retries.
 - **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel.
+- **Subscription quotas paused:** Check your [renewal payment](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal). Pay the invoice or wait for a plan change to take effect before retrying.
 - **Monthly quota exhausted:** Wait for the quota to renew or explicitly choose another model. Regular models are billed to your credit balance; retrying the same subscription model won't restore its quota.
 
 ## Account limits
@@ -254,7 +255,9 @@ Subscription models are the catalog models whose names start with `@aivax-subscr
 
 When the quota is exhausted, or the plan has none, a request to a subscription model returns `429 Too Many Requests`. Until the quota renews, select another model or upgrade the plan.
 
-The account balance response reports the quota as a used percentage, in a subscription consumption of type `InferenceMonthly`. See [Get Account Balance](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
+In **Usage and limits**, the area chart shows daily input and output tokens by subscription model. Cached input counts once. The bars show the percentage of the shared quota used since the start of the cycle. A day without requests adds no tokens and leaves the percentage unchanged. Requests without token counts still count toward the quota.
+
+The account balance response reports the quota as a used percentage, in a subscription consumption of type `InferenceMonthly`. Set `includeDailyUsage=true` to request `subscriptionModelUsage.dailyUsage`. Each model’s `tokens` array follows the dates in `days`, where `usedPercent` is cumulative. If `isPartial` is true, some token counts are missing. See [Get Account Balance](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
 
 ## Estimating PUs and tokens
 

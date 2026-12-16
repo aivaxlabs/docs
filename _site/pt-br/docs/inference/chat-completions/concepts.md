@@ -2,7 +2,7 @@ Source: https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.ht
 
 # Conceitos de inferência
 
-A AIVAX expõe uma API `chat/completions` compatível com OpenAI com parâmetros adicionais da AIVAX. As adições são opcionais e foram projetadas para suportar gateways, RAG, ferramentas integradas, respostas estruturadas, pré-processamento multimodal, roteamento de provedores e metadados de faturamento.
+A AIVAX expõe uma API `chat/completions` compatível com OpenAI com parâmetros adicionais da AIVAX. As adições são opcionais e foram projetadas para suportar gateways, RAG, ferramentas integradas, respostas estruturadas, pré-processamento multimodal, roteamento de provedores e metadados de cobrança.
 
 Estas páginas cobrem o contrato da solicitação. Use um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) quando a mesma configuração precisar ser reutilizada ou gerenciada centralmente.
 
@@ -21,7 +21,7 @@ Uma solicitação pode envolver várias gerações de modelo. A AIVAX prepara o 
 1. **Preparar.** A AIVAX resolve o modelo ou gateway, adiciona instruções do gateway e documentos recuperados, restaura o [contexto do lado do servidor](https://docs.aivax.net/pt-br/docs/inference/chat-completions/server-side-context.md) de turnos anteriores, aplica [pré-processamento](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) e moderação, e ajusta a conversa à janela de contexto.
 2. **Gerar.** O provedor selecionado gera raciocínio, texto ou chamadas de ferramenta; consulte [Roteamento](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md) para saber como o provedor é escolhido.
 3. **Executar ferramentas do lado do servidor.** [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/built-in-tools.md), [ferramentas MCP e funções de protocolo](https://docs.aivax.net/pt-br/docs/inference/chat-completions/mcp-and-protocol-functions.md) são executadas dentro da AIVAX, e o loop retorna à etapa 2.
-4. **Concluir.** A AIVAX valida a [saída estruturada](https://docs.aivax.net/pt-br/docs/inference/chat-completions/structured-output.md) quando solicitada e retorna a resposta final, ou as [chamadas de ferramenta do cliente](https://docs.aivax.net/pt-br/docs/inference/chat-completions/tools.md) que sua aplicação deve executar.
+4. **Concluir.** A AIVAX valida a [saída estruturada](https://docs.aivax.net/pt-br/docs/inference/chat-completions/structured-output.md) quando solicitado e retorna a resposta final ou as [chamadas de ferramenta do cliente](https://docs.aivax.net/pt-br/docs/inference/chat-completions/tools.md) que sua aplicação deve executar.
 
 Apenas o resultado final é retornado como uma mensagem do assistente. Com [streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md), você também recebe raciocínio, eventos de ferramenta e texto parcial à medida que acontecem.
 
@@ -48,7 +48,7 @@ Como uma solicitação pode executar várias gerações e ferramentas, ela pode 
 https://direct.inference.aivax.net/v1
 ```
 
-A solicitação continua síncrona: mantenha a conexão aberta e defina um timeout do cliente que cubra o tempo de processamento esperado. Os caminhos, chaves e corpos da solicitação são os mesmos do host padrão. Solicitações com streaming enviam dados continuamente e raramente precisam disso. Consulte [Inferência de longa duração](https://docs.aivax.net/pt-br/docs/overview.md#long-running-inference) para um exemplo de SDK e os endpoints atendidos pelo host direto.
+A solicitação continua síncrona: mantenha a conexão aberta e defina um timeout do cliente que cubra o tempo de processamento esperado. Caminhos, chaves e corpos de solicitação são os mesmos do host padrão. Solicitações com streaming enviam dados continuamente e raramente precisam disso. Consulte [Inferência de longa duração](https://docs.aivax.net/pt-br/docs/overview.md#long-running-inference) para um exemplo de SDK e os endpoints atendidos pelo host direto.
 
 ## Metadados da solicitação
 
@@ -70,19 +70,21 @@ Defina `metadata` para anexar informações de chave/valor de string à solicita
 }
 ```
 
-`metadata` deve ser um objeto JSON cujos nomes de propriedades e valores sejam strings. Não coloque segredos, credenciais, dados de pagamento ou payloads grandes neste campo.
+`metadata` deve ser um objeto JSON cujos nomes de propriedades e valores sejam strings. Não coloque segredos, credenciais, dados de pagamento ou cargas úteis grandes neste campo.
 
 ## Resposta e registros de conversa
 
-O envelope de resposta padrão de `/v1/chat/completions` inclui `generation_context`, que lista o uso faturado para a solicitação. Defina [`json_only: true`](https://docs.aivax.net/pt-br/docs/inference/structured-responses/json-only.md) para retornar apenas o JSON final sem este envelope.
+O envelope de resposta padrão de `/v1/chat/completions` inclui `generation_context`, que lista o uso cobrado para a solicitação. Defina [`json_only: true`](https://docs.aivax.net/pt-br/docs/inference/structured-responses/json-only.md) para retornar apenas o JSON final sem este envelope.
 
 `usage` informa `prompt_tokens`, `completion_tokens` e `total_tokens`. `prompt_tokens` conta a entrada completa, incluindo a entrada em cache informada em `prompt_tokens_details.cached_tokens`. Consulte [Cache](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md).
 
 Respostas de modelos integrados também incluem `provider`, a tag do provedor que atendeu à solicitação; consulte [Provedor nas respostas](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md#provider-in-responses).
 
-Defina `allow_logging: false` em uma solicitação `/v1/chat/completions` para manter essa solicitação fora dos logs de conversa da conta. O padrão é `true` e ele não pode habilitar o registro quando o registro de conversas estiver desativado para a conta.
+Defina `allow_logging: false` em uma solicitação `/v1/chat/completions` para manter essa solicitação fora dos logs de conversa da conta. O padrão é `true` e não é possível habilitar o registro quando o registro de conversas está desativado para a conta.
 
 Quando o registro de conversas está habilitado, o registro armazenado inclui as mensagens, ferramentas, uso, modelo, contexto do gateway e da chave de API, e `metadata`. Use `conversation_token` e `metadata` para correlacionar esses registros com seu próprio fluxo de trabalho.
+
+Em **Conversas**, abra um registro para inspecionar sua linha do tempo. Quando uma mensagem do assistente inclui raciocínio, expanda **Raciocínio** para lê-lo separadamente da resposta e das chamadas de ferramenta. Históricos longos são renderizados conforme você rola. Use **Exportar como JSON** para pesquisar o registro completo, incluindo mensagens fora da visualização atual.
 
 ## Geração assíncrona
 

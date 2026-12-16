@@ -16,7 +16,7 @@ Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding]
 | Coleções RAG, busca e respostas | [Coleções RAG](#rag-collections) |
 | Media Injector | [Media Injector](#media-injector) |
 | Reflex | [Reflex](#reflex) |
-| Busca na web e busca no X | [Busca na web e no X](#web-and-x-search) |
+| Busca na Web e busca no X | [Busca na Web e no X](#web-and-x-search) |
 | Fetch e OCR | [Fetch e OCR](#fetch-and-ocr) |
 | Geração de imagens | [Geração de imagens](#image-generation) |
 | Texto para fala e fala para texto | [Texto para fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) e [Fala para texto](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md) |
@@ -31,7 +31,7 @@ Somente imagens entregues são cobradas. O processamento do prompt está incluí
 
 ### Inferência e moderação
 
-As tarifas de inferência dependem do modelo selecionado, do provedor, do tamanho da entrada e do tipo de mídia. A moderação é cobrada separadamente em Unidades de Processamento (PUs); seu preço por PU varia conforme o modelo e o provedor utilizados. O [multiplicador do plano](#plan-multipliers) se aplica à inferência e à moderação de modelos integrados. BYOK não é afetado por ele.
+As tarifas de inferência dependem do modelo selecionado, do provedor, do tamanho da entrada e do tipo de mídia. A moderação é cobrada separadamente em Unidades de Processamento (PUs); o preço da PU varia conforme o modelo e o provedor utilizados. O [multiplicador do plano](#plan-multipliers) se aplica à inferência e à moderação de modelos integrados. O BYOK não é afetado por ele.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -40,7 +40,7 @@ As tarifas de inferência dependem do modelo selecionado, do provedor, do tamanh
 
 ### Testes Agênticos
 
-Cada teste inclui as cobranças de inferência do modelo selecionado ou do AI Gateway, além do uso de usuário simulado e de juiz nas tarifas do perfil selecionado. O [multiplicador do plano](#plan-multipliers) se aplica.
+Cada teste inclui as cobranças de inferência do modelo selecionado ou do AI Gateway, além do uso de usuário simulado e de juiz às tarifas do perfil selecionado. O [multiplicador do plano](#plan-multipliers) se aplica.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -85,34 +85,34 @@ O Reflex é cobrado por tokens de entrada, com uma tarifa menor para entrada em 
 | Reflex - cache miss | **$0,015/M tokens** |
 | Reflex - cache hit | **$0,005/M tokens** |
 
-### Busca na web e no X
+### Busca na Web e no X
 
-A Busca na Web é cobrada por busca. Chamadas através do [MCP de Utilitários da Web](https://docs.aivax.net/pt-br/docs/mcp-utilities/web-utilities-mcp.md) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas na conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
+A Busca na Web é cobrada por busca. Chamadas através do [MCP de Utilitários da Web](https://docs.aivax.net/pt-br/docs/mcp-utilities/web-utilities-mcp.md) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas à conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
 
 | Descrição | Preço |
 | --- | ---: |
-| Busca na web | **$5/1k buscas** |
+| Busca na Web | **$5/1k buscas** |
 | Busca no X (Twitter) | **$5/1k buscas** |
 
 ### Fetch e OCR
 
-A extração com Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela cota diária incluída ou cobrada nas tarifas mostradas aqui. Consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) para as regras da cota.
+A extração via Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela cota diária incluída ou cobrada às tarifas mostradas aqui. Consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) para as regras da cota.
 
 | Descrição | Preço |
 | --- | ---: |
-| Extração com Fetch e OCR - Free | Cota diária base; itens não cobertos **$0,15/1k PUs** |
-| Extração com Fetch e OCR - Pro | Cota diária **8× Free**; itens não cobertos **$0,05/1k PUs** |
-| Extração com Fetch e OCR - Max | Cota diária **25× Free**; itens não cobertos **$0,03/1k PUs** |
-| Extração com Fetch e OCR - Ultimate | Cota diária **50× Free**; itens não cobertos **$0,02/1k PUs** |
-| Conversão JSON do Fetch (`responseSchema`) | Preço variável por PU com base na inferência; cobrado separadamente, sem cota diária de extração |
+| Extração Fetch e OCR - Free | Cota diária base; itens não cobertos **$0,15/1k PUs** |
+| Extração Fetch e OCR - Pro | Cota diária **8× Free**; itens não cobertos **$0,05/1k PUs** |
+| Extração Fetch e OCR - Max | Cota diária **25× Free**; itens não cobertos **$0,03/1k PUs** |
+| Extração Fetch e OCR - Ultimate | Cota diária **50× Free**; itens não cobertos **$0,02/1k PUs** |
+| Conversão Fetch JSON (`responseSchema`) | Preço variável por PU baseado em inferência; cobrado separadamente, sem cota diária de extração |
 
-A conversão JSON opcional é medida separadamente em `jsonProcessingUnits` e não tem o preço da tarifa de OCR. O multiplicador de inferência do plano se aplica a ela. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some as duas contagens e aplique a tarifa de OCR ao total.
+A conversão opcional para JSON é medida separadamente em `jsonProcessingUnits` e não tem preço à tarifa de OCR. O multiplicador de inferência do plano se aplica a ela. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some ambas as contagens e aplique a tarifa de OCR ao total.
 
 Exemplos, assumindo itens não cobertos pela cota diária:
 
 - Texto simples e Markdown não consomem PUs.
-- Uma página HTML informando `processingUnits: 23` custa $0,00115 no Pro.
-- Um PDF escaneado informando `processingUnits: 400` custa $0,06 no Free, $0,02 no Pro, $0,012 no Max e $0,008 no Ultimate. As PUs de OCR variam conforme cada documento.
+- Uma página HTML relatando `processingUnits: 23` custa $0,00115 no Pro.
+- Um PDF escaneado relatando `processingUnits: 400` custa $0,06 no Free, $0,02 no Pro, $0,012 no Max e $0,008 no Ultimate. As PUs de OCR variam conforme cada documento.
 
 ### Classificação de texto
 
@@ -149,30 +149,30 @@ A sumarização é cobrada pelos tokens de entrada de cada documento. Tokens de 
 | Descrição | Preço |
 | --- | ---: |
 | Sem sanitização | **$0,10/M tokens de entrada** |
-| Com `sanitize: true` | Com base no uso de inferência do modelo selecionado |
+| Com `sanitize: true` | Baseado no uso de inferência do modelo selecionado |
 
 ### Ferramentas integradas e memória
 
-Consulte [Busca na web e no X](#web-and-x-search) para as cobranças de busca. O [multiplicador do plano](#plan-multipliers) se aplica às cobranças baseadas em tokens. A inferência do modelo usada para invocar uma ferramenta ainda é cobrada em sua tarifa normal. A geração de imagens é cobrada nas tarifas do modelo selecionado; consulte [Geração de imagens](#image-generation).
+Consulte [Busca na Web e no X](#web-and-x-search) para as cobranças de busca. O [multiplicador do plano](#plan-multipliers) se aplica às cobranças baseadas em tokens. A inferência do modelo usada para invocar uma ferramenta ainda é cobrada à sua tarifa normal. A geração de imagens é cobrada às tarifas do modelo selecionado; consulte [Geração de imagens](#image-generation).
 
 | Descrição | Preço |
 | --- | ---: |
 | [Memória](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md#memory) | Salvar ou substituir conteúdo: embedding de documento; busca semântica por `query`: embedding de consulta RAG; busca por `filter`: sem custo |
 | Solicitações avançadas | Sem cobrança separada |
 | Geração de documentos | Sem cobrança separada |
-| Geração de páginas web | Sem cobrança separada |
+| Geração de páginas da Web | Sem cobrança separada |
 
 ## Cotas diárias incluídas
 
-Cada plano inclui cotas diárias para embeddings RAG, reranking do Reflex, decisões semânticas e extração com Fetch/OCR. O uso além da cota é cobrado nas tarifas dos produtos. Compare as cotas em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Essas cotas não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
+Todos os planos incluem cotas diárias para embeddings RAG, reranking Reflex, decisões semânticas e extração Fetch/OCR. O uso além da cota é cobrado às tarifas dos produtos. Compare as cotas em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Essas cotas não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
 
 ## Modelos de assinatura
 
-Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Utilizá-los nunca debita o saldo da conta; outros modelos são cobrados em suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; outros modelos são cobrados às suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 ## Armazenamento
 
-Cada plano inclui armazenamento. No Pro, Max e Ultimate, o armazenamento além da quantidade incluída é cobrado nas tarifas mensais abaixo. Os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) aceitam armazenamento além da quantidade incluída sem cobrança adicional, e o armazenamento Free não pode ser expandido.
+Cada plano inclui armazenamento. No Pro, Max e Ultimate, o armazenamento além da quantidade incluída é cobrado às tarifas mensais abaixo. Os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) aceitam armazenamento além da quantidade incluída sem cobrança adicional, e o armazenamento Free não pode ser expandido.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -187,7 +187,7 @@ Cada plano inclui armazenamento. No Pro, Max e Ultimate, o armazenamento além d
 
 Quando disponível, o cabeçalho de resposta `Consumed-Credits` informa o total cobrado pela solicitação em USD, por exemplo `Consumed-Credits: 0.000184`. O valor inclui o multiplicador do plano e cada item cobrado durante a solicitação.
 
-Um cabeçalho ausente não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md), não incluem este cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
+A ausência do cabeçalho não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md), não incluem este cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
 
 ## Desconto de Compartilhamento de Dados
 
@@ -204,7 +204,7 @@ As tarifas de uso estão sujeitas à taxa de inferência do plano:
 | Max | +2% | $1,00 |
 | Ultimate | 0% | Não aplicável |
 
-Assim que a taxa de inferência do dia atingir o teto, qualquer inferência de modelo adicional naquele dia é cobrada apenas nas tarifas do modelo. Outros serviços incluem o multiplicador do plano em suas próprias tarifas.
+Assim que a taxa de inferência do dia atinge o teto, qualquer inferência de modelo adicional naquele dia é cobrada apenas às tarifas do modelo. Outros serviços incluem o multiplicador do plano em suas próprias tarifas.
 
 O uso BYOK não é afetado pelas taxas de inferência. Consulte [Geração de imagens](#image-generation) para sua isenção do multiplicador do plano.
 
@@ -214,11 +214,21 @@ Se um checkout de assinatura estiver pendente, use o link de pagamento exibido n
 
 ## Renovação de assinatura
 
+Se o pagamento da sua renovação falhar, todas as cotas incluídas são pausadas imediatamente, mesmo durante o período de graça. Modelos de assinatura param de aceitar solicitações sem cobrar seu saldo. OCR, embeddings RAG e reranking Reflex são cobrados do seu saldo às tarifas normais.
+
+Pague a fatura de renovação na sua conta para voltar a usar suas cotas restantes. Se você mudar de plano, as cotas do novo plano se aplicam assim que a mudança entrar em vigor.
+
 Assinaturas em contas suspensas pela AIVAX não são renovadas automaticamente enquanto a conta estiver suspensa. Verifique sua assinatura após o acesso à conta ser restaurado.
 
 ## Crédito de boas-vindas da assinatura
 
-Quando sua primeira assinatura paga da AIVAX for confirmada, você recebe US$1,00 no saldo regular da sua conta. Use-o para qualquer uso da AIVAX normalmente cobrado desse saldo. O crédito é válido por 365 dias, é concedido uma vez por conta e não gera nota fiscal de serviço. A cobrança da assinatura é feita separadamente.
+Quando a AIVAX confirmar seu primeiro pagamento de assinatura, você recebe um crédito único no saldo regular da sua conta. O valor depende daquele primeiro plano:
+
+- **Coder Lite:** US$0,05
+- **Coder Plus:** US$0,50
+- **Planos Enterprise (Pro, Max e Ultimate):** US$1,00
+
+Você pode usar o crédito por 365 dias para qualquer uso normalmente cobrado do seu saldo. Renovações e mudanças de plano não concedem outro crédito. O crédito não gera nota fiscal de serviço. A assinatura é cobrada separadamente.
 
 ## Recargas de crédito
 
@@ -226,4 +236,4 @@ Adicionar créditos cobra o valor escolhido mais a taxa do processador de pagame
 
 ## Impostos sobre pagamentos
 
-Cada pagamento, incluindo recargas de crédito e assinaturas, inclui impostos brasileiros adicionados sobre o valor devido: cerca de 11,33% do total em impostos sobre serviços e 2% de IOF. Por exemplo, um pagamento de assinatura de $19,00 cobra $21,92. Os preços dos planos listados não incluem impostos, e cada recibo os detalha.
+Todo pagamento, incluindo recargas de crédito e assinaturas, inclui impostos brasileiros adicionados sobre o valor devido: cerca de 11,33% do total em impostos sobre serviços e 2% de IOF. Por exemplo, um pagamento de assinatura de $19,00 cobra $21,92. Os preços dos planos listados não incluem impostos, e cada recibo os detalha.

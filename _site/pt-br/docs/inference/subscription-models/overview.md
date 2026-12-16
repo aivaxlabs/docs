@@ -2,9 +2,9 @@ Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview
 
 # Modelos de assinatura
 
-Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate e nos [planos de programação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto uma solicitação a um deles nunca debita seus créditos.
+Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ultimate e nos [planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md). Seus nomes começam com `@aivax-subscription/`. Eles usam a [cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) do plano em vez do saldo da conta, portanto uma solicitação a um deles nunca debita seus créditos.
 
-Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de programação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
+Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
 
 Escolha Pareto High para priorizar a pontuação do modelo no Artificial Analysis Intelligence Index, ou Pareto Low para priorizar o custo-benefício para a mesma cota. Cada roteador considera ambos os fatores, portanto eles podem selecionar o mesmo modelo.
 
@@ -32,26 +32,28 @@ Cada solicitação de assinatura tem um orçamento de entrada de 500.000 tokens 
 | Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
 | Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
 
-Como nos outros planos, o uso incluído nos [planos de programação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) é dinâmico, e uma cota completa sempre vale mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net/#models) mostra o valor atual de cada plano em cada modelo.
+Como nos outros planos, o uso incluído nos [planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) é dinâmico, e uma cota completa sempre vale mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net/#models) mostra o valor atual de cada plano em cada modelo.
 
-Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a taxa de transferência mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato em** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
+Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a taxa de transferência mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
 
 A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 ## Disponibilidade
 
-Se você precisar de um modelo de assinatura específico, use o ID do modelo em vez de um alias Pareto. Se uma solicitação falhar, tente novamente mais tarde ou use outro modelo de assinatura ou um modelo integrado regular.
+Se você precisa de um modelo de assinatura específico, use o ID do modelo em vez de um alias Pareto. Se uma solicitação falhar, tente novamente mais tarde ou use outro modelo de assinatura ou um modelo integrado regular.
 
-## Quando a cota se esgota
+## Quando a cota é esgotada
 
-Quando a cota se esgota, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada do saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; modelos regulares são cobrados do saldo pelas suas tarifas.
+Se você receber um `429` enquanto ainda tiver cota restante, verifique a mensagem de erro. Uma [renovação com falha](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#subscription-renewal) pausa o acesso mesmo durante o período de graça. Pague a fatura de renovação ou mude para outro plano que inclua modelos de assinatura.
+
+Quando a cota é esgotada, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada do saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; modelos regulares são cobrados do saldo pelas suas tarifas.
 
 ## Retenção de dados
 
 Modelos de assinatura não têm retenção zero de dados. Os prompts enviados a eles são coletados e mantidos por um período indefinido. De acordo com os termos dos provedores, eles não são usados para treinamento.
 
-Com [apenas provedores com retenção zero de dados](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) ativado, solicitações a modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md#inference).
+Com [apenas provedores com retenção zero de dados](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md) ativado, solicitações a modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os próprios registros da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md#inference).
 
 ## Identificar modelos de assinatura
 
-Modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+Modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de uma aplicação, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
