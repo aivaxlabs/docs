@@ -14,6 +14,12 @@ Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
 
+## Tuesday, December 15th, 2026
+
+Fixes:
+
+- **Text inference — Cancellation and first output.** Chat Completions, Responses, and Messages cancel pending generation when AIVAX detects a client disconnect. Keep-alives do not extend the [180-second limit for the first model output](/docs/inference/chat-completions/streaming.md#pricing-and-limits).
+
 ## Monday, December 14th, 2026
 
 Fixes:

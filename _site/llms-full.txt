@@ -3870,7 +3870,11 @@ To disable the keep-alive, send the request header:
 Sse-Stream-Options: no-ping
 ```
 
-Disable it only when nothing between your client and AIVAX closes idle connections.
+Disable it only when nothing between your client and AIVAX closes idle connections. To stop a streaming request, close the connection. AIVAX cancels the pending generation when it detects the disconnect. Disabling keep-alives can delay detection.
+
+## Pricing and limits
+
+Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration.
 
 ## Errors during a stream
 
@@ -11914,6 +11918,12 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 No upcoming changes are announced.
+
+## Tuesday, December 15th, 2026
+
+Fixes:
+
+- **Text inference — Cancellation and first output.** Chat Completions, Responses, and Messages cancel pending generation when AIVAX detects a client disconnect. Keep-alives do not extend the [180-second limit for the first model output](https://docs.aivax.net/docs/inference/chat-completions/streaming.md#pricing-and-limits).
 
 ## Monday, December 14th, 2026
 
