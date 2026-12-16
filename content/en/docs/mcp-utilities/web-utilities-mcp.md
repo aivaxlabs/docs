@@ -99,19 +99,17 @@ The tool returns the extracted content as MCP text. When multiple URLs are reque
 
 ### `web_search`
 
-`web_search` searches the web for current, location-specific, niche, or high-stakes information. Use it when the agent needs discovery before it fetches a page. Send one search term per call. Use separate calls when the agent needs multiple searches.
+`web_search` searches the web for current, location-specific, niche, or high-stakes information. Use it when the agent needs discovery before it fetches a page. The `search_term` field is required; send one search term per call. Use separate calls when the agent needs multiple searches.
 
-Input:
+To focus a search on a region or language, provide `country` as a two-letter country code, `location` as a city or other location, or `language` as a language code. Use `include_domains` with domain names without URL schemes when results should come from particular sites. These settings guide relevance but do not guarantee a match. If you need results only from specific sites, check each returned URL against your list before using it.
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `search_term` | string | Yes | The web search term. |
-
-Example arguments:
+For example, to look for accessibility standards on a specific site:
 
 ```json
 {
-  "search_term": "latest browser accessibility standards"
+  "search_term": "latest browser accessibility standards",
+  "language": "en",
+  "include_domains": ["w3.org"]
 }
 ```
 

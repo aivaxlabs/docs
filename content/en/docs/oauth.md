@@ -30,6 +30,8 @@ No refresh token is issued. When the token expires or is revoked, start a new au
 
 Use this call when your application is ready to send a person to the AIVAX console. This endpoint does not require authentication.
 
+The endpoint documents a ten-minute retention period for pending requests, even though `expiresIn` reports 3600 seconds. Complete authorization within ten minutes; if the request expires before approval, create a new one and send the person to the new address.
+
 <script src="https://inference.aivax.net/apidocs?embed-target=Create%20OAuth%20Authorization%20Request&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
 ### Request body
@@ -57,9 +59,9 @@ The `returnUrl` must:
 The response has:
 
 - `authorizationUrl`: the console address where the person approves the request.
-- `expiresIn`: seconds until the request expires.
+- `expiresIn`: reported request lifetime in seconds.
 
-The request expires after one hour and can be approved or denied once.
+Each request can be approved or denied once.
 
 ## Send the person to the console
 
