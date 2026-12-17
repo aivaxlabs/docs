@@ -31,7 +31,8 @@ An authenticated API key and a positive account balance are required, including 
 - `contextLength`: the advertised context in tokens, or `null` when unspecified.
 - `maxImages`: the number of images accepted per request, or `0` for text-only models.
 - `releaseDate`: the catalog release date in `yyyy-MM-dd` format.
-- `capabilities`: question types the model answers (`noul`, `choice`, `score`) and media it accepts (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
+- `capabilities`: question types the model answers (`noul`, `choice`, `score`, `box`, `extraction`) and media it accepts (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
+- `extractionTypes`: the exact extraction types supported by the model, when applicable: `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, or `extract_estimate`.
 - `inputPricePerMillionTokens` and `outputPricePerMillionTokens`: base token prices before account and plan adjustments, or `null` for automatic routing. See [Usage and cost](#usage-and-cost).
 
 Use this listing to populate model selectors rather than maintaining a separate hardcoded catalog. Model-specific option and question limits are described in [Model-specific limits](#model-specific-limits).
@@ -49,10 +50,12 @@ The response's `model` field identifies the router you requested. Pricing follow
 | `choice` | Object mapping choice IDs to descriptions | Select one destination or category |
 | `noul` | Object with nonempty `false` and `true` descriptions | Evaluate a Boolean condition |
 | `score` | Ordered array of level descriptions | Evaluate a graded condition |
+| `box` | No `criteria` | Locate an object in an image and return normalized coordinates |
+| `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, `extract_estimate` | Optional object; `min` and `max` for `extract_estimate` | Extract a value or values from the supplied state |
 
-Every question requires nonempty `instructions`. Use descriptions that distinguish the options, not just opaque IDs. For example, `"billing": "Charges, payments, and refunds"` provides more evidence than `"billing": "B"`.
+Every `choice`, `noul`, and `score` question requires nonempty `instructions`. Box questions also require nonempty `instructions`, but do not use `criteria`. Extraction questions may omit `instructions` and `criteria`; when supplied, `criteria` must be an object. Use `min` and `max` in the criteria object to bound an `extract_estimate` result.
 
-For `noul`, both criteria are required. Describe what counts as false as carefully as what counts as true, especially when the state might omit the relevant information. For `score`, keep the level order consistent across requests.
+Use descriptions that distinguish the options, not just opaque IDs. For example, `"billing": "Charges, payments, and refunds"` provides more evidence than `"billing": "B"`. For `noul`, both criteria are required. Describe what counts as false as carefully as what counts as true, especially when the state might omit the relevant information. For `score`, keep the level order consistent across requests.
 
 ## Evaluate a support request
 
@@ -192,6 +195,52 @@ Models that list `audioinput`, `videoinput`, or `fileinput`, such as `@google/ge
 - **Video:** `url` must be a `data:video/...;base64,` URL. Remote video URLs are rejected.
 - **Documents:** `file_data` is a base64 data URL, such as `data:application/pdf;base64,...`, or a public `https://` URL. `filename` is optional.
 - Sending a part to a model that does not list the matching capability returns `400`.
+
+### Box and extraction questions
+
+Box questions locate an object in an image. They require an inline PNG or JPEG image in `state` and nonempty `instructions`; do not send `criteria`. Jev 1.14 (`@typesafe/jev-1.14`) supports box questions directly and accepts one image per request. Both `@aivax/auto` and `@aivax/auto-lite` can route box questions. The response's `box` gives `top`, `bottom`, `left`, and `right` coordinates as fractions from the image's top-left corner (from 0 to 1).
+
+```json
+{
+  "model": "@typesafe/jev-1.14",
+  "state": [
+    { "type": "image_url", "image_url": { "url": "data:image/png;base64,<BASE64_IMAGE>" } }
+  ],
+  "questions": {
+    "target": {
+      "type": "box",
+      "instructions": "Locate the red price tag."
+    }
+  }
+}
+```
+
+Use one supported extraction type directly as the question's `type`; there is no separate `extractionType` field. No inline media or assets are accepted in a request containing extraction questions; provide the source as text or other supported non-media state content. Available extraction types depend on the model:
+
+| Model | `extractionTypes` |
+| --- | --- |
+| `@liquid/d1.2` | `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, `extract_estimate` |
+| `@perplexity/pplx-decider-v1.3`, `@perplexity/pplx-decider-flash-v1.3` | `extract_text`, `multi_extract_text` |
+| `@antdigital/lingdt-decision-fast-1.0` | `extract_text` |
+
+For example, an `extract_estimate` question uses the extraction type as `type` and requires numeric `min` and `max` criteria:
+
+```json
+{
+  "model": "@liquid/d1.2",
+  "state": "The estimate is between $80 and $120.",
+  "questions": {
+    "amount": {
+      "type": "extract_estimate",
+      "criteria": { "min": 0, "max": 200 }
+    }
+  }
+}
+```
+
+Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional; when present, `criteria` must be an object. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
+
+You can combine box questions with other question types in one request only when the selected model supports every requested type and input. Extraction questions can be combined with other text question types, but not with inline media. Check `capabilities` and, for extraction, `extractionTypes` in the model listing before sending the request. The automatic routers consider only models compatible with all questions and supplied content.
 
 ### Read the response
 

@@ -14,6 +14,13 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Thursday, December 17th, 2026
+
+Breaking changes:
+
+- **Subscription models — Distinct Pareto models.** [Pareto Low](/docs/inference/subscription-models/overview.md) selects first, and Pareto High must use a different model. If only one model qualifies, High is unavailable; retry later or use a subscription model ID that supports your request.
+- **Decisions — Gemini Decision alias.** `@google/gemini-decision:latest` now selects Gemini Decision 2. Use `@google/gemini-decision-1` to keep the previous version; see [Semantic Decisions](/docs/data-processing/decisions.md).
+
 ## Wednesday, December 16th, 2026
 
 Breaking changes:
@@ -35,11 +42,15 @@ Fixes:
 
 Changes:
 
+- **Agentic Tests — Optional fast profile.** Choose the opt-in, text-only `fast` profile for evaluations; its judge returns a concise numeric summary in `reasoning` while preserving the existing score and outcome contract. See [Agentic Tests](/docs/inference/agentic-tests.md#evaluation-settings).
 - **Billing — Welcome credit by plan.** The [one-time credit](/docs/pricing/product-pricing.md#subscription-welcome-credit) for your first paid subscription is now US$0.05 for Coder Lite and US$0.50 for Coder Plus. It remains US$1.00 for Pro, Max and Ultimate.
 - **Subscriptions — Daily usage charts.** In **Usage and limits**, compare daily token counts by model and track the percentage of your [monthly quota](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) used through each day of the current cycle.
 - **Conversations — Timeline view.** The timeline replaces Chat mode in the conversation inspector and renders messages as you scroll. To search the entire record, use **Export as JSON**. See [Chat Completions](/docs/inference/chat-completions/concepts.md).
+- **Models — Qwen 3.8 Flash Next.** Use `@qwen/qwen3.8-flash-next` for text, image and video inputs in [Chat Completions](/docs/inference/chat-completions/concepts.md).
+- **Decisions — Agent evaluation and multimodal inputs.** Use `@langchain/raven-1` to evaluate agent runs or `@google/gemini-decision-2` for text, images, audio, video and documents. Liquid d1.3 also accepts images; see [Semantic Decisions](/docs/data-processing/decisions.md).
 - **Decisions — New models and free options.** Added Liquid d1.3 and d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 and Flash v1.3, and Baseten Mammoth 1. The Ant Digital and Perplexity options have zero base token prices; an account balance is still required. See [Semantic Decisions](/docs/data-processing/decisions.md).
 - **Decisions — More media options.** Added documented image, audio, video or document support to selected models. See [Semantic Decisions](/docs/data-processing/decisions.md).
+- **Decisions — Extraction and bounding boxes.** Use supported models to extract structured values or locate objects in images, including normalized box coordinates. See [Semantic Decisions](/docs/data-processing/decisions.md).
 - **Reranking — Amazon Rerank 1.0.** Use `@amazon/rerank-v1` for text reranking with up to 1,000 documents per request; see [Reranking](/docs/rag/reranking.md).
 
 ## Tuesday, December 15th, 2026
@@ -60,7 +71,6 @@ Changes:
 - **AIVAX Coder — 48-hour model history.** Expand a model in the [comparison table](https://coder.aivax.net/#models) to compare throughput, latency, failed availability checks and savings for the selected plan over the last 48 hours. The charts mark [estimated values](/docs/inference/subscription-models/overview.md) with **≈**.
 - **Chat Completions — Collection search and virtual Bash.** With a private API key, you can [search collections with `knowledge`](/docs/inference/chat-completions/processing-pipeline.md#rag) and [enable virtual Bash with `sandboxing`](/docs/tools/shell.md#enable-virtual-bash-for-one-request) for a single request, with or without an AI Gateway. Collection search requires `RagRead` permission.
 - **Subscription models — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` with your [subscription quota](/docs/inference/subscription-models/overview.md). The 1017 version remains available under its existing ID.
-- **Subscription models — Pareto routing.** [Pareto High and Low](/docs/inference/subscription-models/overview.md) now weigh model intelligence and value for the same quota together, with High prioritizing intelligence and Low prioritizing value. Both can select the same model, so use a specific model ID if you need particular capabilities.
 - **Models — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` and `@model-router/deepseek:budget` now select `@deepseek/deepseek-v4.1-flash-1214` for [chat completions](/docs/inference/chat-completions/concepts.md). To keep the previous version and its pricing, specify `@deepseek/deepseek-v4.1-flash-1017`.
 - **Models — DeepSeek V4.1 Flash 1214 Abliterated.** The catalog lists `@deepseek/deepseek-v4.1-flash-1214-abliterated` separately with the `Uncensored` capability. Check for an available [provider route](/docs/inference/routing/special-providers.md) before sending requests.
 - **RAG — WebSocket import validation.** [JSONL imports](/docs/rag/documents.md#batch-import) can report document creation errors when a block reaches 300 nonblank lines or when you send `END`, rather than after each message. Use `progress.committed` to track saved lines and wait for `completed` before treating the import as successful.

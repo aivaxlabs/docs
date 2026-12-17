@@ -1335,7 +1335,7 @@ See [Web and X search](#web-and-x-search) for search charges. The [plan multipli
 
 ## Included daily allowances
 
-Every plan includes daily allowances for RAG embeddings, Reflex reranking, semantic decisions, and Fetch/OCR extraction. Usage beyond the allowance is charged at the product rates. Compare the allowances in [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). These allowances do not cover text-model inference; see [Subscription models](#subscription-models).
+Every plan includes daily allowances for RAG embeddings, Reflex reranking, and Fetch/OCR extraction. Usage beyond the allowance is charged at the product rates. Compare the allowances in [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). These allowances do not cover text-model inference; see [Subscription models](#subscription-models).
 
 ## Subscription models
 
@@ -5699,7 +5699,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Each router considers both factors, so they can select the same model.
+Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
 The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
@@ -6280,7 +6280,7 @@ These settings control the simulated conversation and the judge. Persistent test
 | `validation_criteria` | `null` | String, message part, or list of message parts | Optional requirements supplied only to the judge. They do not guide the simulated user or the gateway under test. |
 | `resources` | `[]` | `{ "type", "data", "visibility" }` objects | Additional context. `visibility` selects the recipients: `Internal` (default) for the simulated user and judge, `Gateway` for the gateway under test only, or `Both`. Use `Text` for literal `data` or `RemoteResource` for content retrieved from the URL in `data`. |
 | `hooks` | `[]` | `{ "event", "url" }` objects | External callbacks for persisted runs. Supported events are `before-test`, `after-test`, `before-inference`, `after-inference`, and `context-changed`; `before-inference` and `after-inference` require an AI Gateway. |
-| `profile` | `medium` | `low`, `medium`, `high` | Selects the capability and price tier used by the simulated user and judge. It does not replace the model configured on the gateway under test. |
+| `profile` | `medium` | `low`, `medium`, `high`, `fast` | Selects the capability and price tier used by the simulated user and judge. `fast` is an opt-in, text-only profile: the simulated user matches `low`, while the judge uses `@langchain/raven-1` and returns a concise numeric summary of `goal_reached`, `trajectory`, and `irrecoverable` in `reasoning`, not a free-form explanation. It preserves the same score and outcome contract. Use another profile when the judge must interpret non-text content. This setting does not replace the model configured on the gateway under test. |
 | `max_turns` | `10` | `2`–`64` | Maximum number of simulated-user turns before the run ends. |
 | `minimum_turns` | `1` | `1`–`63`, less than `max_turns` | First turn when the simulated user may receive the option to end the conversation. |
 | `allow_user_exit` | `true` | Boolean | When enabled, the simulated-user prompt exposes the conversation exit token from `minimum_turns` onward. When disabled, that option is omitted from every simulated-user prompt. |
@@ -8305,7 +8305,8 @@ An authenticated API key and a positive account balance are required, including 
 - `contextLength`: the advertised context in tokens, or `null` when unspecified.
 - `maxImages`: the number of images accepted per request, or `0` for text-only models.
 - `releaseDate`: the catalog release date in `yyyy-MM-dd` format.
-- `capabilities`: question types the model answers (`noul`, `choice`, `score`) and media it accepts (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
+- `capabilities`: question types the model answers (`noul`, `choice`, `score`, `box`, `extraction`) and media it accepts (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
+- `extractionTypes`: the exact extraction types supported by the model, when applicable: `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, or `extract_estimate`.
 - `inputPricePerMillionTokens` and `outputPricePerMillionTokens`: base token prices before account and plan adjustments, or `null` for automatic routing. See [Usage and cost](#usage-and-cost).
 
 Use this listing to populate model selectors rather than maintaining a separate hardcoded catalog. Model-specific option and question limits are described in [Model-specific limits](#model-specific-limits).
@@ -8323,10 +8324,12 @@ The response's `model` field identifies the router you requested. Pricing follow
 | `choice` | Object mapping choice IDs to descriptions | Select one destination or category |
 | `noul` | Object with nonempty `false` and `true` descriptions | Evaluate a Boolean condition |
 | `score` | Ordered array of level descriptions | Evaluate a graded condition |
+| `box` | No `criteria` | Locate an object in an image and return normalized coordinates |
+| `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, `extract_estimate` | Optional object; `min` and `max` for `extract_estimate` | Extract a value or values from the supplied state |
 
-Every question requires nonempty `instructions`. Use descriptions that distinguish the options, not just opaque IDs. For example, `"billing": "Charges, payments, and refunds"` provides more evidence than `"billing": "B"`.
+Every `choice`, `noul`, and `score` question requires nonempty `instructions`. Box questions also require nonempty `instructions`, but do not use `criteria`. Extraction questions may omit `instructions` and `criteria`; when supplied, `criteria` must be an object. Use `min` and `max` in the criteria object to bound an `extract_estimate` result.
 
-For `noul`, both criteria are required. Describe what counts as false as carefully as what counts as true, especially when the state might omit the relevant information. For `score`, keep the level order consistent across requests.
+Use descriptions that distinguish the options, not just opaque IDs. For example, `"billing": "Charges, payments, and refunds"` provides more evidence than `"billing": "B"`. For `noul`, both criteria are required. Describe what counts as false as carefully as what counts as true, especially when the state might omit the relevant information. For `score`, keep the level order consistent across requests.
 
 ## Evaluate a support request
 
@@ -8466,6 +8469,52 @@ Models that list `audioinput`, `videoinput`, or `fileinput`, such as `@google/ge
 - **Video:** `url` must be a `data:video/...;base64,` URL. Remote video URLs are rejected.
 - **Documents:** `file_data` is a base64 data URL, such as `data:application/pdf;base64,...`, or a public `https://` URL. `filename` is optional.
 - Sending a part to a model that does not list the matching capability returns `400`.
+
+### Box and extraction questions
+
+Box questions locate an object in an image. They require an inline PNG or JPEG image in `state` and nonempty `instructions`; do not send `criteria`. Jev 1.14 (`@typesafe/jev-1.14`) supports box questions directly and accepts one image per request. Both `@aivax/auto` and `@aivax/auto-lite` can route box questions. The response's `box` gives `top`, `bottom`, `left`, and `right` coordinates as fractions from the image's top-left corner (from 0 to 1).
+
+```json
+{
+  "model": "@typesafe/jev-1.14",
+  "state": [
+    { "type": "image_url", "image_url": { "url": "data:image/png;base64,<BASE64_IMAGE>" } }
+  ],
+  "questions": {
+    "target": {
+      "type": "box",
+      "instructions": "Locate the red price tag."
+    }
+  }
+}
+```
+
+Use one supported extraction type directly as the question's `type`; there is no separate `extractionType` field. No inline media or assets are accepted in a request containing extraction questions; provide the source as text or other supported non-media state content. Available extraction types depend on the model:
+
+| Model | `extractionTypes` |
+| --- | --- |
+| `@liquid/d1.2` | `extract_text`, `multi_extract_text`, `extract_number`, `extract_date`, `extract_estimate` |
+| `@perplexity/pplx-decider-v1.3`, `@perplexity/pplx-decider-flash-v1.3` | `extract_text`, `multi_extract_text` |
+| `@antdigital/lingdt-decision-fast-1.0` | `extract_text` |
+
+For example, an `extract_estimate` question uses the extraction type as `type` and requires numeric `min` and `max` criteria:
+
+```json
+{
+  "model": "@liquid/d1.2",
+  "state": "The estimate is between $80 and $120.",
+  "questions": {
+    "amount": {
+      "type": "extract_estimate",
+      "criteria": { "min": 0, "max": 200 }
+    }
+  }
+}
+```
+
+Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional; when present, `criteria` must be an object. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
+
+You can combine box questions with other question types in one request only when the selected model supports every requested type and input. Extraction questions can be combined with other text question types, but not with inline media. Check `capabilities` and, for extraction, `extractionTypes` in the model listing before sending the request. The automatic routers consider only models compatible with all questions and supplied content.
 
 ### Read the response
 
@@ -11938,6 +11987,13 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Thursday, December 17th, 2026
+
+Breaking changes:
+
+- **Subscription models — Distinct Pareto models.** [Pareto Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) selects first, and Pareto High must use a different model. If only one model qualifies, High is unavailable; retry later or use a subscription model ID that supports your request.
+- **Decisions — Gemini Decision alias.** `@google/gemini-decision:latest` now selects Gemini Decision 2. Use `@google/gemini-decision-1` to keep the previous version; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+
 ## Wednesday, December 16th, 2026
 
 Breaking changes:
@@ -11959,11 +12015,15 @@ Fixes:
 
 Changes:
 
+- **Agentic Tests — Optional fast profile.** Choose the opt-in, text-only `fast` profile for evaluations; its judge returns a concise numeric summary in `reasoning` while preserving the existing score and outcome contract. See [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#evaluation-settings).
 - **Billing — Welcome credit by plan.** The [one-time credit](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-welcome-credit) for your first paid subscription is now US$0.05 for Coder Lite and US$0.50 for Coder Plus. It remains US$1.00 for Pro, Max and Ultimate.
 - **Subscriptions — Daily usage charts.** In **Usage and limits**, compare daily token counts by model and track the percentage of your [monthly quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) used through each day of the current cycle.
 - **Conversations — Timeline view.** The timeline replaces Chat mode in the conversation inspector and renders messages as you scroll. To search the entire record, use **Export as JSON**. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+- **Models — Qwen 3.8 Flash Next.** Use `@qwen/qwen3.8-flash-next` for text, image and video inputs in [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+- **Decisions — Agent evaluation and multimodal inputs.** Use `@langchain/raven-1` to evaluate agent runs or `@google/gemini-decision-2` for text, images, audio, video and documents. Liquid d1.3 also accepts images; see [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 - **Decisions — New models and free options.** Added Liquid d1.3 and d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 and Flash v1.3, and Baseten Mammoth 1. The Ant Digital and Perplexity options have zero base token prices; an account balance is still required. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 - **Decisions — More media options.** Added documented image, audio, video or document support to selected models. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Decisions — Extraction and bounding boxes.** Use supported models to extract structured values or locate objects in images, including normalized box coordinates. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 - **Reranking — Amazon Rerank 1.0.** Use `@amazon/rerank-v1` for text reranking with up to 1,000 documents per request; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).
 
 ## Tuesday, December 15th, 2026
@@ -11984,7 +12044,6 @@ Changes:
 - **AIVAX Coder — 48-hour model history.** Expand a model in the [comparison table](https://coder.aivax.net/#models) to compare throughput, latency, failed availability checks and savings for the selected plan over the last 48 hours. The charts mark [estimated values](https://docs.aivax.net/docs/inference/subscription-models/overview.md) with **≈**.
 - **Chat Completions — Collection search and virtual Bash.** With a private API key, you can [search collections with `knowledge`](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#rag) and [enable virtual Bash with `sandboxing`](https://docs.aivax.net/docs/tools/shell.md#enable-virtual-bash-for-one-request) for a single request, with or without an AI Gateway. Collection search requires `RagRead` permission.
 - **Subscription models — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` with your [subscription quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md). The 1017 version remains available under its existing ID.
-- **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now weigh model intelligence and value for the same quota together, with High prioritizing intelligence and Low prioritizing value. Both can select the same model, so use a specific model ID if you need particular capabilities.
 - **Models — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` and `@model-router/deepseek:budget` now select `@deepseek/deepseek-v4.1-flash-1214` for [chat completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). To keep the previous version and its pricing, specify `@deepseek/deepseek-v4.1-flash-1017`.
 - **Models — DeepSeek V4.1 Flash 1214 Abliterated.** The catalog lists `@deepseek/deepseek-v4.1-flash-1214-abliterated` separately with the `Uncensored` capability. Check for an available [provider route](https://docs.aivax.net/docs/inference/routing/special-providers.md) before sending requests.
 - **RAG — WebSocket import validation.** [JSONL imports](https://docs.aivax.net/docs/rag/documents.md#batch-import) can report document creation errors when a block reaches 300 nonblank lines or when you send `END`, rather than after each message. Use `progress.committed` to track saved lines and wait for `completed` before treating the import as successful.
