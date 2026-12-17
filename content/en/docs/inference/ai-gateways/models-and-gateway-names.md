@@ -22,6 +22,14 @@ Public API keys accept only a gateway's full ID. Slugs and integrated model name
 
 An integrated model name can carry a provider routing suffix, such as `@openai/gpt-6-luna#cheapest`. See [Inline routing](/docs/inference/routing/inline-routing.md).
 
+## Browse labs and providers
+
+In **Model Gateway**, open **Labs** to find text models by creator or **Providers** to see which models a provider serves. Select a lab or provider to compare input and output prices per million tokens, then open a model for details.
+
+Use **Get Model Profiles** to look up descriptions and links without signing in. For a lab, use the creator part of the model name without `@`. For a provider, use its `tag` from `models.json`.
+
+<script src="https://inference.aivax.net/apidocs?embed-target=Get%20Model%20Profiles&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
+
 ## Choose a model for a gateway
 
 Validate three points before putting a model into production:
