@@ -14,12 +14,12 @@ An em dash (`—`) means the plan does not impose a limit, and `Not available` m
 
 ### Which limit do you hit first?
 
-A request must fit every applicable limit. For integrated text models, the plan can cap both requests per minute (RPM) and input tokens per minute (TPM). Some plans also limit requests per day. A request can exceed the token limit while there are still requests left in the minute, or exceed the daily limit even after the minute window clears.
+A request must fit every applicable limit. For integrated text models, the plan can cap both requests per minute (RPM) and input tokens per minute (TPM). Free also limits input tokens per hour and requests per day. If you reach the hourly token limit, waiting for the minute window to clear may not be enough. A request can exceed the token limit while there are still requests left in the minute, or exceed the daily limit even after the minute window clears.
 
-Take a Pro account using an integrated model in the `Common` [rate-limit group](#account-limits): **150 requests and 15 million input tokens per minute**. In each example, assume all requests fall within the same minute window, no other traffic uses the account, and each prompt fits the model's context window:
+Take a Pro account using an integrated model in the `Common` [rate-limit group](#account-limits): **150 requests and 20 million input tokens per minute**. In each example, assume all requests fall within the same minute window, no other traffic uses the account, and each prompt fits the model's context window:
 
 - **Many short prompts.** At 1,000 input tokens each, 150 requests use only 150,000 tokens. The 151st request would hit the request limit, not the token limit.
-- **Fewer long prompts.** At 200,000 input tokens each, 75 requests use all 15 million tokens. Another request of that size would hit the token limit even though the account is below 150 requests.
+- **Fewer long prompts.** At 200,000 input tokens each, 100 requests use all 20 million tokens. Another request of that size would hit the token limit even though the account is below 150 requests.
 
 The unit depends on the operation. Sending ten documents in one [classification](#data-processing) request counts as ten documents, not one. And if two workers use different API keys on the same account, they still share the account's limits. [Public API keys](#public-api-keys) also have limits per key and per remote address.
 
@@ -31,12 +31,29 @@ A [context window](../inference/chat-completions/limits.md#context-window) limit
 
 [Daily service allowances](#included-daily-subscription-allowances) determine what's included in your plan, not how fast you can use it. Once a service's daily allowance runs out, further use is billed at normal rates. The [monthly subscription model quota](#monthly-subscription-model-quota) works differently: when it runs out, requests to subscription models return `429` instead of charging your credit balance.
 
+### Concurrent generations on subscription models
+
+Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. All [subscription models](../inference/subscription-models/overview.md) and API keys on the same account share the limit below. Models billed to your credit balance and BYOK requests have separate limits.
+
+| Plan | Concurrent subscription generations per account |
+| --- | --- |
+| Free | 2 (no monthly subscription model quota included) |
+| Pro | 12 |
+| Max | 64 |
+| Ultimate | 256 |
+| Coder Lite | 4 |
+| Coder Plus | 8 |
+
+For example, if four generations are running on Coder Lite, a fifth request may wait for one to finish, even if you're below the per-minute limit. This wait adds to the time before you see the first token.
+
+If the wait times out, the request fails with `429 Too Many Requests`. To keep interactive requests from waiting behind background work, set your agents' combined parallelism below the account limit.
+
 ### What to do when you get a 429
 
 Read the error message before retrying. A rate limit, too many simultaneous generations, and an exhausted subscription model quota can all return `429 Too Many Requests`, but they require different responses:
 
 - **Rate limit:** Spread requests over time. If you're hitting the token limit, shorten prompts or send fewer long requests per minute. For a daily cap, wait until the daily window allows more requests. For automatic retries, honor `Retry-After` if present; otherwise, use increasing delays with a small random offset (jitter), and cap the number of retries.
-- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel.
+- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel. Check the [concurrency limits for subscription models](#concurrent-generations-on-subscription-models).
 - **Subscription quotas paused:** Check your [renewal payment](product-pricing.md#subscription-renewal). Pay the invoice or wait for a plan change to take effect before retrying.
 - **Monthly quota exhausted:** Wait for the quota to renew or explicitly choose another model. Regular models are billed to your credit balance; retrying the same subscription model won't restore its quota.
 
@@ -49,7 +66,7 @@ Read the error message before retrying. A rate limit, too many simultaneous gene
 | Inference commission multiplier | 1.25x | 1.05x | 1.02x | 1.00x |
 | Daily inference commission ceiling | $1.50 | $1.20 | $1.00 | No commission |
 | Integrated model requests | 20/min and 500/day | 150/min | 1,000/min | — |
-| Integrated model input tokens | 1,000,000/min | 15,000,000/min | 60,000,000/min | — |
+| Integrated model input tokens | 1,000,000/min and 40,000,000/hour | 20,000,000/min | 150,000,000/min | — |
 | BYOK requests | 30/min | 150/min | 1,000/min | — |
 | Maximum context | 64,000 input tokens | — | — | — |
 | Monthly subscription model quota | Not available | Included | Included | Included |
@@ -91,7 +108,7 @@ Verified accounts on Free get higher inference limits. [Coding plans](coding-pla
 | Limit | Free | Verified Free |
 | --- | --- | --- |
 | Integrated model requests | 20/min and 500/day | 30/min and 3,000/day |
-| Integrated model input tokens | 1,000,000/min | 3,000,000/min |
+| Integrated model input tokens | 1,000,000/min and 40,000,000/hour | 3,000,000/min and 100,000,000/hour |
 | BYOK requests | 30/min | 50/min |
 | Maximum context | 64,000 input tokens | — |
 
