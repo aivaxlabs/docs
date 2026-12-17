@@ -18,8 +18,17 @@ Announced changes that take effect on a future date and may require action.
 
 Breaking changes:
 
+- **Free — Hourly input token limit.** Integrated models now allow 40 million input tokens per hour on Free and 100 million per hour on [Verified Free](/docs/pricing/plans-and-limits.md#verified-accounts). If you reach the hourly limit, wait for earlier requests to leave the hourly window before retrying.
+- **Decisions — Jev latest alias.** `@typesafe/jev:latest` now selects Jev 1.16, which supports image input and bounding-box questions. Use `@typesafe/jev-1.14` to pin the previous version. See [Semantic Decisions](/docs/data-processing/decisions.md).
 - **Subscription models — Distinct Pareto models.** [Pareto Low](/docs/inference/subscription-models/overview.md) selects first, and Pareto High must use a different model. If only one model qualifies, High is unavailable; retry later or use a subscription model ID that supports your request.
 - **Decisions — Gemini Decision alias.** `@google/gemini-decision:latest` now selects Gemini Decision 2. Use `@google/gemini-decision-1` to keep the previous version; see [Semantic Decisions](/docs/data-processing/decisions.md).
+
+Changes:
+
+- **Inference — Higher input token limits.** Pro, Max and both [coding plans](/docs/pricing/coding-plans.md) support more input tokens per minute on integrated models. See [Plans and limits](/docs/pricing/plans-and-limits.md#account-limits).
+- **Subscription models — Higher concurrency limits.** You can run more generations in parallel across your account without changing your monthly quota. See [Plans and limits](/docs/pricing/plans-and-limits.md#concurrent-generations-on-subscription-models).
+- **Model Gateway — Labs and Providers.** Browse text models by creator or inference provider, compare input and output prices per million tokens, and open [model details](/docs/inference/ai-gateways/models-and-gateway-names.md) from either list. The public Get Model Profiles endpoint provides descriptions, headquarters countries and links to official sites and policies when available.
+- **Models — Mistral 5 Nano and Flash.** The catalog now includes both multimodal reasoning models, both with image input. Current provider prices and availability are shown per route; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Wednesday, December 16th, 2026
 
