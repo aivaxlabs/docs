@@ -67,7 +67,9 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Describe%20media&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 See [Media descriptions pricing](/docs/pricing/product-pricing.md#media-descriptions).
 

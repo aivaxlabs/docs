@@ -39,7 +39,9 @@ To change an existing client, use **Edit Web Chat Client** in the API reference.
 
 Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgnoredZone`, and the integrations' `sessionDuration`, are numbers of seconds.
 
-## Limits
+<span id="limits"></span>
+
+## Pricing and limits
 
 See [Chat client sessions limits](/docs/pricing/plans-and-limits.md#chat-client-sessions).
 

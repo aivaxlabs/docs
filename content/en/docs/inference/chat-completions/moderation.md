@@ -20,7 +20,7 @@ The `moderationParameters.mode` field selects how moderation runs:
 | Isolation | Independent from the main model and its instructions | Depends on the main model's judgment |
 | Model requirements | None | The main model must support tool calling |
 
-- `LayeredGuardrail`: An independent safeguard model analyzes the conversation's input text before the main model. Flagged conversations are blocked, and the main model responds with a refusal. Moderation usage is billed as described in [Inference pricing](concepts.md#pricing).
+- `LayeredGuardrail`: An independent safeguard model analyzes the conversation's input text before the main model. Flagged conversations are blocked, and the main model responds with a refusal. Moderation usage is billed as described in [Inference pricing](concepts.md#pricing-and-limits).
 - `SelfAssessment`: No separate safeguard model runs, so there is no moderation analysis charge. The main model receives moderation instructions built from the same category sensitivity levels and additional rules. When it judges that the latest request reaches the boundary of an enabled category, the inference ends with a refusal message for the user and the response is marked as a refusal.
 
 `SelfAssessment` trades isolation for lower latency and cost: enforcement depends on the main model's judgment. Prefer `LayeredGuardrail` when jailbreak attempts are a real risk.

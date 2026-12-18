@@ -287,7 +287,9 @@ These limits apply to every filter, including filters used by memory search and 
 | Minimum `contains` length | 3 characters |
 | Execution time | 10 seconds |
 
-## Limits
+<span id="limits"></span>
+
+### Keeping filters fast
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 

@@ -203,7 +203,9 @@ Your tool handler should:
 - enforce timeouts;
 - return a useful error result when execution fails.
 
-## Billing and limits
+<span id="billing-and-limits"></span>
+
+## Pricing and limits
 
 Voice Sessions are billed at the selected realtime model's rates. The charge uses that model's text, audio, and image token prices. The [plan multiplier](/docs/pricing/product-pricing.md#plan-multipliers) applies.
 

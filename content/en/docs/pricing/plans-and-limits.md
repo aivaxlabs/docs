@@ -172,7 +172,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-See [Image Generation](../generations/images.md#pricing-limits-and-errors) for request limits.
+See [Image Generation](../generations/images.md#pricing-and-limits) for request limits.
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 

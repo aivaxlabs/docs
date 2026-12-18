@@ -155,7 +155,7 @@ Changes:
 
 - **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
 
-- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](/docs/generations/images.md#pricing-limits-and-errors).
+- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](/docs/generations/images.md#pricing-and-limits).
 - **Image generation — New models.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](/docs/generations/images.md).
 - **Audio transcription — New models.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](/docs/generations/audio-transcriptions.md).
 - **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](/docs/generations/speech.md).

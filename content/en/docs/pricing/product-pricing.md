@@ -14,7 +14,7 @@ See [subscription pricing](https://aivax.net/pricing) and [Coding plans](coding-
 | --- | --- |
 | Inference and moderation | [Inference and moderation](#inference-and-moderation) |
 | Agentic Tests | [Agentic Tests](#agentic-tests) |
-| Voice and Realtime | [Voice and Realtime](../inference/voice-session.md#billing-and-limits) |
+| Voice and Realtime | [Voice and Realtime](../inference/voice-session.md#pricing-and-limits) |
 | RAG collections, search, and answers | [RAG collections](#rag-collections) |
 | Media Injector | [Media Injector](#media-injector) |
 | Reflex | [Reflex](#reflex) |

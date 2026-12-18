@@ -100,6 +100,8 @@ Add `"async": true` to queue the request instead of waiting for the result. The 
 }
 ```
 
-## Pricing
+<span id="pricing"></span>
+
+## Pricing and limits
 
 See [Inference and moderation pricing](/docs/pricing/product-pricing.md#inference-and-moderation).

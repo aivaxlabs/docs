@@ -47,7 +47,9 @@ Add `"async": true` to queue the synthesis instead of keeping the request open. 
 }
 ```
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 Speech generation price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#text-to-speech).
 

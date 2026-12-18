@@ -45,7 +45,9 @@ Add `"async": true` to queue the transcription, which is useful for long recordi
 }
 ```
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 Transcription price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#speech-to-text).
 
