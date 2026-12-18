@@ -71,7 +71,7 @@ Most AIVAX services require prepaid balance ("credits"). Cost-incurring operatio
 
 The current platform applies plan-based storage quotas to stored resources such as RAG documents and embeddings, user memories, media descriptions, web chat session data, and shell files. Current included storage is 30 MB for Free, 2 GB for Pro, 10 GB for Max, and 20 GB for Ultimate.
 
-Payment providers may collect and process billing and payment information required to add credits. AIVAX uses Mixtic to create payment links, store saved payment methods, charge credit purchases and subscriptions, and confirm payments.
+Payment providers may collect and process billing and payment information required to add credits. AIVAX uses Mixtic to create payment links, store saved payment methods, charge credit purchases and subscriptions, and confirm payments. If you choose cryptocurrency for a credit top-up, NOWPayments handles checkout and payment confirmation instead.
 
 Before paying for credits, you can view applicable fees and refuse the payment before balance addition. Credits added expire one year after addition. Expired credit no longer counts toward your account balance.
 
