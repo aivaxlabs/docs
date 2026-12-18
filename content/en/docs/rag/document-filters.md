@@ -18,7 +18,7 @@ metadata.department = "finance" and createdAt >= now-30d
 
 ## Anatomy of a Filter
 
-A filter is one or more **conditions** joined by `and`, `or`, and `not`. Every condition has three parts:
+A filter is one or more **conditions** joined by `and`, `or`, and `not`. Most conditions have three parts; `exists` is the exception and takes no value:
 
 ```text
 metadata.pages   >   10
@@ -83,7 +83,7 @@ These operators match literally, without wildcards or synonyms. Use the search t
 | `in` | Equals any value in the list | `name`, `content`, `reference`, `tags`, `metadata.<key>` | `metadata.region in ("latam", "emea")` |
 | `has` | The list contains the value | `tags`, array `metadata.<key>` | `tags has "finance"` |
 
-`field in (a, b, c)` is equivalent to `field = a or field = b or field = c`. For `tags`, `in` matches documents that have at least one of the listed tags. `has` is the only equality-style operator for `tags`; `tags = "x"` is rejected.
+For fields that support `=`, `field in (a, b, c)` is equivalent to `field = a or field = b or field = c`. For `tags`, `in` matches documents that have at least one of the listed tags. `has` is the only equality-style operator for `tags`; `tags = "x"` is rejected.
 
 ### Existence
 

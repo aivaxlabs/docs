@@ -83,7 +83,7 @@ Changing a workflow affects subsequent jobs and items processed with that config
 
 Each item is processed by the integrated model or AI Gateway you choose. Set that choice in the workflow **Model** setting. The API uses the same choice as `modelName`.
 
-When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](/docs/inference/routing/setup-routing.md), which selects the available provider with the lowest token price for that model.
+When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](/docs/inference/routing/setup-routing.md).
 
 Create an [AI Gateway](/docs/inference/ai-gateways/concepts.md) and select it in the workflow when you need a different route or shared gateway setup. A gateway lets you:
 
@@ -322,10 +322,7 @@ Limits are the capacity check for a large workload. The number of workflow items
 
 See [Batch imports limits](/docs/pricing/plans-and-limits.md#batch-imports).
 
-Batch processing is asynchronous. If quota pauses or fails the job:
-
-1. Wait until the quota window resets, then retry.
-2. Or upgrade the account.
+Batch processing is asynchronous. If quota pauses or fails the job, either wait until the quota window resets and then retry, or upgrade the account.
 
 For how provider batch APIs such as OpenAI's limit and fail a batch, and how an AIVAX job pauses on a 429 and resumes, see [OpenAI Batch API rate limits and how a managed job handles 429](https://aivax.net/blog/batch-is-an-admission-control-problem-not-a-queue/).
 
