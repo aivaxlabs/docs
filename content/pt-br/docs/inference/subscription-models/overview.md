@@ -1,5 +1,5 @@
 ---
-{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: 624598764fea9a78}
+{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: d279cbb919d55149}
 ---
 
 # Modelos de assinatura
@@ -8,7 +8,7 @@ Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ult
 
 Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
 
-Escolha Pareto High para priorizar a pontuação do modelo no Artificial Analysis Intelligence Index, ou Pareto Low para priorizar o custo-benefício para a mesma cota. Cada roteador considera ambos os fatores, portanto eles podem selecionar o mesmo modelo.
+Escolha Pareto High para priorizar a pontuação do modelo no Artificial Analysis Intelligence Index, ou Pareto Low para priorizar o custo-benefício para a mesma cota. Ambos os roteadores consideram ambos os fatores. O Pareto Low seleciona primeiro, depois o Pareto High escolhe entre os modelos restantes. Se apenas um modelo se qualificar, apenas o Pareto Low estará disponível.
 
 O modelo por trás de qualquer um dos aliases pode mudar ao longo do tempo, e suas entradas suportadas, configurações e limite de saída podem mudar junto; o orçamento de entrada da assinatura não muda. Ambos os roteadores compartilham a cota mensal com os outros modelos de assinatura.
 
@@ -36,7 +36,7 @@ Cada solicitação de assinatura tem um orçamento de entrada de 500.000 tokens 
 
 Como nos outros planos, o uso incluído nos [planos de Coding](/docs/pt-br/pricing/coding-plans.md) é dinâmico, e uma cota completa sempre vale mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net/#models) mostra o valor atual de cada plano em cada modelo.
 
-Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a taxa de transferência mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
+Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a taxa de transferência mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato em** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
 
 A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Consulte [Cota mensal de modelos de assinatura](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
@@ -48,14 +48,14 @@ Se você precisa de um modelo de assinatura específico, use o ID do modelo em v
 
 Se você receber um `429` enquanto ainda tiver cota restante, verifique a mensagem de erro. Uma [renovação com falha](/docs/pt-br/pricing/product-pricing.md#subscription-renewal) pausa o acesso mesmo durante o período de graça. Pague a fatura de renovação ou mude para outro plano que inclua modelos de assinatura.
 
-Quando a cota é esgotada, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada do saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; modelos regulares são cobrados do saldo pelas suas tarifas.
+Quando a cota é esgotada, ou o plano não a inclui, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. A solicitação não é roteada para um modelo fora da assinatura e nunca é cobrada do saldo da conta. Para continuar antes da renovação da cota, selecione outro modelo explicitamente; modelos regulares são cobrados do saldo em suas tarifas.
 
 ## Retenção de dados
 
 Modelos de assinatura não têm retenção zero de dados. Os prompts enviados a eles são coletados e mantidos por um período indefinido. De acordo com os termos dos provedores, eles não são usados para treinamento.
 
-Com [apenas provedores com retenção zero de dados](/docs/pt-br/inference/routing/zdr.md) ativado, solicitações a modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os próprios registros da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](/docs/pt-br/legal/third-party-processors.md#inference).
+Com [apenas provedores com retenção zero de dados](/docs/pt-br/inference/routing/zdr.md) ativado, solicitações a modelos de assinatura falham. Não envie dados pessoais, confidenciais ou regulamentados a esses modelos, a menos que essa retenção seja aceitável. Os registros próprios da AIVAX seguem a configuração de registro de conversas da conta; consulte [Processadores de Dados](/docs/pt-br/legal/third-party-processors.md#inference).
 
 ## Identificar modelos de assinatura
 
-Modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de uma aplicação, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Modelos e nomes de gateway](/docs/pt-br/inference/ai-gateways/models-and-gateway-names.md).
+Modelos de assinatura não têm preços por token no catálogo. Para identificá-los a partir de um aplicativo, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`. Consulte [Modelos e nomes de gateway](/docs/pt-br/inference/ai-gateways/models-and-gateway-names.md).
