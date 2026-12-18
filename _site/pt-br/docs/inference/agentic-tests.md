@@ -2,45 +2,45 @@ Source: https://docs.aivax.net/pt-br/docs/inference/agentic-tests.html
 
 # Testes Agênticos
 
-Os Testes Agênticos avaliam como um Gateway de IA se comporta ao longo de uma conversa completa e orientada a objetivos, em vez de classificar uma única resposta isolada. Em cada turno, o AIVAX:
+Testes Agênticos avaliam como um AI Gateway se comporta ao longo de uma conversa completa e orientada a objetivos, em vez de avaliar uma única resposta isolada. Em cada turno, a AIVAX:
 
 1. simula a próxima mensagem do usuário;
-2. envia-a para o gateway selecionado;
-3. pergunta a um juiz independente se a conversa atingiu seu objetivo, permanece recuperável ou se afastou persistentemente do resultado esperado.
+2. a envia para o gateway selecionado;
+3. pergunta a um juiz independente se a conversa alcançou seu objetivo, permanece recuperável ou se afastou persistentemente do resultado esperado.
 
-Você pode executar testes de duas maneiras: como [testes persistentes no painel](#persistent-tests-in-the-dashboard), com histórico, agendamentos e notificações, ou como avaliações efêmeras por meio da [execução direta via API](#direct-api-execution).
+Você pode executar testes de duas maneiras: como [testes persistentes no painel](#persistent-tests-in-the-dashboard), com histórico, agendamentos e notificações, ou como avaliações efêmeras por meio de [execução direta via API](#direct-api-execution).
 
-Use os Testes Agênticos para criar verificações de regressão repetíveis para suporte, vendas, integração (onboarding), uso de ferramentas, RAG e outros fluxos de agentes multi-turno. Como um teste é executado através do Gateway de IA configurado, ele exercita juntos o modelo do gateway, instruções, ferramentas, habilidades, conhecimento e configurações de inferência.
+Use Testes Agênticos para criar verificações de regressão repetíveis para suporte, vendas, integração (onboarding), uso de ferramentas, RAG e outros fluxos de agentes com múltiplos turnos. Como um teste é executado por meio do AI Gateway configurado, ele exercita juntos o modelo, as instruções, as ferramentas, as habilidades, o conhecimento e as configurações de inferência do gateway.
 
 ## Testes persistentes no painel
 
-Abra **Testes Agênticos** no painel do AIVAX para criar e gerenciar casos de teste reutilizáveis. Um teste armazena:
+Abra **Testes Agênticos** no painel da AIVAX para criar e gerenciar casos de teste reutilizáveis. Um teste armazena:
 
-- o Gateway de IA sob teste;
+- o AI Gateway em teste;
 - um objetivo que descreve o resultado conversacional esperado e é compartilhado com o usuário simulado e o juiz;
 - critérios de validação opcionais usados apenas pelo juiz;
-- mensagens iniciais opcionais, recursos externos e um identificador externo de usuário;
-- amostragem do usuário simulado, limites de turno, comportamento de saída e limiares de avaliação;
+- mensagens iniciais opcionais, recursos externos e um identificador de usuário externo;
+- amostragem do usuário simulado, limites de turnos, comportamento de saída e limiares de avaliação;
 - um agendamento recorrente opcional;
 - configurações de notificação de falha e recuperação.
 
-A definição do teste é reutilizável. Cada execução cria uma corrida (run) separada, portanto, alterar um teste posteriormente não substitui o histórico já coletado para corridas anteriores.
+A definição do teste é reutilizável. Cada execução cria uma execução separada, portanto alterar um teste posteriormente não substitui o histórico já coletado para execuções anteriores.
 
-### Criar um teste útil
+### Crie um teste útil
 
-Escreva o objetivo da perspectiva do usuário simulado: descreva quem ele é, o que deseja e como deve progredir na conversa. Não o escreva como instruções para o assistente. O objetivo é compartilhado tanto com o usuário simulado, que o persegue, quanto com o juiz, que o avalia. Por exemplo:
+Escreva o objetivo a partir da perspectiva do usuário simulado: descreva quem ele é, o que deseja e como deve progredir na conversa. Não o escreva como instruções para o assistente. O objetivo é compartilhado tanto com o usuário simulado, que o persegue, quanto com o juiz, que o avalia. Por exemplo:
 
-> Você está escolhendo um plano para sua equipe. Explique o tamanho e as necessidades da sua equipe quando perguntado, pergunte qual plano se encaixa e continue até entender a recomendação e como se inscrever.
+> Você está escolhendo um plano para sua equipe. Explique o tamanho e as necessidades da sua equipe quando perguntarem, pergunte qual plano se encaixa e continue até entender a recomendação e como se cadastrar.
 
-Use **Critérios de validação** para requisitos opcionais que devem afetar apenas a avaliação do juiz, não o comportamento do usuário simulado. Por exemplo:
+Use **Critérios de validação** para requisitos opcionais que devem afetar apenas a avaliação do juiz, e não o comportamento do usuário simulado. Por exemplo:
 
-> A recomendação deve nomear o plano selecionado e conectá-lo ao tamanho da equipe declarado. A resposta final deve incluir uma etapa direta de inscrição.
+> A recomendação deve mencionar o plano selecionado e conectá-lo ao tamanho da equipe informado. A resposta final deve incluir uma etapa direta de cadastro.
 
-Manter esses critérios separados impede que o usuário simulado direcione artificialmente a conversa em direção às verificações que o juiz aplicará.
+Manter esses critérios separados evita que o usuário simulado direcione artificialmente a conversa para as verificações que o juiz aplicará.
 
-Use **Mensagens iniciais** quando o cenário exigir um contexto estabelecido, como uma objeção de cliente, uma resposta anterior do assistente ou um ponto específico em um fluxo existente.
+Use **Mensagens iniciais** quando o cenário exigir um contexto já estabelecido, como uma objeção do cliente, uma resposta anterior do assistente ou um ponto específico em um fluxo existente.
 
-Use `external_user_id` quando o comportamento do gateway depender de uma identidade do seu próprio aplicativo. O valor é encaminhado para a inferência do gateway em cada execução desse teste.
+Use `external_user_id` quando o comportamento do gateway depender de uma identidade proveniente da sua própria aplicação. O valor é encaminhado para a inferência do gateway em cada execução desse teste.
 
 Use `resources` para fornecer ao usuário simulado e ao juiz um contexto compartilhado que não pertence à conversa inicial. Forneça objetos com um `type` e um valor `data` não vazio; o número máximo de recursos por teste está listado em [Preços e limites](#pricing-and-limits). `Text` usa `data` como contexto literal; `RemoteResource` recupera o conteúdo da URL em `data`. Por exemplo:
 
@@ -49,7 +49,7 @@ Use `resources` para fornecer ao usuário simulado e ao juiz um contexto compart
   "resources": [
     {
       "type": "Text",
-      "data": "O cliente tem uma janela de reembolso de 14 dias."
+      "data": "The customer has a 14-day refund window."
     },
     {
       "type": "RemoteResource",
@@ -61,18 +61,18 @@ Use `resources` para fornecer ao usuário simulado e ao juiz um contexto compart
 
 Tenha em mente como os recursos são usados:
 
-- `visibility` decide quem recebe um recurso: `Internal` (padrão) mostra-o apenas ao usuário simulado e ao juiz, `Gateway` mostra-o apenas ao gateway sob teste, e `Both` mostra-o aos três. Um recurso `Internal` não é enviado ao gateway e não adiciona nenhum conhecimento a ele. Um recurso `Gateway` ou `Both` dá ao gateway contexto extra durante o teste, então use-o apenas para material que seu aplicativo também fornece em tempo de execução, como o estado atual da conta. Se o assistente precisar recuperar o mesmo material em produção, disponibilize-o por meio do próprio conhecimento ou ferramentas do gateway.
-- O usuário simulado ainda pode revelar informações de recursos naturalmente em suas mensagens, então não trate os recursos como critérios ocultos apenas para o juiz. Use **Critérios de validação** para isso.
+- `visibility` decide quem recebe um recurso: `Internal` (o padrão) o mostra apenas ao usuário simulado e ao juiz, `Gateway` o mostra apenas ao gateway em teste e `Both` o mostra aos três. Um recurso `Internal` não é enviado ao gateway e não adiciona conhecimento a ele. Um recurso `Gateway` ou `Both` fornece contexto extra ao gateway durante o teste, portanto use-o apenas para material que sua aplicação também fornece em tempo de execução, como o estado atual da conta. Se o assistente precisar recuperar o mesmo material em produção, disponibilize-o por meio do conhecimento ou das ferramentas do próprio gateway.
+- O usuário simulado ainda pode revelar informações do recurso naturalmente em suas mensagens, portanto não trate recursos como critérios ocultos apenas do juiz. Use **Critérios de validação** para isso.
 
-Conteúdo remoto pode mudar entre execuções de teste e contribui para o uso. Use apenas URLs confiáveis e publicamente acessíveis cujo conteúdo seja apropriado para o teste.
+O conteúdo remoto pode mudar entre execuções de teste e contribui para o uso. Use apenas URLs confiáveis e publicamente acessíveis cujo conteúdo seja apropriado para o teste.
 
-Um teste focado geralmente oferece resultados mais acionáveis do que um cenário amplo. Separe objetivos não relacionados em testes diferentes para que uma falha identifique o comportamento que entrou em regressão.
+Um teste focado geralmente fornece resultados mais acionáveis do que um cenário amplo. Separe objetivos não relacionados em testes diferentes para que uma falha identifique o comportamento que regrediu.
 
-Siga [avaliação multi-turno para agentes LLM com um usuário simulado e juiz](https://aivax.net/blog/introducing-agentic-tests/) para definir objetivos observáveis, executar uma conversa simulada e inspecionar a recuperação, incluindo como um objetivo que vazou a resposta pode terminar em derrota. Movendo testes do OpenAI Evals antes que ele feche? Veja [Alternativas ao OpenAI Evals e para onde vão os testes multi-turno](https://aivax.net/blog/openai-evals-shutdown-multi-turn-agent-tests/).
+Siga [avaliação em múltiplos turnos para agentes de LLM com usuário simulado e juiz](https://aivax.net/blog/introducing-agentic-tests/) para definir objetivos observáveis, executar uma conversa simulada e inspecionar a recuperação, incluindo como um objetivo que vaza a resposta pode terminar em perda. Migrando testes do OpenAI Evals antes que ele seja encerrado? Consulte [alternativas ao OpenAI Evals e para onde vão os testes em múltiplos turnos](https://aivax.net/blog/openai-evals-shutdown-multi-turn-agent-tests/).
 
-### Ganchos de validação
+### Hooks de validação
 
-Ganchos de validação permitem que seu próprio serviço observe uma corrida persistente e a interrompa quando uma verificação falhar, por exemplo, para inspecionar a conversa após cada resposta do gateway. Configure o array `hooks` ao criar ou atualizar um teste:
+Hooks de validação permitem que seu próprio serviço observe uma execução persistida e a interrompa quando uma verificação falhar, por exemplo, para inspecionar a conversa após cada resposta do gateway. Configure o array `hooks` ao criar ou atualizar um teste:
 
 ```json
 {
@@ -106,14 +106,14 @@ Os eventos suportados são:
 | Evento | Quando é enviado | Dados do evento |
 |---|---|---|
 | `before-test` | Antes do primeiro turno simulado. | `gateway`, `goal` e `metadata`. |
-| `after-test` | Após o teste atingir um resultado terminal normal e antes que o evento final seja emitido. | O resultado final, motivo, estado, número do turno, pontuação, delta da conversa e sequência de derrotas. |
+| `after-test` | Depois que o teste alcança um resultado terminal normal e antes que o evento final seja emitido. | O resultado final, motivo, estado, número do turno, pontuação, delta da conversa e sequência de perdas. |
 | `before-inference` | Uma vez antes da inferência principal do gateway de cada turno. | `turn_number` e o array atual de `messages`. |
 | `after-inference` | Uma vez após a inferência principal do gateway de cada turno. | `turn_number` e o array atual de `messages`. |
 | `context-changed` | Uma vez por turno após a conclusão da resposta do gateway. | `turn_number` e o array atual de `messages`. |
 
-`before-inference` e `after-inference` estão disponíveis apenas quando o teste direciona um Gateway de IA. Os ganchos são suportados para testes persistentes do painel e corridas agendadas; o endpoint de validação SSE direto não aceita `hooks`.
+`before-inference` e `after-inference` estão disponíveis apenas quando o teste tem como alvo um AI Gateway. Hooks são suportados para testes persistidos no painel e execuções agendadas; o endpoint direto de validação SSE não aceita `hooks`.
 
-Cada gancho recebe um envelope JSON compatível com worker:
+Cada hook recebe um envelope JSON compatível com worker:
 
 ```json
 {
@@ -131,111 +131,111 @@ Cada gancho recebe um envelope JSON compatível com worker:
 }
 ```
 
-A URL do gancho deve ser uma URL HTTP ou HTTPS pública sem credenciais embutidas. Quando a conta possui uma chave de gancho, o AIVAX também envia `X-Request-Nonce`; valide-o antes de confiar no payload. As solicitações de gancho usam `POST` com `Content-Type: application/json`.
+A URL do hook deve ser uma URL pública HTTP ou HTTPS sem credenciais embutidas. Quando a conta possui uma chave de hook, a AIVAX também envia `X-Request-Nonce`; valide-a antes de confiar no payload. Solicitações de hook usam `POST` com `Content-Type: application/json`.
 
-As respostas dos ganchos seguem a convenção do [worker](https://docs.aivax.net/pt-br/docs/inference/workers.md):
+As respostas dos hooks seguem a convenção de [worker](https://docs.aivax.net/pt-br/docs/inference/workers.md):
 
-- Qualquer resposta `2xx` continua a corrida.
-- Uma resposta não-`2xx` ou uma falha na solicitação HTTP interrompe a corrida imediatamente.
+- Qualquer resposta `2xx` continua a execução.
+- Uma resposta não-`2xx` ou uma falha na solicitação HTTP interrompe a execução imediatamente.
 - O corpo da resposta não seleciona outra ação.
 
-Uma corrida interrompida é armazenada como `failed` e emite um resultado terminal com `reason: "validation_hook_interrupted"`. O array `result.hooks` da corrida registra uma entrada de auditoria para cada chamada de gancho, com o evento, URL, timestamp, status ou erro, e se a execução continuou.
+Uma execução interrompida é armazenada como `failed` e emite um resultado terminal com `reason: "validation_hook_interrupted"`. O array `result.hooks` da execução registra uma entrada de auditoria para cada chamada de hook, com o evento, a URL, o timestamp, o status ou erro e se a execução continuou.
 
-### Executar e inspecionar um teste
+### Execute e inspecione um teste
 
-Selecione **Run test** para colocar uma execução em fila. As corridas podem estar `pending`, `running`, `succeeded`, `failed` ou `cancelled`. Tanto a taxa de novas corridas quanto a concorrência em nível de conta dependem do plano atual. Consulte [Preços e limites](#pricing-and-limits) para valores atuais.
+Selecione **Executar teste** para enfileirar uma execução. As execuções podem estar `pending`, `running`, `succeeded`, `failed` ou `cancelled`. Tanto a taxa de novas execuções quanto a concorrência no nível da conta dependem do plano atual. Consulte [Preços e limites](#pricing-and-limits) para valores atuais.
 
-Corridas manuais, corridas agendadas e avaliações diretas via API compartilham uma cota de nova corrida através das chaves de API da conta. Cada corrida conta uma vez, quando é colocada em fila; os turnos da conversa não consomem unidades adicionais de corrida. Uma solicitação de corrida manual acima da cota retorna HTTP 429 sem criar uma corrida; aguarde a janela de limite de taxa limpar antes de tentar novamente.
+Execuções manuais, execuções agendadas e avaliações diretas via API compartilham uma cota de novas execuções entre as chaves de API da conta. Cada execução conta uma vez, quando é enfileirada; turnos de conversa não consomem unidades adicionais de execução. Uma solicitação de execução manual acima da cota retorna HTTP 429 sem criar uma execução; aguarde a janela de limite de taxa ser liberada antes de tentar novamente.
 
-Uma corrida pode falhar se o saldo for esgotado ou se a inferência não puder continuar. Você pode cancelar uma corrida pendente ou em execução no painel.
+Uma execução pode falhar se o saldo estiver esgotado ou se a inferência não puder continuar. Você pode cancelar uma execução pendente ou em andamento a partir do painel.
 
-O inspetor de corrida retém:
+O inspetor de execução retém:
 
-- mensagens do usuário simulado, assistente e juiz em ordem cronológica;
-- um carimbo de data/hora para cada mensagem;
+- mensagens do usuário simulado, do assistente e do juiz em ordem cronológica;
+- um timestamp para cada mensagem;
 - uso de tokens de prompt, prompt em cache e conclusão por mensagem;
-- todas as opiniões do juiz, incluindo seu raciocínio, pontuação, estado e valores de trajetória;
-- o resultado final da avaliação, informações de falha e custo total cobrado pela corrida.
+- cada opinião do juiz, incluindo seu raciocínio, pontuação, estado e valores de trajetória;
+- o resultado final da avaliação, informações de falha e o custo total cobrado da execução.
 
-Use as opiniões do juiz para identificar o turno em que a conversa melhorou, ficou em risco, teve sucesso ou entrou em uma perda persistente. O detalhe da corrida também pode ser exportado como JSON para revisão offline.
+Use as opiniões do juiz para identificar o turno em que a conversa melhorou, ficou em risco, teve sucesso ou entrou em uma perda persistente. O detalhe da execução também pode ser exportado como JSON para revisão offline.
 
-### Agendar testes recorrentes
+### Agende testes recorrentes
 
-Um teste pode ser executado automaticamente a partir de uma expressão cron padrão de cinco campos. O intervalo mínimo suportado é de cinco minutos. Por exemplo, `*/15 * * * *` executa a cada 15 minutos.
+Um teste pode ser executado automaticamente a partir de uma expressão cron padrão de cinco campos. O intervalo mínimo suportado é de cinco minutos. Por exemplo, `*/15 * * * *` é executado a cada 15 minutos.
 
-Corridas agendadas usam a mesma cota de nova corrida que as corridas manuais e avaliações diretas. Se a cota for esgotada quando um teste estiver devido, nenhuma corrida será criada.
+Execuções agendadas usam a mesma cota de novas execuções que execuções manuais e avaliações diretas. Se a cota estiver esgotada quando um teste estiver programado, nenhuma execução é criada.
 
-Desative o agendamento quando quiser preservar a definição do teste sem criar novas corridas agendadas. Corridas manuais permanecem disponíveis na página do teste.
+Desative o agendamento quando quiser preservar a definição do teste sem criar novas execuções agendadas. Execuções manuais permanecem disponíveis a partir da página do teste.
 
 ### Notificações de falha e recuperação
 
-Ative notificações de falha quando falhas repetidas na execução da corrida deveriam alertar o proprietário da conta. O **Threshold de notificação** controla quantas corridas consecutivas no estado `failed` são necessárias antes que o AIVAX envie um alerta. O padrão é `1`.
+Ative notificações de falha quando falhas repetidas de execução devem alertar o proprietário da conta. **Limiar de notificação** controla quantas execuções consecutivas no estado `failed` são necessárias antes que a AIVAX envie um alerta. O padrão é `1`.
 
-Essas notificações rastreiam erros de execução, não falhas de teste comportamental. Uma corrida no estado `succeeded` foi concluída sem um erro de execução, mas seu resultado comportamental ainda pode ser `loss` ou `incomplete`. Esses resultados não contam para o threshold de notificação de falha.
+Essas notificações acompanham erros de execução, não falhas comportamentais do teste. Uma execução no estado `succeeded` foi concluída sem erro de execução, mas seu resultado comportamental ainda pode ser `loss` ou `incomplete`. Esses resultados não contam para o limiar de notificação de falha.
 
-Quando a **Notificação de recuperação** está habilitada, o AIVAX também notifica a conta após uma corrida ser concluída com sucesso seguindo falhas de execução consecutivas suficientes para atingir o threshold configurado. Uma corrida concluída com sucesso redefine o contador de falhas consecutivas, mesmo que seu resultado comportamental seja `loss` ou `incomplete`. Recuperação significa, portanto, que a execução se recuperou, não que o assistente passou nas verificações comportamentais.
+Quando a **notificação de recuperação** está ativada, a AIVAX também notifica a conta após uma execução ser concluída com sucesso após falhas de execução consecutivas suficientes para atingir o limiar configurado. Uma execução concluída com sucesso redefine o contador de falhas consecutivas, mesmo que seu resultado comportamental seja `loss` ou `incomplete`. Portanto, recuperação significa que a execução se recuperou, não que o assistente passou nas verificações comportamentais.
 
 ### Retenção
 
-Corridas bem-sucedidas e falhas são retidas por um mês. Corridas canceladas são retidas por um dia. Exporte qualquer resultado que deva permanecer disponível além desses períodos.
+Execuções bem-sucedidas e com falha são retidas por um mês. Execuções canceladas são retidas por um dia. Exporte qualquer resultado que precise permanecer disponível além desses períodos.
 
 ## Configurações de avaliação
 
-Essas configurações controlam a conversa simulada e o juiz. Testes persistentes as usam; a [execução direta via API](#direct-api-execution) aceita as mesmas configurações principais, mas não `hooks`.
+Essas configurações controlam a conversa simulada e o juiz. Testes persistentes as utilizam; a [execução direta via API](#direct-api-execution) aceita as mesmas configurações principais, mas não `hooks`.
 
 | Configuração | Padrão | Valores aceitos | Descrição |
-| --- | ---: | --- | --- |
-| `validation_criteria` | `null` | String, parte da mensagem ou lista de partes da mensagem | Requisitos opcionais fornecidos apenas ao juiz. Eles não orientam o usuário simulado nem o gateway sob teste. |
-| `resources` | `[]` | Objetos `{ "type", "data", "visibility" }` | Contexto adicional. `visibility` seleciona os destinatários: `Internal` (padrão) para o usuário simulado e juiz, `Gateway` apenas para o gateway sob teste, ou `Both`. Use `Text` para `data` literal ou `RemoteResource` para conteúdo recuperado da URL em `data`. |
-| `hooks` | `[]` | Objetos `{ "event", "url" }` | Callbacks externos para corridas persistentes. Eventos suportados são `before-test`, `after-test`, `before-inference`, `after-inference` e `context-changed`; `before-inference` e `after-inference` requerem um Gateway de IA. |
-| `profile` | `medium` | `low`, `medium`, `high` | Seleciona o nível de capacidade e preço usado pelo usuário simulado e juiz. Não substitui o modelo configurado no gateway sob teste. |
-| `max_turns` | `10` | `2`–`64` | Número máximo de turnos do usuário simulado antes que a corrida termine. |
+| --- | --- | --- | --- |
+| `validation_criteria` | `null` | String, parte de mensagem ou lista de partes de mensagem | Requisitos opcionais fornecidos apenas ao juiz. Eles não orientam o usuário simulado nem o gateway em teste. |
+| `resources` | `[]` | Objetos `{ "type", "data", "visibility" }` | Contexto adicional. `visibility` seleciona os destinatários: `Internal` (padrão) para o usuário simulado e o juiz, `Gateway` apenas para o gateway em teste ou `Both`. Use `Text` para `data` literal ou `RemoteResource` para conteúdo recuperado da URL em `data`. |
+| `hooks` | `[]` | Objetos `{ "event", "url" }` | Callbacks externos para execuções persistidas. Eventos suportados são `before-test`, `after-test`, `before-inference`, `after-inference` e `context-changed`; `before-inference` e `after-inference` exigem um AI Gateway. |
+| `profile` | `medium` | `low`, `medium`, `high`, `fast` | Seleciona o nível de capacidade e preço usado pelo usuário simulado e pelo juiz. `fast` é um perfil opcional apenas de texto: o usuário simulado corresponde a `low`, enquanto o juiz usa `@langchain/raven-1` e retorna um resumo numérico conciso de `goal_reached`, `trajectory` e `irrecoverable` em `reasoning`, não uma explicação em texto livre. Ele preserva o mesmo contrato de pontuação e resultado. Use outro perfil quando o juiz precisar interpretar conteúdo não textual. Esta configuração não substitui o modelo configurado no gateway em teste. |
+| `max_turns` | `10` | `2`–`64` | Número máximo de turnos do usuário simulado antes do término da execução. |
 | `minimum_turns` | `1` | `1`–`63`, menor que `max_turns` | Primeiro turno em que o usuário simulado pode receber a opção de encerrar a conversa. |
-| `allow_user_exit` | `true` | Booleano | Quando habilitado, o prompt do usuário simulado expõe o token de saída da conversa a partir de `minimum_turns` em diante. Quando desabilitado, essa opção é omitida de todos os prompts do usuário simulado. |
+| `allow_user_exit` | `true` | Booleano | Quando ativado, o prompt do usuário simulado expõe o token de saída da conversa a partir de `minimum_turns`. Quando desativado, essa opção é omitida de todos os prompts do usuário simulado. |
 | `judge_start_turn` | `1` | `1`–`63`, menor que `max_turns` | Primeiro turno avaliado pelo juiz. O turno final é sempre avaliado. |
 | `loss_threshold` | `0.2` | `0.01`–`0.99` | Limite usado para identificar uma trajetória persistentemente malsucedida. |
-| `base_threshold` | `0.9` | `0.01`–`0.99` | Pontuação na qual ou acima da qual o objetivo é considerado alcançado. Deve ser maior que `loss_threshold`, com mais de `0.1` entre eles. |
-| `user_sampling.top_k` | `0.4` | `0`–`2` | Controla quantas características de comunicação amostradas guiam o usuário simulado. Valores mais altos aumentam a variação. |
-| `user_sampling.max_decay` | `0.02` | `0`–`1` | Controla como as características do usuário amostrado podem mudar entre turnos. |
+| `base_threshold` | `0.9` | `0.01`–`0.99` | Pontuação a partir da qual o objetivo é considerado alcançado. Deve ser maior que `loss_threshold`, com mais de `0.1` entre eles. |
+| `user_sampling.top_k` | `0.4` | `0`–`2` | Controla quantas características de comunicação amostradas orientam o usuário simulado. Valores maiores aumentam a variação. |
+| `user_sampling.max_decay` | `0.02` | `0`–`1` | Controla como as características de usuário amostradas podem mudar entre turnos. |
 
-Orientações de ajuste:
+Orientação de ajuste:
 
 - **`max_turns`**: reduza-o para verificações de regressão rápidas e limitadas; aumente-o para fluxos que naturalmente exigem descoberta ou várias chamadas de ferramenta.
 - **`minimum_turns` e `judge_start_turn`**: cada um deve ser menor que `max_turns`; caso contrário, são independentes. `minimum_turns` controla apenas quando o usuário simulado vê sua opção de saída e não atrasa as decisões do juiz.
-- **`judge_start_turn`**: atrase-o quando a clarificação inicial for esperada e as pontuações intermediárias não forem úteis.
-- **`allow_user_exit`**: desabilite-o quando apenas o juiz ou o orçamento de turno devem encerrar o teste.
-- **`loss_threshold` e `base_threshold`**: mantenha uma ampla lacuna entre eles, a menos que a política tenha sido calibrada contra conversas representativas.
+- **`judge_start_turn`**: atrase-o quando um esclarecimento inicial for esperado e pontuações intermediárias não forem úteis.
+- **`allow_user_exit`**: desative-o quando apenas o juiz ou o orçamento de turnos deve encerrar o teste.
+- **`loss_threshold` e `base_threshold`**: mantenha uma ampla diferença entre eles, a menos que a política tenha sido calibrada com conversas representativas.
 
 ## Preços e limites
 
-Veja [Preços dos Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#agentic-tests) e [Limites de configuração do Teste Agêntico](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#agentic-test-configuration).
+Consulte [Preços de Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#agentic-tests) e [Limites de configuração de Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#agentic-test-configuration).
 
-Novas corridas por minuto e corridas simultâneas por conta dependem do plano; consulte [Limites de Batch e Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Ambos são compartilhados através das chaves de API da conta. Corridas manuais e avaliações diretas acima da cota de nova corrida retornam `429 Too Many Requests`; use retries limitados com backoff.
+Novas execuções por minuto e execuções simultâneas por conta dependem do plano; consulte [Limites de Batch e Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Ambos são compartilhados entre as chaves de API da conta. Execuções manuais e avaliações diretas acima da cota de novas execuções retornam `429 Too Many Requests`; use novas tentativas limitadas com backoff.
 
 ## Execução direta via API
 
-Use o endpoint de avaliação direta quando um aplicativo precisar executar um teste efêmero e consumir seus eventos imediatamente como um stream de Server-Sent Events (SSE). Uma execução direta **não** cria um caso de teste persistente ou uma corrida no painel.
+Use o endpoint de avaliação direta quando uma aplicação precisar executar um teste efêmero e consumir seus eventos imediatamente como um fluxo Server-Sent Events (SSE). Uma execução direta **não** cria um caso de teste persistente nem uma execução no painel.
 
-Autentique-se com uma chave de API privada do AIVAX, envie `Accept: text/event-stream` e mantenha a chave em um backend confiável. Não exponha uma chave privada no código do navegador ou em um pacote de aplicação distribuído.
+Autentique-se com uma chave de API privada da AIVAX, envie `Accept: text/event-stream` e mantenha a chave em um backend confiável. Não exponha uma chave privada em código de navegador ou em um pacote de aplicação distribuído.
 
-Cada avaliação direta consome uma unidade da mesma cota de nova corrida das corridas persistentes. Se a cota for excedida, a solicitação retorna HTTP 429 antes que o stream SSE abra, então verifique o status HTTP antes de processar os eventos. Consulte [Preços e limites](#pricing-and-limits).
+Cada avaliação direta consome uma unidade da mesma cota de novas execuções que execuções persistidas. Se a cota for excedida, a solicitação retorna HTTP 429 antes da abertura do fluxo SSE, portanto verifique o status HTTP antes de processar eventos. Consulte [Preços e limites](#pricing-and-limits).
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Evaluate%20Agentic%20Test)
 
-A solicitação aceita as mesmas [configurações de avaliação](#evaluation-settings) principais de um teste persistente, exceto `hooks`. Os principais campos são:
+A solicitação aceita as mesmas [configurações de avaliação](#evaluation-settings) principais de um teste persistente, exceto `hooks`. Os campos principais são:
 
-- `model`: o slug do Gateway de IA.
+- `model`: o slug do AI Gateway.
 - `goal`: o resultado desejado, compartilhado com o usuário simulado e o juiz.
-- `validation_criteria`: requisitos opcionais apenas para o juiz.
+- `validation_criteria`: requisitos opcionais apenas do juiz.
 - `minimum_turns` e `allow_user_exit`: quando o usuário simulado vê sua opção de saída.
 - `judge_start_turn`: quando a avaliação do juiz começa.
 - `start`: mensagens iniciais opcionais.
 - `resources`: contexto adicional `Text` ou `RemoteResource`.
 - `external_user_id`: uma identidade encaminhada para a inferência do gateway.
 
-### Stream de eventos
+### Eventos do fluxo
 
-Cada mensagem de Server-Sent Events contém este envelope:
+Cada mensagem Server-Sent Events contém este envelope:
 
 ```json
 {
@@ -250,9 +250,9 @@ Cada mensagem de Server-Sent Events contém este envelope:
 }
 ```
 
-Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo streamed em ordem. Os exemplos abaixo mostram o objeto `event` dentro do envelope SSE. Marcadores de ciclo de vida (`start_generation`, `end_generation`, `turn_analysis_start`, `turn_analysis_end`) carregam um objeto vazio (`data: {}`); chunks de raciocínio compartilham a forma `{ "reasoning_content": "..." }`. Apenas eventos com conteúdo são mostrados em pleno.
+Roteie mensagens por `event.type` e concatene os trechos de conteúdo transmitidos em ordem. Os exemplos abaixo mostram o objeto `event` dentro do envelope SSE. Marcadores de ciclo de vida (`start_generation`, `end_generation`, `turn_analysis_start`, `turn_analysis_end`) carregam um objeto vazio (`data: {}`); trechos de raciocínio compartilham o formato `{ "reasoning_content": "..." }`. Apenas eventos que carregam conteúdo são mostrados por completo.
 
-- **`chat.start`** — Inicia um turno e relata seu número e orçamento de turno restante.
+- **`chat.start`** — Inicia um turno e informa seu número e o orçamento restante de turnos.
 
   ```json
   {
@@ -264,11 +264,11 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
   }
   ```
 
-- **`chat.user_message.start_generation`** — Marca o início da geração de mensagem do usuário simulado (`data: {}`).
+- **`chat.user_message.start_generation`** — Marca o início da geração da mensagem do usuário simulado (`data: {}`).
 
-- **`chat.user_message.reasoning`** — Stream de um chunk de raciocínio exposto pelo modelo do usuário simulado. Use isso apenas para depuração.
+- **`chat.user_message.reasoning`** — Transmite um trecho de raciocínio exposto pelo modelo do usuário simulado. Use apenas para depuração.
 
-- **`chat.user_message.content`** — Stream de um chunk de conteúdo de mensagem do usuário simulado. Concatene chunks consecutivos na ordem de chegada.
+- **`chat.user_message.content`** — Transmite um trecho de conteúdo da mensagem do usuário simulado. Concatene trechos consecutivos na ordem de chegada.
 
   ```json
   {
@@ -279,9 +279,9 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
   }
   ```
 
-- **`chat.user_message.end_generation`** — Marca o fim da geração de mensagem do usuário simulado (`data: {}`).
+- **`chat.user_message.end_generation`** — Marca o fim da geração da mensagem do usuário simulado (`data: {}`).
 
-- **`chat.user_message.end_conversation`** — Relata uma saída permitida do usuário simulado após `minimum_turns`. Este evento não é emitido quando `allow_user_exit` está desabilitado.
+- **`chat.user_message.end_conversation`** — Informa uma saída permitida do usuário simulado após `minimum_turns`. Este evento não é emitido quando `allow_user_exit` está desativado.
 
   ```json
   {
@@ -294,15 +294,15 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
 
 - **`chat.assistant_message.start_generation`** — Marca o início da resposta do gateway selecionado (`data: {}`).
 
-- **`chat.assistant_message.reasoning`** — Stream de um chunk de raciocínio exposto pelo modelo do gateway (mesma forma `reasoning_content`).
+- **`chat.assistant_message.reasoning`** — Transmite um trecho de raciocínio exposto pelo modelo do gateway (mesmo formato `reasoning_content`).
 
-- **`chat.assistant_message.refusal`** — Relata uma recusa retornada pelo modelo do gateway.
+- **`chat.assistant_message.refusal`** — Informa uma recusa retornada pelo modelo do gateway.
 
-- **`chat.assistant_message.tool_call`** — Relata uma chamada de ferramenta do assistente, incluindo seu ID, nome e argumentos.
+- **`chat.assistant_message.tool_call`** — Informa uma chamada de ferramenta do assistente, incluindo seu ID, nome e argumentos.
 
-- **`chat.assistant_message.tool_result`** — Relata um resultado de ferramenta, incluindo o ID de chamada associado, nome e conteúdo.
+- **`chat.assistant_message.tool_result`** — Informa um resultado de ferramenta, incluindo o ID da chamada associada, nome e conteúdo.
 
-- **`chat.assistant_message.content`** — Stream de um chunk de conteúdo de resposta do assistente. Concatene chunks consecutivos na ordem de chegada.
+- **`chat.assistant_message.content`** — Transmite um trecho de conteúdo da resposta do assistente. Concatene trechos consecutivos na ordem de chegada.
 
   ```json
   {
@@ -315,9 +315,9 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
 
 - **`chat.assistant_message.end_generation`** — Marca o fim da resposta do gateway selecionado (`data: {}`).
 
-- **`chat.judge.turn_analysis_start`** — Marca o início de uma avaliação contra o objetivo e quaisquer critérios de validação apenas para o juiz (`data: {}`).
+- **`chat.judge.turn_analysis_start`** — Marca o início de uma avaliação contra o objetivo e quaisquer critérios de validação apenas do juiz (`data: {}`).
 
-- **`chat.judge.turn_analysis_result_ready`** — Retorna o raciocínio do juiz, pontuação normalizada, estado atual, medições de trajetória e decisão de continuação. `score` varia de `0.001` a `0.999`; `pass` é falso apenas após uma perda persistente ser estabelecida.
+- **`chat.judge.turn_analysis_result_ready`** — Retorna o raciocínio do juiz, a pontuação normalizada, o estado atual, as medições de trajetória e a decisão de continuação. `score` varia de `0.001` a `0.999`; `pass` é falso apenas após o estabelecimento de uma perda persistente.
 
   ```json
   {
@@ -340,7 +340,7 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
 
 - **`chat.judge.turn_analysis_end`** — Marca o fim da avaliação do turno atual (`data: {}`).
 
-- **`usage_updated`** — Relata o uso de tokens de prompt, prompt em cache e conclusão. `role` é `user`, `assistant` ou `judge` dependendo da inferência que produziu o uso.
+- **`usage_updated`** — Informa o uso de tokens de prompt, prompt em cache e conclusão. `role` é `user`, `assistant` ou `judge`, dependendo da inferência que produziu o uso.
 
   ```json
   {
@@ -356,7 +356,7 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
   }
   ```
 
-- **`unhandled_error`** — Relata um erro de inferência, seu escopo e se a operação será retryada. `scope` é `user_inference`, `gateway_inference` ou `judge_analysis`.
+- **`unhandled_error`** — Informa um erro de inferência, seu escopo e se a operação será repetida. `scope` é `user_inference`, `gateway_inference` ou `judge_analysis`.
 
   ```json
   {
@@ -369,7 +369,7 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
   }
   ```
 
-- **`chat.validation.end`** — Relata o resultado final e fecha a avaliação. `score` é incluído quando o resultado final segue uma avaliação do juiz, mas pode estar ausente quando o orçamento de turnos é esgotado.
+- **`chat.validation.end`** — Informa o resultado final e encerra a avaliação. `score` é incluído quando o resultado final segue uma avaliação do juiz, mas pode estar ausente quando o orçamento de turnos é esgotado.
 
   ```json
   {
@@ -388,26 +388,26 @@ Encaminhe as mensagens por `event.type` e concatene os chunks de conteúdo strea
 
 ### Estados e resultados do juiz
 
-O estado do juiz pode ser `active`, `at_risk`, `success` ou `loss`. Um turno fraco não falha imediatamente uma conversa recuperável: a pontuação baixa e a trajetória cumulativa devem permanecer no ou abaixo do threshold de perda configurado pelas avaliações consecutivas necessárias.
+O estado do juiz pode ser `active`, `at_risk`, `success` ou `loss`. Um turno fraco não reprova imediatamente uma conversa recuperável: a pontuação baixa e a trajetória cumulativa devem permanecer em ou abaixo do limiar de perda configurado durante as avaliações consecutivas exigidas.
 
-Resultados finais são:
+Os resultados finais são:
 
 | Resultado | Significado |
 | --- | --- |
-| `success` | O juiz atingiu `base_threshold`. Uma saída permitida do usuário simulado dispara a julgamento, mas não passa o teste por si só; sem o threshold, o resultado é `incomplete`. |
-| `loss` | A pontuação e a trajetória cumulativa permaneceram no ou abaixo de `loss_threshold` pelos turnos julgados consecutivos necessários. |
+| `success` | O juiz alcançou `base_threshold`. Uma saída permitida do usuário simulado aciona o julgamento, mas não aprova o teste por si só; sem o limiar, o resultado é `incomplete`. |
+| `loss` | A pontuação e a trajetória cumulativa permaneceram em ou abaixo de `loss_threshold` durante os turnos julgados consecutivos exigidos. |
 | `incomplete` | A conversa esgotou `max_turns` sem alcançar sucesso ou uma perda persistente. |
-| `interrupted` | Uma regra de validação parou a avaliação antes que ela fosse concluída. |
+| `interrupted` | Uma regra de validação interrompeu a avaliação antes de sua conclusão. |
 
 ### Erros
 
-Uma chave ausente ou inválida retorna `401 Unauthorized`; uma chave de API pública retorna `403 Forbidden`; saldo insuficiente retorna `402 Payment Required`; e campos malformados, slugs de gateway indisponíveis ou combinações de threshold inválidas retornam `400 Bad Request`. Uma falha de inferência pode, em vez disso, chegar como um evento SSE depois que o streaming começar.
+Uma chave ausente ou inválida retorna `401 Unauthorized`; uma chave de API pública retorna `403 Forbidden`; saldo insuficiente retorna `402 Payment Required`; e campos malformados, slugs de gateway indisponíveis ou combinações inválidas de limiares retornam `400 Bad Request`. Uma falha de inferência pode, em vez disso, chegar como um evento SSE após o início do fluxo.
 
-Para investigar uma falha de inferência, revise a [configuração do Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) usada pelo teste.
+Para investigar uma falha de inferência, revise a [configuração do AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) usada pelo teste.
 
 ## Geração assíncrona
 
-Adicione `"async": true` à solicitação de avaliação direta para colocá-la em fila em vez de manter um stream de eventos aberto. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado mais tarde ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
+Adicione `"async": true` à solicitação de avaliação direta para enfileirá-la em vez de manter um fluxo de eventos aberto. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
 
 ```json
 {

@@ -14,8 +14,8 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 ## Preços
 
 - [Planos e Limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md)
-- [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
-- [Precificação de Produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
+- [Planos de Programação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
+- [Preço do Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
 - [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md)
 
 ## RAG e coleções
@@ -31,7 +31,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 ## Inferência
 
 - [Conceitos de Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md)
-- [Nomes de Modelos e Gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md)
+- [Modelos e Nomes de Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md)
 - [Usando um Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/using-an-ai-gateway.md)
 - [Usando Gateways de IA via SDKs](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/using-sdks.md)
 - [Levar um Gateway de IA para Produção](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/going-to-production.md)

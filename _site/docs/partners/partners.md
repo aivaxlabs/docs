@@ -20,6 +20,24 @@ Partners cannot delete the client's account, accept legal documents or change da
 
 Each managed client account has a dedicated partner integration API key for inference, generations, resources, and reporting. The key can access stored conversations through the API. The key cannot be used for account-level management, cannot be deleted by either the client or the partner, and can be rotated by the partner at any time. When you rotate the key, the previous key stops working and the console displays the new key once. Copy it before closing the dialog. Unlinking the client revokes this key.
 
+## Pricing and limits
+
+### Subscription commissions
+
+When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
+
+| Client plan | Maximum eligible amount per invoice (USD) |
+| --- | --- |
+| Coder Lite | No limit |
+| Coder Plus | No limit |
+| Pro | $10 |
+| Max | $40 |
+| Ultimate | $100 |
+
+For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+
+In **Commissions received**, check **Eligible amount (USD)** to see the base for each commission. In the API, `commissionBaseUsd` gives you that amount and `invoiceSubtotalUsd` gives you the full pre-tax subtotal.
+
 ## How to become a partner
 
 The AIVAX team enables partner status on an existing AIVAX account. The account keeps its normal plan, limits, and features while gaining partner privileges.

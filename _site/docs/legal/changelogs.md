@@ -12,10 +12,19 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
-## Thursday, December 17th, 2026
+## Friday, December 18th, 2026
 
 Breaking changes:
 
+- **AIVAX Partners — Subscription commissions.** For newly confirmed payments, including previously pending invoices, the eligible amount per invoice is capped at $10 for Pro, $40 for Max, and $100 for Ultimate. Coder Lite and Coder Plus remain uncapped. Use [the eligible amount](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) instead of the full subtotal to calculate commissions.
+
+Changes:
+
+- **Billing — Cryptocurrency top-ups.** When available, choose **Cryptocurrency (NOWPayments)** in **Add credits** to add $9.00 or more without charging a saved card. See [Credit top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups) for minimums and confirmation.
+
+## Thursday, December 17th, 2026
+
+Breaking changes:
 - **Free — Hourly input token limit.** Integrated models now allow 40 million input tokens per hour on Free and 100 million per hour on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts). If you reach the hourly limit, wait for earlier requests to leave the hourly window before retrying.
 - **Decisions — Jev latest alias.** `@typesafe/jev:latest` now selects Jev 1.16, which supports image input and bounding-box questions. Use `@typesafe/jev-1.14` to pin the previous version. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 - **Subscription models — Distinct Pareto models.** [Pareto Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) selects first, and Pareto High must use a different model. If only one model qualifies, High is unavailable; retry later or use a subscription model ID that supports your request.
