@@ -16,6 +16,8 @@ The model behind either alias can change over time, and its supported inputs, se
 
 All subscription models share the same quota. See [Monthly subscription model quota](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
 
+### Context and output limits
+
 Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
 
 | Model | Input budget |

@@ -66,7 +66,7 @@ Use the object form to tag the item, register webhooks, or change the timeout:
 - Queuing is not available with [public API keys](/docs/authentication.md#public-keys).
 - An account can turn the feature off with the **Async generations** account parameter, which is on by default. While it is off, queuing requests fail with `403`, and items already queued wait until it is turned back on.
 - Each plan limits how many items an account can queue per hour; above it, queuing returns `429`. See [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
-- A request body above 12 MB is rejected with `400`.
+- Request and response size limits are listed in [Pricing and limits](#pricing-and-limits).
 
 ## Supported endpoints
 
@@ -113,7 +113,7 @@ Temporary failures are retried automatically. When the retries run out, the item
 Other outcomes are final:
 
 - An attempt that exceeds its `timeout` is stored with status `408` and is not retried.
-- A response larger than 12 MB is not stored; the item finishes with status `507`.
+- An oversized response is not stored; the item finishes with status `507`. See [Pricing and limits](#pricing-and-limits).
 - When the API key that queued the item was deleted or expired before the item ran, the item finishes with status `401`.
 
 ### Retention
@@ -168,9 +168,11 @@ For example, to list the finished items tagged for a nightly job:
 GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 ```
 
-## Pricing
+## Pricing and limits
 
 A queued request costs the same as the equivalent synchronous request, and its cost is stored with the result.
+
+A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`.
 
 ## Reduce cost
 
