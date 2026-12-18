@@ -22,7 +22,7 @@ Breaking changes:
 
 Changes:
 
-- **Billing — Cryptocurrency top-ups.** When available, choose **Cryptocurrency (NOWPayments)** in **Add credits** to add $9.00 or more without charging a saved card. See [Credit top-ups](/docs/pricing/product-pricing.md#credit-top-ups) for minimums and confirmation.
+- **Billing — Cryptocurrency top-ups.** When available, choose **Cryptocurrency (NOWPayments)** in **Add credits** to add $10.00 or more without charging a saved card. See [Credit top-ups](/docs/pricing/product-pricing.md#credit-top-ups) for minimums and confirmation.
 
 ## Thursday, December 17th, 2026
 

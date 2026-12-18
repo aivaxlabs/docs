@@ -236,7 +236,7 @@ You can use the credit for 365 days for any usage normally charged to your balan
 
 Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
 
-When available, select **Cryptocurrency (NOWPayments)** in **Add credits** for a one-time top-up of at least $9.00. Choose your currency and network at checkout. Some networks require a higher minimum or charge a transfer fee. Check that the network matches your wallet and that the recipient will receive the full amount shown. AIVAX adds credits only after it verifies full payment. This option does not charge a saved card or change subscription billing.
+When available, select **Cryptocurrency (NOWPayments)** in **Add credits** for a one-time top-up of at least $10.00. Choose your currency and network at checkout. Some networks require a higher minimum or charge a transfer fee. Check that the network matches your wallet and that the recipient will receive the full amount shown. AIVAX adds credits only after it verifies full payment. This option does not charge a saved card or change subscription billing.
 
 ## Taxes on payments
 
