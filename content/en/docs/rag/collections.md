@@ -65,7 +65,7 @@ Before starting, the Console shows an estimate of the processing units (PUs) and
 
 Removed documents are deleted. Before deletion, AIVAX saves them as JSONL backups with their name, text, reference, and tags, linked from the completion notification. Neither these backups nor the collection export include document metadata. Preserve metadata separately before starting if you may need it later.
 
-The de-duplicator is billed by processing time, in PUs. The plan multiplier applies.
+The de-duplicator is billed by processing time, in PUs.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Estimate%20Collection%20De-duplication&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 

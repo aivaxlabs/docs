@@ -63,8 +63,6 @@ Read the error message before retrying. A rate limit, too many simultaneous gene
 | --- | --- | --- | --- | --- |
 | **Inference** |  |  |  |  |
 | Model access | Low-price models | All models | All models | All models |
-| Inference commission multiplier | 1.25x | 1.05x | 1.02x | 1.00x |
-| Daily inference commission ceiling | $1.50 | $1.20 | $1.00 | No commission |
 | Integrated model requests | 20/min and 500/day | 150/min | 1,000/min | — |
 | Integrated model input tokens | 1,000,000/min and 40,000,000/hour | 20,000,000/min | 150,000,000/min | — |
 | BYOK requests | 30/min | 150/min | 1,000/min | — |

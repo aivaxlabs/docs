@@ -29,11 +29,11 @@ See [subscription pricing](https://aivax.net/pricing) and [Coding plans](coding-
 
 ### Image generation
 
-Only delivered images are charged. Prompt processing is included, and some models charge separately for reference images. No account or plan multiplier applies. For current rates, see the [Models catalog](https://aivax.net/models#image-generation).
+Only delivered images are charged. Prompt processing is included, and some models charge separately for reference images. For current rates, see the [Models catalog](https://aivax.net/models#image-generation).
 
 ### Inference and moderation
 
-Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used. The [plan multiplier](#plan-multipliers) applies to integrated-model inference and moderation. BYOK is not affected by it.
+Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used.
 
 | Description | Pricing |
 | --- | ---: |
@@ -42,7 +42,7 @@ Inference rates depend on the selected model, provider, input size, and media ty
 
 ### Agentic Tests
 
-Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates. The [plan multiplier](#plan-multipliers) applies.
+Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates.
 
 | Description | Pricing |
 | --- | ---: |
@@ -56,7 +56,7 @@ Each test includes the selected model or AI Gateway's inference charges, plus si
 
 ### RAG collections
 
-Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model. The plan multiplier applies.
+Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model.
 
 | Description | Pricing |
 | --- | ---: |
@@ -108,7 +108,7 @@ Fetch and OCR extraction is metered in `processingUnits`. Each extraction is eit
 | Fetch and OCR extraction - Ultimate | **50× Free** daily allowance; uncovered items **$0.02/1k PUs** |
 | Fetch JSON conversion (`responseSchema`) | Variable inference-based price per PU; charged separately, with no daily extraction allowance |
 
-Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. The plan's inference multiplier applies to it. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
+Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
 
 Examples, assuming items not covered by the daily allowance:
 
@@ -155,7 +155,7 @@ Summarization is billed for the input tokens of each document. Output tokens are
 
 ### Built-in tools and memory
 
-See [Web and X search](#web-and-x-search) for search charges. The [plan multiplier](#plan-multipliers) applies to token-based charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](#image-generation).
+See [Web and X search](#web-and-x-search) for search charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](#image-generation).
 
 | Description | Pricing |
 | --- | ---: |
@@ -187,28 +187,13 @@ Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the includ
 
 ## Request cost header
 
-When available, the `Consumed-Credits` response header reports the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes the plan multiplier and every item charged during the request.
+When available, the `Consumed-Credits` response header reports the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes every item charged during the request.
 
 A missing header does not necessarily mean the request was free. Streamed responses and asynchronous work, such as [Batch](../inference/batch/workflows.md), do not include this header. Use your account usage records as the source of truth for billing.
 
 ## Data Sharing discount
 
 Accounts that enable [Data Sharing](data-sharing.md) receive a 10% discount on RAG query embeddings and reranking while sharing is enabled.
-
-## Plan multipliers
-
-Usage rates are subject to the plan's inference tax:
-
-| Plan | Inference tax | Daily ceiling on model inference |
-| --- | ---: | ---: |
-| Free | +25% | $1.50 |
-| Pro | +5% | $1.20 |
-| Max | +2% | $1.00 |
-| Ultimate | 0% | Not applicable |
-
-Once the day's inference tax reaches the ceiling, further model inference that day is charged at the model's rates only. Other services include the plan multiplier in their own rates.
-
-BYOK usage is not affected by inference taxes. See [Image generation](#image-generation) for its exemption from the plan multiplier.
 
 ## Pending subscription payments
 

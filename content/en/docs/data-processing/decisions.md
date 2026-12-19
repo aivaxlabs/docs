@@ -343,7 +343,7 @@ Check each model's limits in the [Models catalog](https://aivax.net/models#decis
 
 ### Usage and cost
 
-Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](../pricing/product-pricing.md#plan-multipliers)).
+Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions).
 
 Use the returned `usage.cost` for the billed amount.
 
