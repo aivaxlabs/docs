@@ -1179,7 +1179,7 @@ Moving from an Enterprise plan to a coding plan lowers every platform limit to t
 
 Subscribe or switch with the subscriptions API, sending `CoderLite` or `CoderPlus` as the plan to [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lists every plan with its `category`, `Enterprise` or `Coding`.
 
-Billing follows the same rules as the Enterprise plans. A change to a plan with a higher monthly price is charged now, discounting the unused days of the current plan. A change to a plan with a lower monthly price takes effect at the next renewal.
+Billing follows the same rules as the Enterprise plans. A new subscription charges the full monthly price and renews one month after payment confirmation; a mid-cycle change to a plan with a higher monthly price is charged now for the remaining days of the current cycle, discounting the unused days already paid; a change to a plan with a lower monthly price takes effect at the next renewal. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
 
 `GET /api/v1/accounts` reports the plan type in `planType`: `Free`, `Enterprise`, or `Coding`.
 
@@ -1385,6 +1385,8 @@ Accounts that enable [Data Sharing](https://docs.aivax.net/docs/pricing/data-sha
 If a subscription checkout is pending, use the payment link shown in the account or Partners console to complete it. If the payment provider is already processing a subscription payment without a checkout link, check the account's invoices before starting another payment.
 
 ## Subscription renewal
+
+Paid plans are billed for one full month and renew one month after each cycle's payment is confirmed. Upgrading mid-cycle charges the remaining days of the current cycle minus the unused days already paid, keeping the same renewal date; downgrades and cancellations take effect at the next renewal.
 
 If your renewal payment fails, all included quotas pause immediately, even during the grace period. Subscription models stop accepting requests without charging your balance. OCR, RAG embeddings and Reflex reranking are charged to your balance at normal rates.
 
@@ -12074,6 +12076,7 @@ Announced changes that take effect on a future date and may require action.
 Breaking changes:
 
 - **Models — Google budget alias.** `@model-router/google:budget` now selects Gemini Helium instead of Gemini 4 Hydrogen. Specify `@google/gemini-4-hydrogen` to keep the previous model and its pricing. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Subscriptions — Monthly billing dates.** New paid subscriptions are charged for a full month and renew one month after payment confirmation. If you already subscribe, check **My account → Subscription → Next renewal** instead of assuming a first-of-month charge. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
 
 Fixes:
 

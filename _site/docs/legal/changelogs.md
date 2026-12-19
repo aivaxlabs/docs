@@ -17,6 +17,7 @@ Announced changes that take effect on a future date and may require action.
 Breaking changes:
 
 - **Models — Google budget alias.** `@model-router/google:budget` now selects Gemini Helium instead of Gemini 4 Hydrogen. Specify `@google/gemini-4-hydrogen` to keep the previous model and its pricing. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Subscriptions — Monthly billing dates.** New paid subscriptions are charged for a full month and renew one month after payment confirmation. If you already subscribe, check **My account → Subscription → Next renewal** instead of assuming a first-of-month charge. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
 
 Fixes:
 
