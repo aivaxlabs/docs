@@ -14,14 +14,38 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Saturday, December 19th, 2026
+
+Breaking changes:
+
+- **Models — Google budget alias.** `@model-router/google:budget` now selects Gemini Helium instead of Gemini 4 Hydrogen. Specify `@google/gemini-4-hydrogen` to keep the previous model and its pricing. See [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Fixes:
+
+- **Chat Completions — Final finish reasons.** The final `finish_reason` reflects the provider's reason in both streamed and non-streamed responses, including `length` and `content_filter` when supplied; the existing fallback is used when no reason is provided. See [Streaming](/docs/inference/chat-completions/streaming.md).
+
+Changes:
+
+- **Model routing — Abliterated models.** Some offers now use a routing tag prefixed with `openproviders.` in the model catalog. Existing [allowed-provider lists](/docs/inference/routing/setup-routing.md) still accept the previous tag.
+- **Models — Gemini Helium and Muse Glimmer 1.5.** Use `@google/gemini-helium` for text, image, audio, video and file input with a 1M-token context window; use `@meta/muse-glimmer-1.5` for the open-weight 30B model with text, image and video input and a 1M-token context window. Current provider prices and availability are shown per route; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Friday, December 18th, 2026
 
 Breaking changes:
 
 - **AIVAX Partners — Subscription commissions.** For newly confirmed payments, including previously pending invoices, the eligible amount per invoice is capped at $10 for Pro, $40 for Max, and $100 for Ultimate. Coder Lite and Coder Plus remain uncapped. Use [the eligible amount](/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) instead of the full subtotal to calculate commissions.
 
+Fixes:
+
+- **RAG — Search delays.** [Semantic searches](/docs/rag/semantic-search.md) can recover automatically when generating a query embedding takes too long.
+- **Chat Completions — Interrupted responses.** Requests to subscription models can recover automatically from some interruptions before you receive any output. See [Interrupted responses](/docs/inference/chat-completions/troubleshooting.md#interrupted-responses).
+- **Subscription models — Monthly quota.** When a request uses a model more than once, your [monthly quota](/docs/inference/subscription-models/overview.md#pricing-and-limits) reflects the combined usage. Your account balance is unaffected.
+
 Changes:
 
+- **Billing — Usage pricing.** No plan-based additions apply to usage charges across any plan. Payment processing fees, taxes, subscription charges, and any applicable top-up service fee continue to apply; see [Product pricing](/docs/pricing/product-pricing.md).
+- **RAG — Search result summaries.** Set `includeSummary: true` on `POST /api/v2/query` to receive a [page summary](/docs/rag/semantic-search.md#page-summaries) focused on your search terms in `data.summary`. Each generated summary is billed separately.
+- **Privacy — Optional ad measurement.** If you previously accepted analytics, you can review the updated [cookie settings](https://aivax.net/#cookie-settings) before the OpenAI Pixel measures visits, registrations and new subscriptions. You can decline without losing access to AIVAX.
 - **Billing — Cryptocurrency top-ups.** When available, choose **Crypto** in **Add credits** to add $10.00 or more without charging a saved card. For new [crypto top-ups](/docs/pricing/product-pricing.md#credit-top-ups), you pay NOWPayments processing and network fees on top of the AIVAX invoice.
 
 ## Thursday, December 17th, 2026

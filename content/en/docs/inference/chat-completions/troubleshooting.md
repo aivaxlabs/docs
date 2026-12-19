@@ -35,6 +35,10 @@ For context overflow, check `error.code` during streaming or `error.type` in an 
 
 For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
 
+## Interrupted responses
+
+For subscription models, Chat Completions can automatically retry some interruptions before you receive any output. If the stream stops after you receive part of the answer, treat that answer as incomplete. Check which tools ran before sending a new request so you don't repeat actions such as sending a message.
+
 ## Common problems
 
 | Symptom | What to check |

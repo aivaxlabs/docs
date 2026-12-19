@@ -14,6 +14,7 @@ The data protection law column summarizes the principal frameworks identified in
 
 | Provider | Used for | Data protection law |
 | --- | --- | --- |
+| [OpenAI Pixel](https://openai.com/) | Optional ad attribution for visits, registrations and new subscriptions with consent | [OpenAI privacy policy](https://openai.com/policies/privacy-policy/) |
 | [Google Analytics](https://marketingplatform.google.com/about/analytics/) | Optional website and documentation analytics, campaign attribution and signup measurement with consent | [Google privacy policy](https://policies.google.com/privacy) |
 | [Cloudflare](https://www.cloudflare.com/) | Reverse proxy and security where deployed | [EU/UK GDPR, Swiss FADP, and CCPA/CPRA](https://www.cloudflare.com/cloudflare-customer-dpa/) |
 | [Hetzner](https://www.hetzner.com/) | Compute infrastructure and hosting | [GDPR and BDSG](https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/) |
