@@ -10,7 +10,7 @@ AIVAX searches through three endpoints:
 
 | Endpoint | Path | Use it to | Cost |
 | --- | --- | --- | --- |
-| Query collections | `POST /api/v2/query` | Find the documents that best answer a question. | Query embedding and, when used, reranking. |
+| Query collections | `POST /api/v2/query` | Find the documents that best answer a question. | Query embedding, plus reranking and summarization when used. |
 | Find similar documents | `POST /api/v2/query/similar` | Find documents close in meaning to a document you already have. | No embedding or reranking cost. |
 | Browse documents | `POST /api/v2/query/browse` | List documents in a fixed order, optionally filtered, without relevance. | No embedding or reranking cost. |
 
@@ -59,6 +59,7 @@ Use these options to narrow the corpus, size the pool, and page the results.
 | `limit` | 10 | Results per page, from 1 to 128. |
 | `cursor` | — | `page.cursor` from the previous response, to read the next page. |
 | `include` | `content`, `metadata` | Optional document fields: `content`, `metadata`, and `references`. `references` attaches the other documents that share the reference of each result. |
+| `includeSummary` | `false` | Return one summary of the current page in `data.summary`. |
 
 ### Sorting and reranking
 
@@ -92,6 +93,14 @@ Each result tells you which document matched and how it scored. It has a `rank`,
 
 The response also contains `page.cursor`, `page.hasMore`, `page.candidates` (the size of the pool), and the `reranker` that ran.
 
+### Page summaries
+
+Set `includeSummary: true` to get one summary of the current page. The model uses `terms` to focus on relevant details in the returned documents, excluding expanded references. Your key needs `InferenceGenerations` in addition to `RagRead`. To receive the summary without the full document text, also set `include: []`. The model still processes the document text.
+
+If the page has no text, `data.summary` is `null` and there is no summarization charge. If you omit `includeSummary` or set it to `false`, the response omits `summary`.
+
+If summarization fails or exceeds your document processing limit, the request returns an error instead of results. Embedding and reranking charges for work already completed still apply.
+
 ### Pages
 
 Use a cursor when the first page is not enough and you want the next slice of the same pool.
@@ -99,7 +108,9 @@ Use a cursor when the first page is not enough and you want the next slice of th
 1. The first request computes the candidate pool and returns its first page.
 2. To read the next page, send the same request body with `cursor` set to the previous `page.cursor`.
 
-Later pages keep the same order and are not charged again. A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
+Later pages keep the same order without additional embedding or reranking charges. With `includeSummary: true`, each request generates a new summary when the page has text, even if you reuse a cursor. Each summary counts as one document and is billed at the [summarization rate](/docs/data-processing/summarization.md#pricing-and-limits).
+
+A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
 
 ## Find similar documents
 
@@ -218,8 +229,9 @@ Use this table to match a failed search to the next action.
 | Status | Cause |
 | --- | --- |
 | `400 Bad Request` | Invalid field, unknown collection or document, [invalid filter](document-filters.md#errors), a reranker combined with a sort other than score, or a cursor sent with a different request body. |
+| `403 Forbidden` | The key lacks `RagRead` or, for `includeSummary: true`, `InferenceGenerations`. |
 | `410 Gone` | The query cursor expired. Repeat the request without `cursor`. |
-| `429 Too Many Requests` | The plan's search or reranking rate limit was exceeded. |
+| `429 Too Many Requests` | The plan's search, reranking, or document processing limit was exceeded. |
 
 ## Search quality
 
