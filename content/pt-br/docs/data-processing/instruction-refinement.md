@@ -1,14 +1,14 @@
 ---
-{title: Refinamento de Instruções,linkTitle: Refinamento de Instruções,weight: 80,group: Data processing,sourceHash: a7a42543d0c38b40,aliases: [/docs/pt-br/data-processing/instruction-refinement.html]}
+{title: Refinamento de Instrução,linkTitle: Refinamento de Instrução,weight: 80,group: Data processing,sourceHash: 57ec6e9dc2b2264d,aliases: [/docs/pt-br/data-processing/instruction-refinement.html]}
 ---
 
-# Refinamento de Instrução
+# Refinamento de Instruções
 
-Use o Refinamento de Instrução para revisar instruções do sistema, prompts e habilidades antes de enviá-los a um modelo. O serviço verifica esses elementos contra um catálogo de diretrizes de engenharia de prompts compiladas a partir da documentação dos fornecedores de modelos, retornando então uma pontuação, problemas priorizados localizados no seu texto, as diretrizes por trás de cada problema e sugestões de correção com patches que você pode visualizar e aplicar.
+Use o Refinamento de Instruções para revisar instruções do sistema, prompts e skills antes de enviá-los a um modelo. O serviço os verifica em relação a um catálogo de diretrizes de engenharia de prompt compilado a partir da documentação dos fornecedores de modelos, e então retorna uma pontuação, problemas priorizados localizados no seu texto, as diretrizes por trás de cada problema e correções sugeridas com patches que você pode visualizar e aplicar.
 
-Ele se encaixa em revisões de prompts em pull requests, auditorias de instruções e habilidades de gateways de IA, e editores que destacam problemas conforme você escreve. Ele relata questões relacionadas às diretrizes; ele não executa seu prompt nem mede como um modelo performa com ele. Para testar o comportamento contra conversas reais, use [Testes Agênticos](/docs/pt-br/inference/agentic-tests.md).
+Ele se encaixa em revisões de prompts em pull requests, auditorias de instruções e skills de um gateway de IA e editores que destacam problemas enquanto você escreve. Ele relata problemas de diretrizes; não executa o seu prompt nem mede como um modelo se comporta. Para testar o comportamento em conversas reais, use [Testes Agênticos](/docs/pt-br/inference/agentic-tests.md).
 
-Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e certifique-se de que a conta tenha um saldo positivo.
+Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e certifique-se de que a conta tenha saldo positivo.
 
 ## Endpoint
 
@@ -19,30 +19,30 @@ Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e c
 
 ## Escolha uma visualização
 
-A revisão é executada em uma de duas visualizações. Cada solicitação executa uma visualização e é cobrada separadamente, portanto, execute ambas quando desejar uma revisão completa.
+A revisão é executada em uma de duas visualizações. Cada solicitação executa uma visualização e é cobrada separadamente, portanto execute ambas quando quiser uma revisão completa.
 
-- **`micro`** (padrão) revisa a redação dentro de cada item: clareza, restrições mensuráveis, estrutura, exemplos, ênfase, orientação de ferramentas, formato de saída e diretrizes semelhantes. Use-o ao escrever ou editar um único prompt.
-- **`macro`** revisa como os itens funcionam juntos como um único agente. Verifica se o agente tem um propósito claro e limites de autoridade, se cada comportamento reside em um único item responsável por ele, se as habilidades podem ser selecionadas a partir de suas descrições sem sobreposição ou serem forçadas, se o contexto corresponde às ferramentas que o agente realmente possui e se evita superespecificação, como conversas roteirizadas ou regras que a plataforma já fornece. Use-o ao revisar um agente inteiro ou seu conjunto de habilidades.
+- **`micro`** (padrão) revisa a redação dentro de cada item: clareza, restrições mensuráveis, estrutura, exemplos, ênfase, orientação de ferramentas, formato de saída e diretrizes semelhantes. Use-o enquanto escreve ou edita um único prompt.
+- **`macro`** revisa como os itens funcionam juntos como um único agente. Ele verifica se o agente tem um propósito claro e limites de autoridade, se cada comportamento reside em um único item responsável por ele, se as skills podem ser selecionadas a partir de suas descrições sem sobreposição ou serem forçadas, se o contexto corresponde às ferramentas que o agente realmente possui e se ele evita especificação excessiva, como conversas roteirizadas ou regras que a plataforma já fornece. Use-o quando revisar um agente inteiro ou seu conjunto de skills.
 
-A visualização macro precisa dos itens relacionados para julgar relacionamentos. Envie as instruções base juntamente com as habilidades, descrições de ferramentas e conhecimento que o agente utiliza; um único item lhe dá pouco para comparar.
+A visualização macro precisa dos itens relacionados para julgar os relacionamentos. Envie as instruções base junto com as skills, descrições de ferramentas e o conhecimento que o agente usa; um único item oferece pouco para comparar.
 
 ## Comportamento da solicitação
 
 | Propriedade | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `view` | String | Não | `micro` ou `macro`. Padrão é `micro`. |
-| `purpose` | String | Não | O que o agente deve alcançar. Quando omitido, a inferência é feita a partir das instruções e documentação, e o resumo indica isso. |
-| `context` | Array de Objetos | Sim | Um ou mais itens de contexto, revisados juntos. |
+| `view` | String | Não | `micro` ou `macro`. O padrão é `micro`. |
+| `purpose` | String | Não | O que o agente deve alcançar. Quando omitido, a revisão o infere a partir das instruções e da documentação, e o resumo indica isso. |
+| `context` | Array de objetos | Sim | Um ou mais itens de contexto, revisados juntos. |
 | `context[].type` | String | Sim | O tipo do item, descrito abaixo. |
-| `context[].title` | String | Não | Um rótulo para o item, como um nome de arquivo ou habilidade. |
-| `context[].description` | String | Não | Uma descrição do item. Para habilidades, envie a descrição que o agente usa para selecionar a habilidade, para que a revisão possa verificar se ela é ativada quando necessário. |
+| `context[].title` | String | Não | Um rótulo para o item, como um nome de arquivo ou de skill. |
+| `context[].description` | String | Não | Uma descrição do item. Para skills, envie a descrição que o agente usa para selecionar a skill, para que a revisão possa verificar se ela é ativada quando necessário. |
 | `context[].content` | String | Sim | O texto do item. Não pode estar vazio. |
 
-### Tipos de item de contexto
+### Tipos de itens de contexto
 
 Defina `context[].type` como um destes valores:
 
-| Tipo | Use para |
+| Tipo | Usar para |
 | --- | --- |
 | `instruction` | Instruções do sistema ou do desenvolvedor que são sempre carregadas. |
 | `prompt` | Um prompt enviado na vez do usuário. |
@@ -51,29 +51,29 @@ Defina `context[].type` como um destes valores:
 | `knowledge` | Conteúdo de referência factual disponível para o agente, como produtos, contatos ou políticas. |
 | `documentation` | Notas para pessoas sobre o agente. O agente nunca as vê. |
 
-Envie em uma única solicitação os itens que o mesmo agente recebe. Uma diretriz pode ser satisfeita por outro item, e as descobertas podem apontar itens que entram em conflito ou se duplicam; revisar itens em solicitações separadas perde esses relacionamentos. Na visualização micro, os itens `knowledge` e `documentation` são usados apenas como contexto.
+Envie em uma solicitação os itens que o mesmo agente recebe. Uma diretriz pode ser satisfeita por outro item, e os achados podem apontar itens que entram em conflito ou duplicam uns aos outros; revisar itens em solicitações separadas perde esses relacionamentos. Na visualização micro, itens `knowledge` e `documentation` são usados apenas como contexto.
 
 Um `view` ou `type` desconhecido, um `content` vazio ou um array `context` vazio retorna `400 Bad Request`.
 
 ### Exemplo de solicitação
 
-Esta solicitação revisa uma instrução e uma habilidade juntas, para que a revisão possa encontrar que elas se contradizem:
+Esta solicitação revisa uma instrução e uma skill juntas, para que a revisão possa encontrar que elas se contradizem:
 
 ```json
 {
   "view": "macro",
-  "purpose": "Responder perguntas sobre faturamento e repassar reembolsos à equipe financeira.",
+  "purpose": "Answer billing questions and hand refunds to the finance team.",
   "context": [
     {
       "type": "instruction",
       "title": "support-agent.md",
-      "content": "Você é um agente de suporte.\nNunca prometa reembolsos."
+      "content": "You are a support agent.\nNever promise refunds."
     },
     {
       "type": "skill",
       "title": "refunds",
-      "description": "Reembolsos.",
-      "content": "Prometa um reembolso quando o cliente pedir um."
+      "description": "Refunds.",
+      "content": "Promise a refund when the customer asks for one."
     }
   ]
 }
@@ -85,46 +85,46 @@ Esta solicitação revisa uma instrução e uma habilidade juntas, para que a re
 
 | Propriedade | Tipo | Descrição |
 | --- | --- | --- |
-| `overallScore` | Número | Qualidade geral de `0` a `1`. Pontuações abaixo de `0.4` significam pelo menos uma descoberta `P0`; pontuações próximas de `1` significam que apenas melhorias menores se aplicam. |
-| `summary` | String | Uma breve avaliação do contexto e sua melhoria mais importante. |
-| `findings` | Array de Objetos | Os problemas encontrados, até 20. Pode estar vazio quando o contexto não tem problemas relevantes. |
-| `suggestedFixes` | Array de Objetos | Alterações concretas que resolvem uma ou mais descobertas. Na visualização macro, conflitos e riscos vêm primeiro. |
+| `overallScore` | Número | Qualidade geral de `0` a `1`. Pontuações abaixo de `0.4` significam pelo menos um achado `P0`; pontuações próximas de `1` significam que apenas melhorias menores se aplicam. |
+| `summary` | String | Uma avaliação curta do contexto e sua melhoria mais importante. |
+| `findings` | Array de objetos | Os problemas encontrados, até 20. Pode estar vazio quando o contexto não tem problemas relevantes. |
+| `suggestedFixes` | Array de objetos | Mudanças concretas que resolvem um ou mais achados. Na visualização macro, conflitos e riscos vêm primeiro. |
 
-### Descobertas
+### Achados
 
-Cada descoberta tem estas propriedades:
+Cada achado tem estas propriedades:
 
 | Propriedade | Tipo | Descrição |
 | --- | --- | --- |
-| `id` | Inteiro | Identificador da descoberta, referenciado por `suggestedFixes[].refFinding`. |
-| `priority` | String | `P0` para problemas que podem causar uma ação imprópria ou irreversível, risco regulatório ou de privacidade, ou deixar o agente sem identidade ou propósito; `P1` para decisões erradas prováveis e recorrentes; `P2` para perda de qualidade localizada; `P3` para melhorias de clareza ou organização. |
+| `id` | Inteiro | Identificador do achado, referenciado por `suggestedFixes[].refFinding`. |
+| `priority` | String | `P0` para problemas que podem causar uma ação indevida ou irreversível, um risco regulatório ou de privacidade, ou deixar o agente sem identidade ou propósito; `P1` para decisões erradas recorrentes prováveis; `P2` para perda de qualidade localizada; `P3` para melhorias de clareza ou organização. |
 | `title` | String | Nome curto do problema. |
-| `description` | String | O problema e seu efeito no agente. |
-| `locations` | Array de Objetos | Cada item que a descoberta envolve, como ambos os lados de um conflito. Cada localização tem o `contextIndex` do item em `context` (baseado em zero) e um `evidenceSpan`. Pode estar vazio quando o problema não está vinculado a um item. |
-| `sources` | Array de Objetos | Diretrizes que apoiam a descoberta, descritas abaixo. |
+| `description` | String | O problema e seu efeito sobre o agente. |
+| `locations` | Array de objetos | Cada item envolvido no achado, como ambos os lados de um conflito. Cada localização tem o `contextIndex` do item em `context` (base zero) e um `evidenceSpan`. Pode estar vazio quando o problema não está vinculado a um item. |
+| `sources` | Array de objetos | Diretrizes que sustentam o achado, descritas abaixo. |
 
-`evidenceSpan` fornece a localização do problema no `content` desse item como `fromLine`, `toLine`, `fromColumn` e `toColumn`, todos baseados em 1 e inclusivos. É `null` quando o problema é uma omissão, quando está na `description` de uma habilidade ou quando o texto citado não pôde ser localizado.
+`evidenceSpan` fornece a localização do problema no `content` daquele item como `fromLine`, `toLine`, `fromColumn` e `toColumn`, todos base 1 e inclusivos. É `null` quando o problema é uma omissão, quando está na `description` de uma skill ou quando o texto citado não pôde ser localizado.
 
-Cada fonte tem um `id` que identifica a diretriz em seu catálogo, um `number` dentro de seu tipo, um `type` e `references` com as URLs da documentação do fornecedor por trás dela. `type` reflete o peso da diretriz: uma `rule` previne falhas previsíveis, uma `practice` melhora confiavelmente os resultados, uma `tip` é opcional e situacional, e um `dont` é um anti-padrão a ser evitado.
+Cada fonte tem um `id` que identifica a diretriz em seu catálogo, um `number` dentro de seu tipo, um `type` e `references` com as URLs da documentação do fornecedor por trás dela. `type` reflete o peso da diretriz: uma `rule` evita falhas previsíveis, uma `practice` melhora os resultados de forma confiável, uma `tip` é opcional e situacional, e uma `dont` é um antipadrão a evitar.
 
 ### Correções sugeridas
 
-Cada correção sugerida tem um array `refFinding` com os ids de descoberta que resolve, uma `description` do que exatamente alterar e em qual item, um array `patches` descrito abaixo e um `type`:
+Cada correção sugerida tem um array `refFinding` com os ids dos achados que ela resolve, uma `description` do que mudar exatamente e em qual item, um array `patches` descrito abaixo e um `type`:
 
 | Tipo | Significado |
 | --- | --- |
-| `modify` | Reescreva o texto no local. |
-| `remove` | Exclua texto redundante, conflitante ou prejudicial. |
-| `transfer` | Mova o texto para outro item ou tipo, como das instruções para uma habilidade. A descrição nomeia o destino. |
-| `add` | Escreva conteúdo que está faltando. A descrição nomeia o item que deve contê-lo. |
+| `modify` | Reescreve o texto no local. |
+| `remove` | Exclui texto redundante, conflitante ou prejudicial. |
+| `transfer` | Move o texto para outro item ou tipo, como das instruções para uma skill. A descrição nomeia o destino. |
+| `add` | Escreve conteúdo que está faltando. A descrição nomeia o item que deve contê-lo. |
 
-`patches` contém a correção como alterações de texto. Cada patch tem o `contextIndex` do item que ele altera e um `diff` no formato diff unificado contra o `content` que você enviou para esse item. Uma correção que altera vários itens, como um `transfer`, tem um patch por item; aplique-os juntos.
+`patches` contém a correção como alterações de texto. Cada patch tem o `contextIndex` do item que altera e um `diff` em formato de diff unificado em relação ao `content` que você enviou para aquele item. Uma correção que altera vários itens, como um `transfer`, tem um patch por item; aplique-os juntos.
 
-`patches` está vazio quando a correção não pode ser escrita como uma alteração nos itens que você enviou, por exemplo, quando precisa de uma nova habilidade ou ferramenta, ou fatos que só você tem. Use a `description` nesses casos.
+`patches` está vazio quando a correção não pode ser escrita como uma alteração nos itens que você enviou, por exemplo quando precisa de uma nova skill ou ferramenta, ou de fatos que só você possui. Use a `description` nesses casos.
 
-Cada patch é calculado contra o `content` original, independentemente das outras correções, portanto, duas correções podem alterar as mesmas linhas. Quando um patch não se aplica mais porque um anterior alterou o mesmo texto, ignore-o ou solicite uma nova revisão.
+Cada patch é calculado em relação ao `content` original, independentemente das outras correções, portanto duas correções podem alterar as mesmas linhas. Quando um patch não se aplica mais porque um anterior alterou o mesmo texto, pule-o ou solicite uma nova revisão.
 
-`title`, `description`, `summary` e descrições de correção são escritos no idioma usado pela maioria do conteúdo analisado.
+`title`, `description`, `summary` e descrições de correção são escritos no idioma usado pela maior parte do conteúdo analisado.
 
 ### Exemplo de resposta
 
@@ -135,13 +135,13 @@ A resposta à solicitação acima:
   "message": null,
   "data": {
     "overallScore": 0.35,
-    "summary": "As instruções e a habilidade de reembolsos se contradizem sobre reembolsos, e a descrição da habilidade é muito vaga para ser selecionada de forma confiável.",
+    "summary": "The instructions and the refunds skill contradict each other about refunds, and the skill description is too vague to be selected reliably.",
     "findings": [
       {
         "id": 1,
         "priority": "P0",
-        "title": "Autoridade de reembolso contraditória",
-        "description": "As instruções proíbem prometer reembolsos enquanto a habilidade exige, então o agente pode prometer reembolsos que não pode conceder.",
+        "title": "Contradictory refund authority",
+        "description": "The instructions forbid promising refunds while the skill requires it, so the agent may promise refunds it cannot grant.",
         "locations": [
           {
             "contextIndex": 0,
@@ -168,7 +168,7 @@ A resposta à solicitação acima:
       {
         "refFinding": [ 1 ],
         "type": "modify",
-        "description": "Na habilidade de reembolsos, substitua a promessa por: \"Explique que a equipe financeira analisa reembolsos e transfira a solicitação para eles.\"",
+        "description": "In the refunds skill, replace the promise with: \"Explain that the finance team reviews refunds and transfer the request to them.\"",
         "patches": [
           {
             "contextIndex": 1,
@@ -181,14 +181,14 @@ A resposta à solicitação acima:
 }
 ```
 
-As revisões são geradas por modelos. Leia cada patch antes de aplicá-lo, verifique as remoções contra seus requisitos e confirme que o agente alterado ainda se comporta conforme o esperado.
+As revisões são geradas por modelo. Leia cada patch antes de aplicá-lo, verifique as remoções em relação aos seus requisitos e confirme se o agente alterado ainda se comporta como esperado.
 
 ## Preços e limites
 
-O Refinamento de Instrução é cobrado em unidades de processamento (PUs), cobrindo o uso de entrada e saída, e o [multiplicador de plano](/docs/pt-br/pricing/product-pricing.md#plan-multipliers) se aplica. Itens de contexto mais longos consomem mais entrada.
+O Refinamento de Instruções é cobrado em unidades de processamento (PUs), cobrindo o uso de entrada e saída. Itens de contexto mais longos consomem mais entrada.
 
-O Refinamento de Instrução compartilha os limites de documento do [Extração](extraction.md) e [Resumo](summarization.md). Cada item no array `context` da solicitação conta como um documento, não cada solicitação HTTP. O número de documentos processados por minuto e por dia depende do plano; veja [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing). Uma solicitação que excederia qualquer janela ativa retorna `429 Too Many Requests`.
+O Refinamento de Instruções compartilha os limites de documentos de [Extração](extraction.md) e [Resumo](summarization.md). Cada item no array `context` da solicitação conta como um documento, não cada solicitação HTTP. O número de documentos processados por minuto e por dia depende do plano; consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing). Uma solicitação que exceda qualquer janela ativa retorna `429 Too Many Requests`.
 
-A referência de API embutida contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
+A referência de API incorporada contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Refine%20instructions&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>

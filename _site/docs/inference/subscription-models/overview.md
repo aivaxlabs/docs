@@ -13,6 +13,19 @@ The model behind either alias can change over time, and its supported inputs, se
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
+Each subscription model's context and output limits are listed in [Pricing and limits](#pricing-and-limits).
+
+As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
+
+Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
+
+The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+
+## Pricing and limits
+
+Subscription models have no per-token price: usage is drawn from the plan's [monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) and never from the account balance. When the quota is exhausted, a request returns `429 Too Many Requests` and is not routed to a model outside the subscription.
+
+### Context and output limits
 
 Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
 
@@ -31,12 +44,6 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
 | Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
 | Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
-
-As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
-
-Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
-
-The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 ## Availability
 

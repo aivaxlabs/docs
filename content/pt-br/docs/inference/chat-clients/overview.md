@@ -1,61 +1,63 @@
 ---
-{title: Visão geral dos clientes de chat,linkTitle: Visão geral,weight: 10,group: Chat Clients,aliases: [/docs/pt-br/inference/chat-clients.html,/docs/pt-br/platform/chat-clients.html,/docs/pt-br/features/chat-clients.html,/docs/pt-br/inference/chat-clients/overview.html],sourceHash: fae2ad39bd87cdd4}
+{title: Visão Geral dos Clientes de Chat,linkTitle: Visão geral,weight: 10,group: Chat Clients,aliases: [/docs/pt-br/inference/chat-clients.html,/docs/pt-br/platform/chat-clients.html,/docs/pt-br/features/chat-clients.html,/docs/pt-br/inference/chat-clients/overview.html],sourceHash: 4eb404f0bc763645}
 ---
 
 # Visão geral dos clientes de chat
 
-Um cliente de chat publica um [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md) para os usuários finais. Ele oferece um local para conversar com o assistente — seja um chat web hospedado, seu próprio aplicativo, Telegram ou WhatsApp — enquanto o gateway continua respondendo com seu modelo, instruções, ferramentas e conhecimento.
+Um cliente de chat publica um [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md) para usuários finais. Ele oferece a eles um lugar para conversar com o assistente — um chat web hospedado, seu próprio aplicativo, Telegram ou WhatsApp — enquanto o gateway continua respondendo com seu modelo, instruções, ferramentas e conhecimento.
 
-Os clientes de chat suportam conversas por texto, raciocínio profundo (deep thinking), busca e envio de imagens. As funcionalidades de áudio dependem do canal e da configuração do cliente.
+Clientes de chat suportam conversa por texto, pensamento profundo, busca e envio de imagens. Os recursos de áudio dependem do canal e da configuração do cliente.
 
 ## Como funciona um cliente de chat
 
 Um cliente de chat é uma camada de sessão sobre um AI Gateway. Os dois têm funções separadas:
 
 - **O AI Gateway** define o que o assistente faz: modelo, instruções, ferramentas, RAG e habilidades.
-- **O cliente de chat** define como os usuários finais acessam o assistente: como uma conversa é identificada, quanto tempo ela dura, quais limites se aplicam, qual é a aparência da interface e como as mensagens entram e saem em cada canal.
+- **O cliente de chat** define como os usuários finais o acessam: como uma conversa é identificada, quanto tempo dura, quais limites se aplicam, como é a interface e como as mensagens entram e saem de cada canal.
 
-Devido a essa divisão, um único gateway pode atender simultaneamente a uma API interna, um widget web, Telegram e WhatsApp. Cada canal mantém suas próprias regras para identidade, anexos, formatação, comandos e entrega de mensagens.
+Por causa dessa divisão, um gateway pode atender uma API interna, um widget web, Telegram e WhatsApp ao mesmo tempo. Cada canal mantém suas próprias regras para identidade, anexos, formatação, comandos e entrega de mensagens.
 
-Cada conversa é uma [sessão](managing-sessions.md). Uma sessão armazena o histórico de mensagens, o contexto da conversa e metadados, expirando após um tempo configurado.
+Toda conversa é uma [sessão](managing-sessions.md). Uma sessão armazena o histórico de mensagens, o contexto da conversa e os metadados, e expira após um tempo configurado.
 
 ## Escolha um canal
 
-| Canal | Use-o quando | Guia |
+| Canal | Use quando | Guia |
 |---|---|---|
-| Cliente Web | Você deseja incorporar o assistente em um site, produto, centro de suporte ou painel, ou chamá-lo a partir do seu próprio aplicativo. | [Cliente Web](web-client.md) |
+| Cliente web | Você quer incorporar o assistente em um site, produto, central de suporte ou painel, ou chamá-lo a partir do seu próprio aplicativo. | [Cliente web](web-client.md) |
 | Telegram | Você precisa de um bot simples com usuários identificados por chat e comandos fáceis de testar. | [Integrações](integrations.md) |
-| WhatsApp | O principal canal de suporte dos seus usuários já é o telefone, através da Z-API, Evolution API ou Kapso. | [Integrações](integrations.md) |
+| WhatsApp | O principal canal de suporte dos seus usuários já é o telefone, por meio de Z-API, Evolution API ou Kapso. | [Integrações](integrations.md) |
 
-O canal não deve alterar o que o gateway sabe ou faz. Ainda assim, pode ser necessário ajustar tom, comprimento das respostas, formatação e os anexos aceitos.
+O canal não deve mudar o que o gateway sabe ou faz. Ele ainda pode exigir ajustes no tom, na duração das respostas, na formatação e nos anexos que você aceita.
 
-## Criar um cliente de chat
+## Crie um cliente de chat
 
-Crie o cliente de chat, vincule-o a um AI Gateway e configure seus limites, interface e integrações. Você pode fazer isso no painel ou por meio da API:
+Crie o cliente de chat, vincule-o a um AI Gateway e, em seguida, configure seus limites, interface e integrações. Você pode fazer isso no painel ou por meio da API:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Create%20Web%20Chat%20Client&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-Para alterar um cliente existente, use **Editar Cliente de Chat Web** na referência da API. Envie apenas os campos que deseja atualizar; os campos omitidos mantêm seus valores atuais.
+Para alterar um cliente existente, use **Edit Web Chat Client** na referência da API. Envie apenas os campos que deseja atualizar; os campos omitidos mantêm seus valores atuais.
 
-As opções que são durações, como `messageDebounceInterval`, `maxScheduledIgnoredZone` e a `sessionDuration` das integrações, são números em segundos.
+Opções que são durações, como `messageDebounceInterval`, `maxScheduledIgnoredZone` e o `sessionDuration` das integrações, são números de segundos.
 
-## Limites
+<span id="limits"></span>
 
-Veja [Limites de sessões do cliente de chat](/docs/pt-br/pricing/plans-and-limits.md#chat-client-sessions).
+## Preços e limites
+
+Consulte [Limites de sessões de clientes de chat](/docs/pt-br/pricing/plans-and-limits.md#chat-client-sessions).
 
 No cliente web, uma mensagem rejeitada retorna um erro. Nas integrações, o usuário recebe uma mensagem do sistema no chat explicando o limite.
 
-Defina ambos deliberadamente. Valores muito permissivos aumentam o custo e a exposição a abusos; valores muito rigorosos prejudicam a experiência do usuário.
+Defina ambos deliberadamente. Valores permissivos demais aumentam o custo e a exposição a abusos; valores restritivos demais prejudicam a experiência do usuário.
 
-## Antes de ir ao público
+## Antes de publicar
 
-- Revise a configuração do gateway e do cliente de chat, e teste o canal com uma mensagem simples primeiro.
-- Mantenha as chaves de API no seu servidor. Os usuários finais recebem apenas a chave de acesso à sessão ou o link, nunca suas credenciais de conta. Veja [Autenticação](/docs/pt-br/authentication) para entender a distinção entre acesso ao chat público e credenciais de API.
-- Se o gateway usa memória persistente, explique aos usuários o que ele armazena. A memória é separada do histórico da sessão: ela sobrevive à sessão e está vinculada à tag da sessão (`tag`). Consulte [o guia de envenenamento de memória](https://aivax.net/blog/persistent-memory-is-a-write-path/) para revisar o contexto armazenado e testar sua influência em várias conversas.
-- Quando um canal não responde como esperado, verifique o gateway vinculado e a configuração da integração, depois tente novamente com uma mensagem simples antes de investigar recursos opcionais.
+- Revise a configuração do gateway e do cliente de chat e teste o canal primeiro com uma mensagem simples.
+- Mantenha as chaves de API no seu servidor. Os usuários finais recebem apenas a chave de acesso à sessão ou o link, nunca suas credenciais de conta. Consulte [Autenticação](/docs/pt-br/authentication) para entender a fronteira entre o acesso público ao chat e as credenciais da API.
+- Se o gateway usa memória persistente, explique aos usuários o que ela armazena. A memória é separada do histórico da sessão: ela sobrevive à sessão e está vinculada à `tag` da sessão. Consulte [o guia de envenenamento de memória](https://aivax.net/blog/persistent-memory-is-a-write-path/) para revisar o contexto armazenado e testar sua influência entre conversas.
+- Quando um canal não responder como esperado, verifique o gateway vinculado e a configuração da integração e, em seguida, tente novamente com uma mensagem simples antes de investigar recursos opcionais.
 
-## Próx passos
+## Próximos passos
 
 - [Gerenciando sessões](managing-sessions.md): crie sessões, identifique usuários e escolha onde colocar o contexto.
-- [Cliente Web](web-client.md): personalize e incorpore o chat hospedado, ou envie prompts a partir do seu aplicativo.
+- [Cliente web](web-client.md): personalize e incorpore o chat hospedado ou envie prompts a partir do seu aplicativo.
 - [Integrações](integrations.md): conecte Telegram e WhatsApp.

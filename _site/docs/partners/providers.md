@@ -24,7 +24,7 @@ The endpoint `url` must be an HTTPS API base URL without credentials, a query, o
 
 The [OpenProvider v1 JSON Schema](https://docs.aivax.net/schemas/openproviders/v1.json) describes the structural contract. In addition, pricing thresholds must start at zero and increase strictly, and routing tags must be unique per model. JSON Schema validation alone cannot check these cross-field rules.
 
-Answer within 20 seconds and keep the whole snapshot at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
+The snapshot must meet the size, response-time and price constraints listed in [Pricing and limits](#pricing-and-limits).
 
 ## Inference requests
 
@@ -154,7 +154,9 @@ This example assumes a catalog URL on `https://api.example.com`, such as `https:
 
 All URLs in the snapshot use HTTPS and must not contain credentials.
 
-## Pricing
+## Pricing and limits
+
+Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
 
 Each endpoint has a `pricing` array of tiers. All prices are non-negative USD amounts per million tokens before discount. `inputPerMillionTokens` and `outputPerMillionTokens` are required. `cachedInputPerMillionTokens` and `audioPricingPerMillionTokens` are optional and may be `null`: an omitted or null price means it was not provided, not that the price is zero.
 

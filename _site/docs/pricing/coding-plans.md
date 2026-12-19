@@ -25,7 +25,7 @@ Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricin
 
 The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
-Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts), including model access, the inference commission, retention, RAG, data processing, and the included daily allowances.
+Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts), including model access, retention, RAG, data processing, and the included daily allowances.
 
 ## Choosing between coding and Enterprise plans
 

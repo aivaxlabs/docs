@@ -81,7 +81,7 @@ Changing a workflow affects subsequent jobs and items processed with that config
 
 Each item is processed by the integrated model or AI Gateway you choose. Set that choice in the workflow **Model** setting. The API uses the same choice as `modelName`.
 
-When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](https://docs.aivax.net/docs/inference/routing/setup-routing.md), which selects the available provider with the lowest token price for that model.
+When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 Create an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) and select it in the workflow when you need a different route or shared gateway setup. A gateway lets you:
 
@@ -314,16 +314,15 @@ Use the export endpoint when your review or downstream process needs a selected 
 
 Review billing and capacity before you process a large workload. Start with [Pricing](https://docs.aivax.net/docs/pricing/product-pricing.md) and the [limits](#limits) below.
 
-## Limits
+<span id="limits"></span>
+
+## Pricing and limits
 
 Limits are the capacity check for a large workload. The number of workflow items processed per day depends on the plan. See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
 See [Batch imports limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-imports).
 
-Batch processing is asynchronous. If quota pauses or fails the job:
-
-1. Wait until the quota window resets, then retry.
-2. Or upgrade the account.
+Batch processing is asynchronous. If quota pauses or fails the job, either wait until the quota window resets and then retry, or upgrade the account.
 
 For how provider batch APIs such as OpenAI's limit and fail a batch, and how an AIVAX job pauses on a 429 and resumes, see [OpenAI Batch API rate limits and how a managed job handles 429](https://aivax.net/blog/batch-is-an-admission-control-problem-not-a-queue/).
 

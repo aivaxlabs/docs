@@ -42,7 +42,7 @@ Use **Start messages** when the scenario requires an established context, such a
 
 Use `external_user_id` when the gateway behavior depends on an identity from your own application. The value is forwarded to gateway inference for every run of that test.
 
-Use `resources` to give the simulated user and judge shared context that does not belong in the initial conversation. Provide objects with a `type` and non-empty `data` value; the maximum number of resources per test is listed in [Pricing and limits](#pricing-and-limits). `Text` uses `data` as literal context; `RemoteResource` retrieves the content from the URL in `data`. For example:
+Use `resources` to provide context outside the initial conversation. Each resource's `visibility` controls whether it goes to the simulated user and judge, to the gateway, or to both. Provide objects with a `type` and non-empty `data` value; the maximum number of resources per test is listed in [Pricing and limits](#pricing-and-limits). `Text` uses `data` as literal context; `RemoteResource` retrieves the content from the URL in `data`. For example:
 
 ```json
 {
@@ -161,7 +161,7 @@ Use the judge opinions to identify the turn where the conversation improved, bec
 
 ### Schedule recurring tests
 
-A test can run automatically from a standard five-field cron expression. The minimum supported interval is five minutes. For example, `*/15 * * * *` runs every 15 minutes.
+A test can run automatically from a standard five-field cron expression. For example, `*/15 * * * *` runs every 15 minutes.
 
 Scheduled runs use the same new-run quota as manual runs and direct evaluations. If the quota is exhausted when a test is due, no run is created.
 
@@ -208,7 +208,7 @@ Tuning guidance:
 
 ## Pricing and limits
 
-See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration).
+See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression with an interval of at least five minutes.
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 

@@ -12,14 +12,38 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Saturday, December 19th, 2026
+
+Breaking changes:
+
+- **Models — Google budget alias.** `@model-router/google:budget` now selects Gemini Helium instead of Gemini 4 Hydrogen. Specify `@google/gemini-4-hydrogen` to keep the previous model and its pricing. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Fixes:
+
+- **Chat Completions — Final finish reasons.** The final `finish_reason` reflects the provider's reason in both streamed and non-streamed responses, including `length` and `content_filter` when supplied; the existing fallback is used when no reason is provided. See [Streaming](https://docs.aivax.net/docs/inference/chat-completions/streaming.md).
+
+Changes:
+
+- **Model routing — Abliterated models.** Some offers now use a routing tag prefixed with `openproviders.` in the model catalog. Existing [allowed-provider lists](https://docs.aivax.net/docs/inference/routing/setup-routing.md) still accept the previous tag.
+- **Models — Gemini Helium and Muse Glimmer 1.5.** Use `@google/gemini-helium` for text, image, audio, video and file input with a 1M-token context window; use `@meta/muse-glimmer-1.5` for the open-weight 30B model with text, image and video input and a 1M-token context window. Current provider prices and availability are shown per route; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Friday, December 18th, 2026
 
 Breaking changes:
 
 - **AIVAX Partners — Subscription commissions.** For newly confirmed payments, including previously pending invoices, the eligible amount per invoice is capped at $10 for Pro, $40 for Max, and $100 for Ultimate. Coder Lite and Coder Plus remain uncapped. Use [the eligible amount](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) instead of the full subtotal to calculate commissions.
 
+Fixes:
+
+- **RAG — Search delays.** [Semantic searches](https://docs.aivax.net/docs/rag/semantic-search.md) can recover automatically when generating a query embedding takes too long.
+- **Chat Completions — Interrupted responses.** Requests to subscription models can recover automatically from some interruptions before you receive any output. See [Interrupted responses](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#interrupted-responses).
+- **Subscription models — Monthly quota.** When a request uses a model more than once, your [monthly quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits) reflects the combined usage. Your account balance is unaffected.
+
 Changes:
 
+- **Billing — Usage pricing.** No plan-based additions apply to usage charges across any plan. Payment processing fees, taxes, subscription charges, and any applicable top-up service fee continue to apply; see [Product pricing](https://docs.aivax.net/docs/pricing/product-pricing.md).
+- **RAG — Search result summaries.** Set `includeSummary: true` on `POST /api/v2/query` to receive a [page summary](https://docs.aivax.net/docs/rag/semantic-search.md#page-summaries) focused on your search terms in `data.summary`. Each generated summary is billed separately.
+- **Privacy — Optional ad measurement.** If you previously accepted analytics, you can review the updated [cookie settings](https://aivax.net/#cookie-settings) before the OpenAI Pixel measures visits, registrations and new subscriptions. You can decline without losing access to AIVAX.
 - **Billing — Cryptocurrency top-ups.** When available, choose **Crypto** in **Add credits** to add $10.00 or more without charging a saved card. For new [crypto top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups), you pay NOWPayments processing and network fees on top of the AIVAX invoice.
 
 ## Thursday, December 17th, 2026
@@ -153,7 +177,7 @@ Changes:
 
 - **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](https://docs.aivax.net/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
 
-- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors).
+- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
 - **Image generation — New models.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
 - **Audio transcription — New models.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
 - **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](https://docs.aivax.net/docs/generations/speech.md).

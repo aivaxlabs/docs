@@ -201,9 +201,11 @@ Your tool handler should:
 - enforce timeouts;
 - return a useful error result when execution fails.
 
-## Billing and limits
+<span id="billing-and-limits"></span>
 
-Voice Sessions are billed at the selected realtime model's rates. The charge uses that model's text, audio, and image token prices. The [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies.
+## Pricing and limits
+
+Voice Sessions are billed at the selected realtime model's rates. The charge uses that model's text, audio, and image token prices.
 
 Model access, balance, and inference limits follow [Plans and Limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md). Voice Sessions do not use the standalone text-to-speech and audio-transcription request quotas.
 

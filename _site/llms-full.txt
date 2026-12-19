@@ -883,8 +883,6 @@ Read the error message before retrying. A rate limit, too many simultaneous gene
 | --- | --- | --- | --- | --- |
 | **Inference** |  |  |  |  |
 | Model access | Low-price models | All models | All models | All models |
-| Inference commission multiplier | 1.25x | 1.05x | 1.02x | 1.00x |
-| Daily inference commission ceiling | $1.50 | $1.20 | $1.00 | No commission |
 | Integrated model requests | 20/min and 500/day | 150/min | 1,000/min | — |
 | Integrated model input tokens | 1,000,000/min and 40,000,000/hour | 20,000,000/min | 150,000,000/min | — |
 | BYOK requests | 30/min | 150/min | 1,000/min | — |
@@ -992,7 +990,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors) for request limits.
+See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits) for request limits.
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
@@ -1171,7 +1169,7 @@ Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricin
 
 The usage a coding plan quota buys depends on the model and the prompts you send. A full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net) shows the current value of each plan on each subscription model.
 
-Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts), including model access, the inference commission, retention, RAG, data processing, and the included daily allowances.
+Credit top-ups have no service fee. Every other limit is the same as on [Verified Free](https://docs.aivax.net/docs/pricing/plans-and-limits.md#verified-accounts), including model access, retention, RAG, data processing, and the included daily allowances.
 
 ## Choosing between coding and Enterprise plans
 
@@ -1201,7 +1199,7 @@ See [subscription pricing](https://aivax.net/pricing) and [Coding plans](https:/
 | --- | --- |
 | Inference and moderation | [Inference and moderation](#inference-and-moderation) |
 | Agentic Tests | [Agentic Tests](#agentic-tests) |
-| Voice and Realtime | [Voice and Realtime](https://docs.aivax.net/docs/inference/voice-session.md#billing-and-limits) |
+| Voice and Realtime | [Voice and Realtime](https://docs.aivax.net/docs/inference/voice-session.md#pricing-and-limits) |
 | RAG collections, search, and answers | [RAG collections](#rag-collections) |
 | Media Injector | [Media Injector](#media-injector) |
 | Reflex | [Reflex](#reflex) |
@@ -1216,11 +1214,11 @@ See [subscription pricing](https://aivax.net/pricing) and [Coding plans](https:/
 
 ### Image generation
 
-Only delivered images are charged. Prompt processing is included, and some models charge separately for reference images. No account or plan multiplier applies. For current rates, see the [Models catalog](https://aivax.net/models#image-generation).
+Only delivered images are charged. Prompt processing is included, and some models charge separately for reference images. For current rates, see the [Models catalog](https://aivax.net/models#image-generation).
 
 ### Inference and moderation
 
-Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used. The [plan multiplier](#plan-multipliers) applies to integrated-model inference and moderation. BYOK is not affected by it.
+Inference rates depend on the selected model, provider, input size, and media type. Moderation is charged separately in Processing Units (PUs); its PU price varies with the model and provider used.
 
 | Description | Pricing |
 | --- | ---: |
@@ -1229,7 +1227,7 @@ Inference rates depend on the selected model, provider, input size, and media ty
 
 ### Agentic Tests
 
-Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates. The [plan multiplier](#plan-multipliers) applies.
+Each test includes the selected model or AI Gateway's inference charges, plus simulated-user and judge usage at the selected profile's rates.
 
 | Description | Pricing |
 | --- | ---: |
@@ -1243,7 +1241,7 @@ Each test includes the selected model or AI Gateway's inference charges, plus si
 
 ### RAG collections
 
-Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model. The plan multiplier applies.
+Indexing and search are billed by token usage. Generated RAG answers are charged separately from query embedding, and their price varies with the summarization model.
 
 | Description | Pricing |
 | --- | ---: |
@@ -1295,7 +1293,7 @@ Fetch and OCR extraction is metered in `processingUnits`. Each extraction is eit
 | Fetch and OCR extraction - Ultimate | **50× Free** daily allowance; uncovered items **$0.02/1k PUs** |
 | Fetch JSON conversion (`responseSchema`) | Variable inference-based price per PU; charged separately, with no daily extraction allowance |
 
-Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. The plan's inference multiplier applies to it. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
+Optional JSON conversion is metered separately in `jsonProcessingUnits` and is not priced at the OCR rate. Omitting `responseSchema` or setting it to `null` disables conversion and incurs no JSON conversion charge. Do not add both counts and apply the OCR rate to the total.
 
 Examples, assuming items not covered by the daily allowance:
 
@@ -1342,7 +1340,7 @@ Summarization is billed for the input tokens of each document. Output tokens are
 
 ### Built-in tools and memory
 
-See [Web and X search](#web-and-x-search) for search charges. The [plan multiplier](#plan-multipliers) applies to token-based charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](#image-generation).
+See [Web and X search](#web-and-x-search) for search charges. Model inference used to invoke a tool is still billed at its regular rate. Image generation is billed at the selected model's rates; see [Image generation](#image-generation).
 
 | Description | Pricing |
 | --- | ---: |
@@ -1374,28 +1372,13 @@ Each plan includes storage. On Pro, Max, and Ultimate, storage beyond the includ
 
 ## Request cost header
 
-When available, the `Consumed-Credits` response header reports the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes the plan multiplier and every item charged during the request.
+When available, the `Consumed-Credits` response header reports the total charged by the request in USD, for example `Consumed-Credits: 0.000184`. The value includes every item charged during the request.
 
 A missing header does not necessarily mean the request was free. Streamed responses and asynchronous work, such as [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md), do not include this header. Use your account usage records as the source of truth for billing.
 
 ## Data Sharing discount
 
 Accounts that enable [Data Sharing](https://docs.aivax.net/docs/pricing/data-sharing.md) receive a 10% discount on RAG query embeddings and reranking while sharing is enabled.
-
-## Plan multipliers
-
-Usage rates are subject to the plan's inference tax:
-
-| Plan | Inference tax | Daily ceiling on model inference |
-| --- | ---: | ---: |
-| Free | +25% | $1.50 |
-| Pro | +5% | $1.20 |
-| Max | +2% | $1.00 |
-| Ultimate | 0% | Not applicable |
-
-Once the day's inference tax reaches the ceiling, further model inference that day is charged at the model's rates only. Other services include the plan multiplier in their own rates.
-
-BYOK usage is not affected by inference taxes. See [Image generation](#image-generation) for its exemption from the plan multiplier.
 
 ## Pending subscription payments
 
@@ -1561,7 +1544,7 @@ Before starting, the Console shows an estimate of the processing units (PUs) and
 
 Removed documents are deleted. Before deletion, AIVAX saves them as JSONL backups with their name, text, reference, and tags, linked from the completion notification. Neither these backups nor the collection export include document metadata. Preserve metadata separately before starting if you may need it later.
 
-The de-duplicator is billed by processing time, in PUs. The plan multiplier applies.
+The de-duplicator is billed by processing time, in PUs.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Estimate%20Collection%20De-duplication)
 
@@ -1675,7 +1658,7 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 Use **WebSocket (v2)** for new integrations. It reports progress. See [Pricing and limits](#pricing-and-limits) for JSONL import limits.
 
-Both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
+WebSocket (v2) and the deprecated multipart upload (v1) both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
 
 ```jsonl
 {"docId":"returns","text":"Return unused items within 30 days.","__tags":["orders"],"__meta":{"language":"en"}}
@@ -1805,7 +1788,7 @@ AIVAX searches through three endpoints:
 
 | Endpoint | Path | Use it to | Cost |
 | --- | --- | --- | --- |
-| Query collections | `POST /api/v2/query` | Find the documents that best answer a question. | Query embedding and, when used, reranking. |
+| Query collections | `POST /api/v2/query` | Find the documents that best answer a question. | Query embedding, plus reranking and summarization when used. |
 | Find similar documents | `POST /api/v2/query/similar` | Find documents close in meaning to a document you already have. | No embedding or reranking cost. |
 | Browse documents | `POST /api/v2/query/browse` | List documents in a fixed order, optionally filtered, without relevance. | No embedding or reranking cost. |
 
@@ -1854,6 +1837,7 @@ Use these options to narrow the corpus, size the pool, and page the results.
 | `limit` | 10 | Results per page, from 1 to 128. |
 | `cursor` | — | `page.cursor` from the previous response, to read the next page. |
 | `include` | `content`, `metadata` | Optional document fields: `content`, `metadata`, and `references`. `references` attaches the other documents that share the reference of each result. |
+| `includeSummary` | `false` | Return one summary of the current page in `data.summary`. |
 
 ### Sorting and reranking
 
@@ -1887,6 +1871,14 @@ Each result tells you which document matched and how it scored. It has a `rank`,
 
 The response also contains `page.cursor`, `page.hasMore`, `page.candidates` (the size of the pool), and the `reranker` that ran.
 
+### Page summaries
+
+Set `includeSummary: true` to get one summary of the current page. The model uses `terms` to focus on relevant details in the returned documents, excluding expanded references. Your key needs `InferenceGenerations` in addition to `RagRead`. To receive the summary without the full document text, also set `include: []`. The model still processes the document text.
+
+If the page has no text, `data.summary` is `null` and there is no summarization charge. If you omit `includeSummary` or set it to `false`, the response omits `summary`.
+
+If summarization fails or exceeds your document processing limit, the request returns an error instead of results. Embedding and reranking charges for work already completed still apply.
+
 ### Pages
 
 Use a cursor when the first page is not enough and you want the next slice of the same pool.
@@ -1894,7 +1886,9 @@ Use a cursor when the first page is not enough and you want the next slice of th
 1. The first request computes the candidate pool and returns its first page.
 2. To read the next page, send the same request body with `cursor` set to the previous `page.cursor`.
 
-Later pages keep the same order and are not charged again. A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
+Later pages keep the same order without additional embedding or reranking charges. With `includeSummary: true`, each request generates a new summary when the page has text, even if you reuse a cursor. Each summary counts as one document and is billed at the [summarization rate](https://docs.aivax.net/docs/data-processing/summarization.md#pricing-and-limits).
+
+A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
 
 ## Find similar documents
 
@@ -2013,8 +2007,9 @@ Use this table to match a failed search to the next action.
 | Status | Cause |
 | --- | --- |
 | `400 Bad Request` | Invalid field, unknown collection or document, [invalid filter](https://docs.aivax.net/docs/rag/document-filters.md#errors), a reranker combined with a sort other than score, or a cursor sent with a different request body. |
+| `403 Forbidden` | The key lacks `RagRead` or, for `includeSummary: true`, `InferenceGenerations`. |
 | `410 Gone` | The query cursor expired. Repeat the request without `cursor`. |
-| `429 Too Many Requests` | The plan's search or reranking rate limit was exceeded. |
+| `429 Too Many Requests` | The plan's search, reranking, or document processing limit was exceeded. |
 
 ## Search quality
 
@@ -2050,7 +2045,7 @@ metadata.department = "finance" and createdAt >= now-30d
 
 ## Anatomy of a Filter
 
-A filter is one or more **conditions** joined by `and`, `or`, and `not`. Every condition has three parts:
+A filter is one or more **conditions** joined by `and`, `or`, and `not`. Most conditions have three parts; `exists` is the exception and takes no value:
 
 ```text
 metadata.pages   >   10
@@ -2115,7 +2110,7 @@ These operators match literally, without wildcards or synonyms. Use the search t
 | `in` | Equals any value in the list | `name`, `content`, `reference`, `tags`, `metadata.<key>` | `metadata.region in ("latam", "emea")` |
 | `has` | The list contains the value | `tags`, array `metadata.<key>` | `tags has "finance"` |
 
-`field in (a, b, c)` is equivalent to `field = a or field = b or field = c`. For `tags`, `in` matches documents that have at least one of the listed tags. `has` is the only equality-style operator for `tags`; `tags = "x"` is rejected.
+For fields that support `=`, `field in (a, b, c)` is equivalent to `field = a or field = b or field = c`. For `tags`, `in` matches documents that have at least one of the listed tags. `has` is the only equality-style operator for `tags`; `tags = "x"` is rejected.
 
 ### Existence
 
@@ -2319,7 +2314,9 @@ These limits apply to every filter, including filters used by memory search and 
 | Minimum `contains` length | 3 characters |
 | Execution time | 10 seconds |
 
-## Limits
+<span id="limits"></span>
+
+### Keeping filters fast
 
 Conditions on `content`, `endswith`, and tags take longer in large collections. If a filter exceeds the time limit, the request fails and asks for more selective conditions. To keep filters fast:
 
@@ -2679,7 +2676,7 @@ Input moderation evaluates the textual conversation before the main model runs a
 
 `timeZone` sets the IANA time zone the model uses to read and write dates. It applies to `get_date_time`, scheduling tools, and the shell, and defaults to `America/Sao_Paulo`. Set it to your users' time zone; a request can override it with `time_zone`.
 
-## Pricing
+## Pricing and limits
 
 A gateway has no separate fee. Requests are billed by the model and the resources the gateway uses: inference tokens, rewrite or pre-processing inferences, moderation, tools, and RAG. See [Inference pricing](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#pricing).
 
@@ -3033,7 +3030,9 @@ Add `"async": true` to queue the request instead of waiting for the result. The 
 }
 ```
 
-## Pricing
+<span id="pricing"></span>
+
+## Pricing and limits
 
 See [Inference and moderation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#inference-and-moderation).
 
@@ -4153,7 +4152,7 @@ The `moderationParameters.mode` field selects how moderation runs:
 | Isolation | Independent from the main model and its instructions | Depends on the main model's judgment |
 | Model requirements | None | The main model must support tool calling |
 
-- `LayeredGuardrail`: An independent safeguard model analyzes the conversation's input text before the main model. Flagged conversations are blocked, and the main model responds with a refusal. Moderation usage is billed as described in [Inference pricing](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#pricing).
+- `LayeredGuardrail`: An independent safeguard model analyzes the conversation's input text before the main model. Flagged conversations are blocked, and the main model responds with a refusal. Moderation usage is billed as described in [Inference pricing](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#pricing-and-limits).
 - `SelfAssessment`: No separate safeguard model runs, so there is no moderation analysis charge. The main model receives moderation instructions built from the same category sensitivity levels and additional rules. When it judges that the latest request reaches the boundary of an enabled category, the inference ends with a refusal message for the user and the response is marked as a refusal.
 
 `SelfAssessment` trades isolation for lower latency and cost: enforcement depends on the main model's judgment. Prefer `LayeredGuardrail` when jailbreak attempts are a real risk.
@@ -4391,6 +4390,10 @@ After a stream starts, the HTTP status is already `200`. A failure is reported a
 For context overflow, check `error.code` during streaming or `error.type` in an HTTP error response. AIVAX reports `context_length_exceeded`. If your client also receives `context_too_large`, handle it the same way: shorten the conversation, reduce attachments or lower the output limit before retrying.
 
 For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
+
+## Interrupted responses
+
+For subscription models, Chat Completions can automatically retry some interruptions before you receive any output. If the stream stops after you receive part of the answer, treat that answer as incomplete. Check which tools ran before sending a new request so you don't repeat actions such as sending a message.
 
 ## Common problems
 
@@ -5245,7 +5248,9 @@ To change an existing client, use **Edit Web Chat Client** in the API reference.
 
 Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgnoredZone`, and the integrations' `sessionDuration`, are numbers of seconds.
 
-## Limits
+<span id="limits"></span>
+
+## Pricing and limits
 
 See [Chat client sessions limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#chat-client-sessions).
 
@@ -5683,7 +5688,7 @@ Times are interpreted in the gateway time zone, set in `parameters.timeZone`, un
 
 ### What happens at the scheduled time
 
-When a message is due, AIVAX runs a new inference with the same AI Gateway and the user's conversation history, together with the reason and context the assistant saved when scheduling. The assistant then writes the message and sends it through the same channel.
+When a message is due, AIVAX runs a new inference with the same AI Gateway and the available session history, together with the reason and context the assistant saved when scheduling. The assistant then writes the message and sends it through the same channel.
 
 - **The assistant can decide not to send it.** If, given the conversation, the message is no longer needed, the assistant can skip it and nothing reaches the user.
 - **Timing is approximate.** Messages are sent within a few minutes of the scheduled time.
@@ -5736,6 +5741,19 @@ The model behind either alias can change over time, and its supported inputs, se
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
+Each subscription model's context and output limits are listed in [Pricing and limits](#pricing-and-limits).
+
+As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
+
+Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
+
+The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
+
+## Pricing and limits
+
+Subscription models have no per-token price: usage is drawn from the plan's [monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) and never from the account balance. When the quota is exhausted, a request returns `429 Too Many Requests` and is not routed to a model outside the subscription.
+
+### Context and output limits
 
 Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
 
@@ -5754,12 +5772,6 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
 | Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
 | Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
-
-As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
-
-Expand a model to see the last 48 hours in two-hour intervals. The charts show median throughput, median latency, failed availability checks and **Cheaper by** (the estimated catalog value of a full quota divided by the selected plan’s price). Estimated values are marked with **≈**.
-
-The quota window starts with the first request that uses it and lasts one month: using it for the first time on October 15 renews the quota on November 15. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
 ## Availability
 
@@ -5799,11 +5811,11 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 
 Every subscription model:
 
-- has an input budget of 500,000 tokens and an output budget of up to 262,144 tokens per generation, depending on the model; the total context window is the sum of both budgets;
+- has an input budget and an output budget per generation that together form the total context window; see [context and output limits](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits);
 - accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
 
-For manual setup, use 500,000 for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
+For manual setup, use the input budget from [the limits table](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits) for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
 
 See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](https://docs.aivax.net/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md).
 
@@ -6164,7 +6176,7 @@ Use **Start messages** when the scenario requires an established context, such a
 
 Use `external_user_id` when the gateway behavior depends on an identity from your own application. The value is forwarded to gateway inference for every run of that test.
 
-Use `resources` to give the simulated user and judge shared context that does not belong in the initial conversation. Provide objects with a `type` and non-empty `data` value; the maximum number of resources per test is listed in [Pricing and limits](#pricing-and-limits). `Text` uses `data` as literal context; `RemoteResource` retrieves the content from the URL in `data`. For example:
+Use `resources` to provide context outside the initial conversation. Each resource's `visibility` controls whether it goes to the simulated user and judge, to the gateway, or to both. Provide objects with a `type` and non-empty `data` value; the maximum number of resources per test is listed in [Pricing and limits](#pricing-and-limits). `Text` uses `data` as literal context; `RemoteResource` retrieves the content from the URL in `data`. For example:
 
 ```json
 {
@@ -6283,7 +6295,7 @@ Use the judge opinions to identify the turn where the conversation improved, bec
 
 ### Schedule recurring tests
 
-A test can run automatically from a standard five-field cron expression. The minimum supported interval is five minutes. For example, `*/15 * * * *` runs every 15 minutes.
+A test can run automatically from a standard five-field cron expression. For example, `*/15 * * * *` runs every 15 minutes.
 
 Scheduled runs use the same new-run quota as manual runs and direct evaluations. If the quota is exhausted when a test is due, no run is created.
 
@@ -6330,7 +6342,7 @@ Tuning guidance:
 
 ## Pricing and limits
 
-See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration).
+See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression with an interval of at least five minutes.
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 
@@ -6745,9 +6757,11 @@ Your tool handler should:
 - enforce timeouts;
 - return a useful error result when execution fails.
 
-## Billing and limits
+<span id="billing-and-limits"></span>
 
-Voice Sessions are billed at the selected realtime model's rates. The charge uses that model's text, audio, and image token prices. The [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies.
+## Pricing and limits
+
+Voice Sessions are billed at the selected realtime model's rates. The charge uses that model's text, audio, and image token prices.
 
 Model access, balance, and inference limits follow [Plans and Limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md). Voice Sessions do not use the standalone text-to-speech and audio-transcription request quotas.
 
@@ -7440,7 +7454,7 @@ Changing a workflow affects subsequent jobs and items processed with that config
 
 Each item is processed by the integrated model or AI Gateway you choose. Set that choice in the workflow **Model** setting. The API uses the same choice as `modelName`.
 
-When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](https://docs.aivax.net/docs/inference/routing/setup-routing.md), which selects the available provider with the lowest token price for that model.
+When the workflow does not use an AI Gateway, Batch routes each item with the `Cheapest` [provider routing preference](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 Create an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) and select it in the workflow when you need a different route or shared gateway setup. A gateway lets you:
 
@@ -7673,16 +7687,15 @@ Use the export endpoint when your review or downstream process needs a selected 
 
 Review billing and capacity before you process a large workload. Start with [Pricing](https://docs.aivax.net/docs/pricing/product-pricing.md) and the [limits](#limits) below.
 
-## Limits
+<span id="limits"></span>
+
+## Pricing and limits
 
 Limits are the capacity check for a large workload. The number of workflow items processed per day depends on the plan. See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
 See [Batch imports limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-imports).
 
-Batch processing is asynchronous. If quota pauses or fails the job:
-
-1. Wait until the quota window resets, then retry.
-2. Or upgrade the account.
+Batch processing is asynchronous. If quota pauses or fails the job, either wait until the quota window resets and then retry, or upgrade the account.
 
 For how provider batch APIs such as OpenAI's limit and fail a batch, and how an AIVAX job pauses on a 429 and resumes, see [OpenAI Batch API rate limits and how a managed job handles 429](https://aivax.net/blog/batch-is-an-admission-control-problem-not-a-queue/).
 
@@ -7768,7 +7781,7 @@ Use the object form to tag the item, register webhooks, or change the timeout:
 - Queuing is not available with [public API keys](https://docs.aivax.net/docs/authentication.md#public-keys).
 - An account can turn the feature off with the **Async generations** account parameter, which is on by default. While it is off, queuing requests fail with `403`, and items already queued wait until it is turned back on.
 - Each plan limits how many items an account can queue per hour; above it, queuing returns `429`. See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
-- A request body above 12 MB is rejected with `400`.
+- Request and response size limits are listed in [Pricing and limits](#pricing-and-limits).
 
 ## Supported endpoints
 
@@ -7815,7 +7828,7 @@ Temporary failures are retried automatically. When the retries run out, the item
 Other outcomes are final:
 
 - An attempt that exceeds its `timeout` is stored with status `408` and is not retried.
-- A response larger than 12 MB is not stored; the item finishes with status `507`.
+- An oversized response is not stored; the item finishes with status `507`. See [Pricing and limits](#pricing-and-limits).
 - When the API key that queued the item was deleted or expired before the item ran, the item finishes with status `401`.
 
 ### Retention
@@ -7870,9 +7883,11 @@ For example, to list the finished items tagged for a nightly job:
 GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 ```
 
-## Pricing
+## Pricing and limits
 
 A queued request costs the same as the equivalent synchronous request, and its cost is stored with the result.
+
+A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`.
 
 ## Reduce cost
 
@@ -8087,7 +8102,7 @@ Control the output with these optional fields:
 
 Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
-Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-limits-and-errors) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
+Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-and-limits) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
 Treat generated assets as drafts and review them for accuracy, brand suitability, and unintended content before release. When the first result is close but not right, iterate by tightening one element at a time — subject detail, composition, style constraint — rather than rewriting the whole prompt at once.
 
@@ -8109,7 +8124,9 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 }
 ```
 
-## Pricing and limits {#pricing-limits-and-errors}
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and the [shared daily limit](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
@@ -8166,7 +8183,9 @@ Add `"async": true` to queue the synthesis instead of keeping the request open. 
 }
 ```
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 Speech generation price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#text-to-speech).
 
@@ -8219,7 +8238,9 @@ Add `"async": true` to queue the transcription, which is useful for long recordi
 }
 ```
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 Transcription price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#speech-to-text).
 
@@ -8294,7 +8315,9 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Describe%20media)
 
-## Pricing, limits, and errors
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
@@ -8320,7 +8343,7 @@ Use [structured responses](https://docs.aivax.net/docs/inference/structured-resp
 
 The available decision models, with their aliases, supported question types, context, and prices, are listed in the [Models catalog](https://aivax.net/models#decisions).
 
-Each response returns the canonical model name in `model`. You can also send a model alias, such as `@typesafe/jev:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
+For a request that names a specific model, the response returns its canonical name in `model`. You can also send a model alias, such as `@typesafe/jev:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
 
 Limits and score interpretation differ between models, so validate a model on representative examples before switching production traffic. For a labeled 40-ticket comparison of four decision models, including how option order changed some answers, see [Gemini Decision 1 vs Jev vs OpenAI Decisions](https://aivax.net/blog/gemini-decision-1-vs-jev-vs-openai-decisions/).
 
@@ -8542,7 +8565,7 @@ For example, an `extract_estimate` question uses the extraction type as `type` a
 }
 ```
 
-Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional; when present, `criteria` must be an object. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
+Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional for all extraction types except `extract_estimate`, which requires a `criteria` object with numeric `min` and `max`. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
 
 You can combine box questions with other question types in one request only when the selected model supports every requested type and input. Extraction questions can be combined with other text question types, but not with inline media. Check `capabilities` and, for extraction, `extractionTypes` in the model listing before sending the request. The automatic routers consider only models compatible with all questions and supplied content.
 
@@ -8556,7 +8579,7 @@ The success response is a JSON object directly, **without a `data` envelope**. I
 - `answers`: an object keyed by your question IDs.
 - `usage`: `input_tokens`, `output_tokens`, and the billed `cost`.
 
-An illustrative `answers` object for the example above is shown below. The optional `probabilities` and `legend` fields depend on the model.
+An illustrative `answers` object for the [support request example](#evaluate-a-support-request) is shown below. The optional `probabilities` and `legend` fields depend on the model.
 
 ```json
 {
@@ -8631,7 +8654,11 @@ Semantic decision requests share one per-minute rate limit per account, across a
 
 Requests above the limit return `429 Too Many Requests`. Pace calls across the account and retry with backoff.
 
-## Model-specific limits
+## Pricing and limits
+
+Request limits and pricing depend on the selected model and the account plan.
+
+### Model-specific limits
 
 These limits apply in addition to the account-level request quota above. Each model's context is listed in the [Models catalog](https://aivax.net/models#decisions).
 
@@ -8641,9 +8668,9 @@ For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about
 
 Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 
-## Usage and cost
+### Usage and cost
 
-Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers)).
+Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions).
 
 Use the returned `usage.cost` for the billed amount.
 
@@ -9124,7 +9151,7 @@ Add `"async": true` to queue the translation. The API answers with HTTP `202` an
 
 ## Pricing and limits
 
-Translations are billed in processing units (PUs), covering input and output usage, and the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies.
+Translations are billed in processing units (PUs), covering input and output usage.
 
 The number of translation requests per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). The limit counts HTTP requests, not documents. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -9319,7 +9346,7 @@ Reviews are model-generated. Read each patch before applying it, check removals 
 
 ## Pricing and limits
 
-Instruction Refinement is billed in processing units (PUs), covering input and output usage, and the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers) applies. Longer context items consume more input.
+Instruction Refinement is billed in processing units (PUs), covering input and output usage. Longer context items consume more input.
 
 Instruction Refinement shares the document limits of [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md). Each item in the request's `context` array counts as one document, not each HTTP request. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -11207,7 +11234,7 @@ The endpoint `url` must be an HTTPS API base URL without credentials, a query, o
 
 The [OpenProvider v1 JSON Schema](https://docs.aivax.net/schemas/openproviders/v1.json) describes the structural contract. In addition, pricing thresholds must start at zero and increase strictly, and routing tags must be unique per model. JSON Schema validation alone cannot check these cross-field rules.
 
-Answer within 20 seconds and keep the whole snapshot at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
+The snapshot must meet the size, response-time and price constraints listed in [Pricing and limits](#pricing-and-limits).
 
 ## Inference requests
 
@@ -11337,7 +11364,9 @@ This example assumes a catalog URL on `https://api.example.com`, such as `https:
 
 All URLs in the snapshot use HTTPS and must not contain credentials.
 
-## Pricing
+## Pricing and limits
+
+Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
 
 Each endpoint has a `pricing` array of tiers. All prices are non-negative USD amounts per million tokens before discount. `inputPerMillionTokens` and `outputPerMillionTokens` are required. `cachedInputPerMillionTokens` and `audioPricingPerMillionTokens` are optional and may be `null`: an omitted or null price means it was not provided, not that the price is zero.
 
@@ -11349,10 +11378,10 @@ Source: https://docs.aivax.net/docs/legal/privacy-policy.html
 
 # Privacy Policy
 
-Revision: 1.8
-Effective date: Upon publication of revision 1.8
-Previous update: December 11, 2026
-Last updated: December 13, 2026
+Revision: 1.9
+Effective date: Upon publication of revision 1.9
+Previous update: December 13, 2026
+Last updated: December 18, 2026
 
 ---
 
@@ -11556,11 +11585,13 @@ AIVAX uses automation for rate limiting, balance checks, storage quota checks, a
 
 ### 15. Cookies and Tracking Technologies
 
-AIVAX uses necessary cookies or equivalent browser storage for sessions, authentication and preferences. A first-party cookie remembers your analytics choice for 180 days across aivax.net, docs.aivax.net and console.aivax.net in this browser. Rejecting analytics does not prevent registration or use of the service.
+AIVAX uses necessary cookies or equivalent browser storage for sessions, authentication and preferences. First-party cookies remember your choice about analytics and ad measurement for 180 days across aivax.net, coder.aivax.net, docs.aivax.net and console.aivax.net in this browser. Rejecting measurement does not prevent registration or use of the service.
 
 Only with your consent, where enabled, Google Analytics 4 uses browser and session identifiers to measure public page visits, referring sites, campaigns, link clicks, scrolling, section views and completed registrations. Google receives network and device information when the browser contacts its services. The registration event reports the signup method, not the contents of the registration form. AIVAX does not use these events for behavioral advertising.
 
-Analytics cookies may last up to two years and renew on visits. A separate first-party cookie retains the first qualifying campaign labels for 30 days. These labels may also be included in signup links. You can withdraw consent for future measurement at any time in [Cookie settings](https://aivax.net/#cookie-settings). Withdrawal does not erase data already received by Google.
+With your permission, AIVAX uses the OpenAI Pixel to measure visits, completed registrations and new paid subscriptions attributed to ads. OpenAI may receive browser identifiers, network and device information and public page URLs. AIVAX does not include registration fields or payment details in conversion events. Previous consent to analytics alone does not enable the pixel.
+
+Analytics cookies may last up to two years and renew on visits. A separate first-party cookie retains the first qualifying campaign labels for 30 days. These labels may also be included in signup links. You can withdraw consent for future measurement at any time in [Cookie settings](https://aivax.net/#cookie-settings). Withdrawal does not erase data already received by Google or OpenAI.
 
 ---
 
@@ -11627,6 +11658,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.6 | 12/08/2026 | Added AIVAX Partners and managed client accounts data access, approval, subscription management, and unlinking provisions |
 | 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
 | 1.8 | Upon publication | Described optional analytics, campaign attribution and cookie choices |
+| 1.9 | Upon publication | Added optional ad measurement with the OpenAI Pixel |
 
 ---
 
@@ -11923,6 +11955,7 @@ The data protection law column summarizes the principal frameworks identified in
 
 | Provider | Used for | Data protection law |
 | --- | --- | --- |
+| [OpenAI Pixel](https://openai.com/) | Optional ad attribution for visits, registrations and new subscriptions with consent | [OpenAI privacy policy](https://openai.com/policies/privacy-policy/) |
 | [Google Analytics](https://marketingplatform.google.com/about/analytics/) | Optional website and documentation analytics, campaign attribution and signup measurement with consent | [Google privacy policy](https://policies.google.com/privacy) |
 | [Cloudflare](https://www.cloudflare.com/) | Reverse proxy and security where deployed | [EU/UK GDPR, Swiss FADP, and CCPA/CPRA](https://www.cloudflare.com/cloudflare-customer-dpa/) |
 | [Hetzner](https://www.hetzner.com/) | Compute infrastructure and hosting | [GDPR and BDSG](https://docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner/) |
@@ -12036,14 +12069,38 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Saturday, December 19th, 2026
+
+Breaking changes:
+
+- **Models — Google budget alias.** `@model-router/google:budget` now selects Gemini Helium instead of Gemini 4 Hydrogen. Specify `@google/gemini-4-hydrogen` to keep the previous model and its pricing. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Fixes:
+
+- **Chat Completions — Final finish reasons.** The final `finish_reason` reflects the provider's reason in both streamed and non-streamed responses, including `length` and `content_filter` when supplied; the existing fallback is used when no reason is provided. See [Streaming](https://docs.aivax.net/docs/inference/chat-completions/streaming.md).
+
+Changes:
+
+- **Model routing — Abliterated models.** Some offers now use a routing tag prefixed with `openproviders.` in the model catalog. Existing [allowed-provider lists](https://docs.aivax.net/docs/inference/routing/setup-routing.md) still accept the previous tag.
+- **Models — Gemini Helium and Muse Glimmer 1.5.** Use `@google/gemini-helium` for text, image, audio, video and file input with a 1M-token context window; use `@meta/muse-glimmer-1.5` for the open-weight 30B model with text, image and video input and a 1M-token context window. Current provider prices and availability are shown per route; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Friday, December 18th, 2026
 
 Breaking changes:
 
 - **AIVAX Partners — Subscription commissions.** For newly confirmed payments, including previously pending invoices, the eligible amount per invoice is capped at $10 for Pro, $40 for Max, and $100 for Ultimate. Coder Lite and Coder Plus remain uncapped. Use [the eligible amount](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) instead of the full subtotal to calculate commissions.
 
+Fixes:
+
+- **RAG — Search delays.** [Semantic searches](https://docs.aivax.net/docs/rag/semantic-search.md) can recover automatically when generating a query embedding takes too long.
+- **Chat Completions — Interrupted responses.** Requests to subscription models can recover automatically from some interruptions before you receive any output. See [Interrupted responses](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#interrupted-responses).
+- **Subscription models — Monthly quota.** When a request uses a model more than once, your [monthly quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits) reflects the combined usage. Your account balance is unaffected.
+
 Changes:
 
+- **Billing — Usage pricing.** No plan-based additions apply to usage charges across any plan. Payment processing fees, taxes, subscription charges, and any applicable top-up service fee continue to apply; see [Product pricing](https://docs.aivax.net/docs/pricing/product-pricing.md).
+- **RAG — Search result summaries.** Set `includeSummary: true` on `POST /api/v2/query` to receive a [page summary](https://docs.aivax.net/docs/rag/semantic-search.md#page-summaries) focused on your search terms in `data.summary`. Each generated summary is billed separately.
+- **Privacy — Optional ad measurement.** If you previously accepted analytics, you can review the updated [cookie settings](https://aivax.net/#cookie-settings) before the OpenAI Pixel measures visits, registrations and new subscriptions. You can decline without losing access to AIVAX.
 - **Billing — Cryptocurrency top-ups.** When available, choose **Crypto** in **Add credits** to add $10.00 or more without charging a saved card. For new [crypto top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups), you pay NOWPayments processing and network fees on top of the AIVAX invoice.
 
 ## Thursday, December 17th, 2026
@@ -12177,7 +12234,7 @@ Changes:
 
 - **Partners — Provider offers.** Inference providers interested in offering models can contact AIVAX for an integration review. The [Providers guide](https://docs.aivax.net/docs/partners/providers.md) describes how to apply and what the catalog must contain; applying does not activate routing.
 
-- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors).
+- **Image generation — Model-specific reference limits.** The model catalog reports `maxReferenceImages` to help clients stay within each model's supported reference-image limit. See [Image generation limits](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
 - **Image generation — New models.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core, and Lightning Image Turbo are available for image generation. See [Image generation](https://docs.aivax.net/docs/generations/images.md).
 - **Audio transcription — New models.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano, and Whisper Large V3 Turbo for audio transcription. See [Audio transcription](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
 - **Speech synthesis — New models.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 and 2.1 Flash, Deepgram Flux TTS and Aura 2, and MiniMax Speech 2.8 HD and Turbo. See [Speech synthesis](https://docs.aivax.net/docs/generations/speech.md).

@@ -1,5 +1,5 @@
 ---
-{title: Coleções,linkTitle: Coleções,weight: 10,group: RAG and collections,aliases: [/docs/pt-br/platform/rag-collections.html,/docs/pt-br/rag/collections.html],sourceHash: 0e34bce6f9dcc887}
+{title: Coleções,linkTitle: Coleções,weight: 10,group: RAG and collections,aliases: [/docs/pt-br/platform/rag-collections.html,/docs/pt-br/rag/collections.html],sourceHash: 043611dff2be73ae}
 ---
 
 # Coleções
@@ -10,9 +10,9 @@ Compare o armazenamento vetorial com o pipeline de ingestão e recuperação ao 
 
 ## Quando criar uma coleção
 
-Use coleções para separar conhecimentos que pertencem a diferentes bases de conhecimento, produtos, tenants, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas da central de ajuda, uma coleção jurídica pode conter cláusulas de contrato e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
+Use coleções para separar conhecimento que pertence a diferentes bases de conhecimento, produtos, tenants, idiomas ou propósitos operacionais. Por exemplo, uma coleção de suporte pode conter respostas da central de ajuda, uma coleção jurídica pode conter cláusulas de contrato e uma coleção de produto pode conter descrições, políticas e notas de solução de problemas.
 
-Prefira várias coleções focadas a uma única coleção grande quando o conteúdo for pesquisado por diferentes públicos ou aplicações. Uma busca pode incluir várias coleções ao mesmo tempo, enquanto um limite de coleção mantém conteúdo não relacionado fora dos resultados, simplifica a manutenção e mantém os [filtros avançados](document-filters.md) rápidos.
+Prefira várias coleções focadas a uma única coleção grande quando o conteúdo é pesquisado por públicos ou aplicações diferentes. Uma busca pode incluir várias coleções ao mesmo tempo, enquanto um limite de coleção mantém conteúdo não relacionado fora dos resultados, simplifica a manutenção e mantém os [filtros avançados](document-filters.md) rápidos.
 
 ## O que uma coleção contém
 
@@ -45,35 +45,35 @@ As configurações da coleção no Console também fornecem ações de manutenç
 - **Redefinir coleção** remove os documentos da coleção, mantendo a própria coleção.
 - **Excluir coleção** remove a coleção e seus documentos.
 
-Redefinir e excluir não podem ser desfeitos. Se você puder precisar dos documentos novamente, exporte a coleção como JSONL pela API primeiro. A exportação não inclui metadados de documentos; preserve-os separadamente antes de prosseguir.
+Redefinir e excluir não podem ser desfeitos. Se você pode precisar dos documentos novamente, exporte primeiro a coleção como JSONL por meio da API. A exportação não inclui metadados de documentos; preserve-os separadamente antes de prosseguir.
 
-## Desduplicador
+## Deduplicador
 
-O desduplicador de coleção remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo com novos nomes de documento ou gerar documentos com o [Media Injector](documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento pode existir mais de uma vez e lotar os resultados de busca com correspondências quase idênticas.
+O deduplicador de coleção remove documentos repetidos de uma coleção. Use-o após mesclar várias fontes, reimportar conteúdo com novos nomes de documento ou gerar documentos com o [Media Injector](documents.md#import-from-files-with-media-injector), quando o mesmo conhecimento pode existir mais de uma vez e lotar os resultados de busca com correspondências quase idênticas.
 
-Inicie-o a partir das configurações da coleção no Console, em **Configurações avançadas > Desduplicar coleção**, ou pela API. Escolha o nível de agressividade da comparação:
+Inicie-o a partir das configurações da coleção no Console, em **Configurações avançadas > Deduplicar coleção**, ou por meio da API. Escolha o nível de agressividade da comparação:
 
 | Nível | Comportamento |
 | --- | --- |
-| Baixo | Remove apenas duplicatas exatas e documentos semânticos quase idênticos. |
+| Baixo | Remove apenas duplicatas exatas e documentos semanticamente quase idênticos. |
 | Médio | Padrão recomendado. Equilibra recall e segurança. |
 | Alto | Correspondência semântica mais agressiva; pode remover documentos que são apenas muito semelhantes. |
 
-O desduplicador remove primeiro as cópias exatas e, em seguida, os documentos cuja similaridade excede o nível selecionado, mantendo um documento de cada grupo de duplicatas. Aguarde a indexação terminar antes de executá-lo, pois documentos ainda aguardando indexação são verificados apenas quanto a cópias exatas.
+O deduplicador remove primeiro as cópias exatas e, em seguida, os documentos cuja similaridade excede o nível selecionado, mantendo um documento de cada grupo de duplicatas. Aguarde a indexação terminar antes de executá-lo, pois documentos ainda aguardando indexação são verificados apenas quanto a cópias exatas.
 
 Antes de iniciar, o Console mostra uma estimativa das unidades de processamento (PUs) e do custo para o número atual de documentos. A tarefa é executada em segundo plano, uma por coleção por vez, e a conta recebe uma notificação quando ela termina ou falha.
 
-Documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups JSONL com seu nome, texto, referência e tags, vinculados a partir da notificação de conclusão. Nem esses backups nem a exportação da coleção incluem metadados de documentos. Preserve os metadados separadamente antes de iniciar, se puder precisar deles posteriormente.
+Os documentos removidos são excluídos. Antes da exclusão, a AIVAX os salva como backups JSONL com seu nome, texto, referência e tags, vinculados a partir da notificação de conclusão. Nem esses backups nem a exportação da coleção incluem metadados de documentos. Preserve os metadados separadamente antes de iniciar, se você pode precisar deles depois.
 
-O desduplicador é cobrado pelo tempo de processamento, em PUs. O multiplicador do plano se aplica.
+O deduplicador é cobrado pelo tempo de processamento, em PUs.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Estimate%20Collection%20De-duplication&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Start%20Collection%20De-duplication&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-## Gerenciar coleções pela API
+## Gerenciar coleções por meio da API
 
-Coleções podem ser criadas, listadas, inspecionadas, editadas, redefinidas, exportadas e excluídas pela API. Consulte a [referência da API](https://inference.aivax.net/apidocs) para os endpoints de Coleções.
+Coleções podem ser criadas, listadas, inspecionadas, editadas, redefinidas, exportadas e excluídas por meio da API. Consulte a [referência da API](https://inference.aivax.net/apidocs) para os endpoints de Coleções.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Create%20Collection&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 

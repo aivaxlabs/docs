@@ -1,39 +1,39 @@
 Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.html
 
-# Integração do Harness
+# Integração com harness
 
-Agentes de codificação e outros harnesses acessam modelos por assinatura através da mesma API Chat Completions compatível com OpenAI usada por todos os modelos AIVAX. Nenhuma configuração extra é necessária no lado da AIVAX: crie uma [chave de API](https://docs.aivax.net/pt-br/docs/authentication.md), aponte o harness para `https://inference.aivax.net/v1` e use um nome de modelo `@aivax-subscription/`.
+Agentes de codificação e outros harnesses acessam modelos de assinatura por meio da mesma API Chat Completions compatível com OpenAI usada por todos os modelos AIVAX. Nenhuma configuração extra é necessária do lado da AIVAX: crie uma [chave de API](https://docs.aivax.net/pt-br/docs/authentication.md), aponte o harness para `https://inference.aivax.net/v1` e use um nome de modelo `@aivax-subscription/`.
 
-Use `https://direct.inference.aivax.net/v1` em vez disso quando o harness executar loops longos de ferramentas ou janelas de contexto grandes e você preferir evitar timeouts de solicitação do gateway. O modelo entregue e o consumo da cota são idênticos; apenas o host muda.
+Use `https://direct.inference.aivax.net/v1` quando o harness executar loops longos de ferramentas ou janelas de contexto grandes e você preferir evitar timeouts de requisição do gateway. O modelo entregue e o consumo de cota são idênticos; apenas o host muda.
 
 ```text
-URL base:  https://inference.aivax.net/v1
-Chave de API:   <AIVAX_API_KEY>
-Modelo:     @aivax-subscription/kimi-k3.1-pro
+Base URL:  https://inference.aivax.net/v1
+API key:   <AIVAX_API_KEY>
+Model:     @aivax-subscription/kimi-k3.1-pro
 ```
 
-Cada modelo por assinatura:
+Todo modelo de assinatura:
 
-- possui um orçamento de entrada de 500.000 tokens e um orçamento de saída de até 262.144 tokens por geração, dependendo do modelo; a janela de contexto total é a soma dos dois orçamentos;
-- aceita os níveis de esforço de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash e MiniMax M4 também aceitam `xhigh` e `medium`);
+- tem um orçamento de entrada e um orçamento de saída por geração que, juntos, formam a janela de contexto total; consulte [limites de contexto e saída](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits);
+- aceita os esforços de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash e MiniMax M4 também aceitam `xhigh` e `medium`);
 - é identificado por `flags.isSubscription` ou `_details.provider_model.subscription`.
 
-Para configuração manual, use 500.000 para campos que contam apenas a entrada. Para campos que contam entrada e saída juntos, use a janela de contexto total do modelo do catálogo. Um limite de contexto ou saída menor em um cliente ainda pode ser usado se você quiser que ele seja mais compacto ou gere menos.
+Para configuração manual, use o orçamento de entrada da [tabela de limites](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits) para campos que contam apenas a entrada. Para campos que contam entrada e saída juntas, use a janela de contexto total do modelo a partir do catálogo. Uma configuração menor de contexto ou saída em um cliente ainda pode ser usada se você quiser que ele compacte mais cedo ou gere menos.
 
-Veja [Modelos por assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) para a lista completa. Para usar o endpoint de um SDK, veja [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md). Para declará-lo como um Gateway de IA, veja [Gateways de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md).
+Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) para a lista completa. Para usar o endpoint a partir de um SDK, consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md). Para declará-lo como um AI Gateway, consulte [AI Gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md).
 
 ## Avi
 
-O Avi é um cliente desktop da AIVAX com um provedor dedicado da AIVAX, portanto, o endpoint e a lista de modelos já estão registrados.
+O Avi é um cliente desktop da AIVAX com um provedor AIVAX dedicado, portanto o endpoint e a lista de modelos já estão registrados.
 
-1. Abra **Configurações**, depois **AIVAX** e faça login com sua conta, seja por OAuth ou com uma chave de API.
-2. No compositor, abra o seletor de modelos e escolha uma entrada do provedor **AIVAX**.
+1. Abra **Settings**, depois **AIVAX**, e entre com sua conta, via OAuth ou com uma chave de API.
+2. No composer, abra o seletor de modelos e escolha uma entrada do provedor **AIVAX**.
 
-Os modelos por assinatura aparecem no seletor junto com o restante do catálogo, e seu consumo é relatado por `/usage` como uma fonte de assinatura AIVAX em vez de um débito de saldo. Como o Avi lê nomes de modelos, limites de contexto, capacidades e esforços de raciocínio do catálogo público, uma entrada não precisa de configuração manual.
+Modelos de assinatura aparecem no seletor junto com o restante do catálogo, e seu consumo é relatado por `/usage` como uma fonte de assinatura AIVAX em vez de um débito de saldo. Como o Avi lê nomes de modelos, limites de contexto, capacidades e esforços de raciocínio do catálogo público, uma entrada não precisa de configuração manual.
 
 ## Codex
 
-A CLI do Codex usa a API Responses do OpenAI, que a AIVAX serve em `/v1/responses`. Declare a AIVAX como um provedor em `~/.codex/config.toml`:
+O Codex CLI fala a API Responses da OpenAI, que a AIVAX serve em `/v1/responses`. Declare a AIVAX como provedor em `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aivax"
@@ -50,11 +50,11 @@ supports_websockets = false
 
 Selecione o modelo com `codex --model "@aivax-subscription/glm-5.3"`, com `-c model=...` ou com `/model` na TUI.
 
-O Codex não conhece os modelos da AIVAX, então defina `model_context_window` você mesmo e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser que a lista seja preenchida automaticamente. O endpoint é stateless e suporta apenas ferramentas de função: ferramentas hospedadas, como pesquisa na web e outros tipos de ferramenta (`custom`, `namespace`), são ignoradas.
+O Codex não conhece os modelos AIVAX, portanto defina `model_context_window` você mesmo e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser a lista pré-preenchida. O endpoint é stateless e suporta apenas ferramentas de função: ferramentas hospedadas, como busca na web, e outros tipos de ferramenta (`custom`, `namespace`) são ignorados.
 
 ## Claude Code
 
-A CLI do Claude Code direciona-se à API Anthropic Messages, que a AIVAX serve em `/v1/messages`. Aponte o Claude Code para a AIVAX através do bloco `env` de `~/.claude/settings.json`, ou através das mesmas variáveis exportadas no seu shell:
+O Claude Code CLI tem como alvo a API Messages da Anthropic, que a AIVAX serve em `/v1/messages`. Aponte o Claude Code para a AIVAX por meio do bloco `env` de `~/.claude/settings.json` ou por meio das mesmas variáveis exportadas no seu shell:
 
 ```json
 {
@@ -71,9 +71,9 @@ A CLI do Claude Code direciona-se à API Anthropic Messages, que a AIVAX serve e
 }
 ```
 
-`ANTHROPIC_BASE_URL` não recebe sufixo `/v1`, porque o Claude Code adiciona os caminhos da Anthropic por conta própria. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário, o Claude Code abre sua tela de login; use `/status` para confirmar a URL base e a origem das credenciais.
+`ANTHROPIC_BASE_URL` não leva o sufixo `/v1`, porque o Claude Code anexa os caminhos da Anthropic por conta própria. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário o Claude Code abre sua tela de login; use `/status` para confirmar a URL base e a origem da credencial.
 
-A descoberta de modelos pelo gateway mantém apenas nomes de modelos contendo `claude` ou `anthropic`, então os nomes `@aivax-subscription/` devem ser definidos explicitamente através das variáveis acima. Mantenha o alias Haiku apontando para um modelo por assinatura também, pois títulos de sessão e outras tarefas em segundo plano o usam. Apenas ferramentas de cliente são suportadas: ferramentas do servidor Anthropic, como a pesquisa na web usada pela ferramenta WebSearch, são ignoradas.
+A descoberta de modelos do gateway mantém apenas nomes de modelos contendo `claude` ou `anthropic`, portanto os nomes `@aivax-subscription/` devem ser definidos explicitamente por meio das variáveis acima. Mantenha o alias Haiku apontando também para um modelo de assinatura, porque títulos de sessão e outras tarefas em segundo plano o utilizam. Apenas ferramentas do cliente são suportadas: ferramentas de servidor da Anthropic, como a busca na web usada pela ferramenta WebSearch, são ignoradas.
 
 ## OpenCode
 
@@ -104,17 +104,17 @@ Declare um provedor personalizado em `~/.config/opencode/opencode.json` (ou no `
 }
 ```
 
-Provedores personalizados devem listar seus modelos, porque a descoberta automática cobre apenas os provedores locais integrados. Use uma chave curta, como `glm-5.3`, e coloque o nome real da AIVAX em `modelID`, para que a referência do runtime permaneça `aivax/glm-5.3` e a solicitação carregue o modelo por assinatura. A chave do provedor torna-se o prefixo do modelo: `opencode run --model aivax/glm-5.3`, ou selecione-a em `/models`.
+Provedores personalizados devem listar seus modelos, porque a descoberta automática cobre apenas os provedores locais integrados. Use uma chave curta como `glm-5.3` e coloque o nome real da AIVAX em `modelID`, para que a referência de runtime permaneça `aivax/glm-5.3` e a requisição carregue o modelo de assinatura. A chave do provedor se torna o prefixo do modelo: `opencode run --model aivax/glm-5.3`, ou escolha em `/models`.
 
-Se uma solicitação falhar na contabilidade de uso em streaming, adicione `"compatibility": { "streamUsage": false }` ao provedor.
+Se uma requisição falhar na contabilidade de uso em streaming, adicione `"compatibility": { "streamUsage": false }` ao provedor.
 
 ## VSCode
 
-O VS Code vem com um provedor de **Endpoint Personalizado** de primeira mão para Bring Your Own Key, que aceita qualquer endpoint de Chat Completions, Responses ou Anthropic Messages.
+O VS Code inclui um provedor **Custom Endpoint** de primeira parte para Bring Your Own Key, que aceita qualquer endpoint Chat Completions, Responses ou Anthropic Messages.
 
-1. Abra a visualização Chat, abra o seletor de modelos e escolha **Gerenciar Modelos de Linguagem** (ou execute **Chat: Gerenciar Modelos de Linguagem** na Paleta de Comandos).
-2. Escolha **Adicionar Modelos**, depois **Endpoint Personalizado**.
-3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave da AIVAX, depois adicione os nomes dos modelos.
+1. Abra a visualização Chat, abra o seletor de modelos e escolha **Manage Language Models** (ou execute **Chat: Manage Language Models** a partir da Command Palette).
+2. Escolha **Add Models** e depois **Custom Endpoint**.
+3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave da AIVAX e adicione os nomes dos modelos.
 4. Selecione os modelos no seletor do Chat.
 
 Os modelos são armazenados em `chatLanguageModels.json`:
@@ -142,21 +142,21 @@ Os modelos são armazenados em `chatLanguageModels.json`:
 ]
 ```
 
-Forneça a URL completa do endpoint para que o VS Code não acrescente um caminho para você. As capacidades são declaradas manualmente: o modo de agente precisa de `toolCalling: true`, e os limites de token que você insere são o que o gerenciador de contexto usa.
+Forneça a URL completa do endpoint para que o VS Code não anexe um caminho por conta própria. As capacidades são declaradas manualmente: o modo agente precisa de `toolCalling: true`, e os limites de tokens que você inserir são os que o gerenciador de contexto usa.
 
-Se você preferir uma extensão sobre o provedor integrado, Continue, Cline e Roo Code expõem todos um provedor compatível com OpenAI onde a mesma URL base e nomes de modelos se aplicam.
+Se preferir uma extensão em vez do provedor integrado, Continue, Cline e Roo Code expõem um provedor OpenAI-Compatible onde a mesma URL base e os mesmos nomes de modelos se aplicam.
 
 ## Visual Studio 2026
 
-O Visual Studio 2026 18.12 e posteriores aceitam qualquer endpoint compatível com OpenAI através do Bring Your Own Model.
+O Visual Studio 2026 18.12 e versões posteriores aceitam qualquer endpoint compatível com OpenAI por meio de Bring Your Own Model.
 
-1. Abra o Copilot Chat, abra o seletor de modelos e escolha **Gerenciar modelos**.
-2. Escolha **Adicionar provedor de modelo**, depois **Endpoint Personalizado**.
+1. Abra o Copilot Chat, abra o seletor de modelos e escolha **Manage models**.
+2. Escolha **Add model provider** e depois **Custom Endpoint**.
 3. Insira o nome da conexão, o endpoint `https://inference.aivax.net/v1` e a chave de API.
-4. Adicione os nomes de modelos `@aivax-subscription/`, depois defina o formato de API de cada modelo como **Completions**, seu tamanho de contexto para 500000 e habilite a chamada de ferramentas.
-5. Selecione o modelo no seletor e trabalhe no Modo Agente, que é a experiência que o BYOM suporta.
+4. Adicione os nomes dos modelos `@aivax-subscription/`, defina o formato de API de cada modelo como **Completions**, seu tamanho de contexto como 500000 e ative a chamada de ferramentas.
+5. Selecione o modelo no seletor e trabalhe no Agent Mode, que é a experiência suportada pelo BYOM.
 
-A conexão vive nas configurações do IDE. As capacidades são declaradas por modelo, como no VS Code.
+A conexão fica nas configurações da IDE. As capacidades são declaradas por modelo, como no VS Code.
 
 ## Pi Agent
 
@@ -194,13 +194,13 @@ O Pi lê provedores personalizados de `~/.pi/agent/models.json`:
 }
 ```
 
-Os modelos devem ser listados, porque o Pi só descobre modelos em tempo de execução através de uma extensão. Para tornar um padrão, adicione `defaultProvider: "aivax"` e `defaultModel: "@aivax-subscription/kimi-k3.1-pro"` em `~/.pi/agent/settings.json`.
+Os modelos devem ser listados, porque o Pi só descobre modelos em runtime por meio de uma extensão. Para tornar um deles o padrão, adicione `defaultProvider: "aivax"` e `defaultModel: "@aivax-subscription/kimi-k3.1-pro"` a `~/.pi/agent/settings.json`.
 
-A referência de tempo de execução é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalmente com um nível de pensamento, como `:high`. Prefira `defaultModel` e o seletor `/model` a passar essa string manualmente, porque a parte do modelo já contém um `/`. O custo é opcional; sem ele, o Pi relata custo zero embora a solicitação consuma sua cota, e uma credencial salva em `auth.json` tem precedência sobre `apiKey`.
+A referência de runtime é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalmente com um nível de pensamento como `:high`. Prefira `defaultModel` e o seletor `/model` a passar essa string manualmente, porque a parte do modelo já contém uma `/`. O custo é opcional; sem ele, o Pi relata custo zero mesmo que a requisição consuma sua cota, e uma credencial salva em `auth.json` tem precedência sobre `apiKey`.
 
-## Harness DeepSeek
+## DeepSeek harness
 
-O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a interface web e `headless` para execuções de terminal. A rota interativa é **Configurações**, **Modelos**, **Adicionar provedor de modelo**, **API de modelo personalizada**.
+O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a UI web e `headless` para execuções no terminal. A rota interativa é **Settings**, **Models**, **Add model provider**, **Custom model API**.
 
 ```yaml
 - id: agent-default-model
@@ -229,11 +229,11 @@ O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.p
             name: GLM 5.3
 ```
 
-`apiKeyEnv` contém o nome da variável de ambiente, não a chave em si. Os modelos listados aparecem no seletor, e escolher um armazena-o como o padrão para novas sessões; a ação **Buscar modelos disponíveis** na interface preenche a lista a partir de `GET /v1/models`.
+`apiKeyEnv` contém o nome da variável de ambiente, não a própria chave. Modelos listados aparecem no seletor, e escolher um deles o armazena como padrão para novas sessões; a ação **Fetch available models** na UI preenche a lista a partir de `GET /v1/models`.
 
 ## OpenClaw
 
-O OpenClaw aceita endpoints de terceiros sob `models.providers` em `~/.openclaw/openclaw.json`, um arquivo JSON5:
+O OpenClaw aceita endpoints de terceiros em `models.providers` em `~/.openclaw/openclaw.json`, um arquivo JSON5:
 
 ```json5
 {
@@ -265,13 +265,13 @@ O OpenClaw aceita endpoints de terceiros sob `models.providers` em `~/.openclaw/
 }
 ```
 
-Uma referência de modelo é `provider/model`, dividida no primeiro `/`, então o nome por assinatura mantém sua própria barra após o id do provedor. `agents.defaults.model.primary` define o padrão, e `openclaw models set` ou `/model` alterna por sessão.
+Uma referência de modelo é `provider/model`, dividida na primeira `/`, portanto o nome de assinatura mantém sua própria barra após o id do provedor. `agents.defaults.model.primary` define o padrão, e `openclaw models set` ou `/model` alterna por sessão.
 
-Declare cada modelo que você planeja usar com sua janela de contexto e limites de token, porque um endpoint personalizado não tem catálogo para descrevê-los. Se a AIVAX rejeitar o parâmetro de raciocínio, adicione `compat: { supportsReasoningEffort: false }` ao modelo. Adicione `input: ["text", "image"]` para modelos que aceitam imagens.
+Declare cada modelo que você planeja usar com sua janela de contexto e limites de tokens, porque um endpoint personalizado não tem catálogo para descrevê-los. Se a AIVAX rejeitar o parâmetro de raciocínio, adicione `compat: { supportsReasoningEffort: false }` ao modelo. Adicione `input: ["text", "image"]` para modelos que aceitam imagens.
 
 ## Hermes Agent
 
-O Hermes Agent usa `~/.hermes/config.yaml` como sua única fonte da verdade, com segredos em `~/.hermes/.env`:
+O Hermes Agent usa `~/.hermes/config.yaml` como sua única fonte de verdade, com segredos em `~/.hermes/.env`:
 
 ```yaml
 model:
@@ -282,9 +282,9 @@ model:
   context_length: 500000
 ```
 
-Defina `AIVAX_API_KEY` em `~/.hermes/.env`. O comando `hermes model` escreve o mesmo bloco interativamente através de **Endpoint personalizado**.
+Defina `AIVAX_API_KEY` em `~/.hermes/.env`. O comando `hermes model` grava o mesmo bloco interativamente por meio de **Custom endpoint**.
 
-A URL base mantém seu sufixo `/v1`, porque o Hermes chama um endpoint personalizado diretamente. O Hermes não pode inferir a janela de contexto de um modelo desconhecido, então defina `context_length` explicitamente.
+A URL base mantém seu sufixo `/v1`, porque o Hermes chama um endpoint personalizado diretamente. O Hermes não consegue inferir a janela de contexto de um modelo desconhecido, portanto defina `context_length` explicitamente.
 
 Para vários endpoints, use o mapa `providers` e alterne com `/model custom:aivax:@aivax-subscription/glm-5.3` dentro de uma sessão:
 
@@ -298,37 +298,37 @@ providers:
     context_length: 500000
 ```
 
-O Hermes envia `reasoning_effort: medium` por padrão em solicitações Chat Completions. Um endpoint que rejeita o nível retorna `400` sem uma redução silenciosa, então escolha o nível por modelo ou desligue o campo com `supports_reasoning: false`.
+O Hermes envia `reasoning_effort: medium` por padrão em requisições Chat Completions. Um endpoint que rejeita o nível retorna `400` sem downgrade silencioso, portanto escolha o nível por modelo ou desligue o campo com `supports_reasoning: false`.
 
 ## OpenBot
 
-O OpenBot hospeda CLIs de codificação externas e alcança endpoints de terceiros através de seu provedor Custom, que executa em seu runtime OpenCode embutido. Adicione-o em **Configurações**, **Provedores**, depois **Provedor personalizado**:
+O OpenBot hospeda CLIs de codificação externos e acessa endpoints de terceiros por meio de seu provedor Custom, que ele executa em seu runtime OpenCode integrado. Adicione-o em **Settings**, **Providers** e depois **Custom provider**:
 
 ```text
-Nome do provedor:  AIVAX
-URL base:       https://inference.aivax.net/v1
-Chave de API:        <AIVAX_API_KEY>
-Modelos:         @aivax-subscription/kimi-k3.1-pro
+Provider name:  AIVAX
+Base URL:       https://inference.aivax.net/v1
+API key:        <AIVAX_API_KEY>
+Models:         @aivax-subscription/kimi-k3.1-pro
                 @aivax-subscription/glm-5.3
-Janela de contexto: 500000
-Saída máxima:     32000
+Context window: 500000
+Max output:     32000
 ```
 
 Se o provedor não aparecer, verifique se um `opencode.json` do projeto restringe `enabled_providers` ou `disabled_providers`.
 
 ## ZCode
 
-O ZCode adiciona provedores na interface: abra o seletor de modelos, escolha **Gerenciar Modelos**, depois **Adicionar Provedor**, e preencha o endpoint OpenAI.
+O ZCode adiciona provedores na UI: abra o seletor de modelos, escolha **Manage Models** e depois **Add Provider**, e preencha o endpoint OpenAI.
 
 ```text
-Nome do provedor:      AIVAX
-Endpoint OpenAI:    https://inference.aivax.net/v1
-Endpoint Anthropic: deixe vazio
-Chave de API:            <AIVAX_API_KEY>
-Modelos:             @aivax-subscription/kimi-k3.1-pro
+Provider name:      AIVAX
+OpenAI endpoint:    https://inference.aivax.net/v1
+Anthropic endpoint: leave empty
+API key:            <AIVAX_API_KEY>
+Models:             @aivax-subscription/kimi-k3.1-pro
                     @aivax-subscription/glm-5.3
 ```
 
-Depois, abra as configurações **Avançadas** por modelo e defina a janela de contexto para 500000 e os tokens de saída máximos.
+Depois abra as configurações **Advanced** por modelo e defina a janela de contexto como 500000 e os tokens máximos de saída.
 
-O ZCode não lê variáveis de ambiente do shell para configuração de modelos, então a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um mais baixo.
+O ZCode não lê variáveis de ambiente do shell para configuração de modelo, portanto a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um nível inferior.

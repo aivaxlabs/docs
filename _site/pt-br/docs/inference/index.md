@@ -30,7 +30,7 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 - [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md)
 - [Interpretador de Funções (Descontinuado)](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md)
 - [Limites de Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md)
-- [Solução de Problemas de Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md)
+- [Solução de problemas de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md)
 
 - [Provedores](https://docs.aivax.net/pt-br/docs/inference/providers.md)
 
@@ -56,15 +56,15 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 
 ## Clientes de Chat
 
-- [Visão geral dos clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
+- [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
 - [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
 - [Cliente de Chat Web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md)
-- [Integrações do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
+- [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 
 ## Modelos de Assinatura
 
 - [Visão Geral dos Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md)
-- [Integração do Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
+- [Integração Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
 
 - [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md)
 

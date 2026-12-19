@@ -90,7 +90,7 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 Use **WebSocket (v2)** for new integrations. It reports progress. See [Pricing and limits](#pricing-and-limits) for JSONL import limits.
 
-Both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
+WebSocket (v2) and the deprecated multipart upload (v1) both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
 
 ```jsonl
 {"docId":"returns","text":"Return unused items within 30 days.","__tags":["orders"],"__meta":{"language":"en"}}

@@ -2,12 +2,12 @@ Source: https://docs.aivax.net/pt-br/docs/inference/batch/workflows.html
 
 # Fluxos de Trabalho em Lote
 
-O Batch executa o mesmo fluxo de trabalho de IA sobre muitos itens independentes. Ele transforma uma lista de entradas em uma fila em segundo plano com instruções fixas, saída estruturada, validação opcional, rastreamento de progresso, tentativas de repetição e exportação de resultados.
+O Batch executa o mesmo fluxo de trabalho de IA sobre muitos itens independentes. Ele transforma uma lista de entradas em uma fila em segundo plano com instruções fixas, saída estruturada, validação opcional, acompanhamento de progresso, novas tentativas e exportação de resultados.
 
-Use o Batch quando dezenas, centenas ou milhares de registros precisarem do mesmo raciocínio e cada registro puder ser tratado isoladamente. Tarefas típicas:
+Use o Batch quando dezenas, centenas ou milhares de registros precisarem do mesmo raciocínio, e cada registro puder ser tratado por conta própria. Trabalhos típicos:
 
 - Classificar leads.
-- Extrair campos de textos.
+- Extrair campos de texto.
 - Enriquecer registros.
 - Resumir documentos curtos.
 - Avaliar respostas.
@@ -17,25 +17,25 @@ Use o Batch quando dezenas, centenas ou milhares de registros precisarem do mesm
 
 ## O que o Batch resolve
 
-Use o Batch quando você construiria a fila manualmente. Processar muitos itens geralmente exige tratamento de erros, tentativas de repetição, validação de JSON e exportação de resultados. O Batch mantém essas partes no AIVAX, para que você opere a carga de trabalho em vez de montar o pipeline.
+Use o Batch quando você, de outra forma, construiria a fila por conta própria. Processar muitos itens geralmente precisa de tratamento de erros, novas tentativas, validação de JSON e exportação de resultados. O Batch mantém essas partes no AIVAX, para que você opere a carga de trabalho em vez de montar o pipeline.
 
 Na prática, ele oferece:
 
 - **Processamento repetível:** a mesma instrução, modelo e esquema são aplicados a todos os itens.
 - **Execução assíncrona:** o trabalho continua em segundo plano, sem manter uma solicitação aberta.
-- **Saída estruturada:** cada item pode ser obrigado a retornar um objeto compatível com um Esquema JSON.
+- **Saída estruturada:** cada item pode ser obrigado a retornar um objeto compatível com um JSON Schema.
 - **Correção e validação:** o AIVAX tenta reprocessar respostas inválidas e pode executar uma segunda etapa de validação.
-- **Operação em escala:** os trabalhos podem ser iniciados, pausados, retomados, monitorados, filtrados, limpos, reenviados para repetição e exportados.
-- **Controle operacional:** a interface do usuário mostra o progresso, falhas, confiança e eventos do trabalho.
+- **Operação em escala:** os trabalhos podem ser iniciados, pausados, retomados, monitorados, filtrados, limpos, reenviados para nova tentativa e exportados.
+- **Controle operacional:** a interface mostra progresso, falhas, confiança e eventos do trabalho.
 
 ## Quando usar
 
-Use o Batch quando cada item puder ser processado isoladamente e não precisar compartilhar memória com os outros. Um item típico é uma linha para:
+Use o Batch quando cada item puder ser processado por conta própria e não precisar compartilhar memória com os demais. Um item típico é uma linha para:
 
 - um cliente;
 - uma URL;
 - um produto;
-- um chamado (ticket);
+- um ticket;
 - uma mensagem;
 - um documento curto;
 - um trecho de contrato;
@@ -43,29 +43,29 @@ Use o Batch quando cada item puder ser processado isoladamente e não precisar c
 
 O Batch é uma boa escolha quando:
 
-- a mesma prompt se aplica a todos os itens;
-- você precisa de resultados tabulares ou JSON para consumo posterior;
+- o mesmo prompt se aplica a todos os itens;
+- você precisa de resultados tabulares ou em JSON para consumo posterior;
 - o tempo de resposta pode ser assíncrono;
-- você deseja rastrear erros e repetir apenas os itens problemáticos;
+- você quer acompanhar erros e tentar novamente apenas os itens problemáticos;
 - você quer usar ferramentas integradas, como busca na web, para cada item;
-- você precisa medir a confiança e a taxa de sucesso por execução.
+- você precisa medir confiança e taxa de sucesso por execução.
 
 **Não** use o Batch quando:
 
-- a conversa deve ser em tempo real;
+- a conversa precisa ser em tempo real;
 - um item depende da resposta do item anterior;
 - você está indexando documentos para RAG;
 - a tarefa é puramente determinística e não requer um modelo de IA.
 
-Para indexar conhecimento pesquisável, use [coleções RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md). Para uma resposta imediata única a um usuário, use [inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
+Para indexar conhecimento pesquisável, use [coleções RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md). Para uma única resposta imediata a um usuário, use [inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 
 ## Conceitos
 
-O Batch é construído a partir de um fluxo de trabalho, um trabalho (job) e itens. Salve o fluxo de trabalho uma vez, crie um trabalho para cada carga de trabalho e trate cada linha importada como seu próprio item.
+O Batch é construído a partir de um fluxo de trabalho, um trabalho e itens. Salve o fluxo de trabalho uma vez, crie um trabalho para cada carga de trabalho e trate cada linha importada como seu próprio item.
 
-### Fluxo de Trabalho (Workflow)
+### Fluxo de trabalho
 
-O fluxo de trabalho é a receita de processamento. Crie-o quando vários trabalhos seguirem a mesma regra. Ele define como os itens futuros serão tratados:
+O fluxo de trabalho é a receita de processamento. Crie-o quando muitos trabalhos devem seguir a mesma regra. Ele define como os itens futuros serão tratados:
 
 - título;
 - instruções de processamento;
@@ -73,46 +73,46 @@ O fluxo de trabalho é a receita de processamento. Crie-o quando vários trabalh
 - esquema de resultado esperado;
 - ferramentas integradas habilitadas;
 - instruções de validação; e
-- comportamento de repetição e tratamento de erros.
+- comportamento de nova tentativa e tratamento de erros.
 
-Alterar um fluxo de trabalho afeta os trabalhos subsequentes e os itens processados com essa configuração. Use fluxos de trabalho separados quando a instrução, o esquema, o modelo ou as regras de validação mudarem de forma significativa.
+Alterar um fluxo de trabalho afeta trabalhos e itens subsequentes processados com essa configuração. Use fluxos de trabalho separados quando a instrução, o esquema, o modelo ou as regras de validação mudarem de forma significativa.
 
 ### Modelo e roteamento
 
-Cada item é processado pelo modelo integrado ou Gateway de IA que você escolher. Defina essa escolha na configuração **Modelo** do fluxo de trabalho. A API usa a mesma escolha que `modelName`.
+Cada item é processado pelo modelo integrado ou AI Gateway escolhido por você. Defina essa escolha na configuração **Modelo** do fluxo de trabalho. A API usa a mesma escolha que `modelName`.
 
-Quando o fluxo de trabalho não usa um Gateway de IA, o Batch roteia cada item com a preferência de roteamento de provedor `Cheapest` (Mais Barato), que seleciona o provedor disponível com o menor preço por token para esse modelo.
+Quando o fluxo de trabalho não usa um AI Gateway, o Batch roteia cada item com a preferência de roteamento de provedor `Cheapest` [](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
-Crie um [Gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) e selecione-o no fluxo de trabalho quando precisar de uma rota diferente ou de uma configuração de gateway compartilhado. Um gateway permite:
+Crie um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) e selecione-o no fluxo de trabalho quando precisar de uma rota diferente ou de uma configuração de gateway compartilhada. Um gateway permite:
 
-- usar a preferência `Balanced` (Equilibrada), `Fastest` (Mais Rápida) ou `Quality` (Qualidade);
+- usar a preferência `Balanced`, `Fastest` ou `Quality`;
 - restringir quais provedores são tentados;
 - aplicar instruções fixas, ferramentas e configuração de RAG a cada item.
 
-### Trabalho (Job)
+### Trabalho
 
-Um trabalho é uma carga de trabalho criada a partir de um fluxo de trabalho. Use-o para agrupar os itens que deseja processar juntos. Ele mantém o estado, os eventos e as métricas dessa carga de trabalho enquanto o trabalho é preparado, processado, pausado ou concluído.
+Um trabalho é uma carga de trabalho criada a partir de um fluxo de trabalho. Use-o para agrupar os itens que você quer processar juntos. Ele mantém o estado, os eventos e as métricas dessa carga de trabalho enquanto o trabalho é preparado, processado, pausado ou concluído.
 
-Consulte a Referência da API embutida para os estados de trabalho suportados.
+Consulte a Referência de API incorporada para os estados de trabalho suportados.
 
 ### Item
 
 Um item é uma linha da lista importada. Cada linha se torna uma entrada independente enviada ao modelo com as instruções do fluxo de trabalho.
 
-Cada item registra seu resultado do processamento, saída, confiança e detalhes de validação. Consulte a Referência da API embutida para os estados de item suportados.
+Cada item registra seu resultado de processamento, saída, confiança e detalhes de validação. Consulte a Referência de API incorporada para os estados de item suportados.
 
 ## Como usar no console
 
-Use o console quando quiser projetar o fluxo de trabalho, inspecionar itens e operar o trabalho manualmente. No console do AIVAX, vá para **Batch**.
+Use o console quando quiser projetar o fluxo de trabalho, inspecionar itens e operar o trabalho manualmente. No console do AIVAX, acesse **Batch**.
 
 ### Criar um fluxo de trabalho
 
-Um fluxo de trabalho é a regra que os trabalhos futuros reutilizarão. Em **Workflows**, crie um e configure:
+Um fluxo de trabalho é a regra que trabalhos posteriores reutilizam. Em **Workflows**, crie um e configure:
 
-1. **Basic:** defina um título, a instrução de processamento e o Esquema JSON do resultado.
-2. **Behavior:** escolha as capacidades do assistente suportadas para o fluxo de trabalho.
-3. **Validation:** habilite a validação quando a resposta precisar ser verificada contra regras de negócios.
-4. **Handling:** configure o comportamento de tratamento de erros do fluxo de trabalho.
+1. **Básico:** defina um título, a instrução de processamento e o JSON Schema do resultado.
+2. **Comportamento:** escolha os recursos de assistente suportados para o fluxo de trabalho.
+3. **Validação:** habilite a validação quando a resposta precisar ser verificada em relação a regras de negócio.
+4. **Tratamento:** configure o comportamento de tratamento de erros do fluxo de trabalho.
 
 Escreva a instrução como uma regra geral, não como uma única pergunta. O item importado será a entrada variável.
 
@@ -142,16 +142,16 @@ Exemplo de esquema:
 
 ### Criar e executar um trabalho
 
-Um trabalho é a carga de trabalho para uma execução. Crie-o após o fluxo de trabalho existir. Novos trabalhos são criados no estado `Paused` para que você possa importar e inspecionar a carga de trabalho antes de iniciar o processamento.
+Um trabalho é a carga de trabalho para uma execução. Crie-o depois que o fluxo de trabalho existir. Novos trabalhos são criados no estado `Paused` para que você possa importar e inspecionar a carga de trabalho antes de iniciar o processamento.
 
 Escolha o modo de importação que corresponde à origem:
 
-- `lines`: lê um arquivo de texto carregado e importa cada linha não vazia como um item.
-- `files`: importa cada arquivo de texto simples carregado como um item.
-- `zip`: importa cada entrada de texto simples em um arquivo ZIP carregado como um item.
-- `text`: importa o campo de texto submetido como um único item.
+- `lines`: lê um arquivo de texto enviado e importa cada linha não vazia como um item.
+- `files`: importa cada arquivo de texto simples enviado como um item.
+- `zip`: importa cada entrada de texto simples em um arquivo ZIP enviado como um item.
+- `text`: importa o campo de texto enviado como um único item.
 
-As linhas podem ser texto simples, CSV delimitado, URLs, IDs, JSON compacto ou qualquer formato que a instrução saiba interpretar. Para entradas baseadas em linhas estruturadas, prefira JSONL: um objeto JSON por linha.
+As linhas podem ser texto simples, CSV delimitado, URLs, IDs, JSON compacto ou qualquer formato que a instrução saiba interpretar. Para entradas estruturadas baseadas em linhas, prefira JSONL: um objeto JSON por linha.
 
 Exemplo:
 
@@ -163,22 +163,22 @@ Exemplo:
 
 #### Itens de conversa de chat
 
-Um item também pode ser uma conversa inteira em vez de texto simples. Inicie o item com o prefixo `~[chatconversation,`, seguido por uma matriz JSON de mensagens no formato de [completions de chat](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md):
+Um item também pode ser uma conversa inteira em vez de texto simples. Inicie o item com o prefixo `~[chatconversation,` seguido de um array JSON de mensagens no formato de [chat completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md):
 
 ```text
 ~[chatconversation,[{"role":"user","content":"My order arrived damaged."},{"role":"assistant","content":"Sorry about that. Can you send a photo?"},{"role":"user","content":"Sent. I want a replacement, not a refund."}]
 ```
 
-O prefixo diferencia maiúsculas de minúsculas, e tudo após a vírgula deve ser exatamente uma matriz JSON. Com um item de conversa de chat:
+O prefixo diferencia maiúsculas de minúsculas, e tudo após a vírgula deve ser exatamente um array JSON. Com um item de conversa de chat:
 
-- Cada mensagem tem um `role` (`system`, `user`, `assistant` ou `tool`) e um `content`, que é uma string ou uma matriz de partes de conteúdo (`text`, `image_url`, `input_audio`, `video_url` ou `file`). As partes de mídia só funcionam com um modelo ou Gateway de IA que aceita esse tipo de mídia.
-- As mensagens são enviadas ao modelo como uma conversa real, não como texto dentro de uma única mensagem. A instrução do fluxo de trabalho é adicionada após a última mensagem, então escreva-a como uma regra para aplicar à conversa acima, como "Classify the customer's main request in this conversation."
+- Cada mensagem tem um `role` (`system`, `user`, `assistant` ou `tool`) e um `content`, que é uma string ou um array de partes de conteúdo (`text`, `image_url`, `input_audio`, `video_url` ou `file`). Partes de mídia só funcionam com um modelo ou AI Gateway que aceite esse tipo de mídia.
+- As mensagens são enviadas ao modelo como uma conversa real, não como texto dentro de uma única mensagem. A instrução do fluxo de trabalho é adicionada após a última mensagem, então escreva-a como uma regra a ser aplicada à conversa acima, como "Classify the customer's main request in this conversation."
 - A validação, quando habilitada, recebe a mesma conversa junto com o resultado gerado.
-- Se o texto após o prefixo não for uma matriz JSON, o item termina como um erro de execução que explica o formato esperado. Corrija a entrada e importe-a novamente; repetir o mesmo item não ajuda.
+- Se o texto após o prefixo não for um array JSON, o item termina como um erro de execução que explica o formato esperado. Corrija a entrada e importe-a novamente; tentar novamente o mesmo item não ajuda.
 
-No modo `lines`, cada linha é um item, então escreva cada conversa como JSON compacto em uma única linha. Uma conversa por arquivo funciona nos modos `files`, `zip` e `text`, onde quebras de linha dentro do JSON são permitidas. Itens com e sem o prefixo podem ser misturados no mesmo trabalho.
+No modo `lines`, cada linha é um item, então escreva cada conversa como JSON compacto em uma única linha. Uma conversa por arquivo funciona com os modos `files`, `zip` e `text`, onde quebras de linha dentro do JSON são permitidas. Itens com e sem o prefixo podem ser misturados no mesmo trabalho.
 
-Inicie o trabalho quando a lista importada parecer correta. A tela do trabalho permite monitorar:
+Inicie o trabalho quando a lista importada estiver correta. A tela do trabalho permite monitorar:
 
 - progresso geral;
 - itens pendentes, concluídos e com falha;
@@ -189,13 +189,13 @@ Inicie o trabalho quando a lista importada parecer correta. A tela do trabalho p
 
 ### Operar em itens com falha
 
-Use esta etapa quando o trabalho tiver erros, recusas ou resultados dos quais você ainda não confia. Filtre a lista por erro de execução, erro de validação, recusa ou baixa confiança. Então você pode:
+Use esta etapa quando o trabalho tiver erros, recusas ou resultados em que você ainda não confia. Filtre a lista por erro de execução, erro de validação, recusa ou baixa confiança. Então você pode:
 
-- repetir todos os erros;
-- repetir apenas erros de execução;
-- repetir apenas erros de validação;
-- repetir itens concluídos com baixa confiança;
-- remover itens pendentes, concluídos, com erro ou todos os não em execução;
+- tentar novamente todos os erros;
+- tentar novamente apenas erros de execução;
+- tentar novamente apenas erros de validação;
+- tentar novamente itens concluídos com baixa confiança;
+- remover itens pendentes, concluídos, com erro ou todos os itens não em execução;
 - abrir um item individual para revisar entrada, saída, estado e confiança.
 
 ### Exportar resultados
@@ -204,25 +204,25 @@ Exporte quando o trabalho terminar e você precisar das linhas fora do AIVAX. O 
 
 ## Como usar via API
 
-Use a API quando o Batch deve rodar dentro do seu próprio sistema, pipeline de dados ou automação. A autenticação segue o mesmo padrão da API do AIVAX.
+Use a API quando o Batch deve ser executado dentro do seu próprio sistema, pipeline de dados ou automação. A autenticação segue o mesmo padrão da API do AIVAX.
 
-O fluxo da API corresponde ao console. Cada etapa é uma operação separada:
+O fluxo da API corresponde ao do console. Cada etapa é uma operação separada:
 
 1. Crie o fluxo de trabalho, a receita reutilizável.
 2. Crie um trabalho a partir desse fluxo de trabalho.
 3. Importe os itens.
-4. Inicie o trabalho quando a carga de trabalho parecer correta.
-5. Liste, repita, limpe e exporte itens sem perder o controle dos registros individuais.
+4. Inicie o trabalho quando a carga de trabalho estiver correta.
+5. Liste, tente novamente, limpe e exporte itens sem perder o controle de registros individuais.
 
 Se você ainda está decidindo se o Batch é o recurso certo:
 
 - Use o Batch para raciocínio repetido sobre itens independentes.
 - Use [coleções RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md) para conhecimento pesquisável que deve ser recuperado posteriormente.
-- Use [inferência direta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) para uma resposta imediata única.
+- Use [inferência direta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) para uma resposta imediata.
 
 ### Criar fluxo de trabalho
 
-Um fluxo de trabalho é a regra de processamento salva. Crie um quando os trabalhos futuros devem reutilizar a mesma política, não uma prompt única para um único registro.
+Um fluxo de trabalho é a regra de processamento salva. Crie um quando trabalhos futuros devem reutilizar a mesma política, não um prompt único para um único registro.
 
 Defina:
 
@@ -230,113 +230,112 @@ Defina:
 - o modelo;
 - o esquema de saída;
 - comportamento de validação;
-- repetições;
+- novas tentativas;
 - ferramentas habilitadas.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Create%20Batch%20Workflow)
 
 ### Criar trabalho
 
-Um trabalho é uma carga de trabalho concreta. Crie-o quando um fluxo de trabalho existente deve processar uma lista específica. Os trabalhos são criados pausados para que você possa importar e inspecionar os itens antes do processamento.
+Um trabalho é uma carga de trabalho concreta. Crie-o quando um fluxo de trabalho existente deve processar uma lista específica. Os trabalhos são criados pausados para que você possa importar e inspecionar itens antes do processamento.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Create%20Batch%20Job)
 
-Importe os itens em seguida. Deixe o trabalho pausado até que a lista pareça correta.
+Importe os itens em seguida. Deixe o trabalho pausado até que a lista esteja correta.
 
 ### Importar itens
 
-A importação é como um arquivo de origem se torna unidades independentes de trabalho. Faça isso após o trabalho existir e escolha o modo que corresponde à origem:
+A importação é como um arquivo de origem se torna unidades de trabalho independentes. Faça isso depois que o trabalho existir e escolha o modo que corresponde à origem:
 
 - uma linha por registro;
 - um arquivo por registro;
 - uma entrada ZIP por registro;
-- um texto submetido como um único registro.
+- um texto enviado como um único registro.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Import%20Batch%20Job%20Items)
 
-Consulte a Referência da API embutida para os modos de importação, campos e restrições atuais suportados.
+Consulte a Referência de API incorporada para os modos de importação suportados, campos e restrições atuais.
 
-### Iniciar, pausar ou finalizar
+### Iniciar, pausar ou concluir
 
-Essas ações alteram se o trabalho continua em execução. Use-as apenas após a lista de itens ser a carga de trabalho que você pretende processar.
+Essas ações alteram se o trabalho continua em execução. Use-as apenas depois que a lista de itens for a carga de trabalho que você pretende processar.
 
-- **Start** quando a lista de itens parecer correta.
-- **Pause** para investigar erros ou ajustar o fluxo de trabalho.
-- **Finish** quando o trabalho deve ser encerrado em vez de retomado.
+- **Iniciar** quando a lista de itens estiver correta.
+- **Pausar** para investigar erros ou ajustar o fluxo de trabalho.
+- **Concluir** quando o trabalho deve ser encerrado em vez de retomado.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Edit%20Batch%20Job)
 
-Consulte a Referência da API embutida para os estados de trabalho suportados.
+Consulte a Referência de API incorporada para os estados de trabalho suportados.
 
 ### Monitorar
 
-O monitoramento diz a você se o fluxo de trabalho está saudável o suficiente para continuar em execução. Use a visualização do trabalho para o estado geral. Use a lista de itens quando precisar ver onde o trabalho está travado, quais itens falharam na validação e quais resultados de baixa confiança merecem revisão humana.
+O monitoramento indica se o fluxo de trabalho está saudável o suficiente para continuar em execução. Use a visualização do trabalho para o estado geral. Use a lista de itens quando precisar ver onde o trabalho está travado, quais itens falharam na validação e quais resultados de baixa confiança merecem revisão humana.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=View%20Batch%20Job)
 
-Liste os itens do trabalho quando precisar da visão nível linha:
+Liste os itens do trabalho quando precisar da visualização em nível de linha:
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=List%20Batch%20Job%20Items)
 
-Use o endpoint de lista para filtrar itens por estado, confiança ou texto de entrada. Consulte a Referência da API embutida para os filtros suportados.
+Use o endpoint de lista para filtrar itens por estado, confiança ou texto de entrada. Consulte a Referência de API incorporada para os filtros suportados.
 
-### Repetir e limpar
+### Tentar novamente e limpar
 
-Repetir e limpeza são para itens que você já inspecionou. Repita após entender a forma da falha:
+A nova tentativa e a limpeza são para itens que você já inspecionou. Tente novamente depois de entender o padrão da falha:
 
-- Repita **erros de execução** quando o provedor ou a solicitação falharam.
-- Repita **erros de validação** quando a resposta provavelmente pode ser regenerada na forma esperada.
-- Repita **resultados de baixa confiança** quando o item foi bem-sucedido, mas merece outra tentativa do modelo.
+- Tente novamente **erros de execução** quando o provedor ou a solicitação falhou.
+- Tente novamente **erros de validação** quando a resposta provavelmente pode ser regenerada no formato esperado.
+- Tente novamente **resultados de baixa confiança** quando o item foi bem-sucedido, mas merece outra tentativa do modelo.
 
-Use um endpoint de limpeza quando os itens não em execução não forem mais úteis e deverem sair do trabalho.
+Use um endpoint de limpeza quando itens não em execução não forem mais úteis e devem sair do trabalho.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Retry%20Batch%20Job%20Items)
 
-Use o endpoint de repetição após revisar o padrão de falha. Consulte a Referência da API embutida para as opções de repetição suportadas e o comportamento resultante do trabalho. Para o filtro de exportação que corresponde a cada modo de repetição e como as APIs de lote do provedor lidam com expiração, consulte [trabalhos em lote expirados: resultados parciais e repetição apenas do que falhou](https://aivax.net/blog/expired-batch-job-recover-partial-results-retry-failed/).
+Use o endpoint de nova tentativa após revisar o padrão de falha. Consulte a Referência de API incorporada para as opções de nova tentativa suportadas e o comportamento resultante do trabalho. Para o filtro de exportação que corresponde a cada modo de nova tentativa e como as APIs de lote de provedores tratam a expiração, consulte [trabalhos em lote expirados: resultados parciais e nova tentativa apenas do que falhou](https://aivax.net/blog/expired-batch-job-recover-partial-results-retry-failed/).
 
 Para remover itens não em execução do trabalho:
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Remove%20Batch%20Job%20Items)
 
-Use o endpoint de remoção apenas para itens que não são mais úteis. Consulte a Referência da API embutida para as opções de remoção suportadas.
+Use o endpoint de remoção apenas para itens que não são mais úteis. Consulte a Referência de API incorporada para as opções de remoção suportadas.
 
 ### Exportar
 
-A exportação é a transferência do AIVAX de volta para o seu fluxo de trabalho. Use-a após o trabalho terminar, ou exporte um subconjunto quando a revisão precisar primeiro dos itens concluídos e depois dos erros.
+A exportação é a entrega do AIVAX de volta ao seu fluxo de trabalho. Use-a depois que o trabalho terminar, ou exporte um subconjunto quando a revisão precisar primeiro de itens concluídos e depois de erros.
 
-JSONL se adapta a planilhas, bancos de dados, filas e ferramentas de auditoria manual. Cada linha permanece vinculada à entrada original e à sua saída gerada.
+O JSONL se encaixa em planilhas, bancos de dados, filas e ferramentas de auditoria manual. Cada linha permanece vinculada à entrada original e à sua saída gerada.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Export%20Batch%20Job)
 
-Use o endpoint de exportação quando sua revisão ou processo downstream precisar de um conjunto selecionado de resultados concluídos. Consulte a Referência da API embutida para os filtros de exportação suportados.
+Use o endpoint de exportação quando sua revisão ou processo downstream precisar de um conjunto selecionado de resultados concluídos. Consulte a Referência de API incorporada para os filtros de exportação suportados.
 
 ## Disponibilidade
 
-Revise a faturamento e a capacidade antes de processar uma grande carga de trabalho. Comece com [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e os [limites](#limits) abaixo.
+Revise a cobrança e a capacidade antes de processar uma grande carga de trabalho. Comece com [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e os [limites](#limits) abaixo.
 
-## Limites
+<span id="limits"></span>
 
-Os limites são a verificação de capacidade para uma grande carga de trabalho. O número de itens de fluxo de trabalho processados por dia depende do plano. Consulte [Limites de Batch e Agentic Tests](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
+## Preços e limites
 
-Consulte [Limites de importação do Batch](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-imports).
+Os limites são a verificação de capacidade para uma grande carga de trabalho. O número de itens de fluxo de trabalho processados por dia depende do plano. Consulte [limites do Batch e Testes Agênticos](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
-O processamento em lote é assíncrono. Se a cota pausar ou falhar no trabalho:
+Consulte [limites de importação do Batch](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#batch-imports).
 
-1. Aguarde até que a janela de cota seja reiniciada, depois repita.
-2. Ou atualize a conta.
+O processamento em lote é assíncrono. Se a cota pausar ou falhar o trabalho, aguarde até que a janela de cota seja reiniciada e tente novamente, ou faça upgrade da conta.
 
-Para saber como as APIs de lote do provedor, como a da OpenAI, limitam e falham em um lote, e como um trabalho do AIVAX pausa em um 429 e retoma, consulte [Limites de taxa da API de Lote da OpenAI e como um trabalho gerenciado lida com 429](https://aivax.net/blog/batch-is-an-admission-control-problem-not-a-queue/).
+Para saber como as APIs de lote de provedores, como a da OpenAI, limitam e fazem um lote falhar, e como um trabalho do AIVAX pausa em um 429 e retoma, consulte [limites de taxa da API Batch da OpenAI e como um trabalho gerenciado trata 429](https://aivax.net/blog/batch-is-an-admission-control-problem-not-a-queue/).
 
-## Melhores práticas
+## Boas práticas
 
-Use estas verificações antes de uma grande execução, enquanto você corrige falhas e antes de entregar resultados para revisão.
+Use estas verificações antes de uma grande execução, enquanto repara falhas e antes de entregar resultados para revisão.
 
 - Teste o fluxo de trabalho com alguns itens antes de importar uma lista grande.
-- Use esquemas restritivos com `required` e `additionalProperties: false` quando a saída for consumida por um sistema.
+- Use esquemas restritivos com `required` e `additionalProperties: false` quando a saída será consumida por um sistema.
 - Inclua exemplos de entrada e saída na instrução quando o formato for ambíguo.
-- Prefira uma linha por item; se você precisar enviar objetos complexos, use JSONL.
-- Mantenha a validação habilitada para tarefas sensíveis, como extração legal, financeira ou dados que alimentam automações.
-- Use `maxRetries` para corrigir falhas ocasionais, mas investigue erros repetidos na prompt ou no esquema.
-- Defina um `errorStopThreshold` baixo em novos fluxos de trabalho para evitar gastos em um lote com configuração errada.
-- Repita itens de baixa confiança separadamente. Baixa confiança não significa erro, mas indica que a resposta merece revisão.
-- Exporte resultados por estado quando a revisão manual for necessária, ex., primeiro `finished`, depois `errors`.
+- Prefira uma linha por item; se precisar enviar objetos complexos, use JSONL.
+- Mantenha a validação habilitada para tarefas sensíveis, como extração jurídica, financeira ou dados que alimentam automações.
+- Use `maxRetries` para corrigir falhas ocasionais, mas investigue erros repetidos no prompt ou no esquema.
+- Defina um `errorStopThreshold` baixo em novos fluxos de trabalho para evitar gastar com um lote com configuração incorreta.
+- Tente novamente itens de baixa confiança separadamente. Baixa confiança não significa erro, mas indica que a resposta merece revisão.
+- Exporte resultados por estado quando a revisão manual for necessária, por exemplo, primeiro `finished`, depois `errors`.

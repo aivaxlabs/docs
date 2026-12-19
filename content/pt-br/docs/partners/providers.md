@@ -1,10 +1,10 @@
 ---
-{title: Provedores,linkTitle: Provedores,weight: 20,group: Partners,sourceHash: 5fb08b749e0ef709,aliases: [/docs/pt-br/partners/providers.html]}
+{title: Provedores,linkTitle: Fornecedores,weight: 20,group: Partners,sourceHash: a3352e0dce5618d1,aliases: [/docs/pt-br/partners/providers.html]}
 ---
 
 # Provedores
 
-O protocolo OpenProvider da AIVAX permite que provedores de inferência descrevam seus endpoints de modelo e ofereçam à AIVAX. Esta integração é para organizações que operam serviços de inferência; ela é separada do [programa de parceiros de conta de cliente gerenciada](/docs/pt-br/partners/partners.md).
+O protocolo OpenProvider da AIVAX permite que provedores de inferência descrevam seus endpoints de modelo e ofereçam à AIVAX. Esta integração é para organizações que operam serviços de inferência; ela é separada do [programa de parceiros de conta de cliente gerenciado](/docs/pt-br/partners/partners.md).
 
 ## Candidatura
 
@@ -20,13 +20,13 @@ A AIVAX solicita a URL configurada com `GET`, `Authorization: Bearer <provider-i
 
 Cada snapshot bem-sucedido substitui o snapshot anterior, em vez de mesclar com ele. Inclua cada oferta que você deseja manter. Para retirar todas as suas ofertas, retorne um snapshot válido com `"models": []`.
 
-Para cada `name` de modelo, use o identificador exato do catálogo acordado com a AIVAX durante o onboarding. Ele pode diferir tanto do nome público do modelo da AIVAX quanto do ID que seu endpoint aceita. Quando a filtragem de modelos estiver ativada, a AIVAX ignora ofertas cujos nomes de catálogo não estejam na lista aprovada. Cada modelo deve ter pelo menos um endpoint. Defina `modelName` se seu endpoint aceitar um ID diferente; caso contrário, a AIVAX envia o identificador do catálogo.
+Para cada `name` de modelo, use o identificador exato do catálogo acordado com a AIVAX durante o onboarding. Ele pode diferir tanto do nome público do modelo da AIVAX quanto do ID que seu endpoint aceita. Quando a filtragem de modelos estiver ativada, a AIVAX ignora ofertas cujos nomes de catálogo não estejam na lista aprovada. Cada modelo deve ter pelo menos um endpoint. Defina `modelName` se seu endpoint aceitar um ID diferente; caso contrário, a AIVAX enviará o identificador do catálogo.
 
 A `url` do endpoint deve ser uma URL base de API HTTPS sem credenciais, consulta ou fragmento. O `transport` deve ser `chatcompletions` ou `responses`.
 
-O [JSON Schema do OpenProvider v1](https://docs.aivax.net/schemas/openproviders/v1.json) descreve o contrato estrutural. Além disso, os limites de preço devem começar em zero e aumentar estritamente, e as tags de roteamento devem ser únicas por modelo. A validação apenas com JSON Schema não pode verificar essas regras entre campos.
+O [JSON Schema do OpenProvider v1](https://docs.aivax.net/schemas/openproviders/v1.json) descreve o contrato estrutural. Além disso, os limites de preço devem começar em zero e aumentar estritamente, e as tags de roteamento devem ser únicas por modelo. Somente a validação do JSON Schema não pode verificar essas regras entre campos.
 
-Responda em até 20 segundos e mantenha todo o snapshot em 3 MiB ou menos. Cada preço listado deve ser de no máximo 1.000 USD por milhão de tokens.
+O snapshot deve atender às restrições de tamanho, tempo de resposta e preço listadas em [Preços e limites](#pricing-and-limits).
 
 ## Solicitações de inferência
 
@@ -47,47 +47,47 @@ Ferramentas e saída estruturada aparecem apenas quando a solicitação as reque
 
 ## Como suas ofertas são selecionadas
 
-Assim que a AIVAX ativa uma oferta aprovada, os clientes podem incluir sua tag de roteamento na lista de [provedores permitidos](/docs/pt-br/inference/routing/setup-routing.md). Cada endpoint é endereçável por uma tag de roteamento: `openproviders.<uniqueTag>` para um endpoint sem `tag` e `openproviders.<uniqueTag>.<tag>` para um endpoint com tag, como `openproviders.example-provider.priority`. O endpoint também deve ser elegível para a preferência de roteamento da solicitação.
+Assim que a AIVAX ativa uma oferta aprovada, os clientes podem incluir sua tag de roteamento na lista de [provedores permitidos](/docs/pt-br/inference/routing/setup-routing.md) deles. Cada endpoint é endereçável por uma tag de roteamento: `openproviders.<uniqueTag>` para um endpoint sem `tag`, e `openproviders.<uniqueTag>.<tag>` para um endpoint com tag, como `openproviders.example-provider.priority`. O endpoint também deve ser elegível para a preferência de roteamento da solicitação.
 
 ## Níveis Flex e Priority
 
 | Nível | Quando usá-lo | `tag` do catálogo |
 |---|---|---|
-| Standard | Seu serviço online regular, com o preço e o desempenho que a maioria dos clientes deve obter por padrão. | Omita `tag` ou defina como `null`. |
+| Standard | Seu serviço online regular, com o preço e o desempenho que a maioria dos clientes deve obter por padrão. | Omita `tag` ou defina-a como `null`. |
 | Flex | Uma oferta de menor preço para cargas de trabalho que podem tolerar latência ou capacidade mais variáveis. | `flex` (`batch` é um alias). |
 | Priority | Uma oferta separada para cargas de trabalho sensíveis à latência, por exemplo um endpoint com capacidade reservada ou respostas mais rápidas. | `priority` (`fast`, `ultrafast` e `lowlatency` são aliases). |
 
 Dentro de cada etapa da lista de provedores permitidos do cliente, `Balanced` prefere endpoints Standard elegíveis. Ele considera Flex ou Priority quando nenhum endpoint Standard elegível corresponde àquela etapa. Os clientes também podem listar explicitamente a tag de roteamento completa de um nível. Outras preferências de roteamento podem selecionar qualquer um dos níveis: `Cheapest` pode favorecer uma oferta Flex de menor preço, enquanto `Fastest` classifica primeiro pela taxa de transferência e não garante que uma oferta Priority vença.
 
-Uma tag de nível não adiciona `service_tier` ao corpo da solicitação nem altera o transporte. Em particular, `batch` ainda é um endpoint online de streaming, não uma API de trabalho em lote. Configure a URL do endpoint ou o `modelName` upstream para que as solicitações cheguem ao nível de serviço que você anunciou.
+Uma tag de nível não adiciona `service_tier` ao corpo da solicitação nem altera o transporte. Em particular, `batch` ainda é um endpoint online de streaming, não uma API de trabalhos em lote. Configure a URL do endpoint ou o `modelName` upstream para que as solicitações cheguem ao nível de serviço que você anunciou.
 
 ## Erros do provedor
 
-Use um status HTTP que descreva o que deu errado, se você puder rejeitar a solicitação antes do início do streaming. Retorne um erro JSON claro em vez de retornar `200` com uma mensagem de erro como saída do modelo. Assim que o streaming tiver começado, relate uma falha de geração usando o formato de erro do transporte, não como texto do assistente.
+Use um status HTTP que descreva o que deu errado se você puder rejeitar a solicitação antes do início do streaming. Retorne um erro JSON claro em vez de retornar `200` com uma mensagem de erro como saída do modelo. Assim que o streaming tiver começado, relate uma falha de geração usando o formato de erro do transporte, não como texto do assistente.
 
 | Status HTTP | Quando retorná-lo | Efeito no roteamento |
 |---|---|---|
 | `400` | A solicitação está malformada ou contém parâmetros inválidos ou não suportados. | Sem penalidade automática. |
 | `413` | O corpo da solicitação é muito grande. | Sem penalidade automática. |
-| `422` | A solicitação está bem formada, mas este endpoint não pode processar sua entrada, por exemplo porque não suporta um tipo de mídia anexado. | A AIVAX ignora este endpoint para a solicitação atual e pode tentar outro endpoint elegível. Isso não reduz a qualidade de roteamento do endpoint para outras solicitações. |
+| `422` | A solicitação está bem formada, mas este endpoint não pode processar sua entrada, por exemplo porque não suporta um tipo de mídia anexado. | A AIVAX pula este endpoint para a solicitação atual e pode tentar outro endpoint elegível. Isso não reduz a qualidade de roteamento do endpoint para outras solicitações. |
 | `401`, `403` | A credencial está ausente ou inválida (`401`), ou é válida, mas não tem permissão para usar este endpoint ou modelo (`403`). | Penalizado. |
 | `402` | A conta chamadora tem crédito insuficiente para usar o serviço. | Penalizado. |
 | `429` | O provedor atingiu um limite de taxa, cota ou concorrência. | Penalizado, mesmo que o limite seja temporário. |
 | `5xx` | O provedor não pode atender a uma solicitação válida, por exemplo devido a uma falha no servidor, indisponibilidade temporária ou timeout upstream. | Penalizado. |
-| `404`, `405`, `410` | A rota ou o modelo está ausente (`404`), o método não é suportado (`405`) ou o recurso foi retirado permanentemente (`410`). Remova ofertas retiradas do seu catálogo. | Sem penalidade automática apenas pelo status. |
+| `404`, `405`, `410` | A rota ou o modelo está ausente (`404`), o método não é suportado (`405`), ou o recurso foi retirado permanentemente (`410`). Remova ofertas retiradas do seu catálogo. | Sem penalidade automática apenas pelo status. |
 | `408`, `423`, `424`, `426`, `498` | Use `408` se o cliente não terminou de enviar a solicitação a tempo. Use `423`, `424` ou `426` apenas para um recurso bloqueado, dependência com falha ou atualização de protocolo necessária, respectivamente. `498` não é padrão; use `401` para credenciais inválidas. | Sem penalidade automática apenas pelo status. |
 
 Um stream pode falhar mesmo após um HTTP `200`. Um timeout de inatividade ou um erro do provedor antes do primeiro token pode reduzir a qualidade do endpoint; um erro de stream que identifica claramente uma entrada inválida é tratado de forma diferente. Se a AIVAX detectar uma mensagem de erro apresentada como saída do modelo, ela pode descartar o endpoint para a solicitação atual sem reduzir sua qualidade para outras solicitações. A AIVAX pode tentar outro endpoint elegível antes que uma resposta tenha começado; não dependa do failover para substituir conteúdo já transmitido ao cliente.
 
-### Monitoramento de tráfego, status offline e uptime
+### Monitoramento de tráfego, status offline e tempo de atividade
 
 A AIVAX monitora se as solicitações de inferência são concluídas com sucesso. Um HTTP `2xx` não garante uma resposta bem-sucedida se o stream falhar. Uma solicitação com falha nem sempre reduz a qualidade de roteamento do endpoint.
 
-Falhas repetidas do provedor podem fazer com que um endpoint deixe de receber novas solicitações temporariamente, mesmo enquanto sua oferta permanece no catálogo.
+Falhas repetidas do provedor podem fazer com que um endpoint pare de receber novas solicitações temporariamente, mesmo enquanto sua oferta permanece no catálogo.
 
-`performanceMetrics.uptime` é a fração de disponibilidade que você informa para o endpoint. Informe uma parcela representativa de verificações de serviço bem-sucedidas durante seu período de medição (`0.9941` significa `99,41%`) ou omita se você não tiver uma medição confiável. A AIVAX pode usar o valor informado ao comparar ofertas elegíveis. Este número é separado da disponibilidade que a AIVAX observa em seu próprio tráfego. Um uptime alto informado não impede que a AIVAX trate temporariamente o endpoint como offline.
+`performanceMetrics.uptime` é a fração de disponibilidade que você informa para o endpoint. Informe uma parcela representativa de verificações de serviço bem-sucedidas durante seu período de medição (`0.9941` significa `99,41%`), ou omita-a se você não tiver uma medição confiável. A AIVAX pode usar o valor informado ao comparar ofertas elegíveis. Este número é separado da disponibilidade que a AIVAX observa em seu próprio tráfego. Um tempo de atividade informado alto não impede que a AIVAX trate temporariamente o endpoint como offline.
 
-## Snapshot de exemplo
+## Exemplo de snapshot
 
 ```json
 {
@@ -149,14 +149,16 @@ Este exemplo pressupõe uma URL de catálogo em `https://api.example.com`, como 
 
 ## Metadados do endpoint
 
-- `dataCollection` é sua classificação declarada de tratamento de dados: `Zero`, `PromptNoTraining`, `PromptWithTraining`, `PromptWithPublishing` ou `Unknown`. Omita ou use `null` quando não declarado. Declare `Zero` apenas se o endpoint não retiver prompts. A AIVAX usa essa declaração para tornar o endpoint elegível para roteamento com retenção zero de dados (ZDR).
+- `dataCollection` é sua classificação declarada de tratamento de dados: `Zero`, `PromptNoTraining`, `PromptWithTraining`, `PromptWithPublishing` ou `Unknown`. Omita-a ou use `null` quando não declarada. Declare `Zero` apenas se o endpoint não retiver prompts. A AIVAX usa essa declaração para tornar o endpoint elegível para roteamento de retenção zero de dados (ZDR).
 - `tag` é um rótulo opcional do endpoint: `batch`, `flex`, `priority`, `fast`, `ultrafast` ou `lowlatency`. Também pode ser `null`. A tag `batch` seleciona o grupo Flex; ela não altera o transporte do endpoint para uma API de lote. Uma tag omitida ou nula produz a tag de roteamento `openproviders.<uniqueTag>`; outra tag produz `openproviders.<uniqueTag>.<tag>`. As tags resultantes devem ser únicas dentro de cada modelo.
 - `technicalInformation.inputContextWindow` e `outputContextWindow` são limites independentes de tokens positivos, não valores a serem somados. `quantization` e `region` são strings opcionais ou `null`; a quantização tem no máximo 64 caracteres e a região é um código de país ASCII de duas letras.
-- `performanceMetrics` é opcional, e cada métrica pode ser omitida. `throughput` é tokens de saída por segundo, `latency` é segundos até o primeiro token e `uptime` é uma fração de 0 a 1. Forneça medições que representem seu serviço atual.
+- `performanceMetrics` é opcional, e cada métrica pode ser omitida. `throughput` é tokens de saída por segundo, `latency` é segundos até o primeiro token, e `uptime` é uma fração de 0 a 1. Forneça medições que representem seu serviço atual.
 
 Todas as URLs no snapshot usam HTTPS e não devem conter credenciais.
 
-## Preços
+## Preços e limites
+
+Seu endpoint deve responder em até 20 segundos, e todo o snapshot deve permanecer em no máximo 3 MiB. Cada preço listado deve ser de no máximo 1.000 USD por milhão de tokens.
 
 Cada endpoint tem um array `pricing` de níveis. Todos os preços são valores não negativos em USD por milhão de tokens antes do desconto. `inputPerMillionTokens` e `outputPerMillionTokens` são obrigatórios. `cachedInputPerMillionTokens` e `audioPricingPerMillionTokens` são opcionais e podem ser `null`: um preço omitido ou nulo significa que não foi fornecido, não que o preço seja zero.
 

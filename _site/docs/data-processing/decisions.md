@@ -14,7 +14,7 @@ Use [structured responses](https://docs.aivax.net/docs/inference/structured-resp
 
 The available decision models, with their aliases, supported question types, context, and prices, are listed in the [Models catalog](https://aivax.net/models#decisions).
 
-Each response returns the canonical model name in `model`. You can also send a model alias, such as `@typesafe/jev:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
+For a request that names a specific model, the response returns its canonical name in `model`. You can also send a model alias, such as `@typesafe/jev:latest`. An alias can move to a newer version when one is released, so pin the canonical name when you need a stable version.
 
 Limits and score interpretation differ between models, so validate a model on representative examples before switching production traffic. For a labeled 40-ticket comparison of four decision models, including how option order changed some answers, see [Gemini Decision 1 vs Jev vs OpenAI Decisions](https://aivax.net/blog/gemini-decision-1-vs-jev-vs-openai-decisions/).
 
@@ -236,7 +236,7 @@ For example, an `extract_estimate` question uses the extraction type as `type` a
 }
 ```
 
-Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional; when present, `criteria` must be an object. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
+Only these models and the two automatic routers support extraction. `instructions` and `criteria` are optional for all extraction types except `extract_estimate`, which requires a `criteria` object with numeric `min` and `max`. `extract_estimate` requires numeric `min` and `max` criteria. An extraction answer includes a `value` (which may be `null`) and may include model-provided metadata fields such as `source`, `span`, `spans`, or estimate statistics. Check the returned fields rather than assuming a value was found when `value` is `null`.
 
 You can combine box questions with other question types in one request only when the selected model supports every requested type and input. Extraction questions can be combined with other text question types, but not with inline media. Check `capabilities` and, for extraction, `extractionTypes` in the model listing before sending the request. The automatic routers consider only models compatible with all questions and supplied content.
 
@@ -250,7 +250,7 @@ The success response is a JSON object directly, **without a `data` envelope**. I
 - `answers`: an object keyed by your question IDs.
 - `usage`: `input_tokens`, `output_tokens`, and the billed `cost`.
 
-An illustrative `answers` object for the example above is shown below. The optional `probabilities` and `legend` fields depend on the model.
+An illustrative `answers` object for the [support request example](#evaluate-a-support-request) is shown below. The optional `probabilities` and `legend` fields depend on the model.
 
 ```json
 {
@@ -325,7 +325,11 @@ Semantic decision requests share one per-minute rate limit per account, across a
 
 Requests above the limit return `429 Too Many Requests`. Pace calls across the account and retry with backoff.
 
-## Model-specific limits
+## Pricing and limits
+
+Request limits and pricing depend on the selected model and the account plan.
+
+### Model-specific limits
 
 These limits apply in addition to the account-level request quota above. Each model's context is listed in the [Models catalog](https://aivax.net/models#decisions).
 
@@ -335,9 +339,9 @@ For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about
 
 Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 
-## Usage and cost
+### Usage and cost
 
-Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions), before account and plan adjustments (see the [plan multiplier](https://docs.aivax.net/docs/pricing/product-pricing.md#plan-multipliers)).
+Decision models are billed per input token at the base USD rates listed in the [Models catalog](https://aivax.net/models#decisions).
 
 Use the returned `usage.cost` for the billed amount.
 

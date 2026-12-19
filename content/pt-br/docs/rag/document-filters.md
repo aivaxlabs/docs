@@ -1,12 +1,12 @@
 ---
-{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: 9e2f43fa63a1625a}
+{title: Filtros Avançados,linkTitle: Filtros avançados,weight: 40,group: RAG and collections,aliases: [/docs/pt-br/filters/document-filters.html,/docs/pt-br/rag/document-filters.html],sourceHash: 326bc6ce78d2874f}
 ---
 
 # Filtros Avançados
 
-Um filtro avançado, também chamado de filtro de documento, restringe uma busca RAG aos documentos que correspondem a uma condição, como uma tag, um valor de metadado ou um intervalo de datas. Apenas os documentos que passam pelo filtro são classificados por similaridade semântica. No entanto, a [expansão de referência](semantic-search.md#retrieve-neighboring-chunks) pode anexar documentos que não correspondem ao filtro. Para um passo a passo orientado a tarefas, consulte [Como filtrar resultados de RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/).
+Um filtro avançado, também chamado de filtro de documento, restringe uma busca RAG aos documentos que correspondem a uma condição, como uma tag, um valor de metadado ou um intervalo de datas. Apenas os documentos que passam no filtro são classificados por similaridade semântica. No entanto, a [expansão de referência](semantic-search.md#retrieve-neighboring-chunks) pode anexar documentos que não correspondem ao filtro. Para um passo a passo orientado a tarefas, consulte [Como filtrar resultados de RAG por metadados, tags e data](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/).
 
-Os filtros são aplicados **antes** que os termos de busca sejam incorporados. Quando nenhum documento corresponde ao filtro, a solicitação retorna um resultado vazio sem custo.
+Os filtros são aplicados **antes** de os termos de busca serem incorporados. Quando nenhum documento corresponde ao filtro, a solicitação retorna um resultado vazio sem custo.
 
 Alguns exemplos de filtros:
 
@@ -18,11 +18,11 @@ metadata.department = "finance" and createdAt >= now-30d
 
 ## Anatomia de um Filtro
 
-Um filtro é uma ou mais **condições** unidas por `and`, `or` e `not`. Cada condição tem três partes:
+Um filtro é uma ou mais **condições** unidas por `and`, `or` e `not`. A maioria das condições tem três partes; `exists` é a exceção e não recebe valor:
 
 ```text
 metadata.pages   >   10
-└── field ──┘   └op┘ └value┘
+└── campo ──┘   └op┘ └valor┘
 ```
 
 - **Campo** — o que observar: `name`, `content`, `reference`, `tags`, `createdAt`, `updatedAt` ou `metadata.<key>`. Consulte [Campos](#fields).
@@ -54,7 +54,7 @@ Cada operador funciona apenas com campos e tipos de valor específicos. Qualquer
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
 | `=` | Igual a | `name`, `content`, `reference`, `createdAt`, `updatedAt`, `metadata.<key>` | `name = "refund-policy"` |
-| `!=` | Diferente de; exatamente `not field = value` | Os mesmos que `=` | `metadata.lang != "en"` |
+| `!=` | Diferente de; exatamente `not field = value` | Mesmo que `=` | `metadata.lang != "en"` |
 
 Para `metadata.<key>`, o valor pode ser texto, um número, `true`, `false` ou `null`. A comparação de texto ignora maiúsculas/minúsculas e acentos; consulte [Strings](#strings).
 
@@ -71,8 +71,8 @@ A ordenação funciona com datas para `createdAt` e `updatedAt`, e apenas com **
 | Operador | Significado | Campos | Exemplo |
 | --- | --- | --- | --- |
 | `contains` | Inclui o texto; consulte [Preços e limites](#pricing-and-limits) para o comprimento mínimo | `name`, `content`, `reference`, `metadata.<key>` de texto | `content contains "late fee"` |
-| `startswith` | Começa com o texto | Os mesmos | `name startswith "contract-"` |
-| `endswith` | Termina com o texto | Os mesmos | `name endswith ".pdf"` |
+| `startswith` | Começa com o texto | Mesmo que acima | `name startswith "contract-"` |
+| `endswith` | Termina com o texto | Mesmo que acima | `name endswith ".pdf"` |
 
 Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os termos de busca para significado e o filtro para restrições exatas.
 
@@ -83,7 +83,7 @@ Esses operadores correspondem literalmente, sem curingas ou sinônimos. Use os t
 | `in` | Igual a qualquer valor da lista | `name`, `content`, `reference`, `tags`, `metadata.<key>` | `metadata.region in ("latam", "emea")` |
 | `has` | A lista contém o valor | `tags`, `metadata.<key>` de array | `tags has "finance"` |
 
-`field in (a, b, c)` é equivalente a `field = a or field = b or field = c`. Para `tags`, `in` corresponde a documentos que têm pelo menos uma das tags listadas. `has` é o único operador de igualdade para `tags`; `tags = "x"` é rejeitado.
+Para campos que suportam `=`, `field in (a, b, c)` é equivalente a `field = a or field = b or field = c`. Para `tags`, `in` corresponde a documentos que têm pelo menos uma das tags listadas. `has` é o único operador de igualdade para `tags`; `tags = "x"` é rejeitado.
 
 ### Existência
 
@@ -123,7 +123,7 @@ createdAt >= "2026-09-01T03:00:00Z"
 ```
 
 - Uma data sem hora significa meia-noite.
-- Adicione `Z` ou um deslocamento quando precisar de um instante exato; um valor sem um deles é interpretado no fuso horário do serviço AIVAX.
+- Adicione `Z` ou um deslocamento quando precisar de um instante exato; um valor sem um deles é lido no fuso horário do serviço AIVAX.
 - Outros formatos, como `15/06/2025`, são rejeitados.
 
 **Tempos relativos** usam `now`, opcionalmente seguido de `+` ou `-` e uma quantidade com uma unidade, sem aspas:
@@ -158,7 +158,7 @@ tags has "finance" and createdAt >= now-30d
 (tags has "finance" or tags has "legal") and updatedAt >= "2026-01-01"
 ```
 
-`not` tem precedência maior que `and`, e `and` tem precedência maior que `or`. Portanto, `a or b and c` significa `a or (b and c)`. Use parênteses para agrupar explicitamente.
+`not` tem precedência sobre `and`, e `and` tem precedência sobre `or`. Portanto, `a or b and c` significa `a or (b and c)`. Use parênteses para agrupar explicitamente.
 
 ## Metadados
 
@@ -262,7 +262,7 @@ Um campo ausente ou `null` significa nenhum filtro. O nome do campo é `filter`;
 Modelos também podem enviar uma string de filtro no argumento opcional `filter` destas ferramentas:
 
 - A ferramenta de busca do [Collections MCP](../mcp-utilities/collections-mcp.md#generated-tools).
-- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [query](../inference/chat-completions/processing-pipeline.md#rag).
+- A ferramenta `query` de gateways de IA que usam a estratégia de consulta `QueryFunction` [query strategy](../inference/chat-completions/processing-pipeline.md#rag).
 
 A ferramenta [`memory_search`](../tools/builtin-tools.md#search-memories) também aceita uma string de filtro; consulte sua referência para saber como ela é combinada com `query`.
 
@@ -274,7 +274,7 @@ O RAG automático de gateway, que busca antes da chamada ao modelo, não aplica 
 
 ## Preços e limites
 
-Estes limites se aplicam a todo filtro, incluindo filtros usados pela busca de memória e pelo Collections MCP.
+Estes limites se aplicam a todos os filtros, incluindo filtros usados por memory search e pelo Collections MCP.
 
 | Limite | Valor |
 | --- | --- |
@@ -287,11 +287,13 @@ Estes limites se aplicam a todo filtro, incluindo filtros usados pela busca de m
 | Comprimento mínimo de `contains` | 3 caracteres |
 | Tempo de execução | 10 segundos |
 
-## Limitações
+<span id="limits"></span>
 
-Condições sobre `content`, `endswith` e tags demoram mais em coleções grandes. Se um filtro exceder o limite de tempo, a solicitação falha e pede condições mais seletivas. Para manter os filtros rápidos:
+### Mantendo filtros rápidos
 
-- Prefira condições sobre `name` e metadados.
+Condições em `content`, `endswith` e tags demoram mais em coleções grandes. Se um filtro exceder o limite de tempo, a solicitação falha e pede condições mais seletivas. Para manter os filtros rápidos:
+
+- Prefira condições em `name` e metadados.
 - Divida corpora muito grandes em coleções menores.
 - Reserve `content contains` para coleções onde ele permanece rápido.
 

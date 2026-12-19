@@ -28,7 +28,7 @@ Control the output with these optional fields:
 
 Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
-Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-limits-and-errors) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
+Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-and-limits) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
 Treat generated assets as drafts and review them for accuracy, brand suitability, and unintended content before release. When the first result is close but not right, iterate by tightening one element at a time — subject detail, composition, style constraint — rather than rewriting the whole prompt at once.
 
@@ -50,7 +50,9 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 }
 ```
 
-## Pricing and limits {#pricing-limits-and-errors}
+<span id="pricing-limits-and-errors"></span>
+
+## Pricing and limits
 
 See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and the [shared daily limit](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 

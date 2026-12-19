@@ -146,6 +146,6 @@ Input moderation evaluates the textual conversation before the main model runs a
 
 `timeZone` sets the IANA time zone the model uses to read and write dates. It applies to `get_date_time`, scheduling tools, and the shell, and defaults to `America/Sao_Paulo`. Set it to your users' time zone; a request can override it with `time_zone`.
 
-## Pricing
+## Pricing and limits
 
 A gateway has no separate fee. Requests are billed by the model and the resources the gateway uses: inference tokens, rewrite or pre-processing inferences, moderation, tools, and RAG. See [Inference pricing](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#pricing).

@@ -61,8 +61,6 @@ Read the error message before retrying. A rate limit, too many simultaneous gene
 | --- | --- | --- | --- | --- |
 | **Inference** |  |  |  |  |
 | Model access | Low-price models | All models | All models | All models |
-| Inference commission multiplier | 1.25x | 1.05x | 1.02x | 1.00x |
-| Daily inference commission ceiling | $1.50 | $1.20 | $1.00 | No commission |
 | Integrated model requests | 20/min and 500/day | 150/min | 1,000/min | — |
 | Integrated model input tokens | 1,000,000/min and 40,000,000/hour | 20,000,000/min | 150,000,000/min | — |
 | BYOK requests | 30/min | 150/min | 1,000/min | — |
@@ -170,7 +168,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-limits-and-errors) for request limits.
+See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits) for request limits.
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 

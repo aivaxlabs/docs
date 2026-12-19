@@ -141,7 +141,7 @@ Times are interpreted in the gateway time zone, set in `parameters.timeZone`, un
 
 ### What happens at the scheduled time
 
-When a message is due, AIVAX runs a new inference with the same AI Gateway and the user's conversation history, together with the reason and context the assistant saved when scheduling. The assistant then writes the message and sends it through the same channel.
+When a message is due, AIVAX runs a new inference with the same AI Gateway and the available session history, together with the reason and context the assistant saved when scheduling. The assistant then writes the message and sends it through the same channel.
 
 - **The assistant can decide not to send it.** If, given the conversation, the message is no longer needed, the assistant can skip it and nothing reaches the user.
 - **Timing is approximate.** Messages are sent within a few minutes of the scheduled time.
