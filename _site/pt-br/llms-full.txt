@@ -1414,7 +1414,7 @@ Uma conta tem um plano por vez. Assinar um plano de codificação substitui o pl
 | Contexto máximo | — | — |
 | Cota de armazenamento | 50 MB | 100 MB |
 
-Um travessão (`—`) significa que o plano não impõe um limite. Os planos de codificação não têm limite diário de solicitações nem limite horário de tokens de entrada para modelos integrados.
+Um traço longo (`—`) significa que o plano não impõe um limite. Os planos de codificação não têm limite diário de solicitações nem limite horário de tokens de entrada para modelos integrados.
 
 Os preços não incluem os [impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments). A cota funciona como a do Enterprise: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Consulte [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
@@ -1422,15 +1422,15 @@ O uso que a cota de um plano de codificação compra depende do modelo e dos pro
 
 Recargas de crédito não têm taxa de serviço. Todos os outros limites são os mesmos do [Verified Free](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts), incluindo acesso a modelos, retenção, RAG, processamento de dados e as permissões diárias incluídas.
 
-## Escolhendo entre planos de codificação e Enterprise
+## Escolha entre planos de codificação e Enterprise
 
-Mudar de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Free, exceto o armazenamento, que segue a cota do plano de codificação. Antes de mudar, verifique se a conta se encaixa neles: a cota de armazenamento cai para o valor do plano de codificação, e gateways que usam modelos fora do grupo de baixo custo param de funcionar.
+Mudar de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Free, exceto o armazenamento, que segue a cota do plano de codificação. Antes de trocar, verifique se a conta se enquadra neles: a cota de armazenamento cai para o valor do plano de codificação, e gateways que usam modelos fora do grupo de baixo preço param de funcionar.
 
 ## Assinatura
 
-Assine ou mude com a API de assinaturas, enviando `CoderLite` ou `CoderPlus` como o plano para [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lista todos os planos com sua `category`, `Enterprise` ou `Coding`.
+Assine ou troque com a API de assinaturas, enviando `CoderLite` ou `CoderPlus` como o plano para [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lista todos os planos com sua `category`, `Enterprise` ou `Coding`.
 
-A cobrança segue as mesmas regras dos planos Enterprise. Uma mudança para um plano com preço mensal mais alto é cobrada agora, com desconto dos dias não utilizados do plano atual. Uma mudança para um plano com preço mensal mais baixo entra em vigor na próxima renovação.
+A cobrança segue as mesmas regras dos planos Enterprise. Uma nova assinatura cobra o preço mensal integral e é renovada um mês após a confirmação do pagamento; uma mudança no meio do ciclo para um plano com preço mensal mais alto é cobrada agora pelos dias restantes do ciclo atual, descontando os dias não utilizados já pagos; uma mudança para um plano com preço mensal mais baixo entra em vigor na próxima renovação. Consulte [Renovação de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura).
 
 `GET /api/v1/accounts` informa o tipo de plano em `planType`: `Free`, `Enterprise` ou `Coding`.
 
@@ -1442,7 +1442,7 @@ Source: https://docs.aivax.net/pt-br/docs/pricing/product-pricing.html
 
 A AIVAX cobra o uso do saldo da conta em USD. Encontre as tarifas dos produtos e as regras de cobrança nas referências abaixo. Esta página abrange as regras compartilhadas por todos os produtos.
 
-Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) para os preços mensais dos planos e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) para as cotas no nível da conta. **M** significa um milhão de tokens; **1k** significa mil unidades. Preços aproximados (`~`) variam conforme o modelo utilizado e o trabalho realizado.
+Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) para os preços mensais dos planos e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) para as cotas em nível de conta. **M** significa um milhão de tokens; **1k** significa mil unidades. Preços aproximados (`~`) variam conforme o modelo utilizado e o trabalho realizado.
 
 ## Preços dos produtos
 
@@ -1465,7 +1465,7 @@ Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding]
 
 ### Geração de imagens
 
-Somente imagens entregues são cobradas. O processamento do prompt está incluído, e alguns modelos cobram separadamente por imagens de referência. Para as tarifas atuais, consulte o [Catálogo de modelos](https://aivax.net/models#image-generation).
+Somente imagens entregues são cobradas. O processamento do prompt está incluído, e alguns modelos cobram separadamente por imagens de referência. Para as tarifas atuais, consulte o [Catálogo de Modelos](https://aivax.net/models#image-generation).
 
 ### Inferência e moderação
 
@@ -1497,9 +1497,9 @@ Indexação e busca são cobradas pelo uso de tokens. Respostas RAG geradas são
 | Descrição | Preço |
 | --- | ---: |
 | Embedding de texto da coleção | **$0,015/M tokens** |
-| Busca - cache miss da consulta | **$0,015/M tokens** |
-| Busca - cache hit da consulta | Zero |
-| Geração de resposta RAG | **~$0,50/M tokens**, excluindo as tarifas da consulta |
+| Busca - cache miss de consulta | **$0,015/M tokens** |
+| Busca - cache hit de consulta | Zero |
+| Geração de resposta RAG | **~$0,50/M tokens**, excluindo as tarifas de consulta |
 | Deduplicação de coleção | **$0,05/1k PUs** |
 
 ### Media Injector
@@ -1516,7 +1516,7 @@ A indexação de documentos é cobrada como embedding de texto de coleção; con
 
 ### Reflex
 
-O Reflex é cobrado por tokens de entrada, com uma tarifa menor para entrada em cache. Contas com [Compartilhamento de dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) ativado recebem um desconto em operações de reranking elegíveis.
+O Reflex é cobrado por tokens de entrada, com uma tarifa menor para entrada em cache. Contas com [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) ativado recebem um desconto em operações de reranking elegíveis.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -1525,7 +1525,7 @@ O Reflex é cobrado por tokens de entrada, com uma tarifa menor para entrada em 
 
 ### Busca na Web e no X
 
-A Busca na Web é cobrada por busca. Chamadas através do [MCP de utilitários da Web](https://docs.aivax.net/pt-br/docs/mcp-utilities/web-utilities-mcp.md) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas na conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
+A Busca na Web é cobrada por busca. Chamadas através do [MCP de Utilitários da Web](https://docs.aivax.net/pt-br/docs/mcp-utilities/web-utilities-mcp.md) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas na conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -1534,23 +1534,23 @@ A Busca na Web é cobrada por busca. Chamadas através do [MCP de utilitários d
 
 ### Fetch e OCR
 
-A extração com Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela cota diária incluída ou cobrada nas tarifas mostradas aqui. Consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) para as regras da cota.
+A extração com Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela franquia diária incluída ou cobrada nas tarifas mostradas aqui. Consulte [Franquias diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances) para as regras da franquia.
 
 | Descrição | Preço |
 | --- | ---: |
-| Extração com Fetch e OCR - Free | Cota diária base; itens não cobertos **$0,15/1k PUs** |
-| Extração com Fetch e OCR - Pro | Cota diária **8× Free**; itens não cobertos **$0,05/1k PUs** |
-| Extração com Fetch e OCR - Max | Cota diária **25× Free**; itens não cobertos **$0,03/1k PUs** |
-| Extração com Fetch e OCR - Ultimate | Cota diária **50× Free**; itens não cobertos **$0,02/1k PUs** |
-| Conversão JSON do Fetch (`responseSchema`) | Preço variável por PU baseado em inferência; cobrado separadamente, sem cota diária de extração |
+| Extração com Fetch e OCR - Free | Franquia diária base; itens não cobertos **$0,15/1k PUs** |
+| Extração com Fetch e OCR - Pro | Franquia diária **8× Free**; itens não cobertos **$0,05/1k PUs** |
+| Extração com Fetch e OCR - Max | Franquia diária **25× Free**; itens não cobertos **$0,03/1k PUs** |
+| Extração com Fetch e OCR - Ultimate | Franquia diária **50× Free**; itens não cobertos **$0,02/1k PUs** |
+| Conversão JSON do Fetch (`responseSchema`) | Preço variável por PU baseado em inferência; cobrado separadamente, sem franquia diária de extração |
 
-A conversão JSON opcional é medida separadamente em `jsonProcessingUnits` e não tem preço na tarifa de OCR. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some ambas as contagens e aplique a tarifa de OCR ao total.
+A conversão JSON opcional é medida separadamente em `jsonProcessingUnits` e não tem preço na tarifa de OCR. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some as duas contagens e aplique a tarifa de OCR ao total.
 
-Exemplos, assumindo itens não cobertos pela cota diária:
+Exemplos, assumindo itens não cobertos pela franquia diária:
 
 - Texto simples e Markdown não consomem PUs.
 - Uma página HTML informando `processingUnits: 23` custa $0,00115 no Pro.
-- Um PDF escaneado informando `processingUnits: 400` custa $0,06 no Free, $0,02 no Pro, $0,012 no Max e $0,008 no Ultimate. As PUs de OCR variam conforme cada documento.
+- Um PDF digitalizado informando `processingUnits: 400` custa $0,06 no Free, $0,02 no Pro, $0,012 no Max e $0,008 no Ultimate. As PUs de OCR variam com cada documento.
 
 ### Classificação de texto
 
@@ -1598,15 +1598,15 @@ Consulte [Busca na Web e no X](#web-and-x-search) para as cobranças de busca. A
 | [Memória](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md#memory) | Salvar ou substituir conteúdo: embedding de documento; busca semântica por `query`: embedding de consulta RAG; busca por `filter`: sem custo |
 | Solicitações avançadas | Sem cobrança separada |
 | Geração de documentos | Sem cobrança separada |
-| Geração de páginas da Web | Sem cobrança separada |
+| Geração de páginas web | Sem cobrança separada |
 
-## Cotas diárias incluídas
+## Franquias diárias incluídas
 
-Todos os planos incluem cotas diárias para embeddings RAG, reranking do Reflex e extração com Fetch/OCR. O uso além da cota é cobrado nas tarifas dos produtos. Compare as cotas em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Essas cotas não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
+Todos os planos incluem franquias diárias para embeddings RAG, reranking do Reflex e extração com Fetch/OCR. O uso além da franquia é cobrado nas tarifas dos produtos. Compare as franquias em [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances). Essas franquias não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
 
 ## Modelos de assinatura
 
-Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Utilizá-los nunca debita o saldo da conta; outros modelos são cobrados em suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
+Pro, Max, Ultimate e os [Planos de Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) incluem uma cota mensal para modelos de assinatura, os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; outros modelos são cobrados em suas tarifas. Quando a cota se esgota, ou em planos sem cota, solicitações a modelos de assinatura retornam `429 Too Many Requests`. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) e [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
 ## Armazenamento
 
@@ -1625,11 +1625,11 @@ Cada plano inclui armazenamento. No Pro, Max e Ultimate, o armazenamento além d
 
 Quando disponível, o cabeçalho de resposta `Consumed-Credits` informa o total cobrado pela solicitação em USD, por exemplo `Consumed-Credits: 0.000184`. O valor inclui todos os itens cobrados durante a solicitação.
 
-Um cabeçalho ausente não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md), não incluem esse cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
+Um cabeçalho ausente não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md), não incluem este cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
 
-## Desconto de Compartilhamento de dados
+## Desconto por Compartilhamento de Dados
 
-Contas que ativam o [Compartilhamento de dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) recebem um desconto de 10% em embeddings de consulta RAG e reranking enquanto o compartilhamento estiver ativado.
+Contas que ativam o [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md) recebem um desconto de 10% em embeddings de consulta RAG e reranking enquanto o compartilhamento estiver ativado.
 
 ## Pagamentos de assinatura pendentes
 
@@ -1637,15 +1637,17 @@ Se um checkout de assinatura estiver pendente, use o link de pagamento exibido n
 
 ## Renovação de assinatura
 
+Planos pagos são cobrados por um mês completo e renovam um mês após a confirmação do pagamento de cada ciclo. Fazer upgrade no meio do ciclo cobra os dias restantes do ciclo atual menos os dias não utilizados já pagos, mantendo a mesma data de renovação; downgrades e cancelamentos entram em vigor na próxima renovação.
+
 Se o pagamento da renovação falhar, todas as cotas incluídas são pausadas imediatamente, mesmo durante o período de graça. Modelos de assinatura param de aceitar solicitações sem cobrar seu saldo. OCR, embeddings RAG e reranking do Reflex são cobrados do seu saldo em tarifas normais.
 
-Pague a fatura de renovação na sua conta para retomar o uso das suas cotas restantes. Se você mudar de plano, as cotas do novo plano se aplicam quando a alteração entrar em vigor.
+Pague a fatura de renovação na sua conta para voltar a usar suas cotas restantes. Se você mudar de plano, as franquias do novo plano se aplicam quando a mudança entrar em vigor.
 
-Assinaturas em contas suspensas pela AIVAX não são renovadas automaticamente enquanto a conta estiver suspensa. Verifique sua assinatura após o acesso à conta ser restaurado.
+Assinaturas em contas suspensas pela AIVAX não renovam automaticamente enquanto a conta estiver suspensa. Verifique sua assinatura após o acesso à conta ser restaurado.
 
 ## Crédito de boas-vindas da assinatura
 
-Quando a AIVAX confirmar seu primeiro pagamento de assinatura, você recebe um crédito único no saldo regular da sua conta. O valor depende daquele primeiro plano:
+Quando a AIVAX confirma seu primeiro pagamento de assinatura, você recebe um crédito único no saldo regular da sua conta. O valor depende daquele primeiro plano:
 
 - **Coder Lite:** US$0,05
 - **Coder Plus:** US$0,50
@@ -1657,9 +1659,9 @@ Você pode usar o crédito por 365 dias para qualquer uso normalmente cobrado do
 
 Adicionar créditos cobra o valor escolhido mais a taxa do processador de pagamento e os [impostos sobre pagamentos](#taxes-on-payments). Apenas o valor escolhido é adicionado ao seu saldo. No Free, também é adicionada uma taxa de serviço de 5% do valor, com mínimo de $0,20; planos pagos não pagam taxa de serviço. Para cartões e Pix, a recarga mínima antes de taxas e impostos é o equivalente em USD a R$5,00. O painel mostra o mínimo atual e o total antes de você confirmar o pagamento.
 
-Quando disponível, selecione **Crypto** em **Add credits** para uma recarga única de pelo menos $10,00. O **Subtotal** exclui impostos. A **fatura da AIVAX** já inclui os créditos, qualquer taxa de serviço da AIVAX e impostos. Você paga as taxas de processamento e de rede da NOWPayments além dessa fatura. Por exemplo, uma recarga de $10,00 no Free lhe dá $10,00 em créditos e uma fatura da AIVAX de $12,11 antes das taxas de cripto.
+Quando disponível, selecione **Crypto** em **Add credits** para uma recarga única de pelo menos $10,00. O **Subtotal** exclui impostos. A **fatura AIVAX** já inclui os créditos, qualquer taxa de serviço AIVAX e impostos. Você paga as taxas de processamento e de rede da NOWPayments além dessa fatura. Por exemplo, uma recarga de $10,00 no Free dá a você $10,00 em créditos e uma fatura AIVAX de $12,11 antes das taxas de cripto.
 
-Escolha sua moeda e rede no checkout para ver o valor final. Algumas redes exigem um mínimo maior. Verifique se sua carteira entregará o valor total antes do vencimento da cotação, mesmo que cobre uma taxa de transferência separada. A AIVAX adiciona créditos somente após verificar o pagamento integral. Esta opção não cobra um cartão salvo nem altera a cobrança da assinatura.
+Escolha sua moeda e rede no checkout para ver o valor final. Algumas redes exigem um mínimo maior. Verifique se sua carteira entregará o valor total antes que a cotação expire, mesmo se cobrar uma taxa de transferência separada. A AIVAX adiciona créditos somente após verificar o pagamento integral. Esta opção não cobra um cartão salvo nem altera a cobrança da assinatura.
 
 ## Impostos sobre pagamentos
 
@@ -12325,15 +12327,16 @@ Alterações anunciadas que entram em vigor em uma data futura e podem exigir a�
 Alterações disruptivas:
 
 - **Modelos — Alias de orçamento do Google.** `@model-router/google:budget` agora seleciona o Gemini Helium em vez do Gemini 4 Hydrogen. Especifique `@google/gemini-4-hydrogen` para manter o modelo anterior e seu preço. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Assinaturas — Datas de cobrança mensal.** Novas assinaturas pagas são cobradas por um mês completo e renovam um mês após a confirmação do pagamento. Se você já é assinante, verifique **Minha conta → Assinatura → Próxima renovação** em vez de presumir uma cobrança no primeiro dia do mês. Consulte [Renovação de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura).
 
 Correções:
 
-- **Chat Completions — Motivos finais de conclusão.** O `finish_reason` final reflete o motivo do provedor tanto em respostas com streaming quanto sem streaming, incluindo `length` e `content_filter` quando fornecidos; o fallback existente é usado quando nenhum motivo é informado. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
+- **Chat Completions — Motivos finais de término.** O `finish_reason` final reflete o motivo do provedor tanto em respostas com streaming quanto sem streaming, incluindo `length` e `content_filter` quando fornecidos; o fallback existente é usado quando nenhum motivo é fornecido. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
 
 Alterações:
 
-- **Roteamento de modelos — Modelos sem censura.** Algumas ofertas agora usam uma tag de roteamento com o prefixo `openproviders.` no catálogo de modelos. As [listas de provedores permitidos](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md) existentes ainda aceitam a tag anterior.
-- **Modelos — Gemini Helium e Muse Glimmer 1.5.** Use `@google/gemini-helium` para texto, imagem, áudio, vídeo e entrada de arquivos com uma janela de contexto de 1M de tokens; use `@meta/muse-glimmer-1.5` para o modelo aberto de 30B com entrada de texto, imagem e vídeo e uma janela de contexto de 1M de tokens. Os preços e a disponibilidade atuais dos provedores são exibidos por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Roteamento de modelos — Modelos abliterados.** Algumas ofertas agora usam uma tag de roteamento com o prefixo `openproviders.` no catálogo de modelos. As [listas de provedores permitidos](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md) existentes ainda aceitam a tag anterior.
+- **Modelos — Gemini Helium e Muse Glimmer 1.5.** Use `@google/gemini-helium` para texto, imagem, áudio, vídeo e entrada de arquivos com uma janela de contexto de 1M de tokens; use `@meta/muse-glimmer-1.5` para o modelo aberto de 30B com entrada de texto, imagem e vídeo e uma janela de contexto de 1M de tokens. Os preços e a disponibilidade atuais de cada provedor são exibidos por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Sexta-feira, 18 de dezembro de 2026
 
@@ -12349,35 +12352,35 @@ Correções:
 
 Alterações:
 
-- **Cobrança — Preço de uso.** Nenhum acréscimo com base no plano se aplica às cobranças de uso em nenhum plano. Taxas de processamento de pagamento, impostos, cobranças de assinatura e qualquer taxa de serviço de recarga aplicável continuam a se aplicar; consulte [Preços dos produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Cobrança — Preço de uso.** Nenhum acréscimo baseado em plano se aplica às cobranças de uso em nenhum plano. Taxas de processamento de pagamento, impostos, cobranças de assinatura e qualquer taxa de serviço de recarga aplicável continuam se aplicando; consulte [Preço de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
 - **RAG — Resumos de resultados de busca.** Defina `includeSummary: true` em `POST /api/v2/query` para receber um [resumo da página](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md#page-summaries) focado nos seus termos de busca em `data.summary`. Cada resumo gerado é cobrado separadamente.
-- **Privacidade — Medição opcional de anúncios.** Se você aceitou anteriormente análises, pode revisar as [configurações de cookies](https://aivax.net/#cookie-settings) atualizadas antes que o Pixel da OpenAI meça visitas, registros e novas assinaturas. Você pode recusar sem perder o acesso à AIVAX.
-- **Cobrança — Recargas com criptomoeda.** Quando disponível, escolha **Crypto** em **Add credits** para adicionar US$ 10,00 ou mais sem cobrar um cartão salvo. Para novas [recargas com criptomoeda](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups), você paga as taxas de processamento e de rede da NOWPayments além da fatura da AIVAX.
+- **Privacidade — Medição opcional de anúncios.** Se você aceitou anteriormente a análise, pode revisar as [configurações de cookies](https://aivax.net/#cookie-settings) atualizadas antes que o Pixel da OpenAI meça visitas, registros e novas assinaturas. Você pode recusar sem perder o acesso à AIVAX.
+- **Cobrança — Recargas com criptomoeda.** Quando disponível, escolha **Crypto** em **Adicionar créditos** para adicionar US$ 10,00 ou mais sem cobrar um cartão salvo. Para novas [recargas com criptomoeda](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups), você paga as taxas de processamento e de rede da NOWPayments além da fatura da AIVAX.
 
 ## Quinta-feira, 17 de dezembro de 2026
 
 Alterações disruptivas:
-- **Free — Limite de tokens de entrada por hora.** Modelos integrados agora permitem 40 milhões de tokens de entrada por hora no Free e 100 milhões por hora no [Verified Free](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts). Se você atingir o limite por hora, aguarde as solicitações anteriores saírem da janela de uma hora antes de tentar novamente.
-- **Decisions — Alias mais recente do Jev.** `@typesafe/jev:latest` agora seleciona o Jev 1.16, que suporta entrada de imagem e perguntas de caixa delimitadora. Use `@typesafe/jev-1.14` para fixar a versão anterior. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Grátis — Limite de tokens de entrada por hora.** Modelos integrados agora permitem 40 milhões de tokens de entrada por hora no Grátis e 100 milhões por hora no [Grátis Verificado](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts). Se você atingir o limite por hora, aguarde as solicitações anteriores saírem da janela de uma hora antes de tentar novamente.
+- **Decisões — Alias mais recente do Jev.** `@typesafe/jev:latest` agora seleciona o Jev 1.16, que suporta entrada de imagem e perguntas de caixa delimitadora. Use `@typesafe/jev-1.14` para fixar a versão anterior. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Modelos de assinatura — Modelos Pareto distintos.** [Pareto Low](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) é selecionado primeiro, e o Pareto High deve usar um modelo diferente. Se apenas um modelo se qualificar, o High fica indisponível; tente novamente mais tarde ou use um ID de modelo de assinatura que suporte sua solicitação.
-- **Decisions — Alias do Gemini Decision.** `@google/gemini-decision:latest` agora seleciona o Gemini Decision 2. Use `@google/gemini-decision-1` para manter a versão anterior; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Alias do Gemini Decision.** `@google/gemini-decision:latest` agora seleciona o Gemini Decision 2. Use `@google/gemini-decision-1` para manter a versão anterior; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 
 Alterações:
 
 - **Inferência — Limites maiores de tokens de entrada.** Pro, Max e ambos os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) suportam mais tokens de entrada por minuto em modelos integrados. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#account-limits).
 - **Modelos de assinatura — Limites maiores de concorrência.** Você pode executar mais gerações em paralelo na sua conta sem alterar sua cota mensal. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#concurrent-generations-on-subscription-models).
-- **Model Gateway — Laboratórios e Provedores.** Navegue por modelos de texto por criador ou provedor de inferência, compare preços de entrada e saída por milhão de tokens e abra [detalhes do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) a partir de qualquer lista. O endpoint público Get Model Profiles fornece descrições, países da sede e links para sites e políticas oficiais quando disponíveis.
-- **Modelos — Mistral 5 Nano e Flash.** O catálogo agora inclui ambos os modelos de raciocínio multimodais, ambos com entrada de imagem. Os preços e a disponibilidade atuais dos provedores são exibidos por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Gateway de Modelos — Laboratórios e Provedores.** Navegue por modelos de texto por criador ou provedor de inferência, compare preços de entrada e saída por milhão de tokens e abra [detalhes do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) a partir de qualquer lista. O endpoint público Get Model Profiles fornece descrições, países de sede e links para sites e políticas oficiais quando disponíveis.
+- **Modelos — Mistral 5 Nano e Flash.** O catálogo agora inclui ambos os modelos multimodais de raciocínio, ambos com entrada de imagem. Os preços e a disponibilidade atuais de cada provedor são exibidos por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Quarta-feira, 16 de dezembro de 2026
 
 Alterações disruptivas:
 
 - **Assinaturas — Renovações com falha.** Se um pagamento de renovação falhar, os modelos de assinatura param de aceitar solicitações imediatamente e as tarifas normais se aplicam a OCR, embeddings de RAG e reranking do Reflex durante o período de graça. [Pague a fatura de renovação ou altere de plano](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura) para usar as cotas incluídas no seu plano.
-- **Decisions — Aliases mais recentes selecionam modelos mais novos.** `@liquid/d:latest`, `@nace-ai/drex:latest`, `@perplexity/pplx-decider:latest` e `@perplexity/pplx-decider-flash:latest` agora selecionam seus respectivos modelos mais novos, com preços e recursos diferentes. Fixe um nome de modelo canônico para manter uma versão específica; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Aliases mais recentes selecionam modelos mais novos.** `@liquid/d:latest`, `@nace-ai/drex:latest`, `@perplexity/pplx-decider:latest` e `@perplexity/pplx-decider-flash:latest` agora selecionam seus respectivos modelos mais novos, com preços e recursos diferentes. Fixe um nome de modelo canônico para manter uma versão específica; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Modelos — Nome estável do Solar Mini 4.5.** Use `@upstage/solar-mini4.5` em vez de `@upstage/solar-mini4.5-preview`. O nome anterior permanece disponível até 15 de janeiro de 2027; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-- **Decisions — Preço e descontinuação do Drex Max.** O preço de entrada para `@nace-ai/drex-max` aumenta de US$ 0,06 para US$ 0,12 por milhão de tokens, e o modelo é descontinuado. Revise os preços e migre para um modelo adequado; o Drex Max v2 suporta apenas texto e não é um substituto para entradas de imagem. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Modelos — Preço direto do GPT OSS.** Os preços diretos por milhão de tokens de entrada/saída/entrada em cache aumentam de US$ 0,15/0,60/0,075 para US$ 0,33/0,71/0,17 para o GPT OSS 120B, e de US$ 0,075/0,30/0,037 para US$ 0,17/0,36/0,09 para o GPT OSS 20B. Revise sua rota e orçamento ou escolha outro modelo; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Decisões — Preço e descontinuação do Drex Max.** O preço de entrada para `@nace-ai/drex-max` aumenta de US$ 0,06 para US$ 0,12 por milhão de tokens, e o modelo é descontinuado. Revise os preços e migre para um modelo adequado; o Drex Max v2 suporta apenas texto e não é um substituto para entradas de imagem. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Modelos — Preço direto do GPT OSS.** Os preços da rota direta por milhão de tokens de entrada/saída/entrada em cache aumentam de US$ 0,15/0,60/0,075 para US$ 0,33/0,71/0,17 para o GPT OSS 120B, e de US$ 0,075/0,30/0,037 para US$ 0,17/0,36/0,09 para o GPT OSS 20B. Revise sua rota e orçamento ou escolha outro modelo; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Reranking — Limites de contexto do Voyage.** O limite de contexto para Voyage Rerank 3 e 3 Lite diminui de 32.768 para 32.000 tokens. Encurte entradas que excedam o novo limite; consulte [Reranking](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
 
 Correções:
@@ -12385,20 +12388,20 @@ Correções:
 - **Conversas — Raciocínio separado.** A linha do tempo mostra o raciocínio armazenado em mensagens do assistente separadamente de respostas e chamadas de ferramentas. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 - **Chat Completions — Limites de contexto.** Trate `context_too_large` e `context_length_exceeded` como o mesmo erro de solicitação. Encurte a solicitação antes de tentar novamente; consulte [Solução de problemas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md).
 - **Chat Completions — Contagens de tokens em streaming.** O bloco final inclui dados de uso disponíveis quando uma resposta termina com chamadas de ferramentas. Esses tokens contam para os limites aplicáveis da chave de API pública. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
-- **Modelos — Metadados de recursos e ciclo de vida.** Recursos de modelo corrigidos, opções de esforço de raciocínio, datas de lançamento e rótulos de pré-visualização ou descontinuação; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Metadados de recursos e ciclo de vida.** Recursos de modelos corrigidos, opções de esforço de raciocínio, datas de lançamento e rótulos de pré-visualização ou descontinuação; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Reranking — Informações do modelo.** Faixas de preço da rota Cohere e limites por documento do Jina agora são descritos corretamente; consulte [Reranking](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
 
 Alterações:
 
 - **Testes Agênticos — Perfil rápido opcional.** Escolha o perfil opcional `fast`, somente texto, para avaliações; seu juiz retorna um resumo numérico conciso em `reasoning`, preservando o contrato existente de pontuação e resultado. Consulte [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#evaluation-settings).
-- **Cobrança — Crédito de boas-vindas por plano.** O [crédito único](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#crédito-de-boas-vindas-da-assinatura) para sua primeira assinatura paga agora é de US$ 0,05 para Coder Lite e US$ 0,50 para Coder Plus. Ele permanece US$ 1,00 para Pro, Max e Ultimate.
-- **Assinaturas — Gráficos de uso diário.** Em **Usage and limits**, compare contagens diárias de tokens por modelo e acompanhe a porcentagem da sua [cota mensal](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) usada em cada dia do ciclo atual.
-- **Conversas — Visualização da linha do tempo.** A linha do tempo substitui o modo Chat no inspetor de conversas e renderiza as mensagens conforme você rola. Para pesquisar todo o registro, use **Export as JSON**. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
+- **Cobrança — Crédito de boas-vindas por plano.** O [crédito único](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#crédito-de-boas-vindas-da-assinatura) para sua primeira assinatura paga agora é de US$ 0,05 para Coder Lite e US$ 0,50 para Coder Plus. Permanece US$ 1,00 para Pro, Max e Ultimate.
+- **Assinaturas — Gráficos de uso diário.** Em **Uso e limites**, compare contagens diárias de tokens por modelo e acompanhe a porcentagem da sua [cota mensal](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) usada em cada dia do ciclo atual.
+- **Conversas — Visualização da linha do tempo.** A linha do tempo substitui o modo Chat no inspetor de conversas e renderiza as mensagens conforme você rola. Para pesquisar todo o registro, use **Exportar como JSON**. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 - **Modelos — Qwen 3.8 Flash Next.** Use `@qwen/qwen3.8-flash-next` para entradas de texto, imagem e vídeo em [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
-- **Decisions — Avaliação de agentes e entradas multimodais.** Use `@langchain/raven-1` para avaliar execuções de agentes ou `@google/gemini-decision-2` para texto, imagens, áudio, vídeo e documentos. O Liquid d1.3 também aceita imagens; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Decisions — Novos modelos e opções gratuitas.** Adicionados Liquid d1.3 e d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 e Flash v1.3, e Baseten Mammoth 1. As opções Ant Digital e Perplexity têm preços base de token zero; ainda é necessário um saldo na conta. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Decisions — Mais opções de mídia.** Adicionado suporte documentado a imagem, áudio, vídeo ou documento a modelos selecionados. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Decisions — Extração e caixas delimitadoras.** Use modelos suportados para extrair valores estruturados ou localizar objetos em imagens, incluindo coordenadas de caixa normalizadas. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Avaliação de agentes e entradas multimodais.** Use `@langchain/raven-1` para avaliar execuções de agentes ou `@google/gemini-decision-2` para texto, imagens, áudio, vídeo e documentos. O Liquid d1.3 também aceita imagens; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Novos modelos e opções gratuitas.** Adicionados Liquid d1.3 e d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 e Flash v1.3, e Baseten Mammoth 1. As opções Ant Digital e Perplexity têm preços base de tokens zero; ainda é necessário um saldo na conta. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Mais opções de mídia.** Adicionado suporte documentado a imagem, áudio, vídeo ou documento a modelos selecionados. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Extração e caixas delimitadoras.** Use modelos suportados para extrair valores estruturados ou localizar objetos em imagens, incluindo coordenadas de caixa normalizadas. Consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Reranking — Amazon Rerank 1.0.** Use `@amazon/rerank-v1` para reranking de texto com até 1.000 documentos por solicitação; consulte [Reranking](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
 
 ## Terça-feira, 15 de dezembro de 2026
@@ -12411,17 +12414,17 @@ Correções:
 
 Correções:
 
-- **Modelos de assinatura — Taxa de transferência.** As estimativas de desempenho em [AIVAX Coder](https://coder.aivax.net/#models) refletem o desempenho recente do modelo; a cobrança e o uso da cota não são afetados.
+- **Modelos de assinatura — Throughput.** As estimativas de desempenho em [AIVAX Coder](https://coder.aivax.net/#models) refletem o desempenho recente dos modelos; a cobrança e o uso de cota não são afetados.
 
 Alterações:
 
-- **Console — Uso e limites na Conta.** Veja seu plano atual, saldo, armazenamento e uso da assinatura na aba Usage and limits da sua conta. A página anterior de Uso agora abre essa aba. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
-- **AIVAX Coder — Histórico de modelos de 48 horas.** Expanda um modelo na [tabela de comparação](https://coder.aivax.net/#models) para comparar taxa de transferência, latência, verificações de disponibilidade com falha e economia para o plano selecionado nas últimas 48 horas. Os gráficos marcam [valores estimados](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) com **≈**.
-- **Chat Completions — Busca em coleções e Bash virtual.** Com uma chave de API privada, você pode [pesquisar coleções com `knowledge`](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#rag) e [habilitar o Bash virtual com `sandboxing`](https://docs.aivax.net/pt-br/docs/tools/shell.md#enable-virtual-bash-for-one-request) para uma única solicitação, com ou sem um AI Gateway. A busca em coleções requer a permissão `RagRead`.
+- **Console — Uso e limites na Conta.** Veja seu plano atual, saldo, armazenamento e uso de assinatura na aba Uso e limites da sua conta. A página anterior de Uso agora abre essa aba. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
+- **AIVAX Coder — Histórico de modelos de 48 horas.** Expanda um modelo na [tabela de comparação](https://coder.aivax.net/#models) para comparar throughput, latência, verificações de disponibilidade com falha e economia do plano selecionado nas últimas 48 horas. Os gráficos marcam [valores estimados](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) com **≈**.
+- **Chat Completions — Busca em coleções e Bash virtual.** Com uma chave de API privada, você pode [pesquisar coleções com `knowledge`](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#rag) e [ativar o Bash virtual com `sandboxing`](https://docs.aivax.net/pt-br/docs/tools/shell.md#enable-virtual-bash-for-one-request) para uma única solicitação, com ou sem um AI Gateway. A busca em coleções requer a permissão `RagRead`.
 - **Modelos de assinatura — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` com sua [cota de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). A versão 1017 permanece disponível sob seu ID existente.
 - **Modelos — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` e `@model-router/deepseek:budget` agora selecionam `@deepseek/deepseek-v4.1-flash-1214` para [conclusões de chat](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md). Para manter a versão anterior e seu preço, especifique `@deepseek/deepseek-v4.1-flash-1017`.
 - **Modelos — DeepSeek V4.1 Flash 1214 Abliterated.** O catálogo lista `@deepseek/deepseek-v4.1-flash-1214-abliterated` separadamente com o recurso `Uncensored`. Verifique se há uma [rota de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) disponível antes de enviar solicitações.
-- **RAG — Validação de importação via WebSocket.** [Importações JSONL](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) podem relatar erros de criação de documentos quando um bloco atinge 300 linhas não em branco ou quando você envia `END`, em vez de após cada mensagem. Use `progress.committed` para acompanhar as linhas salvas e aguarde `completed` antes de considerar a importação bem-sucedida.
+- **RAG — Validação de importação via WebSocket.** [Importações JSONL](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) podem relatar erros de criação de documentos quando um bloco atinge 300 linhas não em branco ou quando você envia `END`, em vez de após cada mensagem. Use `progress.committed` para acompanhar as linhas salvas e aguarde `completed` antes de tratar a importação como bem-sucedida.
 
 ## Domingo, 13 de dezembro de 2026
 
@@ -12433,15 +12436,15 @@ Correções:
 Alterações:
 
 - **Privacidade — Entrega de e-mail da conta.** Além da Brevo, Despacho e Resend podem processar seu endereço de e-mail e o conteúdo da mensagem para entregar links de login, e-mails de recuperação de conta e notificações. Consulte [Processadores de Dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md).
-- **Privacidade — Análises opcionais.** Você pode aceitar, rejeitar ou alterar análises para o site, a documentação e o registro no console em [Configurações de cookies](https://aivax.net/#cookie-settings). Consulte a [política de privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
+- **Privacidade — Análise opcional.** Você pode aceitar, recusar ou alterar a análise para o site, a documentação e o registro no console em [Configurações de cookies](https://aivax.net/#cookie-settings). Consulte a [política de privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
 
 ## Sábado, 12 de dezembro de 2026
 
 Correções:
 
-- **Assinaturas — Crédito de upgrade.** Seja você ou seu parceiro a alterar seu plano, o preço do upgrade credita a parte não utilizada de cada pagamento de assinatura no mês atual, incluindo upgrades anteriores. Consulte [Preços dos produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
-- **Cobrança — Confirmação de pagamento.** Recargas de crédito e faturas únicas pagas perto do vencimento do checkout ainda podem ser confirmadas se a notificação de pagamento estiver atrasada. O prazo do checkout permanece o mesmo. Consulte [Preços dos produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
-- **Parceiros — Datas dos relatórios.** Relatórios de portfólio e uso do cliente mostram o intervalo de datas selecionado desde o primeiro carregamento, com a semana passada selecionada por padrão. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
+- **Assinaturas — Crédito de upgrade.** Seja você ou seu parceiro a alterar seu plano, o preço do upgrade credita a parte não utilizada de cada pagamento de assinatura no mês atual, incluindo upgrades anteriores. Consulte [Preço de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Cobrança — Confirmação de pagamento.** Recargas de crédito e faturas únicas pagas próximo ao vencimento do checkout ainda podem ser confirmadas se a notificação de pagamento estiver atrasada. O prazo do checkout permanece o mesmo. Consulte [Preço de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Parceiros — Datas dos relatórios.** Relatórios de portfólio e uso de clientes mostram o intervalo de datas selecionado desde o primeiro carregamento, com a semana passada selecionada por padrão. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
 
 Alterações:
 
@@ -12455,40 +12458,40 @@ Alterações disruptivas:
 
 Correções:
 
-- **Cobrança — Níveis de preço de tokens.** Para modelos com níveis de preço por tamanho de entrada, cada chamada de modelo com uso de tokens relatado é precificada pelo seu próprio tamanho de entrada, inclusive quando ferramentas acionam várias chamadas em uma geração.
+- **Cobrança — Faixas de preço de tokens.** Para modelos com faixas de preço por tamanho de entrada, cada chamada de modelo com uso de tokens relatado é precificada pelo seu próprio tamanho de entrada, inclusive quando ferramentas acionam várias chamadas em uma geração.
 
 Alterações:
 
 - **Modelos — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` para entrada de texto, imagem e arquivo com uma janela de contexto de 1.050.000 tokens. O alias `@model-router/openai:frontier` agora seleciona o GPT-6.3 Astra; use `@openai/gpt-6.2-astra` para permanecer na versão anterior. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
-- **Cobrança — Detalhes do pagamento e taxa de câmbio.** Novos links de checkout identificam pelo que você está pagando e mostram a taxa de câmbio de USD para BRL usada na cobrança. Consulte [Impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments).
+- **Cobrança — Detalhes de pagamento e taxa de câmbio.** Novos links de checkout identificam pelo que você está pagando e mostram a taxa de câmbio de USD para BRL usada na cobrança. Consulte [Impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments).
 
-- **Modelos — Variantes sem censura.** O catálogo lista as seguintes variantes com o recurso `Uncensored`: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated` e `@qwen/qwen3.8-27b-abliterated`. Verifique os provedores disponíveis de cada modelo antes de usar e selecione [Roteamento especial](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) se ele listar apenas provedores especiais.
+- **Modelos — Variantes abliteradas.** O catálogo lista as seguintes variantes com o recurso `Uncensored`: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated` e `@qwen/qwen3.8-27b-abliterated`. Verifique os provedores disponíveis de cada modelo antes de usar e selecione [Roteamento especial](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) se ele listar apenas provedores especiais.
 
-- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, portanto a redação e as sugestões podem diferir. Os formatos da API permanecem os mesmos, e as cobranças ainda dependem do modelo e dos tokens usados.
+- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, portanto o texto e as sugestões podem diferir. Os formatos da API permanecem os mesmos, e as cobranças ainda dependem do modelo e dos tokens usados.
 
 ## Quinta-feira, 10 de dezembro de 2026
 
 Alterações disruptivas:
 
-- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, portanto entradas e configurações suportadas podem mudar com ela; se sua integração requer um recurso específico, use um ID de modelo que o suporte em vez do alias. Ambos os aliases podem priorizar melhor valor para a mesma cota com base em tempos de resposta observados e qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, portanto entradas e configurações suportadas também podem mudar com ela; se sua integração requer um recurso específico, use um ID de modelo que o suporte em vez do alias. Ambos os aliases podem priorizar melhor valor para a mesma cota com base em tempos de resposta observados e qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
-- **Catálogo de modelos — Sinalizador gratuito legado e grupo de limite de taxa removidos.** O catálogo de modelos não inclui mais `flags.isFree` ou `rateLimitGroup`. Para identificar uma oferta gratuita, verifique o nível de preço aplicável de um provedor disponível para preços explícitos de entrada e saída zero e nenhum preço diferente de zero para entrada em cache ou áudio.
+- **Catálogo de modelos — Sinalizador legado gratuito e grupo de limite de taxa removidos.** O catálogo de modelos não inclui mais `flags.isFree` ou `rateLimitGroup`. Para identificar uma oferta gratuita, verifique a faixa de preço aplicável de um provedor disponível para preços explícitos de entrada e saída zero e nenhum preço não zero de entrada em cache ou áudio.
 
 Correções:
 
-- **Inferência — Fallback de provedor para entrada rejeitada.** Quando um provedor integrado rejeita uma solicitação com `422`, a AIVAX pode tentar outro provedor elegível para essa solicitação sem afetar o roteamento de outras solicitações. Consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+- **Inferência — Fallback de provedor para entrada rejeitada.** Quando um provedor integrado rejeita uma solicitação com `422`, a AIVAX pode tentar outro provedor elegível para essa solicitação sem afetar o roteamento de outras solicitações. Consulte [Roteamento de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
 Alterações:
 
-- **Inferência — Ofertas gratuitas de modelos.** Rotas de provedor com preço zero permanecem listadas, e o console marca modelos com uma oferta gratuita. Solicitações roteadas para um nível com preço zero estão sujeitas a 10% do limite de taxa de solicitação usual.
+- **Inferência — Ofertas gratuitas de modelos.** Rotas de provedor com preço zero permanecem listadas, e o console marca modelos com uma oferta gratuita. Solicitações roteadas para uma faixa com preço zero estão sujeitas a 10% do limite de taxa de solicitação usual.
 
 - **Parceiros — Ofertas de provedores.** Provedores de inferência interessados em oferecer modelos podem entrar em contato com a AIVAX para uma revisão de integração. O [guia de Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md) descreve como se candidatar e o que o catálogo deve conter; a candidatura não ativa o roteamento.
 
-- **Geração de imagem — Limites de referência específicos do modelo.** O catálogo de modelos relata `maxReferenceImages` para ajudar os clientes a permanecerem dentro do limite de imagens de referência suportado por cada modelo. Consulte [Limites de geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-and-limits).
+- **Geração de imagem — Limites de referência específicos do modelo.** O catálogo de modelos relata `maxReferenceImages` para ajudar os clientes a permanecer dentro do limite de imagens de referência suportado por cada modelo. Consulte [Limites de geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-and-limits).
 - **Geração de imagem — Novos modelos.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core e Lightning Image Turbo estão disponíveis para geração de imagem. Consulte [Geração de imagem](https://docs.aivax.net/pt-br/docs/generations/images.md).
 - **Transcrição de áudio — Novos modelos.** Use MAI-Transcribe 2.5, Cohere Transcribe 2, Transcribe 2 Nano e Whisper Large V3 Turbo para transcrição de áudio. Consulte [Transcrição de áudio](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
-- **Síntese de fala — Novos modelos.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 e 2.1 Flash, Deepgram Flux TTS e Aura 2, e MiniMax Speech 2.8 HD e Turbo. Consulte [Síntese de fala](https://docs.aivax.net/pt-br/docs/generations/speech.md).
+- **Síntese de voz — Novos modelos.** Use AssemblyAI TTS 1.1, Qwen3 TTS 1.7B, Qwen Audio 3.1 TTS Plus, MAI Voice 2.1 e 2.1 Flash, Deepgram Flux TTS e Aura 2, e MiniMax Speech 2.8 HD e Turbo. Consulte [Síntese de voz](https://docs.aivax.net/pt-br/docs/generations/speech.md).
 
 ## Quarta-feira, 9 de dezembro de 2026
 
@@ -12502,10 +12505,10 @@ Correções:
 
 Alterações:
 
-- **Console — Status de verificação da conta.** Verifique se sua conta está verificada em **My account → Account information → Account verification**. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts) para elegibilidade.
+- **Console — Status de verificação da conta.** Verifique se sua conta está verificada em **Minha conta → Informações da conta → Verificação da conta**. Consulte [Contas verificadas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts) para elegibilidade.
 
 - **Parceiros — Contas de clientes gerenciadas.** Parceiros autorizados podem revisar o status da conta do cliente, gerenciar planos, revisar relatórios e faturas e ganhar comissões em assinaturas pagas elegíveis enquanto os clientes mantêm a propriedade. Compras ou alterações de plano pago iniciadas pelo parceiro podem cobrar o método de pagamento salvo do cliente; consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
-- **Jurídico — Termos de Uso e Política de Privacidade atualizados (Revisão 1.6).** Adicionadas cláusulas cobrindo AIVAX Partners, contas de clientes gerenciadas, gerenciamento de assinaturas e desvinculação. Consulte [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) e [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
+- **Legal — Termos de Uso e Política de Privacidade atualizados (Revisão 1.6).** Adicionadas cláusulas cobrindo AIVAX Partners, contas de clientes gerenciadas, gerenciamento de assinatura e desvinculação. Consulte [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) e [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
 - **Modelos — Qwen 4 Max em modelos de assinatura.** Use `@aivax-subscription/qwen4-max` para executar o Qwen 4 Max na cota mensal de modelos de assinatura do plano em vez do saldo da conta. Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 - **Cobrança — Mínimo de recarga de crédito.** O mínimo agora é o equivalente em USD a R$ 5,00 antes de taxas e impostos, em vez de um US$ 3,00 fixo. O painel mostra o mínimo atual; consulte [Recargas de crédito](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
 - **Inferência — Mais opções de roteamento.** A página Modelos mostra rotas disponíveis e preços por token para modelos suportados. Algumas rotas do Gemini cobram por tokens de entrada, incluindo entrada em cache, sem cobrança por tokens de saída; consulte [Provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) para saber como selecionar uma rota.
@@ -12514,8 +12517,8 @@ Alterações:
 
 Alterações disruptivas:
 
-- **Decisions — Julia-1 removido.** `@supersonic-labs/julia-1` e seu alias `@supersonic-labs/julia:latest` não estão mais no catálogo de decisões semânticas, e solicitações que os nomeiam são rejeitadas. Selecione outro modelo em `GET /api/v1/information/decisions-models.json`, ou envie `@aivax/auto-lite` para seleção automática; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Planos — Permissão diária de decisão semântica removida.** Decisões semânticas agora são cobradas às tarifas normais por token de entrada em todos os planos, e nenhum modelo de decisão relata `subscriptionUsage: true`. As permissões diárias para embeddings de RAG, reranking do Reflex e extração de Fetch e OCR permanecem inalteradas; consulte [Permissões diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+- **Decisões — Julia-1 removido.** `@supersonic-labs/julia-1` e seu alias `@supersonic-labs/julia:latest` não estão mais no catálogo de decisões semânticas, e solicitações que os nomeiam são rejeitadas. Selecione outro modelo em `GET /api/v1/information/decisions-models.json`, ou envie `@aivax/auto-lite` para seleção automática; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Planos — Tolerância diária de decisão semântica removida.** Decisões semânticas agora são cobradas às tarifas normais por token de entrada em todos os planos, e nenhum modelo de decisão relata `subscriptionUsage: true`. As tolerâncias diárias para embeddings de RAG, reranking do Reflex e extração de Fetch e OCR permanecem inalteradas; consulte [Tolerâncias diárias de assinatura incluídas](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
 
 Alterações:
 
@@ -12535,29 +12538,29 @@ Alterações disruptivas:
 
 Correções:
 
-- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não pode aceitar sua entrada de arquivo. Se nenhum puder aceitá-la, o erro identifica a entrada não suportada quando esse motivo for conhecido; consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não pode aceitar sua entrada de arquivo. Se nenhum puder aceitar, o erro identifica a entrada não suportada quando esse motivo for conhecido; consulte [Roteamento de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
 Alterações:
 
-- **Conta — Uso por chave de API.** Em **My account → API Keys**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês civil atual; cobranças não atribuídas à chave não são incluídas. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
-- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Free; uploads além dessas cotas permanecem aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
-- **RAG — Limites de documentos por plano.** Pro permite 100× o limite de documentos por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
+- **Conta — Uso por chave de API.** Em **Minha conta → Chaves de API**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês civil atual; cobranças não atribuídas à chave não são incluídas. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
+- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Grátis; uploads além dessas cotas permanecem aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+- **RAG — Limites de documentos por plano.** Pro permite 100× o limite de documentos por conta do Grátis e 50× o limite por coleção do Grátis; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Grátis. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
 
 ## Quinta-feira, 3 de dezembro de 2026
 
 Alterações:
-- **OAuth — Escolha qual conta autorizar.** Use **Switch account** na tela de consentimento para escolher uma conta salva ou entrar com uma conta diferente. Após entrar, você retorna à mesma solicitação de autorização; consulte [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md).
+- **OAuth — Escolha qual conta autorizar.** Use **Alternar conta** na tela de consentimento para escolher uma conta salva ou entrar com uma conta diferente. Após entrar, você retorna à mesma solicitação de autorização; consulte [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md).
 
 ## Quarta-feira, 2 de dezembro de 2026
 
 Alterações disruptivas:
 
-- **Clientes de chat — URLs de webhook de mensagens anteriores param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitadas para Telegram, Z-API, Evolution API e Kapso. Copie a URL atual das configurações de integração e atualize-a no provedor, ou use **Update hooks** para o Telegram; consulte [URLs de webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
-- **Decisions — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de token `null` porque o modelo selecionado determina o preço. Se seu cliente requer preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
+- **Clientes de chat — URLs de webhook de mensagens anteriores param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitadas para Telegram, Z-API, Evolution API e Kapso. Copie a URL atual das configurações de integração e atualize-a no provedor, ou use **Atualizar hooks** para o Telegram; consulte [URLs de webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
+- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de tokens `null` porque o modelo selecionado determina o preço. Se seu cliente requer preços numéricos, use `?includeRouters=false`; consulte [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
 
 Correções:
 
-- **Batch — Itens de fluxo de trabalho rejeitados.** Itens rejeitados por causa de sua entrada terminam com um erro de execução sem pausar o fluxo de trabalho. Consulte [Fluxos de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md).
+- **Lote — Itens de fluxo de trabalho rejeitados.** Itens rejeitados por causa de sua entrada terminam com um erro de execução sem pausar o fluxo de trabalho. Consulte [Fluxos de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md).
 
 
 ---

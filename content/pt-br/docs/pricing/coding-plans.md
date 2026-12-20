@@ -1,5 +1,5 @@
 ---
-{title: Planos de Codificação,linkTitle: Planos de programação,weight: 20,group: Pricing,sourceHash: 8adf80a3686d4e5e,aliases: [/docs/pt-br/pricing/coding-plans.html]}
+{title: Planos de Programação,linkTitle: Planos de codificação,weight: 20,group: Pricing,sourceHash: f1ecaae7d5696f83,aliases: [/docs/pt-br/pricing/coding-plans.html]}
 ---
 
 # Planos de Codificação
@@ -21,7 +21,7 @@ Uma conta tem um plano por vez. Assinar um plano de codificação substitui o pl
 | Contexto máximo | — | — |
 | Cota de armazenamento | 50 MB | 100 MB |
 
-Um travessão (`—`) significa que o plano não impõe um limite. Os planos de codificação não têm limite diário de solicitações nem limite horário de tokens de entrada para modelos integrados.
+Um traço longo (`—`) significa que o plano não impõe um limite. Os planos de codificação não têm limite diário de solicitações nem limite horário de tokens de entrada para modelos integrados.
 
 Os preços não incluem os [impostos sobre pagamentos](product-pricing.md#taxes-on-payments). A cota funciona como a do Enterprise: ela é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Consulte [Cota mensal de modelos de assinatura](plans-and-limits.md#monthly-subscription-model-quota).
 
@@ -29,14 +29,14 @@ O uso que a cota de um plano de codificação compra depende do modelo e dos pro
 
 Recargas de crédito não têm taxa de serviço. Todos os outros limites são os mesmos do [Verified Free](plans-and-limits.md#verified-accounts), incluindo acesso a modelos, retenção, RAG, processamento de dados e as permissões diárias incluídas.
 
-## Escolhendo entre planos de codificação e Enterprise
+## Escolha entre planos de codificação e Enterprise
 
-Mudar de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Free, exceto o armazenamento, que segue a cota do plano de codificação. Antes de mudar, verifique se a conta se encaixa neles: a cota de armazenamento cai para o valor do plano de codificação, e gateways que usam modelos fora do grupo de baixo custo param de funcionar.
+Mudar de um plano Enterprise para um plano de codificação reduz todos os limites da plataforma para os valores do Free, exceto o armazenamento, que segue a cota do plano de codificação. Antes de trocar, verifique se a conta se enquadra neles: a cota de armazenamento cai para o valor do plano de codificação, e gateways que usam modelos fora do grupo de baixo preço param de funcionar.
 
 ## Assinatura
 
-Assine ou mude com a API de assinaturas, enviando `CoderLite` ou `CoderPlus` como o plano para [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lista todos os planos com sua `category`, `Enterprise` ou `Coding`.
+Assine ou troque com a API de assinaturas, enviando `CoderLite` ou `CoderPlus` como o plano para [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lista todos os planos com sua `category`, `Enterprise` ou `Coding`.
 
-A cobrança segue as mesmas regras dos planos Enterprise. Uma mudança para um plano com preço mensal mais alto é cobrada agora, com desconto dos dias não utilizados do plano atual. Uma mudança para um plano com preço mensal mais baixo entra em vigor na próxima renovação.
+A cobrança segue as mesmas regras dos planos Enterprise. Uma nova assinatura cobra o preço mensal integral e é renovada um mês após a confirmação do pagamento; uma mudança no meio do ciclo para um plano com preço mensal mais alto é cobrada agora pelos dias restantes do ciclo atual, descontando os dias não utilizados já pagos; uma mudança para um plano com preço mensal mais baixo entra em vigor na próxima renovação. Consulte [Renovação de assinatura](product-pricing.md#subscription-renewal).
 
 `GET /api/v1/accounts` informa o tipo de plano em `planType`: `Free`, `Enterprise` ou `Coding`.
