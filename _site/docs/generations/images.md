@@ -26,7 +26,7 @@ Control the output with these optional fields:
 - `format`: `png`, `jpeg` or `webp`. When omitted, the image keeps the format produced by the model.
 - `quality`: an integer that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
 
-Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
+Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has a `url` and the `cost` charged for it. When an image fails, its entry has a `null` URL and an `error` message. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
 Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-and-limits) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 

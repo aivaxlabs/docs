@@ -51,6 +51,8 @@ When a setting changes the level, the Collection Policy column lists each condit
 
 ## Inference
 
+For integrated text models, AIVAX sends the request content without adding the name or email address from your account profile. Providers may link requests using a pseudonymous account identifier. The content itself can identify you or your users. With BYOK, the provider can also link requests to the account that owns the key. See [what model providers receive](https://docs.aivax.net/docs/inference/providers.md#what-model-providers-receive).
+
 | Description | Collection Policy | Details |
 | --- | --- | --- |
 | [Chat completions and AI Gateways](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#response-and-conversation-records) | **Conversation logging enabled:** 🔴 Full<br>**Conversation logging disabled:** 🟡 Partial | **Conversations logging** in the account settings stores messages, tool calls, metadata, usage, and errors as conversations. It is disabled by default for new accounts. Set `allow_logging: false` to exclude a single request. Enable [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) to restrict integrated text models to providers with zero data retention terms. Auxiliary steps (content moderation, complexity routing, RAG query rewriting, the summary read aloud by chat clients, the rewrite of text with voice instructions for speech generation, and Media Injector) always run on zero data retention providers, even when the option is disabled. |

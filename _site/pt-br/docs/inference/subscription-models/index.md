@@ -4,5 +4,5 @@ Source: https://docs.aivax.net/pt-br/docs/inference/subscription-models/index.ht
 
 - [Visão Geral dos Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md)
 
-- [Integração Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
+- [Integração de Arnês](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
 

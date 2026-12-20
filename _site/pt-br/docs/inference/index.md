@@ -32,7 +32,12 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 - [Limites de Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md)
 - [Solução de problemas de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md)
 
-- [Provedores](https://docs.aivax.net/pt-br/docs/inference/providers.md)
+- [Fornecedores](https://docs.aivax.net/pt-br/docs/inference/providers.md)
+
+## Transportes de API
+
+- [OpenAI Respostas](https://docs.aivax.net/pt-br/docs/inference/transports/responses.md)
+- [Mensagens da Anthropic](https://docs.aivax.net/pt-br/docs/inference/transports/messages.md)
 
 ## Roteamento
 
@@ -57,14 +62,14 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 ## Clientes de Chat
 
 - [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
-- [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
+- [Gerenciando Sessões de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
 - [Cliente de Chat Web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md)
 - [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 
 ## Modelos de Assinatura
 
 - [Visão Geral dos Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md)
-- [Integração Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
+- [Integração de Arnês](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
 
 - [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md)
 

@@ -38,7 +38,7 @@ Choose a tag that is stable, unique per user or conversation, and not sensitive,
 
 ## Conversation token
 
-Each session has a conversation token that groups its exchanges into one stored [conversation](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). AIVAX creates and manages it; you never send it, unlike `conversation_token` in [session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md).
+Each session has a conversation token that groups its exchanges into one stored [conversation](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). AIVAX creates and manages it, so you do not need to send it when using a chat client. This differs from `conversation_token` in [session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md).
 
 The token is renewed when the conversation is cleared, by the web chat reset or by the `/reset` command in [integrations](https://docs.aivax.net/docs/inference/chat-clients/integrations.md#commands). The following messages are then recorded as a new conversation, even though the session and its `tag` stay the same.
 

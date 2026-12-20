@@ -10,9 +10,17 @@ Each model's providers are listed on the [Models page](https://aivax.net/models)
 
 Some providers are negotiated directly with AIVAX. Others are aggregators of other services, and AIVAX lists the providers available through them. In both cases, your AIVAX account rules apply to every provider. For example, [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) excludes any provider that does not declare zero data retention, regardless of how it is reached.
 
+## What model providers receive
+
+For integrated text models, AIVAX uses its own credentials with the provider. AIVAX does not add your account name or email address to the request. A provider may receive an identifier that lets it recognize requests from the same account without knowing your name.
+
+Providers see the content sent to the model. A signature in a document, a file path in a log, or a customer record returned by a tool can identify someone. Check the context your application adds, not just the prompt you type.
+
+With [Bring Your Own Key (BYOK)](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md), the provider can link requests to the account that owns the key.
+
 ## Data collection
 
-Providers can see the content of your requests. Depending on the provider, prompts and responses may be moderated, collected, retained, or used for training.
+Depending on the provider, prompts and responses may be moderated, collected, retained, or used for training.
 
 The Models page shows the data collection policy of each provider. The policy is declared by the provider itself; when a provider does not declare one, the platform classifies it as **unknown**.
 

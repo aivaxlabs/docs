@@ -43,7 +43,7 @@ This is the core path for an assistant that answers users. Start here when the a
 
 ### Inference and AI Gateways
 
-AIVAX exposes OpenAI-compatible model listing and chat completion endpoints. Use this layer when the application needs a generated response.
+Choose the API that matches your client: [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md) for `chat.completions.create`, [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) for `responses.create` or Codex, and [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) for `messages.create` or Claude Code.
 
 - Use a **direct model call** for exploration, one-off generation, or configuration that does not need to be reused.
 - Use an **AI Gateway** when the same model, instructions, RAG collections, skills, tools, moderation, or output behavior should serve multiple calls or users.
@@ -62,7 +62,7 @@ OpenAI-compatible SDK base URL:
 https://inference.aivax.net/v1
 ```
 
-Reference:
+Chat Completions reference:
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Inference%20(chat%20completions))
 

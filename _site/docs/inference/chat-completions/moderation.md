@@ -63,7 +63,7 @@ Allow users to describe accidents and injuries when asking for insurance coverag
 Treat requests for instructions to cause an accident or harm someone as dangerous content.
 ```
 
-Additional rules guide classification; they do not create a separate score or block an input directly. At least one category must have a sensitivity level above `0` for moderation to run. In the example above, enable **Dangerous content** so the safeguard score can produce a blocking decision.
+Additional rules guide classification; they do not create a separate score or block an input directly. At least one category must have a sensitivity level above `0` for moderation to run. For the accident and injury rules, enable **Dangerous content** so the rules can influence the moderation decision.
 
 Write rules as short policy statements with explicit allowed and disallowed cases. Do not include secrets, credentials, or private operational data because the rules are stored with the gateway configuration and sent to the safeguard model during moderation.
 

@@ -88,7 +88,7 @@ This is the core path for an assistant that answers users. Start here when the a
 
 ### Inference and AI Gateways
 
-AIVAX exposes OpenAI-compatible model listing and chat completion endpoints. Use this layer when the application needs a generated response.
+Choose the API that matches your client: [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md) for `chat.completions.create`, [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) for `responses.create` or Codex, and [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) for `messages.create` or Claude Code.
 
 - Use a **direct model call** for exploration, one-off generation, or configuration that does not need to be reused.
 - Use an **AI Gateway** when the same model, instructions, RAG collections, skills, tools, moderation, or output behavior should serve multiple calls or users.
@@ -107,7 +107,7 @@ OpenAI-compatible SDK base URL:
 https://inference.aivax.net/v1
 ```
 
-Reference:
+Chat Completions reference:
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Inference%20(chat%20completions))
 
@@ -2434,7 +2434,7 @@ Rerankers reorder an existing set of candidate documents for a query. They do no
 
 ## Rerank documents directly
 
-Authenticate with an [AIVAX API key](https://docs.aivax.net/docs/authentication.md) and send a query with the candidate document strings. The API returns the candidates in relevance order. Each result keeps its input position, so you can map it back to your application data.
+Authenticate with an [AIVAX API key](https://docs.aivax.net/docs/authentication.md) and send a query with the candidate document strings. The API returns the candidates in relevance order. Each result includes its original input position, so you can map it back to your application data.
 
 Use direct reranking when candidates are dynamic, come from another search system, or do not need to be stored in an AIVAX collection. Use managed semantic search when AIVAX should retrieve candidates from a persistent corpus.
 
@@ -2556,7 +2556,7 @@ The sections below describe what each resource does and when to use it. [Process
 The gateway's model is either an integrated AIVAX model or a model served by your own provider key (BYOK).
 
 - **Integrated models** use `baseAddress: "@integrated"` and a model name such as `@openai/gpt-5-mini`. AIVAX selects the provider, bills the account, and applies [provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
-- **BYOK models** use the base address of an OpenAI-compatible provider endpoint, your provider `apiKey`, and the provider's model name. AIVAX still runs the gateway pipeline, but the provider bills you directly and provider routing does not apply. BYOK requests use the plan's BYOK rate limit; see [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
+- **BYOK models** use the base address of an OpenAI-compatible provider endpoint, your provider `apiKey`, and the provider's model name. AIVAX still runs the gateway pipeline, but the provider can link requests to the account that owns the key and bills you directly. Provider routing does not apply. BYOK requests use the plan's BYOK rate limit; see [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md).
 
 Use an integrated model unless you need a model, contract, or region that only your provider account offers. See [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) for how the model is identified.
 
@@ -2843,7 +2843,7 @@ console.log(response.choices[0].message.content);
 
 Replace `my-gateway:50c3` with your gateway's full ID or slug.
 
-OpenAI-compatible inference uses `/v1/chat/completions`. The stateless `/v1/responses` endpoint and the Anthropic-compatible `/v1/messages` endpoint are also available; only function tools are supported in both.
+These examples use `/v1/chat/completions`. For `client.responses.create`, see [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) (`/v1/responses`). For `client.messages.create`, see [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) (`/v1/messages`). The Anthropic SDK expects the base URL **without** `/v1`.
 
 ## Send AIVAX fields
 
@@ -2938,7 +2938,9 @@ Source: https://docs.aivax.net/docs/inference/chat-completions/concepts.html
 
 AIVAX exposes an OpenAI-compatible `chat/completions` API with additional AIVAX parameters. The additions are optional and are designed to support gateways, RAG, built-in tools, structured responses, multimodal pre-processing, provider routing, and billing metadata.
 
-These pages cover the request contract. Use an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) when the same configuration must be reused or centrally managed.
+This section covers Chat Completions. For other clients, see [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) (`POST /v1/responses`) or [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) (`POST /v1/messages`).
+
+Use an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) when the same configuration must be reused or centrally managed.
 
 ## Direct call or gateway
 
@@ -4199,7 +4201,7 @@ Allow users to describe accidents and injuries when asking for insurance coverag
 Treat requests for instructions to cause an accident or harm someone as dangerous content.
 ```
 
-Additional rules guide classification; they do not create a separate score or block an input directly. At least one category must have a sensitivity level above `0` for moderation to run. In the example above, enable **Dangerous content** so the safeguard score can produce a blocking decision.
+Additional rules guide classification; they do not create a separate score or block an input directly. At least one category must have a sensitivity level above `0` for moderation to run. For the accident and injury rules, enable **Dangerous content** so the rules can influence the moderation decision.
 
 Write rules as short policy statements with explicit allowed and disallowed cases. Do not include secrets, credentials, or private operational data because the rules are stored with the gateway configuration and sent to the safeguard model during moderation.
 
@@ -4389,7 +4391,7 @@ If the request still fails, verify in this order:
 
 After a stream starts, the HTTP status is already `200`. A failure is reported as a final chunk with `finish_reason: "error"` and an `error` object with `code` and `message`, followed by `[DONE]`. Check for this chunk instead of relying on the status code; see [Streaming](https://docs.aivax.net/docs/inference/chat-completions/streaming.md#errors-during-a-stream).
 
-For context overflow, check `error.code` during streaming or `error.type` in an HTTP error response. AIVAX reports `context_length_exceeded`. If your client also receives `context_too_large`, handle it the same way: shorten the conversation, reduce attachments or lower the output limit before retrying.
+For context overflow, check both `error.type` and `error.code` in HTTP error responses and streamed error chunks. Either field may be `context_too_large` or `context_length_exceeded`; AIVAX preserves the rejection message and any original `type` and `code` fields supplied by the provider. Shorten the conversation, reduce attachments or lower the output limit before retrying.
 
 For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
 
@@ -4410,6 +4412,140 @@ For subscription models, Chat Completions can automatically retry some interrupt
 
 ---
 
+Source: https://docs.aivax.net/docs/inference/transports/responses.html
+
+# OpenAI Responses
+
+Use `POST /v1/responses` with the OpenAI Responses SDK or [Codex](https://docs.aivax.net/docs/inference/subscription-models/integration.md#codex). AIVAX follows the Open Responses format: send `input` and read `output` instead of the `messages` and `choices` fields used by [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
+
+## Send a request
+
+Install `openai` with `python -m pip install openai`. Set `AIVAX_API_KEY` to your private AIVAX API key and `AIVAX_MODEL` to an integrated model name or an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) ID or slug. Include `/v1` in the SDK base URL.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["AIVAX_API_KEY"],
+    base_url="https://inference.aivax.net/v1",
+)
+
+response = client.responses.create(
+    model=os.environ["AIVAX_MODEL"],
+    instructions="Reply in one sentence.",
+    input="Why does bread rise?",
+)
+print(response.output_text)
+```
+
+`output_text` is an SDK convenience property. In the raw JSON, look for `message` items in `output` and read the `text` of their `output_text` content parts. The first item can be a reasoning item or a function call instead of a message.
+
+## Continue a conversation
+
+The endpoint is stateless. AIVAX does not support `previous_response_id`. Send the full history in `input`, including the previous output and the new question. For example, to follow up on the request above:
+
+```python
+follow_up = client.responses.create(
+    model=os.environ["AIVAX_MODEL"],
+    instructions="Reply in one sentence.",
+    input=[
+        {"role": "user", "content": "Why does bread rise?"},
+        *response.output,
+        {"role": "user", "content": "What happens without yeast?"},
+    ],
+)
+print(follow_up.output_text)
+```
+
+If you use AIVAX's `conversation_token`, reuse it to restore server-side tool state. It does not replace the conversation history.
+
+## Call a function
+
+Declare each tool with `type: "function"`, `name`, `description` and `parameters` at the top level of the tool object. When `output` contains a `function_call`, validate its arguments and run the function in your application. Append the response output to the history, then add a `function_call_output` item with the same `call_id` and the result in `output` for each call.
+
+AIVAX ignores other tool types, including `web_search`, `custom` and `namespace`. It also ignores input items other than `message`, `function_call`, `function_call_output` and `reasoning`.
+
+## Stream the response
+
+Set `stream=True` in the SDK to receive server-sent events. The stream starts with `response.created`. Check the final event: `response.completed` indicates success, while `response.incomplete` and `response.failed` require separate handling. To collect the result later instead, use [async generation](https://docs.aivax.net/docs/inference/batch/async-generations.md) without streaming.
+
+## API reference
+
+`POST /v1/responses` is also available at `POST /api/v1/responses`.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Inference%20(responses))
+
+---
+
+Source: https://docs.aivax.net/docs/inference/transports/messages.html
+
+# Anthropic Messages
+
+Use `POST /v1/messages` with the Anthropic SDK or [Claude Code](https://docs.aivax.net/docs/inference/subscription-models/integration.md#claude-code). Send the conversation in `messages` and put system instructions in the top-level `system` field, not in a message with the `system` role.
+
+## Send a request
+
+Install `anthropic` with `python -m pip install anthropic`. Set `AIVAX_API_KEY` to your private AIVAX API key and `AIVAX_MODEL` to an integrated model name or an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) ID or slug. **Omit `/v1` from the base URL** because the Anthropic SDK appends `/v1/messages`.
+
+```python
+import os
+from anthropic import Anthropic
+
+client = Anthropic(
+    api_key=os.environ["AIVAX_API_KEY"],
+    base_url="https://inference.aivax.net",
+)
+
+messages = [{"role": "user", "content": "Why does bread rise?"}]
+reply = client.messages.create(
+    model=os.environ["AIVAX_MODEL"],
+    max_tokens=512,
+    system="Reply in one sentence.",
+    messages=messages,
+)
+
+for block in reply.content:
+    if block.type == "text":
+        print(block.text)
+```
+
+The response is an assistant message. Its `content` array can contain `thinking` and `tool_use` blocks as well as `text`. Check each block's type before reading it.
+
+## Continue a conversation
+
+For a follow-up question, preserve the entire assistant reply, not just the text you displayed. Append it to `messages` before the next user turn:
+
+```python
+messages.append({"role": "assistant", "content": reply.content})
+messages.append({"role": "user", "content": "What happens without yeast?"})
+
+follow_up = client.messages.create(
+    model=os.environ["AIVAX_MODEL"],
+    max_tokens=512,
+    system="Reply in one sentence.",
+    messages=messages,
+)
+```
+
+## Handle client tools
+
+Define each tool in `tools` with a `name`, `description` and `input_schema`. If the assistant returns `tool_use` blocks, append the assistant message to the history, validate each block's `input` and run the requested tools in your application. In the next `user` message, send a `tool_result` block for each call. Set `tool_use_id` to the corresponding `tool_use` block's `id` and put the result in `content`.
+
+AIVAX ignores Anthropic server tools and predefined tools such as `web_search_20250305` and `bash_20250124`. It also ignores unsupported blocks such as `redacted_thinking`, `server_tool_use` and `tool_reference`. To run tools on AIVAX, configure [built-in tools](https://docs.aivax.net/docs/inference/chat-completions/built-in-tools.md) on an AI Gateway.
+
+## Stream the message
+
+Set `stream=True` in the SDK to receive server-sent events. After `message_start`, collect each block's `content_block_delta` events between `content_block_start` and `content_block_stop`. A successful stream ends with `message_delta` and `message_stop`. To collect the result later instead, use [async generation](https://docs.aivax.net/docs/inference/batch/async-generations.md) without streaming.
+
+## API reference
+
+`POST /v1/messages` is also available at `POST /api/v1/messages`.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Inference%20(Anthropic%20messages))
+
+---
+
 Source: https://docs.aivax.net/docs/inference/providers.html
 
 # Providers
@@ -4422,9 +4558,17 @@ Each model's providers are listed on the [Models page](https://aivax.net/models)
 
 Some providers are negotiated directly with AIVAX. Others are aggregators of other services, and AIVAX lists the providers available through them. In both cases, your AIVAX account rules apply to every provider. For example, [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) excludes any provider that does not declare zero data retention, regardless of how it is reached.
 
+## What model providers receive
+
+For integrated text models, AIVAX uses its own credentials with the provider. AIVAX does not add your account name or email address to the request. A provider may receive an identifier that lets it recognize requests from the same account without knowing your name.
+
+Providers see the content sent to the model. A signature in a document, a file path in a log, or a customer record returned by a tool can identify someone. Check the context your application adds, not just the prompt you type.
+
+With [Bring Your Own Key (BYOK)](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md), the provider can link requests to the account that owns the key.
+
 ## Data collection
 
-Providers can see the content of your requests. Depending on the provider, prompts and responses may be moderated, collected, retained, or used for training.
+Depending on the provider, prompts and responses may be moderated, collected, retained, or used for training.
 
 The Models page shows the data collection policy of each provider. The policy is declared by the provider itself; when a provider does not declare one, the platform classifies it as **unknown**.
 
@@ -4620,6 +4764,8 @@ Enable **Zero data retention providers only** in the dashboard account settings 
 Providers that are not classified as zero data retention are excluded before `allowed_providers` and `preset` are applied. When the model has no zero data retention provider available, the request fails instead of falling back to another provider. In that case, choose a model with a zero data retention provider or disable the option.
 
 ## What it does not change
+
+A zero retention provider still sees the prompt and any identifying details in it. See [what model providers receive](https://docs.aivax.net/docs/inference/providers.md#what-model-providers-receive).
 
 The option applies to text inference. It does not change conversation logging; use `allow_logging` or the account's conversation logging setting for that.
 
@@ -5258,7 +5404,7 @@ See [Chat client sessions limits](https://docs.aivax.net/docs/pricing/plans-and-
 
 In the web client, a rejected message returns an error. In integrations, the user receives a system message in the chat explaining the limit.
 
-Set both deliberately. Values that are too permissive increase cost and exposure to abuse; values that are too strict hurt the user experience.
+Set chat client limits deliberately. Values that are too permissive increase cost and exposure to abuse; values that are too strict hurt the user experience.
 
 ## Before you go public
 
@@ -5315,7 +5461,7 @@ Choose a tag that is stable, unique per user or conversation, and not sensitive,
 
 ## Conversation token
 
-Each session has a conversation token that groups its exchanges into one stored [conversation](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). AIVAX creates and manages it; you never send it, unlike `conversation_token` in [session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md).
+Each session has a conversation token that groups its exchanges into one stored [conversation](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). AIVAX creates and manages it, so you do not need to send it when using a chat client. This differs from `conversation_token` in [session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md).
 
 The token is renewed when the conversation is cleared, by the web chat reset or by the `/reset` command in [integrations](https://docs.aivax.net/docs/inference/chat-clients/integrations.md#commands). The following messages are then recorded as a new conversation, even though the session and its `tag` stay the same.
 
@@ -5761,6 +5907,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 | Model | Input budget |
 | --- | --- |
+| Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
+| DeepSeek V4.1 Flash 1214 Abliterated (Preview)<br>`@aivax-subscription/deepseek-v4.1-flash-1214-abliterated` | 500K tokens |
 | DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
 | DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
@@ -5777,6 +5925,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 ## Availability
 
+AIVAX is testing models marked **Preview** in the subscription and may remove them without prior notice. To identify them in `GET /api/v1/information/models.json`, check that both `flags.isSubscription` and `flags.isPreview` are `true`.
+
 If you need a specific subscription model, use its model ID instead of a Pareto alias. If a request fails, retry it later or use another subscription model or a regular integrated model.
 
 ## When the quota is exhausted
@@ -5787,7 +5937,9 @@ When the quota is exhausted, or the plan does not include it, a request to a sub
 
 ## Data retention
 
-Subscription models are not zero data retention. Prompts sent to them are collected and kept for an indefinite period. According to the providers' terms, they are not used for training.
+AIVAX does not send suppliers the name or email address from your AIVAX profile. Suppliers may recognize requests from the same account by an identifier. Your coding agent can still reveal your identity through the context it sends, such as a file path containing your username. Review [what model providers receive](https://docs.aivax.net/docs/inference/providers.md#what-model-providers-receive) before sharing project files.
+
+Subscription models are not zero data retention. Suppliers keep prompts indefinitely. According to the providers' terms, they are not used for training.
 
 With [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) enabled, requests to subscription models fail. Do not send personal, confidential, or regulated data to these models unless that retention is acceptable. AIVAX's own records follow the account's conversation logging setting; see [Data Processors](https://docs.aivax.net/docs/legal/third-party-processors.md#inference).
 
@@ -5832,7 +5984,7 @@ Subscription models appear in the picker with the rest of the catalog, and their
 
 ## Codex
 
-The Codex CLI speaks the OpenAI Responses API, which AIVAX serves at `/v1/responses`. Declare AIVAX as a provider in `~/.codex/config.toml`:
+The Codex CLI uses the [OpenAI Responses API](https://docs.aivax.net/docs/inference/transports/responses.md), which AIVAX serves at `/v1/responses`. Declare AIVAX as a provider in `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aivax"
@@ -5853,7 +6005,7 @@ Codex does not know the AIVAX models, so set `model_context_window` yourself and
 
 ## Claude Code
 
-The Claude Code CLI targets the Anthropic Messages API, which AIVAX serves at `/v1/messages`. Point Claude Code at AIVAX through the `env` block of `~/.claude/settings.json`, or through the same variables exported in your shell:
+The Claude Code CLI targets the [Anthropic Messages API](https://docs.aivax.net/docs/inference/transports/messages.md), which AIVAX serves at `/v1/messages`. Point Claude Code at AIVAX through the `env` block of `~/.claude/settings.json`, or through the same variables exported in your shell:
 
 ```json
 {
@@ -8102,7 +8254,7 @@ Control the output with these optional fields:
 - `format`: `png`, `jpeg` or `webp`. When omitted, the image keeps the format produced by the model.
 - `quality`: an integer that sets the `jpeg` or `webp` encoding quality. It has no effect on `png`. When the image is converted and `quality` is omitted, 90 is used.
 
-Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has the image `url`, the `cost` charged for it and, when it failed, an `error` message with a `null` URL. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
+Each prompt group returns `images`, the URLs of the delivered images, and `outputs`, one entry per requested image in request order. Each entry has a `url` and the `cost` charged for it. When an image fails, its entry has a `null` URL and an `error` message. The group `cost` is the sum charged for that prompt. A request can succeed with some failed images, so check `outputs`.
 
 Supply reference images when the selected model supports them and the output must follow an existing subject, style, or composition. Each entry is a public HTTP(S) URL or a `data:image/png`, `data:image/jpeg`, `data:image/webp`, or `data:image/gif` base64 data URI. See [Pricing and limits](#pricing-and-limits) for request limits. References guide the result; they do not guarantee identity preservation, so inspect the output before publishing.
 
@@ -8812,7 +8964,7 @@ Messy sources, such as tables without headers, OCR output, rambling transcripts,
 
 ## Prepare source text
 
-Supply complete source text whenever possible, cleaned as described above.
+Supply complete source text whenever possible. Fix headings and remove boilerplate before submitting messy sources.
 
 Segments target about 300 tokens and cover the whole document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
 
@@ -11380,10 +11532,10 @@ Source: https://docs.aivax.net/docs/legal/privacy-policy.html
 
 # Privacy Policy
 
-Revision: 1.9
-Effective date: Upon publication of revision 1.9
-Previous update: December 13, 2026
-Last updated: December 18, 2026
+Revision: 1.10
+Effective date: Upon publication of revision 1.10
+Previous update: December 18, 2026
+Last updated: December 20, 2026
 
 ---
 
@@ -11532,6 +11684,10 @@ AIVAX uses third-party services for infrastructure, object storage, transactiona
 
 When selecting a model or enabling a tool, the Account Manager may cause content to be sent to the selected model provider, aggregator, or tool provider. AIVAX does not control third-party policies and recommends prior review.
 
+**What model providers learn about users.** For integrated text models, including AIVAX Coder subscription models, AIVAX limits the Account Data it shares with providers. AIVAX authenticates requests with its own provider credentials and does not include the name or email address from the AIVAX account profile. A provider may receive a pseudonymous identifier that lets it link requests from the same account without telling it who owns the account.
+
+This does not guarantee anonymity. Prompts, attachments, and context added by an application or tool may identify the Account Manager or an end user. With Bring Your Own Key (BYOK), the provider can also associate requests with the provider account linked to that key.
+
 Data-handling classifications that AIVAX shows for a provider or model, including "zero data retention" and not using prompts for training, reproduce what the provider or aggregator declares. AIVAX does not audit, verify, or guarantee these declarations. Each third party handles data under its own terms and security practices, and, to the maximum extent permitted by law, AIVAX is not responsible for a third party's failure to comply with them or for security incidents that occur in a third party's systems.
 
 When AIVAX becomes aware of a security incident that directly or indirectly involves a model or tool provider, AIVAX may suspend routing to that provider until the provider clarifies the incident. Models or features that depend on that provider may be unavailable during the suspension.
@@ -11661,6 +11817,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
 | 1.8 | Upon publication | Described optional analytics, campaign attribution and cookie choices |
 | 1.9 | Upon publication | Added optional ad measurement with the OpenAI Pixel |
+| 1.10 | Upon publication | Clarified what model providers can learn about users from account identifiers, request content, and BYOK credentials |
 
 ---
 
@@ -11996,6 +12153,8 @@ When a setting changes the level, the Collection Policy column lists each condit
 
 ## Inference
 
+For integrated text models, AIVAX sends the request content without adding the name or email address from your account profile. Providers may link requests using a pseudonymous account identifier. The content itself can identify you or your users. With BYOK, the provider can also link requests to the account that owns the key. See [what model providers receive](https://docs.aivax.net/docs/inference/providers.md#what-model-providers-receive).
+
 | Description | Collection Policy | Details |
 | --- | --- | --- |
 | [Chat completions and AI Gateways](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#response-and-conversation-records) | **Conversation logging enabled:** 🔴 Full<br>**Conversation logging disabled:** 🟡 Partial | **Conversations logging** in the account settings stores messages, tool calls, metadata, usage, and errors as conversations. It is disabled by default for new accounts. Set `allow_logging: false` to exclude a single request. Enable [Zero data retention providers only](https://docs.aivax.net/docs/inference/routing/zdr.md) to restrict integrated text models to providers with zero data retention terms. Auxiliary steps (content moderation, complexity routing, RAG query rewriting, the summary read aloud by chat clients, the rewrite of text with voice instructions for speech generation, and Media Injector) always run on zero data retention providers, even when the option is disabled. |
@@ -12071,6 +12230,17 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Sunday, December 20th, 2026
+
+Breaking changes:
+
+- **Chat Completions — Context errors.** For context overflow, HTTP and streamed errors preserve the provider's rejection message and any original `type` and `code` fields; check both fields for `context_too_large` or `context_length_exceeded` before automatically shortening a conversation. See [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
+
+Changes:
+
+- **Subscription models — Two Preview models.** Claude Haiku 5.5 and DeepSeek V4.1 Flash 1214 Abliterated use your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
+- **Inference — More Grand Anak routes.** For supported models, you can select additional token-priced routes using `allowed_providers`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
 ## Saturday, December 19th, 2026
 
 Breaking changes:
@@ -12135,7 +12305,6 @@ Breaking changes:
 Fixes:
 
 - **Conversations — Separate reasoning.** The timeline shows reasoning stored in assistant messages separately from answers and tool calls. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
-- **Chat Completions — Context limits.** Treat `context_too_large` and `context_length_exceeded` as the same request error. Shorten the request before retrying; see [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
 - **Chat Completions — Streaming token counts.** The final chunk includes available usage data when a response ends with tool calls. These tokens count toward applicable public API key limits. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
 - **Models — Capabilities and lifecycle metadata.** Corrected model capabilities, reasoning-effort options, release dates and preview or deprecation labels; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Reranking — Model information.** Cohere route price ranges and Jina per-document limits are now described correctly; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).

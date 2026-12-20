@@ -33,7 +33,7 @@ Subscription models appear in the picker with the rest of the catalog, and their
 
 ## Codex
 
-The Codex CLI speaks the OpenAI Responses API, which AIVAX serves at `/v1/responses`. Declare AIVAX as a provider in `~/.codex/config.toml`:
+The Codex CLI uses the [OpenAI Responses API](https://docs.aivax.net/docs/inference/transports/responses.md), which AIVAX serves at `/v1/responses`. Declare AIVAX as a provider in `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aivax"
@@ -54,7 +54,7 @@ Codex does not know the AIVAX models, so set `model_context_window` yourself and
 
 ## Claude Code
 
-The Claude Code CLI targets the Anthropic Messages API, which AIVAX serves at `/v1/messages`. Point Claude Code at AIVAX through the `env` block of `~/.claude/settings.json`, or through the same variables exported in your shell:
+The Claude Code CLI targets the [Anthropic Messages API](https://docs.aivax.net/docs/inference/transports/messages.md), which AIVAX serves at `/v1/messages`. Point Claude Code at AIVAX through the `env` block of `~/.claude/settings.json`, or through the same variables exported in your shell:
 
 ```json
 {

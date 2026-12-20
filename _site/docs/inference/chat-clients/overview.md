@@ -45,7 +45,7 @@ See [Chat client sessions limits](https://docs.aivax.net/docs/pricing/plans-and-
 
 In the web client, a rejected message returns an error. In integrations, the user receives a system message in the chat explaining the limit.
 
-Set both deliberately. Values that are too permissive increase cost and exposure to abuse; values that are too strict hurt the user experience.
+Set chat client limits deliberately. Values that are too permissive increase cost and exposure to abuse; values that are too strict hurt the user experience.
 
 ## Before you go public
 

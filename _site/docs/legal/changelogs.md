@@ -12,6 +12,17 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Sunday, December 20th, 2026
+
+Breaking changes:
+
+- **Chat Completions — Context errors.** For context overflow, HTTP and streamed errors preserve the provider's rejection message and any original `type` and `code` fields; check both fields for `context_too_large` or `context_length_exceeded` before automatically shortening a conversation. See [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
+
+Changes:
+
+- **Subscription models — Two Preview models.** Claude Haiku 5.5 and DeepSeek V4.1 Flash 1214 Abliterated use your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
+- **Inference — More Grand Anak routes.** For supported models, you can select additional token-priced routes using `allowed_providers`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
 ## Saturday, December 19th, 2026
 
 Breaking changes:
@@ -76,7 +87,6 @@ Breaking changes:
 Fixes:
 
 - **Conversations — Separate reasoning.** The timeline shows reasoning stored in assistant messages separately from answers and tool calls. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
-- **Chat Completions — Context limits.** Treat `context_too_large` and `context_length_exceeded` as the same request error. Shorten the request before retrying; see [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
 - **Chat Completions — Streaming token counts.** The final chunk includes available usage data when a response ends with tool calls. These tokens count toward applicable public API key limits. See [Chat Completions](https://docs.aivax.net/docs/inference/chat-completions/concepts.md).
 - **Models — Capabilities and lifecycle metadata.** Corrected model capabilities, reasoning-effort options, release dates and preview or deprecation labels; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Reranking — Model information.** Cohere route price ranges and Jina per-document limits are now described correctly; see [Reranking](https://docs.aivax.net/docs/rag/reranking.md).

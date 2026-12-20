@@ -32,6 +32,11 @@ Source: https://docs.aivax.net/docs/inference/index.html
 - [Inference Limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md)
 - [Troubleshooting Inference](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md)
 
+## API transports
+
+- [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md)
+- [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md)
+
 - [Providers](https://docs.aivax.net/docs/inference/providers.md)
 
 ## Routing

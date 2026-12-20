@@ -4,7 +4,9 @@ Source: https://docs.aivax.net/docs/inference/chat-completions/concepts.html
 
 AIVAX exposes an OpenAI-compatible `chat/completions` API with additional AIVAX parameters. The additions are optional and are designed to support gateways, RAG, built-in tools, structured responses, multimodal pre-processing, provider routing, and billing metadata.
 
-These pages cover the request contract. Use an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) when the same configuration must be reused or centrally managed.
+This section covers Chat Completions. For other clients, see [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) (`POST /v1/responses`) or [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) (`POST /v1/messages`).
+
+Use an [AI Gateway](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md) when the same configuration must be reused or centrally managed.
 
 ## Direct call or gateway
 

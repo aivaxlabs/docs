@@ -8,7 +8,7 @@ Rerankers reorder an existing set of candidate documents for a query. They do no
 
 ## Rerank documents directly
 
-Authenticate with an [AIVAX API key](https://docs.aivax.net/docs/authentication.md) and send a query with the candidate document strings. The API returns the candidates in relevance order. Each result keeps its input position, so you can map it back to your application data.
+Authenticate with an [AIVAX API key](https://docs.aivax.net/docs/authentication.md) and send a query with the candidate document strings. The API returns the candidates in relevance order. Each result includes its original input position, so you can map it back to your application data.
 
 Use direct reranking when candidates are dynamic, come from another search system, or do not need to be stored in an AIVAX collection. Use managed semantic search when AIVAX should retrieve candidates from a persistent corpus.
 

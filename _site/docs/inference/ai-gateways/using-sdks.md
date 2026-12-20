@@ -44,7 +44,7 @@ console.log(response.choices[0].message.content);
 
 Replace `my-gateway:50c3` with your gateway's full ID or slug.
 
-OpenAI-compatible inference uses `/v1/chat/completions`. The stateless `/v1/responses` endpoint and the Anthropic-compatible `/v1/messages` endpoint are also available; only function tools are supported in both.
+These examples use `/v1/chat/completions`. For `client.responses.create`, see [OpenAI Responses](https://docs.aivax.net/docs/inference/transports/responses.md) (`/v1/responses`). For `client.messages.create`, see [Anthropic Messages](https://docs.aivax.net/docs/inference/transports/messages.md) (`/v1/messages`). The Anthropic SDK expects the base URL **without** `/v1`.
 
 ## Send AIVAX fields
 
