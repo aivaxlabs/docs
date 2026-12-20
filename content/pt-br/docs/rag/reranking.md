@@ -1,52 +1,52 @@
 ---
-{title: Rerankers,linkTitle: Rerankers,weight: 60,group: RAG and collections,sourceHash: 45c98540780ae36f,aliases: [/docs/pt-br/rag/reranking.html]}
+{title: Reordenadores,linkTitle: Reordenadores,weight: 60,group: RAG and collections,sourceHash: "9824493793199583",aliases: [/docs/pt-br/rag/reranking.html]}
 ---
 
-# Rerankers
+# Reordenadores
 
-Os rerankers reordenam um conjunto existente de documentos candidatos para uma consulta. Eles não buscam em uma coleção nem recuperam texto que esteja ausente da entrada. Use a API de reranking autônomo quando seu aplicativo já possuir os candidatos, ou use a [Busca Semântica](semantic-search.md) para recuperar candidatos de uma coleção AIVAX antes de reranká-los.
+Reordenadores reordenam um conjunto existente de documentos candidatos para uma consulta. Eles não pesquisam uma coleção nem recuperam texto que esteja ausente da entrada. Use a API de reordenação autônoma quando sua aplicação já possui os candidatos, ou use [Busca Semântica](semantic-search.md) para recuperar candidatos de uma coleção AIVAX antes de reordená-los.
 
-O [Reflex](reflex.md) é a experiência de busca sem coleção da AIVAX e o ranker padrão para a API de reranking autônomo. Consulte o guia do Reflex para classificação estilo recuperação sem gerenciar uma coleção.
+[Reflex](reflex.md) é a experiência de busca sem coleção da AIVAX e o reordenador padrão para a API de reordenação autônoma. Consulte o guia do Reflex para classificação no estilo de recuperação sem gerenciar uma coleção.
 
-## Rerankar documentos diretamente
+## Reordene documentos diretamente
 
-Autentique-se com uma [chave de API da AIVAX](../authentication.md) e envie uma consulta com as strings dos documentos candidatos. A API retorna os candidatos em ordem de relevância. Cada resultado mantém sua posição de entrada, permitindo mapeá-lo de volta aos dados do seu aplicativo.
+Autentique-se com uma [chave de API AIVAX](../authentication.md) e envie uma consulta com as strings dos documentos candidatos. A API retorna os candidatos em ordem de relevância. Cada resultado inclui sua posição original de entrada, para que você possa mapeá-lo de volta aos dados da sua aplicação.
 
-Use o reranking direto quando os candidatos forem dinâmicos, vierem de outro sistema de busca ou não precisarem ser armazenados em uma coleção AIVAX. Use a busca semântica gerenciada quando a AIVAX deve recuperar candidatos de um corpus persistente.
+Use a reordenação direta quando os candidatos forem dinâmicos, vierem de outro sistema de busca ou não precisarem ser armazenados em uma coleção AIVAX. Use a busca semântica gerenciada quando a AIVAX deve recuperar candidatos de um corpus persistente.
 
-Para o contrato suportado de solicitação, resposta, autenticação e erro, consulte a Referência da API:
+Para o contrato de solicitação, resposta, autenticação e erro suportado, use a Referência da API:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Rerank%20documents&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-## Construa candidatos dignos de ranking
+## Construa candidatos que valham a pena reordenar
 
-O reranking apenas reordena o que recebe, portanto, a qualidade dos candidatos define o teto. Mantenha cada string candidata focada em uma única ideia — um parágrafo ou uma seção curta, em vez de uma página inteira — para que a pontuação de relevância reflita um tópico específico em vez de uma média sobre muitos. Quando os candidatos vêm de chunking (segmentação), prefira limites que preservem declarações completas; consulte [Segmentação de texto](../data-processing/text-segmentation.md).
+A reordenação apenas reordena o que recebe, portanto a qualidade dos candidatos define o teto. Mantenha cada string de candidato focada em uma ideia — um parágrafo ou uma seção curta em vez de uma página inteira — para que a pontuação de relevância reflita um tópico em vez de uma média sobre muitos. Quando os candidatos vierem de segmentação, prefira limites que preservem declarações completas; consulte [Segmentação de texto](../data-processing/text-segmentation.md).
 
 Use a [lista de verificação do pipeline RAG](https://aivax.net/blog/a-vector-database-is-not-a-rag-system/) para distinguir falhas de preparação, recuperação e ordenação.
 
-Envie candidatos suficientes para cobrir respostas plausíveis: recupere em excesso primeiro e depois classifique com precisão. Use `top_n` para manter apenas o topo da lista classificada e `min_score` para descartar resultados de cauda com baixa relevância. Calibre esse limite com suas próprias consultas, pois as escalas de pontuação diferem entre rankers e um corte ajustado em uma carga de trabalho raramente se transfere para outra.
+Envie candidatos suficientes para cobrir respostas plausíveis: recupere em excesso primeiro, depois classifique com precisão. Use `top_n` para manter apenas o início da lista classificada e `min_score` para descartar resultados de cauda com baixa relevância. Calibre esse limite nas suas próprias consultas, pois as escalas de pontuação diferem entre reordenadores e um corte ajustado em uma carga de trabalho raramente se transfere para outra.
 
 ## Geração assíncrona
 
-Adicione `"async": true` para colocar o reranking em fila. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado mais tarde ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para enfileirar a reordenação. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
-  "query": "Qual é a capital da França?",
+  "query": "What is the capital of France?",
   "documents": [
-    "Paris é a capital da França.",
-    "Londres é a capital da Inglaterra."
+    "Paris is the capital of France.",
+    "London is the capital of England."
   ],
   "async": true
 }
 ```
 
-## Escolhendo um reranker
+## Escolhendo um reordenador
 
-Comece com o reranker padrão, a menos que tenha uma razão medida para selecionar outra opção disponível. O padrão é o Reflex; as alternativas incluem correspondência léxica, fusão de ranks recíprocos de vários sinais e cross-encoders de terceiros. A fusão (`rrf`) é apenas para recuperação e é rejeitada por este endpoint: ela existe para combinar sinais dentro da busca em coleção, não para classificação autônoma.
+Comece com o reordenador padrão, a menos que tenha um motivo mensurável para selecionar outra opção disponível. O padrão é o Reflex; as alternativas incluem correspondência lexical, fusão de classificação recíproca de vários sinais e cross-encoders de terceiros. A fusão (`rrf`) é apenas para recuperação e é rejeitada por este endpoint: ela existe para combinar sinais dentro da busca em coleção, não para classificação autônoma.
 
-Para comparar opções, defina um conjunto de consultas representativas com documentos relevantes conhecidos da sua própria carga de trabalho — cobrindo seus idiomas, comprimentos de documentos e jargões — e meça se trocar os rankers move o documento correto para cima. Se o documento relevante estiver ausente dos candidatos completamente, nenhum ranker pode recuperá-lo; melhore a recuperação de candidatos, o chunking, a formulação da consulta ou a contagem de candidatos antes de comparar rerankers.
+Para comparar opções, fixe um conjunto de consultas representativas com documentos relevantes conhecidos da sua própria carga de trabalho — cobrindo seus idiomas, comprimentos de documentos e jargões — e meça se a troca de reordenadores move o documento correto para cima. Se o documento relevante estiver totalmente ausente dos candidatos, nenhum reordenador pode recuperá-lo; melhore a recuperação de candidatos, a segmentação, a formulação da consulta ou a quantidade de candidatos antes de comparar reordenadores.
 
-Para separar falhas de candidato ausente de falhas de má ordenação antes de adicionar um reranker, consulte [Preciso de um reranker para RAG?](https://aivax.net/blog/semantic-search-vs-reranking/). Para julgar quando o Reflex é suficiente, consulte [como o Reflex compara com os outros rerankers neste endpoint](https://aivax.net/blog/reflex-retrieval-built-for-recurring-documents/).
+Para separar falhas de candidatos ausentes de falhas de ordenação ruim antes de adicionar um reordenador, consulte [Preciso de um reordenador para RAG?](https://aivax.net/blog/semantic-search-vs-reranking/). Para avaliar quando o Reflex é suficiente, consulte [como o Reflex se compara com os outros reordenadores neste endpoint](https://aivax.net/blog/reflex-retrieval-built-for-recurring-documents/).
 
-Para disponibilidade atual, opções suportadas e limites de conta, consulte a Referência da API e [Planos e Limites](../pricing/plans-and-limits.md).
+Para disponibilidade atual, opções suportadas e limites da conta, consulte a Referência da API e [Planos e Limites](../pricing/plans-and-limits.md).

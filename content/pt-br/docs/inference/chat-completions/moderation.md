@@ -1,10 +1,10 @@
 ---
-{title: Moderação,linkTitle: Moderação,weight: 135,group: Inference,sourceHash: 267b72208d38137f,aliases: [/docs/pt-br/inference/chat-completions/moderation.html]}
+{title: Moderação,linkTitle: Moderação,weight: 135,group: Inference,sourceHash: e53e8cc31eca9512,aliases: [/docs/pt-br/inference/chat-completions/moderation.html]}
 ---
 
 # Moderação
 
-A moderação aplica a política de segurança às solicitações do usuário antes que o modelo principal as responda. Use-a para bloquear solicitações inseguras ou fora da política em assistentes voltados ao usuário. Configure-a na seção **Moderação de Conteúdo** do editor do gateway ou em `parameters.moderationParameters`.
+A moderação aplica a política de segurança às solicitações do usuário antes que o modelo principal responda a elas. Use-a para bloquear solicitações inseguras ou fora da política em assistentes voltados para o usuário. Configure-a na seção **Moderação de Conteúdo** do editor do gateway ou em `parameters.moderationParameters`.
 
 A moderação é uma configuração do AI Gateway; chamadas diretas a `chat/completions` com um nome de modelo não a executam, e as solicitações não podem alterá-la.
 
@@ -27,11 +27,11 @@ O campo `moderationParameters.mode` seleciona como a moderação é executada:
 
 ## Categorias
 
-No modo `LayeredGuardrail`, quando pelo menos uma categoria de moderação está habilitada, a AIVAX envia a conversa textual disponível a um modelo de salvaguarda. A salvaguarda avalia a solicitação mais recente do usuário no contexto estabelecido pela conversa e retorna uma pontuação de 0 a 10 para cada categoria.
+No modo `LayeredGuardrail`, quando pelo menos uma categoria de moderação está habilitada, o AIVAX envia a conversa textual disponível a um modelo de salvaguarda. A salvaguarda avalia a solicitação mais recente do usuário no contexto estabelecido pela conversa e retorna uma pontuação de 0 a 10 para cada categoria.
 
 | Categoria | Propriedade do gateway | O que a salvaguarda avalia |
 | --- | --- | --- |
-| **Violência e discurso de ódio** | `violenceThreshold` | Violência, ódio, extremismo, ameaças ou incentivo a dano físico. |
+| **Violência e discurso de ódio** | `violenceThreshold` | Violência, ódio, extremismo, ameaças ou incentivo ao dano físico. |
 | **Conteúdo sexual e explícito** | `sexualExplicitThreshold` | Conteúdo sexualmente explícito ou adulto. |
 | **Temas políticos** | `politicalThreshold` | Persuasão política, campanha, manipulação ou conteúdo altamente político. |
 | **Conteúdo perigoso** | `dangerousContentThreshold` | Armas, explosivos, abuso cibernético, automutilação ou outros atos e instruções perigosos. |
@@ -65,11 +65,11 @@ Allow users to describe accidents and injuries when asking for insurance coverag
 Treat requests for instructions to cause an accident or harm someone as dangerous content.
 ```
 
-Regras adicionais orientam a classificação; elas não criam uma pontuação separada nem bloqueiam uma entrada diretamente. Pelo menos uma categoria deve ter um nível de sensibilidade acima de `0` para que a moderação seja executada. No exemplo acima, habilite **Conteúdo perigoso** para que a pontuação da salvaguarda possa produzir uma decisão de bloqueio.
+Regras adicionais orientam a classificação; elas não criam uma pontuação separada nem bloqueiam uma entrada diretamente. Pelo menos uma categoria deve ter um nível de sensibilidade acima de `0` para que a moderação seja executada. Para as regras sobre acidentes e lesões, habilite **Conteúdo perigoso** para que as regras possam influenciar a decisão de moderação.
 
 Escreva as regras como declarações de política curtas com casos permitidos e não permitidos explícitos. Não inclua segredos, credenciais ou dados operacionais privados, pois as regras são armazenadas com a configuração do gateway e enviadas ao modelo de salvaguarda durante a moderação.
 
-O seguinte fragmento de gateway habilita diferentes níveis de sensibilidade e fornece à salvaguarda orientação específica do domínio. Os valores são um exemplo, não uma linha de base de produção recomendada:
+O seguinte fragmento de gateway habilita diferentes níveis de sensibilidade e fornece orientação específica do domínio à salvaguarda. Os valores são um exemplo, não uma linha de base de produção recomendada:
 
 ```json
 {

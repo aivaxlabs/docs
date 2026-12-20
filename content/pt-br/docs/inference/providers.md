@@ -1,5 +1,5 @@
 ---
-{title: Provedores,linkTitle: Fornecedores,weight: 3,group: Inference,sourceHash: e649272449269df8,aliases: [/docs/pt-br/inference/providers.html]}
+{title: Fornecedores,linkTitle: Fornecedores,weight: 3,group: Inference,sourceHash: f7238f721f1aeb68,aliases: [/docs/pt-br/inference/providers.html]}
 ---
 
 # Provedores
@@ -12,9 +12,17 @@ Os provedores de cada modelo estão listados na [página de Modelos](https://aiv
 
 Alguns provedores são negociados diretamente com a AIVAX. Outros são agregadores de outros serviços, e a AIVAX lista os provedores disponíveis através deles. Em ambos os casos, as regras da sua conta AIVAX se aplicam a todos os provedores. Por exemplo, [somente provedores com retenção zero de dados](/docs/pt-br/inference/routing/zdr.md) exclui qualquer provedor que não declare retenção zero de dados, independentemente de como ele é acessado.
 
+## O que os provedores de modelos recebem
+
+Para modelos de texto integrados, a AIVAX usa suas próprias credenciais com o provedor. A AIVAX não adiciona o nome ou o endereço de e-mail da sua conta à solicitação. Um provedor pode receber um identificador que permite reconhecer solicitações da mesma conta sem saber o seu nome.
+
+Os provedores veem o conteúdo enviado ao modelo. Uma assinatura em um documento, um caminho de arquivo em um log ou um registro de cliente retornado por uma ferramenta pode identificar alguém. Verifique o contexto que sua aplicação adiciona, não apenas o prompt que você digita.
+
+Com [Bring Your Own Key (BYOK)](/docs/pt-br/inference/ai-gateways/concepts.md), o provedor pode vincular solicitações à conta que possui a chave.
+
 ## Coleta de dados
 
-Os provedores podem ver o conteúdo das suas solicitações. Dependendo do provedor, prompts e respostas podem ser moderados, coletados, retidos ou usados para treinamento.
+Dependendo do provedor, prompts e respostas podem ser moderados, coletados, retidos ou usados para treinamento.
 
 A página de Modelos mostra a política de coleta de dados de cada provedor. A política é declarada pelo próprio provedor; quando um provedor não declara uma, a plataforma a classifica como **desconhecida**.
 
@@ -28,9 +36,9 @@ Para manter conteúdo sensível longe de provedores que retêm dados, você cont
 
 Um **modelo abliterado** é uma versão de um modelo de linguagem modificada para reduzir ou remover algumas de suas restrições de segurança integradas. Ele pode responder a solicitações que o modelo original recusaria. Isso coloca maior responsabilidade sobre você para controlar o que o modelo pode acessar e como suas respostas são usadas.
 
-Ao usar um modelo abliterado, você declara que o usará **apenas para fins lícitos e autorizados e em um ambiente controlado**. Limite o acesso a usuários autorizados e forneça ao modelo apenas os dados e ferramentas necessários para a tarefa. Por exemplo, se o modelo redigir uma resposta para um cliente, verifique se a resposta não contém dados pessoais de nenhum outro cliente antes de enviá-la.
+Ao usar um modelo abliterado, você declara que o usará **apenas para fins lícitos e autorizados e em um ambiente controlado**. Limite o acesso a usuários autorizados e forneça ao modelo apenas os dados e ferramentas necessários para a tarefa. Por exemplo, se o modelo redigir uma resposta para um cliente, verifique se a resposta não contém dados pessoais de outro cliente antes de enviá-la.
 
-A disposição do modelo para responder não lhe dá permissão para usar ou divulgar as informações em sua resposta. A [Política de Privacidade](/docs/pt-br/legal/privacy-policy.md#18-use-limitations-and-prohibited-content), os [Termos de Uso](/docs/pt-br/legal/terms-of-service.md) e a [política de coleta de dados](#data-collection) do provedor ainda se aplicam.
+A disposição do modelo para responder não lhe dá permissão para usar ou divulgar as informações em sua resposta. A [Política de Privacidade](/docs/pt-br/legal/privacy-policy.md#18-use-limitations-and-prohibited-content), os [Termos de Uso](/docs/pt-br/legal/terms-of-service.md) e a [política de coleta de dados do provedor](#data-collection) ainda se aplicam.
 
 ## Provedores de menor custo
 
@@ -46,8 +54,8 @@ Quando um provedor é suspeito de servir um modelo diferente, a AIVAX o verifica
 
 ## Provedores especiais
 
-[Provedores especiais](/docs/pt-br/inference/routing/special-providers.md) são frequentemente endpoints dedicados cujos operadores concordaram diretamente com a AIVAX em fornecer os modelos. Por esse motivo, eles são classificados como **ocultos**, e sua identidade não é divulgada. A AIVAX permanece comprometida com a qualidade e a autenticidade desses provedores, que estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).
+[Provedores especiais](/docs/pt-br/inference/routing/special-providers.md) geralmente são endpoints dedicados cujos operadores concordaram diretamente com a AIVAX para fornecer os modelos. Por esse motivo, eles são classificados como **ocultos**, e sua identidade não é divulgada. A AIVAX permanece comprometida com a qualidade e a autenticidade desses provedores, que estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).
 
 ## Provedores de modelos de assinatura
 
-[Modelos de assinatura](/docs/pt-br/inference/subscription-models/overview.md) são servidos por endpoints dedicados especiais de um pool interno de provedores. Eles usam a [cota mensal de modelos de assinatura](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota) do seu plano e estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).
+[Modelos de assinatura](/docs/pt-br/inference/subscription-models/overview.md) são servidos por endpoints dedicados especiais de um pool interno de provedores. Eles usam a [cota mensal de modelos de assinatura do seu plano](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota) e estão sujeitos às verificações descritas em [Autenticidade do modelo](#model-authenticity).

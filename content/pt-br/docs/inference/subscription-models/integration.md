@@ -1,5 +1,5 @@
 ---
-{title: Integração Harness,linkTitle: Integração de harness,weight: 20,sourceHash: 6d54fa6e7e0ba831,aliases: [/docs/pt-br/inference/subscription-models/integration.html]}
+{title: Integração de Arnês,linkTitle: Integração de harness,weight: 20,sourceHash: eeb1bd7bfed2558a,aliases: [/docs/pt-br/inference/subscription-models/integration.html]}
 ---
 
 # Integração com harness
@@ -16,7 +16,7 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 
 Todo modelo de assinatura:
 
-- tem um orçamento de entrada e um orçamento de saída por geração que, juntos, formam a janela de contexto total; consulte [limites de contexto e saída](overview.md#pricing-and-limits);
+- tem um orçamento de entrada e um orçamento de saída por geração que juntos formam a janela de contexto total; consulte [limites de contexto e saída](overview.md#pricing-and-limits);
 - aceita os esforços de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash e MiniMax M4 também aceitam `xhigh` e `medium`);
 - é identificado por `flags.isSubscription` ou `_details.provider_model.subscription`.
 
@@ -26,7 +26,7 @@ Consulte [Modelos de assinatura](/docs/pt-br/inference/subscription-models/overv
 
 ## Avi
 
-O Avi é um cliente desktop da AIVAX com um provedor AIVAX dedicado, portanto o endpoint e a lista de modelos já estão registrados.
+O Avi é um cliente de desktop da AIVAX com um provedor AIVAX dedicado, portanto o endpoint e a lista de modelos já estão registrados.
 
 1. Abra **Settings**, depois **AIVAX**, e entre com sua conta, via OAuth ou com uma chave de API.
 2. No composer, abra o seletor de modelos e escolha uma entrada do provedor **AIVAX**.
@@ -35,7 +35,7 @@ Modelos de assinatura aparecem no seletor junto com o restante do catálogo, e s
 
 ## Codex
 
-O Codex CLI fala a API Responses da OpenAI, que a AIVAX serve em `/v1/responses`. Declare a AIVAX como provedor em `~/.codex/config.toml`:
+O Codex CLI usa a [OpenAI Responses API](/docs/pt-br/inference/transports/responses.md), que a AIVAX serve em `/v1/responses`. Declare a AIVAX como provedor em `~/.codex/config.toml`:
 
 ```toml
 model_provider = "aivax"
@@ -56,7 +56,7 @@ O Codex não conhece os modelos AIVAX, portanto defina `model_context_window` vo
 
 ## Claude Code
 
-O Claude Code CLI tem como alvo a API Messages da Anthropic, que a AIVAX serve em `/v1/messages`. Aponte o Claude Code para a AIVAX por meio do bloco `env` de `~/.claude/settings.json` ou por meio das mesmas variáveis exportadas no seu shell:
+O Claude Code CLI tem como alvo a [Anthropic Messages API](/docs/pt-br/inference/transports/messages.md), que a AIVAX serve em `/v1/messages`. Aponte o Claude Code para a AIVAX por meio do bloco `env` de `~/.claude/settings.json` ou por meio das mesmas variáveis exportadas no seu shell:
 
 ```json
 {
@@ -114,10 +114,10 @@ Se uma requisição falhar na contabilidade de uso em streaming, adicione `"comp
 
 O VS Code inclui um provedor **Custom Endpoint** de primeira parte para Bring Your Own Key, que aceita qualquer endpoint Chat Completions, Responses ou Anthropic Messages.
 
-1. Abra a visualização Chat, abra o seletor de modelos e escolha **Manage Language Models** (ou execute **Chat: Manage Language Models** a partir da Command Palette).
+1. Abra a visualização de Chat, abra o seletor de modelos e escolha **Manage Language Models** (ou execute **Chat: Manage Language Models** na Paleta de Comandos).
 2. Escolha **Add Models** e depois **Custom Endpoint**.
 3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave da AIVAX e adicione os nomes dos modelos.
-4. Selecione os modelos no seletor do Chat.
+4. Selecione os modelos no seletor de Chat.
 
 Os modelos são armazenados em `chatLanguageModels.json`:
 
@@ -144,7 +144,7 @@ Os modelos são armazenados em `chatLanguageModels.json`:
 ]
 ```
 
-Forneça a URL completa do endpoint para que o VS Code não anexe um caminho por conta própria. As capacidades são declaradas manualmente: o modo agente precisa de `toolCalling: true`, e os limites de tokens que você inserir são os que o gerenciador de contexto usa.
+Forneça a URL completa do endpoint para que o VS Code não anexe um caminho por você. As capacidades são declaradas manualmente: o modo agente precisa de `toolCalling: true`, e os limites de tokens que você inserir são os que o gerenciador de contexto usa.
 
 Se preferir uma extensão em vez do provedor integrado, Continue, Cline e Roo Code expõem um provedor OpenAI-Compatible onde a mesma URL base e os mesmos nomes de modelos se aplicam.
 
@@ -202,7 +202,7 @@ A referência de runtime é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalm
 
 ## DeepSeek harness
 
-O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a UI web e `headless` para execuções no terminal. A rota interativa é **Settings**, **Models**, **Add model provider**, **Custom model API**.
+O DeepSeek harness armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a UI web e `headless` para execuções no terminal. A rota interativa é **Settings**, **Models**, **Add model provider**, **Custom model API**.
 
 ```yaml
 - id: agent-default-model
@@ -304,7 +304,7 @@ O Hermes envia `reasoning_effort: medium` por padrão em requisições Chat Comp
 
 ## OpenBot
 
-O OpenBot hospeda CLIs de codificação externos e acessa endpoints de terceiros por meio de seu provedor Custom, que ele executa em seu runtime OpenCode integrado. Adicione-o em **Settings**, **Providers** e depois **Custom provider**:
+O OpenBot hospeda CLIs de codificação externas e acessa endpoints de terceiros por meio de seu provedor Custom, que ele executa em seu runtime OpenCode integrado. Adicione-o em **Settings**, **Providers** e depois **Custom provider**:
 
 ```text
 Provider name:  AIVAX
@@ -333,4 +333,4 @@ Models:             @aivax-subscription/kimi-k3.1-pro
 
 Depois abra as configurações **Advanced** por modelo e defina a janela de contexto como 500000 e os tokens máximos de saída.
 
-O ZCode não lê variáveis de ambiente do shell para configuração de modelo, portanto a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um nível inferior.
+O ZCode não lê variáveis de ambiente do shell para configuração de modelos, portanto a chave deve ser inserida no formulário. Ele também envia um `reasoning_effort` de nível superior para endpoints compatíveis com OpenAI; se um nível for rejeitado com `400`, escolha um nível inferior.

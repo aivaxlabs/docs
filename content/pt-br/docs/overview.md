@@ -1,56 +1,56 @@
 ---
-{title: Bem-vindo,linkTitle: Bem-vindo,weight: 10,group: Introduction,aliases: [/docs/pt-br/getting-started.html,/docs/pt-br/platform/basics.html,/docs/pt-br/platform/models.html,/docs/pt-br/overview.html],sourceHash: 7e707dffa0641e21}
+{title: Bem-vindo,linkTitle: Bem-vindo,weight: 10,group: Introduction,aliases: [/docs/pt-br/getting-started.html,/docs/pt-br/platform/basics.html,/docs/pt-br/platform/models.html,/docs/pt-br/overview.html],sourceHash: 47d2e7bd7e8ae349}
 ---
 
 # Bem-vindo
 
-AIVAX é uma plataforma de orquestração de IA para criar, operar e avaliar aplicativos de IA. Ela oferece uma conta, uma superfície de API única e uma carteira de cobrança unificada.
+AIVAX é uma plataforma de orquestração de IA para construir, operar e avaliar aplicações de IA. Ela oferece uma conta, uma superfície de API e uma carteira de cobrança.
 
 Ela combina:
 
-- Modelos hospedados e bring-your-own-key (BYOK).
-- Configuração reutilizável de assistentes.
+- Modelos hospedados e com chave própria (BYOK).
+- Configuração reutilizável de assistente.
 - Recuperação de conhecimento e ferramentas.
 - Processamento de texto e mídia.
-- Canais voltados ao usuário.
+- Canais voltados para o usuário.
 - Trabalhos em segundo plano.
 - Avaliação conversacional.
 
-Você não precisa de todos os produtos para cada aplicativo. Comece com inferência direta quando precisar apenas de uma resposta. Adicione outros produtos conforme necessário:
+Você não precisa de todos os produtos para cada aplicação. Comece com inferência direta quando precisar apenas de uma resposta. Adicione outros produtos quando precisar:
 
-- Reutilizar configurações do assistente.
+- Reutilizar configurações de assistente.
 - Pesquisar seus documentos.
 - Conectar ferramentas ou canais.
 - Processar muitos registros.
-- Avaliar o comportamento.
+- Avaliar comportamento.
 
-## Escolha o ponto de partida certo
+## Escolha o ponto de partida correto
 
-Use esta tabela quando souber a tarefa e precisar do primeiro produto para iniciar. Cada linha é um ponto de partida, não uma arquitetura completa.
+Use esta tabela quando souber qual é o trabalho e precisar do primeiro produto a abrir. Cada linha é um ponto de partida, não uma arquitetura completa.
 
 | Objetivo | Comece com | Por quê |
 | --- | --- | --- |
-| Gerar ou analisar texto em uma única solicitação | [Inferência](/docs/pt-br/inference/chat-completions/concepts.md) | Chame um modelo hospedado ou BYOK por meio da API compatível com OpenAI sem criar configuração de assistente reutilizável. |
-| Reutilizar instruções, conhecimento, ferramentas e configurações do modelo | [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md) | Forneça ao seu aplicativo um runtime de assistente estável que possa evoluir sem reconstruir cada solicitação. |
+| Gerar ou analisar texto em uma solicitação | [Inferência](/docs/pt-br/inference/chat-completions/concepts.md) | Chame um modelo hospedado ou BYOK por meio da API compatível com OpenAI sem criar configuração reutilizável de assistente. |
+| Reutilizar instruções, conhecimento, ferramentas e configurações de modelo | [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md) | Dê à sua aplicação um runtime de assistente estável que pode evoluir sem reconstruir cada solicitação. |
 | Pesquisar seus próprios documentos ou gerar respostas fundamentadas | [Coleções RAG](rag/collections.md) | Armazene e indexe conhecimento para recuperação semântica, citações e contexto do gateway. |
-| Reordenar candidatos que seu aplicativo já recuperou | [Rerankers](rag/reranking.md) | Melhore a relevância sem exigir uma coleção AIVAX gerenciada. |
-| Publicar um assistente para usuários finais | [Clientes de chat](inference/chat-clients/overview.md) | Conecte um gateway ao chat web ou integrações de mensagens suportadas com controle de sessão e canal. |
-| Processar muitos registros independentes | [Batch](inference/batch/workflows.md) | Execute um fluxo de trabalho repetível de forma assíncrona com estado por item, validação, retentativas, custo e exportação. |
-| Testar uma conversa completa de assistente | [Agentic Tests](inference/agentic-tests.md) | Simule um usuário orientado a objetivos e avalie o gateway em múltiplas rodadas. |
-| Criar uma experiência de voz bidirecional de baixa latência | [Voice Sessions](inference/voice-session.md) | Transmita áudio do usuário e do assistente em uma sessão interativa em vez de combinar trabalhos de áudio separados. |
+| Reordenar candidatos que sua aplicação já recuperou | [Reordenadores](rag/reranking.md) | Melhore a relevância sem exigir uma coleção AIVAX gerenciada. |
+| Publicar um assistente para usuários finais | [Clientes de chat](inference/chat-clients/overview.md) | Conecte um gateway a chat web ou integrações de mensagens suportadas com controles de sessão e canal. |
+| Processar muitos registros independentes | [Lote](inference/batch/workflows.md) | Execute um fluxo de trabalho repetível de forma assíncrona com estado por item, validação, novas tentativas, custo e exportação. |
+| Testar uma conversa completa de assistente | [Testes Agênticos](inference/agentic-tests.md) | Simule um usuário orientado a objetivos e julgue o gateway ao longo de várias interações. |
+| Construir uma experiência de voz bidirecional de baixa latência | [Sessões de Voz](inference/voice-session.md) | Transmita áudio do usuário e do assistente em uma sessão interativa em vez de combinar trabalhos de áudio separados. |
 
 ## Construa o runtime do assistente
 
-Este é o caminho principal para um assistente que responde aos usuários. Comece aqui quando o aplicativo precisar de uma chamada de modelo, configurações reutilizáveis, conhecimento ou ferramentas.
+Este é o caminho principal para um assistente que responde aos usuários. Comece aqui quando a aplicação precisar de uma chamada de modelo, configurações reutilizáveis, conhecimento ou ferramentas.
 
 ### Inferência e AI Gateways
 
-AIVAX expõe listagem de modelos e endpoints de conclusão de chat compatíveis com OpenAI. Use esta camada quando o aplicativo precisar de uma resposta gerada.
+Escolha a API que corresponde ao seu cliente: [Chat Completions](/docs/pt-br/inference/chat-completions/concepts.md) para `chat.completions.create`, [OpenAI Responses](/docs/pt-br/inference/transports/responses.md) para `responses.create` ou Codex, e [Anthropic Messages](/docs/pt-br/inference/transports/messages.md) para `messages.create` ou Claude Code.
 
-- Use uma **chamada direta ao modelo** para exploração, geração pontual ou configuração que não precise ser reutilizada.
-- Use um **AI Gateway** quando o mesmo modelo, instruções, coleções RAG, habilidades, ferramentas, moderação ou comportamento de saída devem atender a várias chamadas ou usuários.
+- Use uma **chamada direta de modelo** para exploração, geração pontual ou configuração que não precisa ser reutilizada.
+- Use um **AI Gateway** quando o mesmo modelo, instruções, coleções RAG, habilidades, ferramentas, moderação ou comportamento de saída devem servir várias chamadas ou usuários.
 
-A maioria dos assistentes de produção usa um gateway. O aplicativo pode continuar chamando um identificador único enquanto a configuração do assistente muda independentemente. Os gateways podem usar modelos integrados da AIVAX ou provedores externos compatíveis com OpenAI.
+A maioria dos assistentes em produção usa um gateway. A aplicação pode continuar chamando um identificador enquanto a configuração do assistente muda de forma independente. Gateways podem usar modelos AIVAX integrados ou provedores externos compatíveis com OpenAI.
 
 URL base da API de produção:
 
@@ -64,60 +64,60 @@ URL base do SDK compatível com OpenAI:
 https://inference.aivax.net/v1
 ```
 
-Referência:
+Referência de Chat Completions:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Inference%20(chat%20completions)&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-### Conhecimento, recuperação e reranking
+### Conhecimento, recuperação e reordenação
 
-Uma [coleção RAG](rag/collections.md) é uma biblioteca de conhecimento semântico. Use-a quando as respostas devem vir de seus próprios documentos.
+Uma [coleção RAG](rag/collections.md) é uma biblioteca semântica de conhecimento. Use-a quando as respostas devem vir dos seus próprios documentos.
 
 1. Adicione documentos.
 2. Teste-os com [Pesquisa Semântica](rag/semantic-search.md).
-3. Anexe a coleção a um AI Gateway quando o assistente deve responder com base nesse conhecimento.
+3. Anexe a coleção a um AI Gateway quando o assistente deve responder a partir desse conhecimento.
 
-A AIVAX também pode gerar respostas fundamentadas diretamente das coleções e expor a pesquisa de coleções por meio do [Collections MCP](mcp-utilities/collections-mcp.md).
+A AIVAX também pode gerar respostas fundamentadas diretamente a partir de coleções e expor a pesquisa de coleções por meio do [Collections MCP](mcp-utilities/collections-mcp.md).
 
-O reranking é uma etapa separada. Ele recebe uma consulta e documentos candidatos e retorna os candidatos em uma ordem mais relevante.
+A reordenação é uma etapa separada. Ela recebe uma consulta e documentos candidatos e, em seguida, retorna os candidatos em uma ordem mais relevante.
 
 - Use uma coleção para armazenamento e recuperação gerenciados.
-- Use a geração standalone de [reranking](rag/reranking.md) quando seu aplicativo já possui os candidatos.
+- Use a geração de [reordenação](rag/reranking.md) independente quando sua aplicação já possui os candidatos.
 
 ### Habilidades e ferramentas
 
-As [Skills](inference/skills.md) agrupam instruções reutilizáveis e conhecimento operacional. Use-as quando o mesmo procedimento se aplicar a várias solicitações.
+[Habilidades](inference/skills.md) empacotam instruções reutilizáveis e conhecimento operacional. Use-as quando o mesmo procedimento deve se aplicar em várias solicitações.
 
-- Use uma skill quando o assistente precisar saber **como** realizar uma tarefa.
-- Use RAG quando ele precisar recuperar **fatos ou material de origem** que possam crescer ou mudar independentemente.
-- Use uma ferramenta quando o assistente precisar executar uma ação ou recuperar informações em tempo real.
+- Use uma habilidade quando o assistente precisa saber **como** executar uma tarefa.
+- Use RAG quando ele precisa recuperar **fatos ou material de origem** que podem crescer ou mudar de forma independente.
+- Use uma ferramenta quando o assistente deve executar uma ação ou recuperar informações em tempo real.
 
 Escolha entre:
 
-- [Ferramentas integradas](tools/builtin-tools.md) para capacidades fornecidas pela AIVAX.
-- [MCP](tools/mcp.md) para servidores do Model Context Protocol e ecossistemas de ferramentas reutilizáveis.
-- [Funções de protocolo](tools/protocol-functions.md) para funções HTTP definidas pelo seu aplicativo.
+- [Ferramentas integradas](tools/builtin-tools.md) para recursos fornecidos pela AIVAX.
+- [MCP](tools/mcp.md) para servidores Model Context Protocol e ecossistemas reutilizáveis de ferramentas.
+- [Funções de protocolo](tools/protocol-functions.md) para funções HTTP definidas pela sua aplicação.
 - [Shell](tools/shell.md) para execução controlada de comandos quando o caso de uso exigir.
 
-Mantenha a superfície de ferramentas tão pequena quanto o trabalho do assistente permitir. Cada ferramenta adicional expande custo, latência, permissões e caminhos de falha.
+Mantenha a superfície de ferramentas o menor possível para o trabalho do assistente. Cada ferramenta adicional expande custo, latência, permissões e caminhos de falha.
 
 ## Processe texto, documentos e mídia
 
-Use estes produtos quando a tarefa for uma transformação focada e não precisar de uma conversa completa de chat:
+Use estes produtos quando o trabalho é uma transformação focada e não precisa de uma conversa completa de chat:
 
 - [Classificação de texto](data-processing/classification.md) atribui rótulos a um ou mais documentos.
-- [Segmentação de texto](data-processing/text-segmentation.md) divide conteúdo longo em pedaços úteis para indexação ou processamento posterior.
+- [Segmentação de texto](data-processing/text-segmentation.md) divide conteúdo longo em partes úteis para indexação ou processamento subsequente.
 - [Descrições de mídia](data-processing/media-descriptions.md) convertem imagens, áudio, vídeo e arquivos em texto que outro modelo ou fluxo de trabalho pode usar.
 - [Geração de imagens](generations/images.md) cria ou edita imagens.
 - [Geração de fala](generations/speech.md) transforma texto em áudio.
 - [Transcrição de áudio](generations/audio-transcriptions.md) transforma áudio em texto.
 
-Escolha o caminho com base no que você precisa receber de volta:
+Escolha o caminho pelo que você precisa receber de volta:
 
-- Use inferência multimodal direta quando o modelo de chat selecionado suportar a entrada e deve raciocinar sobre ela na mesma solicitação.
+- Use inferência multimodal direta quando o modelo de chat selecionado suporta a entrada e deve raciocinar sobre ela na mesma solicitação.
 - Use um endpoint de geração focado quando precisar de um artefato reutilizável, uma transcrição, uma descrição ou uma etapa de pré-processamento.
-- Para grandes conjuntos de entrada independentes, execute a operação apropriada por meio do [Batch](inference/batch/workflows.md).
+- Para grandes conjuntos de entradas independentes, execute a operação apropriada por meio do [Lote](inference/batch/workflows.md).
 
-Para áudio bidirecional interativo, use [Voice Sessions](inference/voice-session.md) em vez de encadear manualmente transcrição, inferência de texto e geração de fala.
+Para áudio bidirecional interativo, use [Sessões de Voz](inference/voice-session.md) em vez de encadear manualmente transcrição, inferência de texto e geração de fala.
 
 ## Entregue, escale e avalie
 
@@ -125,31 +125,31 @@ Use estes produtos depois que o runtime do assistente estiver funcionando. Eles 
 
 ### Clientes de chat
 
-Um [cliente de chat](inference/chat-clients/overview.md) conecta um AI Gateway a um canal de usuário final. Use-o para um widget de navegador ou uma integração de mensagens suportada. Use a API de inferência diretamente quando seu próprio backend ou interface já gerenciar usuários, estado de conversa e entrega.
+Um [cliente de chat](inference/chat-clients/overview.md) conecta um AI Gateway a um canal de usuário final. Use-o para um widget de navegador ou uma integração de mensagens suportada. Use a API de inferência diretamente quando seu próprio backend ou interface já gerencia usuários, estado da conversa e entrega.
 
-Um cliente de chat é responsável pela apresentação, comportamento da sessão, origens permitidas, uploads, respostas de áudio, integrações de canal e limites voltados ao usuário. O gateway continua sendo responsável pelo comportamento do assistente, como o modelo, instruções, RAG e ferramentas.
+Um cliente de chat é responsável pela apresentação, comportamento da sessão, origens permitidas, uploads, respostas de áudio, integrações de canal e limites voltados para o usuário. O gateway continua sendo responsável pelo comportamento do assistente, como modelo, instruções, RAG e ferramentas.
 
-### Batch
+### Lote
 
-[Batch](inference/batch/workflows.md) aplica um fluxo de trabalho a dezenas ou milhares de registros independentes. Use-o quando cada registro for independente e o chamador não precisar de uma resposta imediata.
+O [Lote](inference/batch/workflows.md) aplica um fluxo de trabalho a dezenas ou milhares de registros independentes. Use-o quando cada registro é independente e o chamador não precisa de uma resposta imediata.
 
-Um fluxo de trabalho define a instrução, o modelo ou gateway, saída estruturada, validação, ferramentas e política de retentativa. Um job então:
+Um fluxo de trabalho define a instrução, o modelo ou gateway, a saída estruturada, a validação, as ferramentas e a política de novas tentativas. Um trabalho então:
 
 1. Importa itens.
 2. Processa-os em segundo plano.
-3. Expõe progresso e custo por item.
+3. Expõe o progresso e o custo por item.
 4. Exporta resultados.
 
-Não use Batch quando um item depender de outro ou quando um usuário precisar de uma resposta imediata. Use inferência direta para um resultado síncrono único e RAG para conhecimento pesquisável.
+Não use o Lote quando um item depende de outro ou quando um usuário precisa de uma resposta imediata. Use inferência direta para um resultado síncrono e RAG para conhecimento pesquisável.
 
-### Agentic Tests
+### Testes Agênticos
 
-[Agentic Tests](inference/agentic-tests.md) avaliam o comportamento configurado de um AI Gateway ao longo de uma conversa delimitada. Um usuário simulado persegue um objetivo enquanto um juiz independente avalia o progresso.
+Os [Testes Agênticos](inference/agentic-tests.md) avaliam o comportamento configurado de um AI Gateway ao longo de uma conversa limitada. Um usuário simulado persegue um objetivo enquanto um juiz independente avalia o progresso.
 
 - Use testes persistidos para cobertura de regressão reutilizável e agendada.
 - Use uma avaliação efêmera para uma execução imediata única.
 
-Uma execução de teste concluída não é automaticamente um resultado de comportamento bem-sucedido. Revise-os juntos:
+Uma execução de teste concluída não é automaticamente um resultado de comportamento bem-sucedido. Analise estes elementos juntos:
 
 - Resultado da execução.
 - Resultado do juiz.
@@ -157,42 +157,42 @@ Uma execução de teste concluída não é automaticamente um resultado de compo
 - Uso.
 - Custo.
 
-## Operar e conectar AIVAX
+## Opere e conecte a AIVAX
 
-Use esta seção para rastrear custos, conectar um agente compatível ou operar a conta por meio de scripts.
+Use esta seção para rastrear custos, conectar um agente compatível ou operar a conta a partir de scripts.
 
-A AIVAX rastreia o uso e as conversas quando o log está habilitado, permitindo rastrear o comportamento, atribuir custos e diagnosticar falhas. O painel e as APIs da conta expõem:
+A AIVAX registra o uso e, quando o registro está ativado, as conversas, para que você possa rastrear comportamento, atribuir custos e diagnosticar falhas. O painel e as APIs da conta expõem:
 
 - Saldo da conta.
 - Uso.
 - Conversas.
-- Recursos do Gateway.
+- Recursos de gateway.
 - Transações de coleção.
-- Itens do Batch.
-- Execuções de Agentic Test.
+- Itens de lote.
+- Execuções de Teste Agêntico.
 
-Comece com [Preços](pricing/product-pricing.md) e [Planos e limites](pricing/plans-and-limits.md) antes de habilitar um fluxo de trabalho de alto volume ou pesado em mídia.
+Comece com [Preços](pricing/product-pricing.md) e [Planos e limites](pricing/plans-and-limits.md) antes de ativar um fluxo de trabalho de alto volume ou com uso intensivo de mídia.
 
 A AIVAX também fornece utilitários MCP para agentes compatíveis:
 
-- [Account management MCP](mcp-utilities/account-management-mcp.md)
+- [MCP de gerenciamento de conta](mcp-utilities/account-management-mcp.md)
 - [Collections MCP](mcp-utilities/collections-mcp.md)
-- [Documentation MCP](mcp-utilities/documentation-mcp.md)
-- [Web utilities MCP](mcp-utilities/web-utilities-mcp.md)
-- [Media generation MCP](mcp-utilities/media-generation-mcp.md)
-- [Inference MCP](mcp-utilities/inference-mcp.md)
+- [MCP de documentação](mcp-utilities/documentation-mcp.md)
+- [MCP de utilitários web](mcp-utilities/web-utilities-mcp.md)
+- [MCP de geração de mídia](mcp-utilities/media-generation-mcp.md)
+- [MCP de inferência](mcp-utilities/inference-mcp.md)
 
-Esses utilitários expõem as capacidades existentes da AIVAX por meio do MCP. Eles não substituem os produtos subjacentes de conta, coleção ou inferência.
+Esses utilitários expõem recursos existentes da AIVAX por meio de MCP. Eles não substituem os produtos subjacentes de conta, coleção ou inferência.
 
-Para operar uma conta a partir do terminal ou de scripts, instale o [AIVAX CLI](cli.md) com `npm install -g @aivax/cli`.
+Para operar uma conta a partir do terminal ou de scripts, instale a [AIVAX CLI](cli.md) com `npm install -g @aivax/cli`.
 
 ## Faça sua primeira solicitação
 
-Use este caminho para a primeira conclusão de chat bem-sucedida. Ela chama um modelo hospedado ou um AI Gateway por meio da API compatível com OpenAI.
+Use este caminho para a primeira conclusão de chat bem-sucedida. Ele chama um modelo hospedado ou um AI Gateway por meio da API compatível com OpenAI.
 
 1. Crie uma chave **privada** na área de Chaves de API do painel da AIVAX.
-2. Armazene-a como um segredo, por exemplo, em uma variável de ambiente chamada `AIVAX_API_KEY`.
-3. Instale o SDK do OpenAI com `python -m pip install openai`.
+2. Armazene-a como um segredo, por exemplo em uma variável de ambiente chamada `AIVAX_API_KEY`.
+3. Instale o SDK da OpenAI com `python -m pip install openai`.
 4. Crie `quickstart.py`:
 
 ```python
@@ -223,18 +223,18 @@ Uma solicitação bem-sucedida imprime uma frase gerada. Se falhar, consulte [So
 
 ## Inferência de longa duração
 
-Use o host de inferência direta quando uma solicitação terminar com HTTP `524` ou um timeout de proxy enquanto a AIVAX ainda estiver processando:
+Use o host de inferência direta quando uma solicitação termina com HTTP `524` ou um tempo limite de proxy enquanto a AIVAX ainda está processando:
 
 ```text
 https://direct.inference.aivax.net/v1
 ```
 
-A solicitação permanece síncrona, não é um trabalho em segundo plano.
+A solicitação permanece síncrona, não um trabalho em segundo plano.
 
-1. Mantenha a conexão do cliente aberta até que a conclusão seja finalizada.
-2. Configure um timeout do cliente que cubra o tempo de processamento esperado.
+1. Mantenha a conexão do cliente aberta até a conclusão terminar.
+2. Configure um tempo limite do cliente que cubra o tempo de processamento esperado.
 3. Use a mesma chave de API privada, identificador de modelo ou AI Gateway, mensagens e parâmetros de solicitação.
-4. Altere a URL base do SDK e o timeout:
+4. Altere a URL base do SDK e o tempo limite:
 
 ```python
 import os
@@ -262,15 +262,15 @@ print(response.choices[0].message.content)
 
 ### Endpoints disponíveis no host direto
 
-Use esta lista para confirmar que o host direto atende à chamada que você precisa. Ele serve apenas os endpoints abaixo. Caminhos, autenticação, corpos de solicitação e respostas são os mesmos de `https://inference.aivax.net`; apenas o host muda.
+Use esta lista para confirmar que o host direto atende à chamada de que você precisa. Ele atende apenas aos endpoints abaixo. Caminhos, autenticação, corpos de solicitação e respostas são os mesmos que em `https://inference.aivax.net`; apenas o host muda.
 
 | Método | Caminho | Endpoint |
 |---|---|---|
-| `POST` | `/v1/chat/completions` ou `/api/v1/chat/completions` | [Chat completions](/docs/pt-br/inference/chat-completions/concepts.md) com um modelo integrado ou um AI Gateway |
+| `POST` | `/v1/chat/completions` ou `/api/v1/chat/completions` | [Conclusões de chat](/docs/pt-br/inference/chat-completions/concepts.md) com um modelo integrado ou um AI Gateway |
 | `GET` | `/v1/models` ou `/api/v1/models` | [Listagem de modelos](#make-your-first-request) |
-| `POST` | `/api/v1/public/chat-clients/<access-key>/prompt` | [Enviar um prompt para uma sessão de chat-client](inference/chat-clients/web-client.md#sending-prompts-from-your-application) |
+| `POST` | `/api/v1/public/chat-clients/<access-key>/prompt` | [Enviar um prompt para uma sessão de cliente de chat](inference/chat-clients/web-client.md#sending-prompts-from-your-application) |
 | `POST` | `/api/v2/query`, `/api/v2/query/similar` ou `/api/v2/query/browse` | [Pesquisa](rag/semantic-search.md) |
-| `POST` | `/api/v1/answer` | [Geração de resposta RAG](rag/document-filters.md#where-filters-are-supported) |
+| `POST` | `/api/v1/answer` | [Geração de respostas RAG](rag/document-filters.md#where-filters-are-supported) |
 | `POST` | `/api/v1/generations/images` | [Geração de imagens](generations/images.md) |
 | `POST` | `/api/v1/generations/speech` | [Síntese de fala](generations/speech.md) |
 | `POST` | `/api/v1/generations/audio/transcriptions` | [Transcrição de áudio](generations/audio-transcriptions.md) |
@@ -278,28 +278,28 @@ Use esta lista para confirmar que o host direto atende à chamada que você prec
 | `POST` | `/api/v1/generations/classify` | [Classificação](data-processing/classification.md) |
 | `POST` | `/api/v1/generations/segment` | [Segmentação de texto](data-processing/text-segmentation.md) |
 | `POST` | `/api/v1/generations/decisions` | [Decisões](data-processing/decisions.md) |
-| `POST` | `/api/v1/generations/rerank` | [Reranking](rag/reranking.md) |
-| `POST` | `/api/v1/generations/agentic-tests` | [Avaliação de teste agêntico efêmero](inference/agentic-tests.md) |
-| `POST` | `/api/v1/generations/teach-skill` | Ensine uma habilidade a partir de um vídeo tutorial |
+| `POST` | `/api/v1/generations/rerank` | [Reordenação](rag/reranking.md) |
+| `POST` | `/api/v1/generations/agentic-tests` | [Avaliação efêmera de teste agêntico](inference/agentic-tests.md) |
+| `POST` | `/api/v1/generations/teach-skill` | Ensinar habilidade a partir de um vídeo tutorial |
 | `POST` | `/api/v1/web/fetch` | [Busca web e OCR](web-foundation/fetch-and-ocr.md) |
 
-Qualquer outro caminho retornará `404 Not Found` no host direto. Gerenciamento de conta, AI Gateway, coleção, documento, batch e outras APIs administrativas, incluindo pesquisa na web, estão disponíveis apenas em `https://inference.aivax.net`.
+Qualquer outro caminho retorna `404 Not Found` no host direto. APIs de gerenciamento de conta, AI Gateway, coleção, documento, lote e outras APIs administrativas, incluindo pesquisa web, estão disponíveis apenas em `https://inference.aivax.net`.
 
-Os endpoints mais propensos a precisar do host direto são:
+Os endpoints com maior probabilidade de precisar do host direto são:
 
-- Chat completions sem streaming com raciocínio longo ou muitas chamadas de ferramenta.
+- Conclusões de chat sem streaming com raciocínio longo ou muitas chamadas de ferramenta.
 - Geração de imagens em modelos mais lentos.
-- Descrições e transcrições de mídia de arquivos grandes.
-- Teach skill.
-- Prompts de chat-client que executam cadeias longas de ferramentas.
+- Descrições de mídia e transcrições de arquivos grandes.
+- Ensinar habilidade.
+- Prompts de cliente de chat que executam cadeias longas de ferramentas.
 
-Chat completions com envio contínuo de dados raramente precisam dele.
+Conclusões de chat com streaming enviam dados continuamente e raramente precisam dele.
 
-## Próximos passos
+## Próximas etapas
 
-Após o sucesso da primeira solicitação, continue nesta ordem:
+Depois que a primeira solicitação for bem-sucedida, continue nesta ordem:
 
-1. Faça sua primeira solicitação com o exemplo acima, depois leia [Inferência](/docs/pt-br/inference/chat-completions/concepts.md) para o contrato completo de solicitação.
-2. Leia [Autenticação](authentication.md) antes de escolher chaves privadas, chaves públicas ou sessões de chat para um limite de aplicativo.
-3. Revise [Preços](pricing/product-pricing.md) e [Planos e limites](pricing/plans-and-limits.md) antes de aumentar o tráfego ou processar grandes coleções, mídias, testes ou jobs do Batch.
-4. Mova o comportamento reutilizável do assistente para um [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md), depois adicione RAG, skills, ferramentas e um cliente de chat apenas quando o caso de uso exigir.
+1. Faça sua primeira solicitação com o exemplo acima e, em seguida, leia [Inferência](/docs/pt-br/inference/chat-completions/concepts.md) para o contrato completo da solicitação.
+2. Leia [Autenticação](authentication.md) antes de escolher chaves privadas, chaves públicas ou sessões de chat para um limite de aplicação.
+3. Analise [Preços](pricing/product-pricing.md) e [Planos e limites](pricing/plans-and-limits.md) antes de aumentar o tráfego ou processar coleções grandes, mídia, testes ou trabalhos de Lote.
+4. Mova o comportamento reutilizável do assistente para um [AI Gateway](/docs/pt-br/inference/ai-gateways/concepts.md) e, em seguida, adicione RAG, habilidades, ferramentas e um cliente de chat apenas quando o caso de uso exigir.

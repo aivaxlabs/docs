@@ -1,18 +1,18 @@
 ---
-{title: Geração de Imagem,linkTitle: Geração de imagem,weight: 10,group: Media generation,sourceHash: 529a900e18c49bd5,aliases: [/docs/pt-br/generations/images.html]}
+{title: Geração de Imagem,linkTitle: Geração de imagem,weight: 10,group: Media generation,sourceHash: c4c86d894116d56c,aliases: [/docs/pt-br/generations/images.html]}
 ---
 
 # Geração de Imagem
 
-Use a Geração de Imagem para criar imagens a partir de um prompt de texto em um fluxo de trabalho de aplicação. Os usos típicos incluem ilustrações preliminares para revisão editorial, mockups de produtos, variações de marketing para testes A/B e arte de placeholder que um designer refina posteriormente.
+Use a Geração de Imagem para criar imagens a partir de um prompt de texto em um fluxo de trabalho de aplicação. Os usos típicos incluem ilustrações preliminares para revisão editorial, mockups de produtos, variações de marketing para testes A/B e arte temporária que um designer refina posteriormente.
 
 Autentique as solicitações com uma chave de API AIVAX. Consulte [Autenticação](/docs/pt-br/authentication) para orientações sobre autorização.
 
 ## Escolha um modelo
 
-Selecione um modelo de geração de imagem disponível para a conta autenticada. A disponibilidade e os recursos dos modelos podem mudar, portanto obtenha as opções atuais da plataforma em vez de depender de uma lista fixa neste guia.
+Selecione um modelo de geração de imagem disponível para a conta autenticada. A disponibilidade e as capacidades dos modelos podem mudar, portanto obtenha as opções atuais da plataforma em vez de depender de uma lista fixa neste guia.
 
-Quando vários modelos estiverem disponíveis, compare-os por recurso:
+Quando vários modelos estiverem disponíveis, compare-os por capacidade:
 
 - **Imagens de referência:** apenas alguns modelos aceitam `referenceImages`.
 - **Variações:** decida quantas imagens você precisa por prompt; `count` aceita de 1 a 4.
@@ -20,7 +20,7 @@ Quando vários modelos estiverem disponíveis, compare-os por recurso:
 
 ## Gere uma imagem
 
-Use prompts que descrevam o resultado de que você precisa, em vez de depender de rótulos visuais vagos. Inclua os detalhes importantes, como o assunto, o ambiente, o enquadramento e qualquer texto que deva estar presente. Uma solicitação pode conter um único prompt ou um array de prompts. Cada prompt gera `count` imagens, e suas URLs são retornadas agrupadas por prompt de entrada.
+Use prompts que descrevam o resultado necessário em vez de depender de rótulos visuais vagos. Inclua os detalhes importantes, como o assunto, o ambiente, o enquadramento e qualquer texto que deva estar presente. Uma solicitação pode conter um único prompt ou um array de prompts. Cada prompt gera `count` imagens, e as URLs delas são retornadas agrupadas por prompt de entrada.
 
 Controle a saída com estes campos opcionais:
 
@@ -28,17 +28,17 @@ Controle a saída com estes campos opcionais:
 - `format`: `png`, `jpeg` ou `webp`. Quando omitido, a imagem mantém o formato produzido pelo modelo.
 - `quality`: um número inteiro que define a qualidade de codificação `jpeg` ou `webp`. Não tem efeito em `png`. Quando a imagem é convertida e `quality` é omitido, 90 é usado.
 
-Cada grupo de prompts retorna `images`, as URLs das imagens entregues, e `outputs`, uma entrada por imagem solicitada na ordem da solicitação. Cada entrada tem a `url` da imagem, o `cost` cobrado por ela e, quando falhou, uma mensagem de `error` com uma URL `null`. O `cost` do grupo é a soma cobrada por aquele prompt. Uma solicitação pode ser bem-sucedida com algumas imagens com falha, portanto verifique `outputs`.
+Cada grupo de prompts retorna `images`, as URLs das imagens entregues, e `outputs`, uma entrada por imagem solicitada na ordem da solicitação. Cada entrada tem uma `url` e o `cost` cobrado por ela. Quando uma imagem falha, sua entrada tem uma URL `null` e uma mensagem de `error`. O `cost` do grupo é a soma cobrada por aquele prompt. Uma solicitação pode ser bem-sucedida com algumas imagens com falha, portanto verifique `outputs`.
 
 Forneça imagens de referência quando o modelo selecionado as suportar e a saída deve seguir um assunto, estilo ou composição existente. Cada entrada é uma URL pública HTTP(S) ou um data URI base64 `data:image/png`, `data:image/jpeg`, `data:image/webp` ou `data:image/gif`. Consulte [Preços e limites](#pricing-and-limits) para limites de solicitação. As referências orientam o resultado; elas não garantem a preservação de identidade, portanto inspecione a saída antes de publicar.
 
 Trate os recursos gerados como rascunhos e revise-os quanto à precisão, adequação à marca e conteúdo não intencional antes do lançamento. Quando o primeiro resultado estiver próximo, mas não exatamente certo, itere apertando um elemento de cada vez — detalhe do assunto, composição, restrição de estilo — em vez de reescrever todo o prompt de uma só vez.
 
-A referência incorporada é a fonte da verdade para o formato da solicitação, as opções suportadas e os campos de resposta.
+A referência incorporada é a fonte oficial para o formato da solicitação, as opções suportadas e os campos de resposta.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Generate%20images&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
-Para permitir que um agente ou IDE compatível com MCP gere imagens sem chamar esse endpoint diretamente, use a [Geração de mídia MCP](/docs/pt-br/mcp-utilities/media-generation-mcp). Para uma configuração no Claude Code, consulte [gerar imagens e fala a partir do Claude Code com um servidor MCP](https://aivax.net/blog/generate-images-and-speech-from-claude-code-with-mcp/).
+Para permitir que um agente compatível com MCP ou um IDE gere imagens sem chamar esse endpoint diretamente, use o [MCP de geração de mídia](/docs/pt-br/mcp-utilities/media-generation-mcp). Para uma configuração no Claude Code, consulte [gerar imagens no Claude Code com um servidor MCP](https://aivax.net/blog/generate-images-and-speech-from-claude-code-with-mcp/).
 
 ## Geração assíncrona
 
