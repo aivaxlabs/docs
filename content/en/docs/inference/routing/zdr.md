@@ -12,6 +12,8 @@ Providers that are not classified as zero data retention are excluded before `al
 
 ## What it does not change
 
+A zero retention provider still sees the prompt and any identifying details in it. See [what model providers receive](/docs/inference/providers.md#what-model-providers-receive).
+
 The option applies to text inference. It does not change conversation logging; use `allow_logging` or the account's conversation logging setting for that.
 
 ## Platform steps

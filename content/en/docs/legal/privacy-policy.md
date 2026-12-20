@@ -4,10 +4,10 @@
 
 # Privacy Policy
 
-Revision: 1.9
-Effective date: Upon publication of revision 1.9
-Previous update: December 13, 2026
-Last updated: December 18, 2026
+Revision: 1.10
+Effective date: Upon publication of revision 1.10
+Previous update: December 18, 2026
+Last updated: December 20, 2026
 
 ---
 
@@ -156,6 +156,10 @@ AIVAX uses third-party services for infrastructure, object storage, transactiona
 
 When selecting a model or enabling a tool, the Account Manager may cause content to be sent to the selected model provider, aggregator, or tool provider. AIVAX does not control third-party policies and recommends prior review.
 
+**What model providers learn about users.** For integrated text models, including AIVAX Coder subscription models, AIVAX limits the Account Data it shares with providers. AIVAX authenticates requests with its own provider credentials and does not include the name or email address from the AIVAX account profile. A provider may receive a pseudonymous identifier that lets it link requests from the same account without telling it who owns the account.
+
+This does not guarantee anonymity. Prompts, attachments, and context added by an application or tool may identify the Account Manager or an end user. With Bring Your Own Key (BYOK), the provider can also associate requests with the provider account linked to that key.
+
 Data-handling classifications that AIVAX shows for a provider or model, including "zero data retention" and not using prompts for training, reproduce what the provider or aggregator declares. AIVAX does not audit, verify, or guarantee these declarations. Each third party handles data under its own terms and security practices, and, to the maximum extent permitted by law, AIVAX is not responsible for a third party's failure to comply with them or for security incidents that occur in a third party's systems.
 
 When AIVAX becomes aware of a security incident that directly or indirectly involves a model or tool provider, AIVAX may suspend routing to that provider until the provider clarifies the incident. Models or features that depend on that provider may be unavailable during the suspension.
@@ -285,6 +289,7 @@ If unsatisfied, the data subject may appeal to the **ANPD** (National Data Prote
 | 1.7 | Upon publication | Clarified the conditions for using abliterated models and the Account Manager's responsibilities for protecting personal data |
 | 1.8 | Upon publication | Described optional analytics, campaign attribution and cookie choices |
 | 1.9 | Upon publication | Added optional ad measurement with the OpenAI Pixel |
+| 1.10 | Upon publication | Clarified what model providers can learn about users from account identifiers, request content, and BYOK credentials |
 
 ---
 
