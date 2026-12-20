@@ -31,7 +31,7 @@ If the request still fails, verify in this order:
 
 After a stream starts, the HTTP status is already `200`. A failure is reported as a final chunk with `finish_reason: "error"` and an `error` object with `code` and `message`, followed by `[DONE]`. Check for this chunk instead of relying on the status code; see [Streaming](streaming.md#errors-during-a-stream).
 
-For context overflow, check `error.code` during streaming or `error.type` in an HTTP error response. AIVAX reports `context_length_exceeded`. If your client also receives `context_too_large`, handle it the same way: shorten the conversation, reduce attachments or lower the output limit before retrying.
+For context overflow, check both `error.type` and `error.code` in HTTP error responses and streamed error chunks. Either field may be `context_too_large` or `context_length_exceeded`; AIVAX preserves the rejection message and any original `type` and `code` fields supplied by the provider. Shorten the conversation, reduce attachments or lower the output limit before retrying.
 
 For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
 

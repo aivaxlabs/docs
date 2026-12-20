@@ -33,6 +33,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 | Model | Input budget |
 | --- | --- |
+| Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
+| DeepSeek V4.1 Flash 1214 Abliterated (Preview)<br>`@aivax-subscription/deepseek-v4.1-flash-1214-abliterated` | 500K tokens |
 | DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
 | DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
@@ -49,6 +51,8 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 
 ## Availability
 
+AIVAX is testing models marked **Preview** in the subscription and may remove them without prior notice. To identify them in `GET /api/v1/information/models.json`, check that both `flags.isSubscription` and `flags.isPreview` are `true`.
+
 If you need a specific subscription model, use its model ID instead of a Pareto alias. If a request fails, retry it later or use another subscription model or a regular integrated model.
 
 ## When the quota is exhausted
@@ -59,7 +63,9 @@ When the quota is exhausted, or the plan does not include it, a request to a sub
 
 ## Data retention
 
-Subscription models are not zero data retention. Prompts sent to them are collected and kept for an indefinite period. According to the providers' terms, they are not used for training.
+AIVAX does not send suppliers the name or email address from your AIVAX profile. Suppliers may recognize requests from the same account by an identifier. Your coding agent can still reveal your identity through the context it sends, such as a file path containing your username. Review [what model providers receive](/docs/inference/providers.md#what-model-providers-receive) before sharing project files.
+
+Subscription models are not zero data retention. Suppliers keep prompts indefinitely. According to the providers' terms, they are not used for training.
 
 With [Zero data retention providers only](/docs/inference/routing/zdr.md) enabled, requests to subscription models fail. Do not send personal, confidential, or regulated data to these models unless that retention is acceptable. AIVAX's own records follow the account's conversation logging setting; see [Data Processors](/docs/legal/third-party-processors.md#inference).
 

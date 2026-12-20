@@ -22,7 +22,7 @@ Messy sources, such as tables without headers, OCR output, rambling transcripts,
 
 ## Prepare source text
 
-Supply complete source text whenever possible, cleaned as described above.
+Supply complete source text whenever possible. Fix headings and remove boilerplate before submitting messy sources.
 
 Segments target about 300 tokens and cover the whole document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
 
