@@ -273,10 +273,16 @@ async function build(options) {
             if (current?.lines.length) sections.push(current);
         }
         const relative = path.relative(input, file).replace(/\\/g, '/');
+        const usedAnchors = new Set();
         for (const section of sections) {
             const text = section.text ?? cleanMarkdown(section.lines.join('\n'));
             if (!text) continue;
-            const sectionSlug = slugify(section.anchor);
+            let sectionSlug = section.anchor;
+            let suffix = 1;
+            while (usedAnchors.has(sectionSlug)) {
+                sectionSlug = `${section.anchor}-${suffix++}`;
+            }
+            usedAnchors.add(sectionSlug);
             records.push({
                 docid: `${relative}${sectionSlug ? `#${sectionSlug}` : ''}`,
                 text,
@@ -284,7 +290,7 @@ async function build(options) {
                 __tags: ['aivax', 'docs', 'english', ...relative.replace(/\.md$/i, '').split('/').filter(part => part && part !== 'index')],
                 __meta: {
                     title, heading: section.heading, path: relative,
-                    url: `${baseUrl}/${relative.replace(/\.md$/i, '.html')}${section.anchor ? `#${section.anchor}` : ''}`
+                    url: `${baseUrl}/${relative.replace(/\.md$/i, '.html')}${sectionSlug ? `#${sectionSlug}` : ''}`
                 }
             });
         }
