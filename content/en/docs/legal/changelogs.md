@@ -14,6 +14,12 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Monday, December 21st, 2026
+
+Changes:
+
+- **AIVAX Coder — Model comparisons.** The [models table](https://coder.aivax.net/#models) now shows current estimates for equivalence and monthly tokens. Throughput, time to first token and hourly uptime show the 99th percentile over the past six hours.
+
 ## Sunday, December 20th, 2026
 
 Breaking changes:
