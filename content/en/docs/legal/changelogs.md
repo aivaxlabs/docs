@@ -22,7 +22,7 @@ Breaking changes:
 
 Changes:
 
-- **Coder — Model latency.** The [models table](https://coder.aivax.net/#models) shows the 99th percentile of time to first token over the last 48 hours instead of the 24-hour median.
+- **Coder — Model metrics.** The [models table](https://coder.aivax.net/#models) uses the last seven days for median time to first token, median tokens per second and plan equivalence. Uptime still covers the last 24 hours.
 - **Subscription models — Two Preview models.** Claude Haiku 5.5 and DeepSeek V4.1 Flash 1214 Abliterated use your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](/docs/inference/subscription-models/overview.md#availability).
 - **Inference — More Grand Anak routes.** For supported models, you can select additional token-priced routes using `allowed_providers`. See [Provider routing](/docs/inference/routing/setup-routing.md).
 
