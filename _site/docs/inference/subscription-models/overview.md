@@ -8,6 +8,8 @@ Use them like any other integrated model: in API requests, in AI Gateways, in co
 
 Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
+Neither Pareto router selects uncensored models.
+
 The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
@@ -32,7 +34,6 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Model | Input budget |
 | --- | --- |
 | Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
-| DeepSeek V4.1 Flash 1214 Abliterated (Preview)<br>`@aivax-subscription/deepseek-v4.1-flash-1214-abliterated` | 500K tokens |
 | DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
 | DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |

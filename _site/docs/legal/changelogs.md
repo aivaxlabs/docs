@@ -16,12 +16,13 @@ Announced changes that take effect on a future date and may require action.
 
 Breaking changes:
 
+- **RAG — Duplicate document names.** Multipart JSONL uploads (v1) return HTTP 400 if a file repeats a `docId`. [Use one line per document](https://docs.aivax.net/docs/rag/documents.md#batch-import) and give distinct documents different names.
 - **Chat Completions — Context errors.** For context overflow, HTTP and streamed errors preserve the provider's rejection message and any original `type` and `code` fields; check both fields for `context_too_large` or `context_length_exceeded` before automatically shortening a conversation. See [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
 
 Changes:
 
 - **Coder — Model metrics.** The [models table](https://coder.aivax.net/#models) uses the last seven days for median time to first token, median tokens per second and plan equivalence. Uptime still covers the last 24 hours.
-- **Subscription models — Two Preview models.** Claude Haiku 5.5 and DeepSeek V4.1 Flash 1214 Abliterated use your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
+- **Subscription models — Claude Haiku 5.5 Preview.** Claude Haiku 5.5 uses your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
 - **Inference — More Grand Anak routes.** For supported models, you can select additional token-priced routes using `allowed_providers`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Saturday, December 19th, 2026

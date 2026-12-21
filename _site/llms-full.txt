@@ -1660,6 +1660,8 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 Use **WebSocket (v2)** for new integrations. It reports progress. See [Pricing and limits](#pricing-and-limits) for JSONL import limits.
 
+The deprecated multipart upload (v1) returns HTTP 400 if a `docId` is missing or repeated in the file. Names that differ only in case, accents or trailing spaces count as duplicates.
+
 WebSocket (v2) and the deprecated multipart upload (v1) both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
 
 ```jsonl
@@ -5884,6 +5886,8 @@ Use them like any other integrated model: in API requests, in AI Gateways, in co
 
 Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
+Neither Pareto router selects uncensored models.
+
 The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
@@ -5908,7 +5912,6 @@ Each subscription request has an input budget of 500,000 tokens before any plan-
 | Model | Input budget |
 | --- | --- |
 | Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
-| DeepSeek V4.1 Flash 1214 Abliterated (Preview)<br>`@aivax-subscription/deepseek-v4.1-flash-1214-abliterated` | 500K tokens |
 | DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
 | DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
 | GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
@@ -12234,12 +12237,13 @@ Announced changes that take effect on a future date and may require action.
 
 Breaking changes:
 
+- **RAG — Duplicate document names.** Multipart JSONL uploads (v1) return HTTP 400 if a file repeats a `docId`. [Use one line per document](https://docs.aivax.net/docs/rag/documents.md#batch-import) and give distinct documents different names.
 - **Chat Completions — Context errors.** For context overflow, HTTP and streamed errors preserve the provider's rejection message and any original `type` and `code` fields; check both fields for `context_too_large` or `context_length_exceeded` before automatically shortening a conversation. See [Troubleshooting](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md).
 
 Changes:
 
 - **Coder — Model metrics.** The [models table](https://coder.aivax.net/#models) uses the last seven days for median time to first token, median tokens per second and plan equivalence. Uptime still covers the last 24 hours.
-- **Subscription models — Two Preview models.** Claude Haiku 5.5 and DeepSeek V4.1 Flash 1214 Abliterated use your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
+- **Subscription models — Claude Haiku 5.5 Preview.** Claude Haiku 5.5 uses your shared subscription quota. AIVAX may remove Preview models without prior notice. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#availability).
 - **Inference — More Grand Anak routes.** For supported models, you can select additional token-priced routes using `allowed_providers`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Saturday, December 19th, 2026

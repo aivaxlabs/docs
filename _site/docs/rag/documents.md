@@ -90,6 +90,8 @@ Documents are matched by name. A new document is queued for indexing; when its c
 
 Use **WebSocket (v2)** for new integrations. It reports progress. See [Pricing and limits](#pricing-and-limits) for JSONL import limits.
 
+The deprecated multipart upload (v1) returns HTTP 400 if a `docId` is missing or repeated in the file. Names that differ only in case, accents or trailing spaces count as duplicates.
+
 WebSocket (v2) and the deprecated multipart upload (v1) both accept JSONL with one document per line. Use stable names so that later imports update the same documents:
 
 ```jsonl
