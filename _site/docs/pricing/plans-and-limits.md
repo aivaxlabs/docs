@@ -29,20 +29,23 @@ A [context window](https://docs.aivax.net/docs/inference/chat-completions/limits
 
 [Daily service allowances](#included-daily-subscription-allowances) determine what's included in your plan, not how fast you can use it. Once a service's daily allowance runs out, further use is billed at normal rates. The [monthly subscription model quota](#monthly-subscription-model-quota) works differently: when it runs out, requests to subscription models return `429` instead of charging your credit balance.
 
-### Concurrent generations on subscription models
+### Concurrent generation limits
 
-Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. All [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) and API keys on the same account share the limit below. Models billed to your credit balance and BYOK requests have separate limits.
+Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. Each row below is a separate limit, and every API key on the same account shares it.
 
-| Plan | Concurrent subscription generations per account |
-| --- | --- |
-| Free | 2 (no monthly subscription model quota included) |
-| Pro | 12 |
-| Max | 64 |
-| Ultimate | 256 |
-| Coder Lite | 4 |
-| Coder Plus | 8 |
+| Model group | Free | Pro | Max | Ultimate | Coder Lite | Coder Plus |
+| --- | --- | --- | --- | --- | --- |
+| Global | 3 | 30 | 60 | 250 | 5 | 5 |
+| BYOK | 4 | 50 | 150 | 1,000 | 10 | 10 |
+| Subscription | Not available | 6 | 8 | 12 | 4 | 8 |
 
-For example, if four generations are running on Coder Lite, a fifth request may wait for one to finish, even if you're below the per-minute limit. This wait adds to the time before you see the first token.
+- **Global:** models provided by AIVAX and billed to your credit balance.
+- **BYOK:** requests that use your own provider API key configured on the gateway.
+- **Subscription:** [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md), included in the plans that come with a monthly subscription model quota. Free has no quota, so these models are not available there.
+
+[Verified Free](#verified-accounts) accounts use 5 Global and 10 BYOK concurrent generations; subscription models remain unavailable on Free.
+
+For example, if four subscription generations are running on Coder Lite, a fifth request to a subscription model waits for one to finish, even if you're below the per-minute limit. This wait adds to the time before you see the first token. Each model group has its own limit: a request to a Global model on the same account is not blocked by the subscription limit.
 
 If the wait times out, the request fails with `429 Too Many Requests`. To keep interactive requests from waiting behind background work, set your agents' combined parallelism below the account limit.
 
@@ -51,7 +54,7 @@ If the wait times out, the request fails with `429 Too Many Requests`. To keep i
 Read the error message before retrying. A rate limit, too many simultaneous generations, and an exhausted subscription model quota can all return `429 Too Many Requests`, but they require different responses:
 
 - **Rate limit:** Spread requests over time. If you're hitting the token limit, shorten prompts or send fewer long requests per minute. For a daily cap, wait until the daily window allows more requests. For automatic retries, honor `Retry-After` if present; otherwise, use increasing delays with a small random offset (jitter), and cap the number of retries.
-- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel. Check the [concurrency limits for subscription models](#concurrent-generations-on-subscription-models).
+- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel. Check the [concurrent generation limits](#concurrent-generation-limits) for the model group you're using.
 - **Subscription quotas paused:** Check your [renewal payment](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal). Pay the invoice or wait for a plan change to take effect before retrying.
 - **Monthly quota exhausted:** Wait for the quota to renew or explicitly choose another model. Regular models are billed to your credit balance; retrying the same subscription model won't restore its quota.
 

@@ -18,15 +18,18 @@ Announced changes that take effect on a future date and may require action.
 
 Breaking changes:
 
+- **Inference — Lower concurrent generation limits.** Each account now has a separate concurrent generation limit for Global, BYOK and [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md): the subscription limit drops from 12, 64 and 256 to 6, 8 and 12 on Pro, Max and Ultimate, and unverified Free accounts drop from 5 and 10 to 3 Global and 4 BYOK. Reduce the parallelism of your agents and workers to the new limits, because requests above them wait and then fail with `429 Too Many Requests`. See [Concurrent generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 - **Models — Claude routing aliases.** `@model-router/claude:frontier` now selects Opus 5.6 and `@model-router/claude:mid` selects Sonnet 5.6. To stay on 5.5, [specify the model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` or `@anthropic/claude-5.5-sonnet` respectively.
 - **Models — Qwen 3.8 27B abliterated renamed.** The model is now listed as `@huihui/qwen3.8-27b-abliterated`. Requests and gateways that use the previous name `@qwen/qwen3.8-27b-abliterated` keep working until January 15th, 2027; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Fixes:
 
 - **Subscription models — Temporary unavailability.** AIVAX can retry [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) requests automatically when a route is temporarily unavailable or a stream fails before any output is sent.
+- **Console — Notification formatting.** Administrative notifications written in Markdown now keep their formatting in the dashboard and in the e-mail: paragraphs separated by a blank line, emphasis, lists and links.
 
 Changes:
 
+- **Inference — Higher concurrent generation limits on Ultimate.** Ultimate now runs up to 250 Global and 1,000 BYOK generations at once, up from 80 and 250. See [Concurrent generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 - **Models — New text models.** You can select `@anthropic/claude-5.6-opus`, `@anthropic/claude-5.6-sonnet`, `@subq/savant-1.5` and `@prime-intellect/intellect-4` by [model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Monday, December 21st, 2026
@@ -99,7 +102,6 @@ Breaking changes:
 Changes:
 
 - **Inference — Higher input token limits.** Pro, Max and both [coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) support more input tokens per minute on integrated models. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#account-limits).
-- **Subscription models — Higher concurrency limits.** You can run more generations in parallel across your account without changing your monthly quota. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generations-on-subscription-models).
 - **Model Gateway — Labs and Providers.** Browse text models by creator or inference provider, compare input and output prices per million tokens, and open [model details](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) from either list. The public Get Model Profiles endpoint provides descriptions, headquarters countries and links to official sites and policies when available.
 - **Models — Mistral 5 Nano and Flash.** The catalog now includes both multimodal reasoning models, both with image input. Current provider prices and availability are shown per route; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 

@@ -851,20 +851,23 @@ A [context window](https://docs.aivax.net/docs/inference/chat-completions/limits
 
 [Daily service allowances](#included-daily-subscription-allowances) determine what's included in your plan, not how fast you can use it. Once a service's daily allowance runs out, further use is billed at normal rates. The [monthly subscription model quota](#monthly-subscription-model-quota) works differently: when it runs out, requests to subscription models return `429` instead of charging your credit balance.
 
-### Concurrent generations on subscription models
+### Concurrent generation limits
 
-Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. All [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) and API keys on the same account share the limit below. Models billed to your credit balance and BYOK requests have separate limits.
+Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. Each row below is a separate limit, and every API key on the same account shares it.
 
-| Plan | Concurrent subscription generations per account |
-| --- | --- |
-| Free | 2 (no monthly subscription model quota included) |
-| Pro | 12 |
-| Max | 64 |
-| Ultimate | 256 |
-| Coder Lite | 4 |
-| Coder Plus | 8 |
+| Model group | Free | Pro | Max | Ultimate | Coder Lite | Coder Plus |
+| --- | --- | --- | --- | --- | --- |
+| Global | 3 | 30 | 60 | 250 | 5 | 5 |
+| BYOK | 4 | 50 | 150 | 1,000 | 10 | 10 |
+| Subscription | Not available | 6 | 8 | 12 | 4 | 8 |
 
-For example, if four generations are running on Coder Lite, a fifth request may wait for one to finish, even if you're below the per-minute limit. This wait adds to the time before you see the first token.
+- **Global:** models provided by AIVAX and billed to your credit balance.
+- **BYOK:** requests that use your own provider API key configured on the gateway.
+- **Subscription:** [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md), included in the plans that come with a monthly subscription model quota. Free has no quota, so these models are not available there.
+
+[Verified Free](#verified-accounts) accounts use 5 Global and 10 BYOK concurrent generations; subscription models remain unavailable on Free.
+
+For example, if four subscription generations are running on Coder Lite, a fifth request to a subscription model waits for one to finish, even if you're below the per-minute limit. This wait adds to the time before you see the first token. Each model group has its own limit: a request to a Global model on the same account is not blocked by the subscription limit.
 
 If the wait times out, the request fails with `429 Too Many Requests`. To keep interactive requests from waiting behind background work, set your agents' combined parallelism below the account limit.
 
@@ -873,7 +876,7 @@ If the wait times out, the request fails with `429 Too Many Requests`. To keep i
 Read the error message before retrying. A rate limit, too many simultaneous generations, and an exhausted subscription model quota can all return `429 Too Many Requests`, but they require different responses:
 
 - **Rate limit:** Spread requests over time. If you're hitting the token limit, shorten prompts or send fewer long requests per minute. For a daily cap, wait until the daily window allows more requests. For automatic retries, honor `Retry-After` if present; otherwise, use increasing delays with a small random offset (jitter), and cap the number of retries.
-- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel. Check the [concurrency limits for subscription models](#concurrent-generations-on-subscription-models).
+- **Simultaneous generations:** Let some generations finish and reduce how many you run in parallel. Check the [concurrent generation limits](#concurrent-generation-limits) for the model group you're using.
 - **Subscription quotas paused:** Check your [renewal payment](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal). Pay the invoice or wait for a plan change to take effect before retrying.
 - **Monthly quota exhausted:** Wait for the quota to renew or explicitly choose another model. Regular models are billed to your credit balance; retrying the same subscription model won't restore its quota.
 
@@ -1156,14 +1159,16 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | --- | --- | --- |
 | Monthly price | $8 | $39 |
 | Monthly subscription model quota | Base coding quota | 5× the Coder Lite quota |
-| [Concurrent generations on subscription models](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generations-on-subscription-models) | 4 | 8 |
+| Concurrent generations: Global models | 5 | 5 |
+| Concurrent generations: BYOK models | 10 | 10 |
+| Concurrent generations: Subscription models | 4 | 8 |
 | Integrated model requests | 30/min | 50/min |
 | Integrated model input tokens | 10,000,000/min | 30,000,000/min |
 | BYOK requests | 50/min | 50/min |
 | Maximum context | — | — |
 | Storage quota | 50 MB | 100 MB |
 
-An em dash (`—`) means the plan does not impose a limit. Coding plans have no daily request limit or hourly input token limit for integrated models.
+An em dash (`—`) means the plan does not impose a limit. Coding plans have no daily request limit or hourly input token limit for integrated models. Concurrent generations are limited per model group; see [Concurrent generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 
 Prices do not include the [taxes on payments](https://docs.aivax.net/docs/pricing/product-pricing.md#taxes-on-payments). The quota works like the Enterprise one: it renews one month after its first use in each cycle, and all subscription models share it. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 
@@ -12241,15 +12246,18 @@ Announced changes that take effect on a future date and may require action.
 
 Breaking changes:
 
+- **Inference — Lower concurrent generation limits.** Each account now has a separate concurrent generation limit for Global, BYOK and [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md): the subscription limit drops from 12, 64 and 256 to 6, 8 and 12 on Pro, Max and Ultimate, and unverified Free accounts drop from 5 and 10 to 3 Global and 4 BYOK. Reduce the parallelism of your agents and workers to the new limits, because requests above them wait and then fail with `429 Too Many Requests`. See [Concurrent generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 - **Models — Claude routing aliases.** `@model-router/claude:frontier` now selects Opus 5.6 and `@model-router/claude:mid` selects Sonnet 5.6. To stay on 5.5, [specify the model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` or `@anthropic/claude-5.5-sonnet` respectively.
 - **Models — Qwen 3.8 27B abliterated renamed.** The model is now listed as `@huihui/qwen3.8-27b-abliterated`. Requests and gateways that use the previous name `@qwen/qwen3.8-27b-abliterated` keep working until January 15th, 2027; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Fixes:
 
 - **Subscription models — Temporary unavailability.** AIVAX can retry [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) requests automatically when a route is temporarily unavailable or a stream fails before any output is sent.
+- **Console — Notification formatting.** Administrative notifications written in Markdown now keep their formatting in the dashboard and in the e-mail: paragraphs separated by a blank line, emphasis, lists and links.
 
 Changes:
 
+- **Inference — Higher concurrent generation limits on Ultimate.** Ultimate now runs up to 250 Global and 1,000 BYOK generations at once, up from 80 and 250. See [Concurrent generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 - **Models — New text models.** You can select `@anthropic/claude-5.6-opus`, `@anthropic/claude-5.6-sonnet`, `@subq/savant-1.5` and `@prime-intellect/intellect-4` by [model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Monday, December 21st, 2026
@@ -12322,7 +12330,6 @@ Breaking changes:
 Changes:
 
 - **Inference — Higher input token limits.** Pro, Max and both [coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) support more input tokens per minute on integrated models. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#account-limits).
-- **Subscription models — Higher concurrency limits.** You can run more generations in parallel across your account without changing your monthly quota. See [Plans and limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#concurrent-generations-on-subscription-models).
 - **Model Gateway — Labs and Providers.** Browse text models by creator or inference provider, compare input and output prices per million tokens, and open [model details](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) from either list. The public Get Model Profiles endpoint provides descriptions, headquarters countries and links to official sites and policies when available.
 - **Models — Mistral 5 Nano and Flash.** The catalog now includes both multimodal reasoning models, both with image input. Current provider prices and availability are shown per route; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
