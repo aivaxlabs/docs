@@ -25,7 +25,7 @@ Before any documentation publication, the `docs-agents-enforcer` agent must be i
 - Install dependencies with `bun install`; build with `bun build.js build`.
 - Preview the static output with `php -S localhost:8793` from `_site`; stop the server before rebuilding on Windows.
 - Inspect translations without API calls using `bun build.js status`.
-- Translation and `all` call external AI APIs and may incur cost. Never run them without an explicit user request. Test translation only with a local mock in an isolated fixture.
+- Translation and `all` call external AI APIs and may incur cost. A request to publish the documentation includes translating it; do not ask for separate confirmation. Test translation only with a local mock in an isolated fixture.
 - See `bun build.js help` and README.md for commands and JSONL options.
 
 ## Conventions
@@ -33,10 +33,10 @@ Before any documentation publication, the `docs-agents-enforcer` agent must be i
   - User-authorized exceptions:
     - Absolute daily Free quotas in the included services table of `content/en/docs/pricing/plans-and-limits.md`, authorized by Gabriel on 10/11/2026. Paid plans continue as multiples of Free. Do not extend this exception to other pages, plans, or changelogs.
 - Produce and edit documentation only in English source files under `content/en/`.
-- Never create, edit, move, or delete generated files under `content/pt-br/` by hand; only the authorized translation pipeline may update them. The initial migration imported the existing generated translations without rewriting prose.
+- Never create, edit, move, or delete generated files under `content/pt-br/` by hand; only the translation pipeline may update them. The initial migration imported the existing generated translations without rewriting prose.
 - Do not edit generated API artifacts/binaries under `ref/`.
 - Do not edit generated site files under `_site/`.
-- Do not run translation generation for `content/pt-br/` unless explicitly requested by the user.
+- Always translate `content/pt-br/` when publishing. Run `bun build.js status` after editing English content and `bun build.js translate pt-br` before pushing, so the Portuguese pages never publish stale.
 - Document product-specific prices and limits in a `## Pricing and limits` section of the product's own page. Keep `content/en/docs/pricing/product-pricing.md` limited to account-wide billing rules and links to product pricing, without model or product rates, and `content/en/docs/pricing/plans-and-limits.md` and `content/en/docs/pricing/coding-plans.md` limited to account-level limits.
 - Treat all documentation as public. Never publish secrets, credentials, confidential data, proprietary operational details, or information intended only for internal use.
 - Do not reference non-public source code or expose internal class, method, type, repository, file, parameter, limiter, job, factory, implementation-path, or checkout names. Describe only the supported public contract and user-observable behavior.
@@ -65,7 +65,7 @@ Before any documentation publication, the `docs-agents-enforcer` agent must be i
   - Use the bullet format `- **Category — Summary on <Month Dth, YYYY>.**`, followed by who is affected, what will happen, the required action, and a link to the guide or original announcement, within the same one-or-two-sentence limit as dated entries. Write in the future tense and sort by effective date, soonest first.
   - Review this section on every changelog update: add newly announced future changes (also recording the announcement under the current date), update changed dates or scope, and remove items whose effective date has passed or that were canceled. When a removed item changed user-visible behavior, record it under the current date's dated section.
 - Keep dated sections newest first. Consolidate changes with the same user-facing outcome, including backend/UI work, instead of adding one entry per commit or file. When updating an entry, move it to the current update date without duplicating it; leave unrelated historical entries and their dates unchanged.
-- Link to relevant product guides rather than duplicating them. Check links, date headings, group placement, factual accuracy, and confidentiality before finishing. Follow the existing build and translation restrictions when validating the page.
+- Link to relevant product guides rather than duplicating them. Check links, date headings, group placement, factual accuracy, and confidentiality before finishing. Translate the page before publishing.
 
 ## Key References
 - README.md for setup, migration limitations, endpoint embeds and publication.

@@ -17,5 +17,5 @@ Hugo builds the public documentation site. [hugo.toml](hugo.toml) defines langua
 ## Validation and publication
 
 - From this root, use `bun build.js build` for the static build without translation, `bun build.js status` to inspect translations without API calls, and `bun build.js serve` to preview. See [package.json](package.json) and [build and preview](readme.md#build-and-preview). Check for unresolved links; no automated test script is defined in the manifest.
-- Translation and `all` use external AI APIs and require an explicit request. [Publication](readme.md#publishing--separate-authorization-required) requires separate authorization and review by `docs-agents-enforcer` before publishing.
+- Translation and `all` use external AI APIs. A request to publish the documentation includes translating it; run `bun build.js translate pt-br` before pushing. [Publication](readme.md#publishing--separate-authorization-required) requires separate authorization and review by `docs-agents-enforcer` before publishing.
 - Start with [AGENTS.md](AGENTS.md) for public-content, confidentiality and changelog rules. Consult the [Learn guide](.agents/AGENTS.Learn.md) only when working on Learn material.

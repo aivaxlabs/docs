@@ -26,7 +26,7 @@ Commands:
   build [pack options]       Clean _site, run Hugo, Pagefind and English JSONL export
   reindex                   Refresh Pagefind from the existing _site without rebuilding Hugo
   serve                     Run the Hugo development server (build first for search)
-  all [pack options]         Translate, then build (paid API calls; explicit approval required)
+  all [pack options]         Translate, then build (paid API calls; part of publishing)
   help, --help, -h           Show this help (also shown without arguments)
 
 Languages: pt-br (Brazilian Portuguese); English is the source.

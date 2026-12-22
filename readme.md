@@ -15,7 +15,7 @@ php -S localhost:8793
 
 Stop the PHP server before rebuilding on Windows: its working directory can lock `_site`. `bun build.js serve` runs Hugo's development server; run a complete build first so Pagefind and Mermaid's local bundle exist. No command stages, commits, pushes or deploys.
 
-`bun build.js help` (or no arguments) documents `build`, `serve`, `status [lang]`, `translate [lang] [--force]`, `all`, `--debug` and JSONL options. `all` includes paid translation; never run it casually.
+`bun build.js help` (or no arguments) documents `build`, `serve`, `status [lang]`, `translate [lang] [--force]`, `all`, `--debug` and JSONL options. `all` includes paid translation; run it when publishing the documentation.
 
 ## Source structure and authoring
 
@@ -42,7 +42,7 @@ Keep prose and source examples intact during structural migrations. Use standard
 bun build.js status pt-br
 ```
 
-Only after an explicit request authorizing paid translation:
+A request to publish the documentation includes translating it. Translate before every push:
 
 ```sh
 bun build.js translate pt-br
