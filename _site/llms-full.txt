@@ -12233,7 +12233,22 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Tuesday, December 22nd, 2026
+
+Breaking changes:
+
+- **Models — Claude routing aliases.** `@model-router/claude:frontier` now selects Opus 5.6 and `@model-router/claude:mid` selects Sonnet 5.6. To stay on 5.5, [specify the model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` or `@anthropic/claude-5.5-sonnet` respectively.
+
+Changes:
+
+- **Models — New text models.** You can select `@anthropic/claude-5.6-opus`, `@anthropic/claude-5.6-sonnet`, `@subq/savant-1.5` and `@prime-intellect/intellect-4` by [model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Monday, December 21st, 2026
+
+Fixes:
+
+- **Gateways — Invalid Unicode in tool results.** If an [MCP tool](https://docs.aivax.net/docs/tools/mcp.md) returns an incomplete Unicode character, your account logs identify the server and tool so you can check the response.
+- **Subscriptions — Delayed usage updates.** Your [coding plan allowance](https://docs.aivax.net/docs/pricing/coding-plans.md) reflects confirmed usage even when usage reports arrive late.
 
 Changes:
 
