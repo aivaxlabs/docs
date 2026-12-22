@@ -14,14 +14,16 @@ An account has one plan at a time. Subscribing to a coding plan replaces the cur
 | --- | --- | --- |
 | Monthly price | $8 | $39 |
 | Monthly subscription model quota | Base coding quota | 5× the Coder Lite quota |
-| [Concurrent generations on subscription models](plans-and-limits.md#concurrent-generations-on-subscription-models) | 4 | 8 |
+| Concurrent generations: Global models | 5 | 5 |
+| Concurrent generations: BYOK models | 10 | 10 |
+| Concurrent generations: Subscription models | 4 | 8 |
 | Integrated model requests | 30/min | 50/min |
 | Integrated model input tokens | 10,000,000/min | 30,000,000/min |
 | BYOK requests | 50/min | 50/min |
 | Maximum context | — | — |
 | Storage quota | 50 MB | 100 MB |
 
-An em dash (`—`) means the plan does not impose a limit. Coding plans have no daily request limit or hourly input token limit for integrated models.
+An em dash (`—`) means the plan does not impose a limit. Coding plans have no daily request limit or hourly input token limit for integrated models. Concurrent generations are limited per model group; see [Concurrent generation limits](plans-and-limits.md#concurrent-generation-limits).
 
 Prices do not include the [taxes on payments](product-pricing.md#taxes-on-payments). The quota works like the Enterprise one: it renews one month after its first use in each cycle, and all subscription models share it. See [Monthly subscription model quota](plans-and-limits.md#monthly-subscription-model-quota).
 
