@@ -32,12 +32,14 @@ Add `"async": true` to queue the reranking. The API answers with HTTP `202` and 
 {
   "query": "What is the capital of France?",
   "documents": [
-    "Paris is the capital of France.",
-    "London is the capital of England."
+    "London is the capital of England.",
+    "Paris is the capital of France."
   ],
   "async": true
 }
 ```
+
+When the results arrive, use their order to display the most relevant documents first. Use each result’s original input position to look up the corresponding record in your application. For example, if the Paris sentence ranks first, its record is still the second one in the input list.
 
 ## Choosing a reranker
 

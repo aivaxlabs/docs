@@ -12,11 +12,18 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+- **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
 ## Tuesday, December 22nd, 2026
 
 Breaking changes:
 
 - **Models — Claude routing aliases.** `@model-router/claude:frontier` now selects Opus 5.6 and `@model-router/claude:mid` selects Sonnet 5.6. To stay on 5.5, [specify the model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` or `@anthropic/claude-5.5-sonnet` respectively.
+- **Models — Qwen 3.8 27B abliterated renamed.** The model is now listed as `@huihui/qwen3.8-27b-abliterated`. Requests and gateways that use the previous name `@qwen/qwen3.8-27b-abliterated` keep working until January 15th, 2027; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+Fixes:
+
+- **Subscription models — Temporary unavailability.** AIVAX can retry [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) requests automatically when a route is temporarily unavailable or a stream fails before any output is sent.
 
 Changes:
 
@@ -189,7 +196,7 @@ Changes:
 
 - **Billing — Payment details and exchange rate.** New checkout links identify what you are paying for and show the USD-to-BRL exchange rate used for the charge. See [Taxes on payments](https://docs.aivax.net/docs/pricing/product-pricing.md#taxes-on-payments).
 
-- **Models — Abliterated variants.** The catalog lists the following variants with the `Uncensored` capability: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated`, and `@qwen/qwen3.8-27b-abliterated`. Check each model's available providers before use, and select [Special routing](https://docs.aivax.net/docs/inference/routing/special-providers.md) if it lists only special providers.
+- **Models — Abliterated variants.** The catalog lists the following variants with the `Uncensored` capability: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated`, and `@huihui/qwen3.8-27b-abliterated`. Check each model's available providers before use, and select [Special routing](https://docs.aivax.net/docs/inference/routing/special-providers.md) if it lists only special providers.
 
 - **Data processing — Translation and instruction refinement models.** [Translation](https://docs.aivax.net/docs/data-processing/translations.md) and [Instruction Refinement](https://docs.aivax.net/docs/data-processing/instruction-refinement.md) use a new set of models, so wording and suggestions may differ. The API formats stay the same, and charges still depend on the model and tokens used.
 
