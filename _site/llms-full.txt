@@ -856,7 +856,7 @@ A [context window](https://docs.aivax.net/docs/inference/chat-completions/limits
 Requests per minute measure how often you send requests. Concurrency limits how many generations can run at once. Each row below is a separate limit, and every API key on the same account shares it.
 
 | Model group | Free | Pro | Max | Ultimate | Coder Lite | Coder Plus |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- |
 | Global | 3 | 30 | 60 | 250 | 5 | 5 |
 | BYOK | 4 | 50 | 150 | 1,000 | 10 | 10 |
 | Subscription | Not available | 6 | 8 | 12 | 4 | 8 |
