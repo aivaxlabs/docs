@@ -221,17 +221,7 @@ You can use the credit for 365 days for any usage normally charged to your balan
 
 ## Partner commissions
 
-When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
-
-| Client plan | Maximum eligible amount per invoice (USD) |
-| --- | --- |
-| Coder Lite | No limit |
-| Coder Plus | No limit |
-| Pro | $10 |
-| Max | $40 |
-| Ultimate | $100 |
-
-For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+See [Partners](/docs/partners/partners.md#subscription-commissions) for commission limits and calculation examples.
 
 ## Credit top-ups
 

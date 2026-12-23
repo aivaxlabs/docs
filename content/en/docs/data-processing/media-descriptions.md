@@ -73,6 +73,8 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 See [Media descriptions pricing](/docs/pricing/product-pricing.md#media-descriptions).
 
-See [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing) for the maximum remote file size and request rates by plan.
+Remote downloads for `file` inputs are limited to **5 MB per file** on every plan. The deprecated `preset: "high"` skips this download step.
+
+See [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing) for request rates by plan.
 
 Correct inaccessible media or invalid content before retrying.

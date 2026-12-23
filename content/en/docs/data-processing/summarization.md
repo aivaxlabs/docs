@@ -80,7 +80,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 See [Summarization pricing](/docs/pricing/product-pricing.md#summarization).
 
-Summarization and [Extraction](extraction.md) share the same document limits. See [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing) for the maximum remote file size and document quotas by plan.
+Remote file downloads are limited to **5 MB per file** on every plan. Summarization and [Extraction](extraction.md) share the same document quotas; see [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
