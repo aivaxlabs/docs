@@ -189,13 +189,11 @@ See the Documents and Collections groups of the [API reference](https://inferenc
 
 ## Troubleshoot retrieval
 
-When search results are poor, check the basics first:
+Pick a question and identify the passage that should answer it. Once the document is **Indexed**, run the original question against the collection with [Search](semantic-search.md) or the [Console playground](observability.md#test-searches-in-the-playground). Read the returned text before changing the documents.
 
-- Confirm the documents are indexed.
-- Test the collection with [Search](semantic-search.md) or the Console playground before testing through an AI Gateway.
-- Try a complete question instead of isolated keywords, and compare the query language with the document language.
-- Review whether the answer is split across too many small documents or buried inside a very large one.
-- Check search history and query coverage in [RAG Observability](observability.md).
+- **The expected document is missing.** Check whether a filter excludes it. Then try a complete question in the document’s language and compare the results.
+- **The returned text contains only part of the answer.** Check the [chunk boundaries](#chunking-larger-sources). For example, keep a refund deadline and its exceptions together so the reader gets the full rule.
+- **The passage answers the question, but the AI Gateway does not.** Confirm that the gateway uses the same collection. If the gateway search appears in [search history](observability.md#search-history), compare its query and results with your direct search.
 
 ## Pricing and limits
 

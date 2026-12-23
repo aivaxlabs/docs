@@ -73,6 +73,6 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 See [Media descriptions pricing](/docs/pricing/product-pricing.md#media-descriptions).
 
-Remote files are limited to 5 MB each. The number of requests per minute depends on the plan; see [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing).
+See [Data processing limits](/docs/pricing/plans-and-limits.md#data-processing) for the maximum remote file size and request rates by plan.
 
 Correct inaccessible media or invalid content before retrying.

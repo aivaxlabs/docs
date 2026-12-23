@@ -138,6 +138,8 @@ For JSONL limits per import, see [Documents](../rag/documents.md#pricing-and-lim
 
 ### Data processing
 
+On every plan, AIVAX limits downloads for extraction and summarization to **5 MB per remote file**. In Media Descriptions, the same limit applies only to downloads for `file` inputs. The deprecated `preset: "high"` skips this download step.
+
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Text-classification documents | 30/min and 300/day | 500/min | 2,500/min | 10,000/min |

@@ -219,6 +219,20 @@ When AIVAX confirms your first subscription payment, you receive a one-time cred
 
 You can use the credit for 365 days for any usage normally charged to your balance. Renewals and plan changes don't grant another credit. The credit does not generate a service invoice (nota fiscal). The subscription is billed separately.
 
+## Partner commissions
+
+When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
+
+| Client plan | Maximum eligible amount per invoice (USD) |
+| --- | --- |
+| Coder Lite | No limit |
+| Coder Plus | No limit |
+| Pro | $10 |
+| Max | $40 |
+| Ultimate | $100 |
+
+For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+
 ## Credit top-ups
 
 Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
