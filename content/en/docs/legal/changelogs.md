@@ -31,7 +31,7 @@ Fixes:
 Changes:
 
 - **Inference — GPT-OSS endpoint selection.** On `@openai/gpt-oss-120b` and `@openai/gpt-oss-20b`, `groq` still matches both endpoints. Use `groq-alt` to [select only the alternate endpoint](/docs/inference/routing/setup-routing.md#override-routing-per-request).
-- **Inference — Provider routing preferences.** Routing preferences account for provider performance and availability. See [provider routing](/docs/inference/routing/setup-routing.md).
+- **Inference — Provider routing preferences.** Changes in latency, throughput, and availability can affect which provider handles your request. See [provider routing](/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 22nd, 2026
 
