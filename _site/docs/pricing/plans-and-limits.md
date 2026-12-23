@@ -136,6 +136,8 @@ For JSONL limits per import, see [Documents](https://docs.aivax.net/docs/rag/doc
 
 ### Data processing
 
+For remote file limits, see [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md#pricing-and-limits), [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md#pricing-and-limits), and [Media Descriptions](https://docs.aivax.net/docs/data-processing/media-descriptions.md#pricing-and-limits).
+
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Text-classification documents | 30/min and 300/day | 500/min | 2,500/min | 10,000/min |

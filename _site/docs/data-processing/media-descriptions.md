@@ -71,6 +71,8 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
-Remote files are limited to 5 MB each. The number of requests per minute depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Remote downloads for `file` inputs are limited to **5 MB per file** on every plan. The deprecated `preset: "high"` skips this download step.
+
+See [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing) for request rates by plan.
 
 Correct inaccessible media or invalid content before retrying.

@@ -15,7 +15,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 
 - [Planos e Limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md)
 - [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
-- [Preço do Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
+- [Precificação de Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
 - [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md)
 
 ## RAG e coleções
@@ -53,11 +53,11 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 - [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md)
 - [Interpretador de Funções (Descontinuado)](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md)
 - [Limites de Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md)
-- [Solução de problemas de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md)
+- [Solução de Problemas de Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md)
 - [Fornecedores](https://docs.aivax.net/pt-br/docs/inference/providers.md)
 - [OpenAI Respostas](https://docs.aivax.net/pt-br/docs/inference/transports/responses.md)
 - [Mensagens da Anthropic](https://docs.aivax.net/pt-br/docs/inference/transports/messages.md)
-- [Configuração do roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md)
+- [Configurar o Roteamento do Provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md)
 - [Roteamento Inline](https://docs.aivax.net/pt-br/docs/inference/routing/inline-routing.md)
 - [Provedores de Retenção Zero de Dados](https://docs.aivax.net/pt-br/docs/inference/routing/zdr.md)
 - [Provedores Especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md)
@@ -122,7 +122,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 ## Parceiros
 
 - [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md)
-- [Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md)
+- [Fornecedores](https://docs.aivax.net/pt-br/docs/partners/providers.md)
 
 ## Documentos legais
 

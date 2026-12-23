@@ -55,7 +55,7 @@ Once AIVAX activates an approved offer, clients can include its routing tag in t
 | Flex | A lower-priced offer for workloads that can tolerate more variable latency or capacity. | `flex` (`batch` is an alias). |
 | Priority | A separate offer for latency-sensitive workloads, for example an endpoint with reserved capacity or faster responses. | `priority` (`fast`, `ultrafast`, and `lowlatency` are aliases). |
 
-Within each step of the client's allowed-provider list, `Balanced` prefers eligible Standard endpoints. It considers Flex or Priority when no eligible Standard endpoint matches that step. Clients can also list a tier's full routing tag explicitly. Other routing preferences can select either tier: `Cheapest` can favor a lower-priced Flex offer, while `Fastest` ranks by throughput first and does not guarantee that a Priority offer wins.
+Within each step of the client's allowed-provider list, `Balanced` prefers eligible Standard endpoints. It considers Flex or Priority when no eligible Standard endpoint matches that step. Clients can also list a tier's full routing tag explicitly. Other routing preferences can select either tier: `Cheapest` can favor a lower-priced Flex offer, while `Fastest` favors responsiveness and does not guarantee that a Priority offer wins.
 
 A tier tag does not add `service_tier` to the request body or change the transport. In particular, `batch` is still an online streaming endpoint, not a batch-job API. Configure the endpoint URL or upstream `modelName` so requests reach the service tier you advertised.
 

@@ -2,7 +2,7 @@ Source: https://docs.aivax.net/pt-br/docs/data-processing/media-descriptions.htm
 
 # Descrições de Mídia
 
-Use Descrições de Mídia quando um aplicativo precisa de informações estruturadas de conteúdo de áudio, imagens, vídeo ou PDF. Os usos típicos incluem preparar mídia para busca, revisão de moderação, fluxos de trabalho de acessibilidade e automação subsequente.
+Use Descrições de Mídia quando um aplicativo precisa de informações estruturadas de conteúdo de áudio, imagens, vídeo ou PDF. Usos típicos incluem preparar mídia para busca, revisão de moderação, fluxos de trabalho de acessibilidade e automação subsequente.
 
 Escolha a API mais especializada quando a tarefa se limita a um único meio, como [Transcrições de Áudio](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md) para conversão de fala em texto.
 
@@ -16,7 +16,7 @@ Escolha a API mais especializada quando a tarefa se limita a um único meio, com
 
 Existem duas maneiras de extrair informações da mídia, e elas atendem a necessidades diferentes:
 
-- **Descreva a mídia, depois decida** — use este endpoint quando você precisa de um artefato de texto reutilizável: uma descrição armazenada para busca, um registro semelhante a uma transcrição para auditoria, ou texto de entrada para uma etapa posterior do fluxo de trabalho que funciona de forma independente.
+- **Descreva a mídia, depois decida** — use este endpoint quando você precisa de um artefato de texto reutilizável: uma descrição armazenada para busca, um registro semelhante a uma transcrição para auditoria, ou texto de entrada para um estágio posterior do fluxo de trabalho que é executado de forma independente.
 - **Inferência multimodal em uma única solicitação** — envie a mídia diretamente para um modelo de chat que suporte o tipo de entrada quando o modelo deve raciocinar sobre ela imediatamente e nenhum artefato intermediário é necessário. Consulte [Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 
 Prefira Descrições de Mídia quando a orientação de extração é estável e o resultado alimenta vários consumidores. Prefira a inferência multimodal direta quando a pergunta sobre a mídia muda a cada solicitação.
@@ -51,7 +51,7 @@ O objeto opcional `options` seleciona o mecanismo que resolve cada tipo de conte
 | `fileEngine` | `InferenceLow`, `InferenceHigh`, `Ocr` |
 
 - `InferenceLow` descreve o conteúdo com um modelo multimodal menor, mais rápido e mais barato.
-- `InferenceHigh` usa um modelo multimodal maior, mais preciso e mais caro. Use quando pequenos detalhes importam.
+- `InferenceHigh` usa um modelo multimodal maior, mais preciso e mais caro. Use-o quando pequenos detalhes importam.
 - `Ocr` extrai o texto de imagens e arquivos. Com `fileEngine: "Ocr"`, qualquer documento suportado é convertido, não apenas PDFs.
 - `Stt` transcreve a fala em áudio com um modelo de conversão de fala em texto.
 
@@ -71,6 +71,8 @@ A referência incorporada é a fonte da verdade para formas de mídia aceitas, o
 
 Consulte [Preços de descrições de mídia](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#media-descriptions).
 
-Arquivos remotos são limitados a 5 MB cada. O número de solicitações por minuto depende do plano; consulte [Limites de processamento de dados](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#data-processing).
+Downloads remotos para entradas `file` são limitados a **5 MB por arquivo** em todos os planos. O `preset: "high"` obsoleto ignora esta etapa de download.
+
+Consulte [Limites de processamento de dados](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#data-processing) para taxas de solicitação por plano.
 
 Corrija a mídia inacessível ou o conteúdo inválido antes de tentar novamente.

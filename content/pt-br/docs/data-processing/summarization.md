@@ -1,14 +1,14 @@
 ---
-{title: Resumo,linkTitle: Resumo,weight: 60,group: Data processing,sourceHash: 40f3a6a2304d6520,aliases: [/docs/pt-br/data-processing/summarization.html]}
+{title: Resumo,linkTitle: Resumo,weight: 60,group: Data processing,sourceHash: d566f1bc907f6f54,aliases: [/docs/pt-br/data-processing/summarization.html]}
 ---
 
 # Resumo
 
-Use o Resumo para condensar textos, imagens e PDFs em resumos curtos, opcionalmente guiados por instruções sobre formato, foco, idioma ou comprimento. Ele se adapta a relatórios, artigos, contratos e documentos digitalizados que precisam de uma visão geral rápida antes da revisão, busca ou de uma etapa posterior do fluxo de trabalho.
+Use o Resumo para condensar textos, imagens e PDFs em resumos curtos, opcionalmente orientados por instruções sobre formato, foco, idioma ou comprimento. Ele é adequado para relatórios, artigos, contratos e documentos digitalizados que precisam de uma visão geral rápida antes de revisão, busca ou uma etapa posterior do fluxo de trabalho.
 
-Um resumo reafirma o documento com novas palavras, sem adicionar informações ou comentários. Para obter campos específicos como JSON, use [Extração](extraction.md) em vez disso. Para fazer perguntas abertas sobre mídia ou descrever conteúdo visual, use [Descrições de Mídia](media-descriptions.md).
+Um resumo reformula o documento com outras palavras, sem adicionar informações ou comentários. Para obter campos específicos como JSON, use [Extração](extraction.md) em vez disso. Para fazer perguntas abertas sobre mídia ou descrever conteúdo visual, use [Descrições de Mídia](media-descriptions.md).
 
-Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e certifique-se de que a conta tenha um saldo positivo.
+Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e certifique-se de que a conta tenha saldo positivo.
 
 ## Endpoint
 
@@ -19,16 +19,16 @@ Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e c
 
 ## Comportamento da solicitação
 
-| Propriedade | Tipo | Obrigatório | Descrição |
+| Propriedade | Tipo | Obrigatória | Descrição |
 | --- | --- | --- | --- |
 | `documents` | Array de partes de conteúdo | Sim | Um ou mais documentos como partes de conteúdo compatíveis com OpenAI: `text`, `image_url` ou `file`. |
-| `instructions` | String | Não | Diretrizes que se aplicam a cada resumo, como formato, idioma, foco ou comprimento. |
+| `instructions` | String | Não | Orientação que se aplica a todos os resumos, como formato, idioma, foco ou comprimento. |
 
-Imagens e arquivos aceitam URLs de dados base64 ou URLs HTTP(S) públicos. Os formatos suportados são JPEG, PNG, TIFF e PDF, incluindo PDFs de várias páginas. O recurso deve ser acessível sem login. Outros tipos de conteúdo, como áudio ou vídeo, retornam `400 Bad Request`.
+Imagens e arquivos aceitam URLs de dados em base64 ou URLs HTTP(S) públicas. Formatos suportados são JPEG, PNG, TIFF e PDF, incluindo PDFs de várias páginas. O recurso deve ser acessível sem login. Outros tipos de conteúdo, como áudio ou vídeo, retornam `400 Bad Request`.
 
 ```json
 {
-  "instructions": "Responda em três tópicos, em inglês.",
+  "instructions": "Answer in three bullet points, in English.",
   "documents": [
     {
       "type": "file",
@@ -41,28 +41,28 @@ Imagens e arquivos aceitam URLs de dados base64 ou URLs HTTP(S) públicos. Os fo
 }
 ```
 
-## Leia a resposta
+## Leitura da resposta
 
-`data` contém uma string de resumo por documento, na mesma ordem que `documents`. Os documentos são resumidos independentemente; para obter um único resumo de vários documentos, envie-os como um único documento de texto ou resuma os resumos individuais em uma segunda solicitação.
+`data` contém uma string de resumo por documento, na mesma ordem que `documents`. Os documentos são resumidos de forma independente; para obter um único resumo de vários documentos, envie-os como um único documento de texto ou resuma os resumos individuais em uma segunda solicitação.
 
 ```json
 {
   "message": null,
   "data": [
-    "- Propõe um sistema de dinheiro eletrônico ponto a ponto que funciona sem uma terceira parte confiável.\n- Impede a dupla despesa com uma cadeia de prova de trabalho de transações carimbadas no tempo.\n- Permanece seguro enquanto nós honestos controlam a maior parte do poder de computação."
+    "- Proposes a peer-to-peer electronic cash system that works without a trusted third party.\n- Prevents double spending with a proof-of-work chain of timestamped transactions.\n- Stays secure while honest nodes control most of the computing power."
   ]
 }
 ```
 
-Se qualquer documento falhar, a solicitação retorna um erro em vez de resultados parciais. Documentos que foram concluídos antes da falha ainda são cobrados e contam para sua cota, então corrija ou remova o documento com falha antes de tentar novamente. Os resumos são gerados pelo modelo; verifique informações importantes contra o documento original.
+Se algum documento falhar, a solicitação retorna um erro em vez de resultados parciais. Os documentos que foram concluídos antes da falha ainda são cobrados e contam para sua cota, portanto corrija ou remova o documento com falha antes de tentar novamente. Os resumos são gerados por modelo; verifique as informações importantes em relação ao documento original.
 
 ## Geração assíncrona
 
-Adicione `"async": true` para colocar o resumo na fila, o que é útil para arquivos grandes. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Veja [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para colocar o resumo na fila, o que é útil para arquivos grandes. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
-  "instructions": "Responda em três tópicos, em inglês.",
+  "instructions": "Answer in three bullet points, in English.",
   "documents": [
     {
       "type": "file",
@@ -78,12 +78,12 @@ Adicione `"async": true` para colocar o resumo na fila, o que é útil para arqu
 
 ## Preços e limites
 
-Veja [Preços de Resumo](/docs/pt-br/pricing/product-pricing.md#summarization).
+Consulte [Preços de Resumo](/docs/pt-br/pricing/product-pricing.md#summarization).
 
-Resumo e [Extração](extraction.md) compartilham os mesmos limites de documentos. Arquivos remotos têm limite de 5 MB cada. O número de documentos processados por minuto e por dia depende do plano; veja [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing).
+Downloads de arquivos remotos são limitados a **5 MB por arquivo** em todos os planos. Resumo e [Extração](extraction.md) compartilham as mesmas cotas de documentos; consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing).
 
-A cota conta cada item no array `documents` da solicitação, não cada solicitação HTTP. Uma solicitação que excederia qualquer janela ativa retorna `429 Too Many Requests`.
+A cota conta cada item no array `documents` da solicitação, não cada solicitação HTTP. Uma solicitação que exceda qualquer janela ativa retorna `429 Too Many Requests`.
 
-A referência de API embutida contém os detalhes mantidos pelo servidor de solicitação, resposta, autenticação e erro:
+A referência de API incorporada contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Summarize%20documents&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>

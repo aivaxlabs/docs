@@ -217,6 +217,10 @@ When AIVAX confirms your first subscription payment, you receive a one-time cred
 
 You can use the credit for 365 days for any usage normally charged to your balance. Renewals and plan changes don't grant another credit. The credit does not generate a service invoice (nota fiscal). The subscription is billed separately.
 
+## Partner commissions
+
+See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for commission limits and calculation examples.
+
 ## Credit top-ups
 
 Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.

@@ -14,6 +14,23 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Wednesday, December 23rd, 2026
+
+Breaking changes:
+
+- **Inference — Standardized error codes.** For recognized failures, `error.code` and `error.type` can differ from the original provider values in HTTP responses and streams. Switch to [AIVAX error codes](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#error-codes) such as `context_length_exceeded` and keep a fallback for unrecognized errors.
+
+Fixes:
+
+- **Inference — Provider availability.** Provider availability can affect the selected route and its price, including with `Cheapest`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
+- **Semantic decisions — Flash model name.** `@perplexity/pplx-decider-flash` resolves to the current Flash model, matching its versioned alias.
+
+Changes:
+
+- **Inference — GPT-OSS endpoint selection.** On `@openai/gpt-oss-120b` and `@openai/gpt-oss-20b`, `groq` still matches both endpoints. Use `groq-alt` to [select only the alternate endpoint](https://docs.aivax.net/docs/inference/routing/setup-routing.md#override-routing-per-request).
+- **Inference — Provider routing preferences.** Routing preferences account for provider performance and availability. See [provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
 ## Tuesday, December 22nd, 2026
 
 Breaking changes:

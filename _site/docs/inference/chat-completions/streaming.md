@@ -104,7 +104,7 @@ Once the stream starts, the HTTP status is already `200`. A failure is sent as a
 }
 ```
 
-Check every chunk for `error` and treat it as a failed request. Text already received belongs to an incomplete answer; discard it or mark it as incomplete. For integrated models, provider error details are not returned; for gateways that use your own provider key, the provider's message is returned as is.
+Check every chunk for `error` and treat it as a failed request. Text already received belongs to an incomplete answer; discard it or mark it as incomplete. Use [the error code](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#error-codes) to decide whether to change the request or try again later. An unrecognized rejection can include the original message, while an outage on an integrated model can return a generic message.
 
 ## Streaming with `json_only`
 

@@ -1,22 +1,22 @@
 ---
-{title: Planos e Limites,linkTitle: Planos e limites,weight: 10,group: Pricing,aliases: [/docs/pt-br/limits.html,/docs/pt-br/pricing/plans-and-limits.html],sourceHash: cf9405fefefff5f0}
+{title: Planos e Limites,linkTitle: Planos e limites,weight: 10,group: Pricing,aliases: [/docs/pt-br/limits.html,/docs/pt-br/pricing/plans-and-limits.html],sourceHash: 72618651aab1e8be}
 ---
 
 # Planos e Limites
 
-A AIVAX possui um plano **Free** e três planos Enterprise: **Pro**, **Max** e **Ultimate**. Os [planos de Coding](coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso a modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as permissões diárias de serviço incluídas. Cada limite do plano está listado nesta página; as páginas de produto vinculam para cá em vez de repetir os valores.
+A AIVAX possui um plano **Free** e três planos Enterprise: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso a modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as permissões diárias de serviço incluídas. Cada limite de plano está listado nesta página; as páginas de produto vinculam para cá em vez de repetir os valores.
 
-Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing). Preços e limites dos planos de Coding estão listados em [Planos de Coding](coding-plans.md).
+Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing). Os preços e limites dos planos de codificação estão listados em [Planos de codificação](coding-plans.md).
 
-Um travessão (`—`) significa que o plano não impõe um limite, e `Not available` significa que o recurso está indisponível no plano. Limites específicos de modelo, gateway, provedor ou produto ainda podem se aplicar. Limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão documentados em cada página de produto.
+Um traço longo (`—`) significa que o plano não impõe um limite, e `Not available` significa que o recurso está indisponível no plano. Limites específicos de modelo, gateway, provedor ou produto ainda podem se aplicar. Limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão documentados em cada página de produto.
 
 ## Como funcionam esses limites?
 
 ### Qual limite você atinge primeiro?
 
-Uma solicitação deve se enquadrar em todos os limites aplicáveis. Para modelos de texto integrados, o plano pode limitar tanto as solicitações por minuto (RPM) quanto os tokens de entrada por minuto (TPM). O Free também limita os tokens de entrada por hora e as solicitações por dia. Se você atingir o limite de tokens por hora, esperar a janela de minuto ser liberada pode não ser suficiente. Uma solicitação pode exceder o limite de tokens enquanto ainda restam solicitações no minuto, ou exceder o limite diário mesmo após a janela de minuto ser liberada.
+Uma solicitação deve se enquadrar em todos os limites aplicáveis. Para modelos de texto integrados, o plano pode limitar tanto as solicitações por minuto (RPM) quanto os tokens de entrada por minuto (TPM). O Free também limita os tokens de entrada por hora e as solicitações por dia. Se você atingir o limite de tokens por hora, esperar a janela de minuto passar pode não ser suficiente. Uma solicitação pode exceder o limite de tokens ainda havendo solicitações restantes no minuto, ou exceder o limite diário mesmo após a janela de minuto passar.
 
-Pegue uma conta Pro usando um modelo integrado no grupo de limite de taxa `Common` [](#account-limits): **150 solicitações e 20 milhões de tokens de entrada por minuto**. Em cada exemplo, presuma que todas as solicitações caem na mesma janela de minuto, nenhum outro tráfego usa a conta e cada prompt se encaixa na janela de contexto do modelo:
+Considere uma conta Pro usando um modelo integrado no grupo de limite de taxa `Common`: **150 solicitações e 20 milhões de tokens de entrada por minuto**. Em cada exemplo, presuma que todas as solicitações ocorram dentro da mesma janela de minuto, nenhum outro tráfego use a conta e cada prompt se encaixe na janela de contexto do modelo:
 
 - **Muitos prompts curtos.** Com 1.000 tokens de entrada cada, 150 solicitações usam apenas 150.000 tokens. A 151ª solicitação atingiria o limite de solicitações, não o limite de tokens.
 - **Menos prompts longos.** Com 200.000 tokens de entrada cada, 100 solicitações usam todos os 20 milhões de tokens. Outra solicitação desse tamanho atingiria o limite de tokens mesmo que a conta esteja abaixo de 150 solicitações.
@@ -25,11 +25,11 @@ A unidade depende da operação. Enviar dez documentos em uma solicitação de [
 
 ### Nem todo limite controla a taxa de solicitações
 
-Uma [janela de contexto](../inference/chat-completions/limits.md#context-window) limita o que cabe em uma solicitação de modelo, não quantos tokens de entrada você pode enviar por minuto. Esperar não fará um prompt grande demais caber. [Trabalho em segundo plano](#batch-and-agentic-tests) tem limites separados: um fluxo de trabalho em lote pausado pela sua cota diária de processamento é retomado após a janela ser reiniciada; uma geração assíncrona acima do limite de enfileiramento por hora é rejeitada no envio.
+Uma [janela de contexto](../inference/chat-completions/limits.md#context-window) limita o que cabe em uma solicitação de modelo, não quantos tokens de entrada você pode enviar em um minuto. Esperar não fará um prompt grande demais caber. [Trabalho em segundo plano](#batch-and-agentic-tests) tem limites separados: um fluxo de trabalho em lote pausado pela cota diária de processamento é retomado após a janela ser reiniciada; uma geração assíncrona acima do limite de enfileiramento por hora é rejeitada no envio.
 
 [As cotas de armazenamento](#account-limits) medem quantos dados a conta mantém, enquanto os períodos de retenção determinam por quanto tempo registros como logs de conversa permanecem disponíveis. Nenhum deles aumenta a taxa com que você pode enviar solicitações.
 
-[As permissões diárias de serviço](#included-daily-subscription-allowances) determinam o que está incluído no seu plano, não com que rapidez você pode usá-lo. Quando a permissão diária de um serviço acaba, o uso adicional é cobrado às tarifas normais. A [cota mensal de modelo de assinatura](#monthly-subscription-model-quota) funciona de forma diferente: quando ela acaba, as solicitações a modelos de assinatura retornam `429` em vez de cobrar seu saldo de crédito.
+[As permissões diárias de serviço](#included-daily-subscription-allowances) determinam o que está incluído no seu plano, não com que rapidez você pode usá-lo. Quando a permissão diária de um serviço acaba, o uso adicional é cobrado às tarifas normais. A [cota mensal de modelo de assinatura](#monthly-subscription-model-quota) funciona de forma diferente: quando ela acaba, as solicitações para modelos de assinatura retornam `429` em vez de cobrar seu saldo de crédito.
 
 ### Limites de geração simultânea
 
@@ -42,20 +42,20 @@ Solicitações por minuto medem com que frequência você envia solicitações. 
 | Subscription | Not available | 6 | 8 | 12 | 4 | 8 |
 
 - **Global:** modelos fornecidos pela AIVAX e cobrados do seu saldo de crédito.
-- **BYOK:** solicitações que usam sua própria chave de API do provedor configurada no gateway.
+- **BYOK:** solicitações que usam sua própria chave de API de provedor configurada no gateway.
 - **Subscription:** [modelos de assinatura](../inference/subscription-models/overview.md), incluídos nos planos que vêm com uma cota mensal de modelo de assinatura. O Free não tem cota, então esses modelos não estão disponíveis nele.
 
 Contas [Free verificadas](#verified-accounts) usam 5 gerações simultâneas Global e 10 BYOK; modelos de assinatura permanecem indisponíveis no Free.
 
-Por exemplo, se quatro gerações de assinatura estiverem em execução no Coder Lite, uma quinta solicitação a um modelo de assinatura aguarda uma delas terminar, mesmo que você esteja abaixo do limite por minuto. Essa espera se soma ao tempo antes de você ver o primeiro token. Cada grupo de modelo tem seu próprio limite: uma solicitação a um modelo Global na mesma conta não é bloqueada pelo limite de assinatura.
+Por exemplo, se quatro gerações de assinatura estiverem em execução no Coder Lite, uma quinta solicitação para um modelo de assinatura aguarda uma terminar, mesmo que você esteja abaixo do limite por minuto. Essa espera se soma ao tempo antes de você ver o primeiro token. Cada grupo de modelo tem seu próprio limite: uma solicitação para um modelo Global na mesma conta não é bloqueada pelo limite de assinatura.
 
 Se a espera expirar, a solicitação falha com `429 Too Many Requests`. Para evitar que solicitações interativas aguardem atrás de trabalho em segundo plano, defina o paralelismo combinado dos seus agentes abaixo do limite da conta.
 
 ### O que fazer quando você recebe um 429
 
-Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, gerações simultâneas demais e uma cota de modelo de assinatura esgotada podem retornar `429 Too Many Requests`, mas exigem respostas diferentes:
+Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, muitas gerações simultâneas e uma cota de modelo de assinatura esgotada podem retornar `429 Too Many Requests`, mas exigem respostas diferentes:
 
-- **Limite de taxa:** Distribua as solicitações ao longo do tempo. Se você está atingindo o limite de tokens, encurte os prompts ou envie menos solicitações longas por minuto. Para um limite diário, aguarde até que a janela diária permita mais solicitações. Para novas tentativas automáticas, respeite `Retry-After` se presente; caso contrário, use atrasos crescentes com um pequeno deslocamento aleatório (jitter) e limite o número de novas tentativas.
+- **Limite de taxa:** Distribua as solicitações ao longo do tempo. Se você estiver atingindo o limite de tokens, encurte os prompts ou envie menos solicitações longas por minuto. Para um limite diário, aguarde até que a janela diária permita mais solicitações. Para novas tentativas automáticas, respeite `Retry-After` se presente; caso contrário, use atrasos crescentes com um pequeno deslocamento aleatório (jitter) e limite o número de novas tentativas.
 - **Gerações simultâneas:** Deixe algumas gerações terminarem e reduza quantas você executa em paralelo. Verifique os [limites de geração simultânea](#concurrent-generation-limits) para o grupo de modelo que você está usando.
 - **Cotas de assinatura pausadas:** Verifique seu [pagamento de renovação](product-pricing.md#subscription-renewal). Pague a fatura ou aguarde uma mudança de plano entrar em vigor antes de tentar novamente.
 - **Cota mensal esgotada:** Aguarde a renovação da cota ou escolha explicitamente outro modelo. Modelos regulares são cobrados do seu saldo de crédito; tentar novamente o mesmo modelo de assinatura não restaurará sua cota.
@@ -79,11 +79,11 @@ Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, gerações
 | Taxa de serviço em recargas de crédito | 5% (mínimo $0.20) | Nenhuma | Nenhuma | Nenhuma |
 | Nível de suporte | E-mail | Prioritário | Prioritário | Dedicado |
 
-Os valores do Free nesta tabela se aplicam a contas não verificadas; [contas verificadas](#verified-accounts) obtêm limites de inferência maiores.
+Os valores Free nesta tabela se aplicam a contas não verificadas; [contas verificadas](#verified-accounts) obtêm limites de inferência maiores.
 
 O histórico de busca RAG é a lista de buscas exibidas em [Observabilidade RAG](../rag/observability.md#search-history).
 
-Solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Grupos de limite de taxa de modelo ajustam os limites de contagem de solicitações:
+Solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Os grupos de limite de taxa de modelo ajustam os limites de contagem de solicitações:
 
 | Grupo de limite de taxa | Multiplicador de limite |
 | --- | --- |
@@ -96,15 +96,15 @@ Por exemplo, uma conta Pro normalmente tem 150 solicitações de modelo integrad
 
 Solicitações BYOK usam uma chave de provedor configurada no gateway e contam para o limite BYOK do plano.
 
-Limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste o ritmo das solicitações e use novas tentativas limitadas com backoff.
+Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste o ritmo das solicitações e use novas tentativas limitadas com backoff.
 
 Contas personalizadas têm limites acordados com a equipe da AIVAX.
 
 ## Contas verificadas
 
-Uma conta se torna verificada quando teve ou já teve um plano pago, ou quando tem pelo menos 30 dias e adicionou pelo menos $10 em créditos pagos. A verificação é aplicada automaticamente e mantida depois. `GET /api/v1/accounts` a relata em `isVerified`.
+Uma conta se torna verificada quando teve ou tem um plano pago, ou quando tem pelo menos 30 dias e adicionou pelo menos $10 em créditos pagos. A verificação é aplicada automaticamente e mantida posteriormente. `GET /api/v1/accounts` a informa em `isVerified`.
 
-Contas verificadas no Free obtêm limites de inferência maiores. [Planos de Coding](coding-plans.md) se baseiam nesses limites:
+Contas verificadas no Free obtêm limites de inferência maiores. [Planos de codificação](coding-plans.md) se baseiam nesses limites:
 
 | Limite | Free | Free verificado |
 | --- | --- | --- |
@@ -113,11 +113,11 @@ Contas verificadas no Free obtêm limites de inferência maiores. [Planos de Cod
 | Solicitações BYOK | 30/min | 50/min |
 | Contexto máximo | 64,000 tokens de entrada | — |
 
-Todos os outros limites do Free permanecem os mesmos.
+Todos os outros limites Free permanecem os mesmos.
 
 ## Limites de produto
 
-Limites de taxa em toda a conta são compartilhados entre as chaves de API da conta. Uma solicitação de API rejeitada por exceder um desses limites de taxa retorna `429 Too Many Requests`. Validação de solicitação e limites de sessão são separados e se aplicam conforme descrito abaixo.
+Os limites de taxa em toda a conta são compartilhados entre as chaves de API da conta. Uma solicitação de API rejeitada por exceder um desses limites de taxa retorna `429 Too Many Requests`. A validação de solicitação e os limites de sessão são separados e se aplicam conforme descrito abaixo.
 
 ### RAG e coleções
 
@@ -132,22 +132,24 @@ Limites de taxa em toda a conta são compartilhados entre as chaves de API da co
 | Inserções de documentos | 500/dia | 5,000/dia | 50,000/dia | — |
 | Arquivos do Media Injector | 2/dia | 20/dia | 250/dia | 1,000/dia |
 
-O limite de solicitações de reranking se aplica ao [endpoint de reranking](../rag/reflex.md) e a buscas RAG que usam um reranker. Limites de documentos contam documentos armazenados; atualizar um documento existente não é afetado. Quando um limite é atingido, criar um documento retorna `400 Bad Request`. Consulte [Coleções](../rag/collections.md), [Documentos](../rag/documents.md) e [Reflex](../rag/reflex.md).
+O limite de solicitações de reranking se aplica ao [endpoint de reranking](../rag/reflex.md) e às buscas RAG que usam um reranker. Os limites de documentos contam documentos armazenados; atualizar um documento existente não é afetado. Quando um limite é atingido, criar um documento retorna `400 Bad Request`. Consulte [Coleções](../rag/collections.md), [Documentos](../rag/documents.md) e [Reflex](../rag/reflex.md).
 
 Para limites JSONL por importação, consulte [Documentos](../rag/documents.md#pricing-and-limits). Se a conta atingir o limite diário de inserção, aguarde a janela ser reiniciada ou faça upgrade do plano.
 
 ### Processamento de dados
 
+Para limites de arquivo remoto, consulte [Extração](/docs/pt-br/data-processing/extraction.md#pricing-and-limits), [Resumização](/docs/pt-br/data-processing/summarization.md#pricing-and-limits) e [Descrições de mídia](/docs/pt-br/data-processing/media-descriptions.md#pricing-and-limits).
+
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Documentos de classificação de texto | 30/min e 300/dia | 500/min | 2,500/min | 10,000/min |
-| Documentos de extração, sumarização e refinamento de instruções | 10/min e 300/dia | 100/min | 1,000/min | 2,500/min |
+| Documentos de extração, resumização e refinamento de instruções | 10/min e 300/dia | 100/min | 1,000/min | 2,500/min |
 | Documentos de segmentação de texto | 10/min e 100/dia | 300/min | 1,000/min | 2,500/min |
 | Solicitações de tradução | 30/min e 300/dia | 100/min | 1,000/min | 2,500/min |
 | Solicitações de descrição de mídia | 10/min e 30/hora | 40/min | 100/min | 200/min |
 | Solicitações de decisão semântica | 10/min | 30/min | 200/min | — |
 
-Limites de classificação, extração, sumarização e segmentação contam cada item no array `documents` da solicitação; extração, sumarização e refinamento de instruções compartilham uma cota. Limites de tradução, descrição de mídia e decisão semântica contam solicitações HTTP. Consulte [Classificação](../data-processing/classification.md), [Extração](../data-processing/extraction.md), [Sumarização](../data-processing/summarization.md), [Refinamento de Instruções](../data-processing/instruction-refinement.md), [Segmentação de texto](../data-processing/text-segmentation.md), [Traduções](../data-processing/translations.md), [Descrições de mídia](../data-processing/media-descriptions.md) e [Decisões Semânticas](../data-processing/decisions.md).
+Os limites de classificação, extração, resumização e segmentação contam cada item no array `documents` da solicitação; extração, resumização e refinamento de instruções compartilham uma cota. Os limites de tradução, descrição de mídia e decisão semântica contam solicitações HTTP. Consulte [Classificação](../data-processing/classification.md), [Extração](../data-processing/extraction.md), [Resumização](../data-processing/summarization.md), [Refinamento de instruções](../data-processing/instruction-refinement.md), [Segmentação de texto](../data-processing/text-segmentation.md), [Traduções](../data-processing/translations.md), [Descrições de mídia](../data-processing/media-descriptions.md) e [Decisões semânticas](../data-processing/decisions.md).
 
 ### Fala
 
@@ -156,7 +158,7 @@ Limites de classificação, extração, sumarização e segmentação contam cad
 | Solicitações independentes de texto para fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
 | Solicitações independentes de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
 
-Texto para fala e transcrição têm cotas separadas com os mesmos valores. [Sessões de Voz](../inference/voice-session.md) não estão sujeitas a essas cotas independentes. Consulte [Texto para fala](../generations/speech.md) e [Fala para texto](../generations/audio-transcriptions.md).
+Texto para fala e transcrição têm cotas separadas com os mesmos valores. [Sessões de voz](../inference/voice-session.md) não estão sujeitas a essas cotas independentes. Consulte [Texto para fala](../generations/speech.md) e [Fala para texto](../generations/audio-transcriptions.md).
 
 ### Ferramentas integradas e busca na web
 
@@ -169,26 +171,26 @@ Texto para fala e transcrição têm cotas separadas com os mesmos valores. [Ses
 | Ações gerais de serviço | 30/dia | 2,500/dia | 30,000/dia | 100,000/dia |
 | Comandos Bash | 300/hora | 30,000/hora | 100,000/hora | — |
 
-O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](../generations/images.md) e pelo [MCP de geração de mídia](../mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas integradas](../tools/builtin-tools.md), [Busca na Web](../web-foundation/web-search.md) e [Shell](../tools/shell.md).
+O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](../generations/images.md) e pelo [MCP de geração de mídia](../mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas integradas](../tools/builtin-tools.md), [Busca na web](../web-foundation/web-search.md) e [Shell](../tools/shell.md).
 
 ### Geração de imagens
 
-Consulte [Geração de Imagens](../generations/images.md#pricing-and-limits) para limites de solicitação.
+Consulte [Geração de imagens](../generations/images.md#pricing-and-limits) para limites de solicitação.
 
 Consulte [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
 
 ### MCP de geração de mídia
 
-Consulte [MCP de Geração de Mídia](../mcp-utilities/media-generation-mcp.md) para limites de ferramenta e [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
+Consulte [MCP de geração de mídia](../mcp-utilities/media-generation-mcp.md) para limites de ferramenta e [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
 
-### Lote e Testes Agênticos
+### Testes em lote e agênticos
 
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Itens de fluxo de trabalho em lote processados | 500/dia | 25,000/dia | 250,000/dia | — |
 | Novas execuções de Teste Agêntico | 5/min | 20/min | 100/min | — |
 | Execuções simultâneas de Teste Agêntico | 1 | 4 | 6 | 8 |
-| Gerações assíncronas enfileiradas | 1,000/hora | 50,000/hora | 250,000/hora | 750,000/hora |
+| Gerações assíncronas na fila | 1,000/hora | 50,000/hora | 250,000/hora | 750,000/hora |
 
 O processamento em lote pausado pela cota diária é retomado após a janela ser reiniciada. Gerações assíncronas acima do limite por hora são rejeitadas quando enfileiradas. Consulte [Lote](../inference/batch/workflows.md#limits), [Gerações assíncronas](../inference/batch/async-generations.md) e [Testes Agênticos](../inference/agentic-tests.md#pricing-and-limits).
 
@@ -198,11 +200,11 @@ Cada teste aceita até 16 `resources` e 16 `hooks`.
 
 ### Solicitações Reflex
 
-Cada solicitação aceita até 15.000 documentos candidatos e retorna até 50 resultados classificados em todos os planos.
+Cada solicitação aceita até 15,000 documentos candidatos e retorna até 50 resultados classificados em todos os planos.
 
 ### Busca na web
 
-Consulte [Preços e limites de Busca na Web](../web-foundation/web-search.md#pricing-and-limits) para o limite de resultados por solicitação.
+Consulte [Preços e limites de Busca na web](../web-foundation/web-search.md#pricing-and-limits) para o limite de resultados por solicitação.
 
 ### Fetch e OCR
 
@@ -219,8 +221,8 @@ Estes limites de importação se aplicam a todos os planos:
 | Limite | Valor |
 | --- | --- |
 | Arquivos por solicitação de importação | 1,000 |
-| Tamanho total da importação | 100 MiB/solicitação |
-| Tamanho de um único arquivo importado | 10 MiB |
+| Tamanho total de importação | 100 MiB/solicitação |
+| Tamanho de arquivo único importado | 10 MiB |
 
 ### Sessões do cliente de chat
 
@@ -231,7 +233,7 @@ Dois limites se aplicam a cada sessão do cliente de chat, em todos os canais:
 | `messagesPerHour` | 20 | Novas mensagens daquela sessão são rejeitadas até que a janela de hora permita novamente. |
 | `maxMessages` | 500 | A sessão não pode receber mais mensagens, e o usuário deve iniciar uma nova conversa. |
 
-### MCP de Coleções
+### MCP de coleções
 
 | Limite | Valor |
 | --- | --- |
@@ -251,7 +253,7 @@ Estes limites se aplicam a todos os planos. Consulte [Ferramentas integradas e b
 | --- | --- |
 | Tempo por comando | 60 segundos |
 | Saída retornada ao modelo | 4,096 caracteres |
-| Upload de arquivo da API Shell | Corpo de solicitação máximo de 100 MB |
+| Upload de arquivo da API Shell | 100 MB de corpo de solicitação máximo |
 
 ## Permissões diárias de assinatura incluídas
 
@@ -263,25 +265,25 @@ Cada plano inclui permissões diárias separadas para os serviços abaixo. Cada 
 | Reranking com Reflex | 2,000 tokens de entrada | 4× Free | 20× Free | 50× Free |
 | Extração Fetch e OCR | 1,000 PUs | 8× Free | 25× Free | 50× Free |
 
-Buscas RAG e inserções de documentos compartilham a permissão de embedding. Ela não cobre geração de respostas, processamento de mídia, extração, sumarização, classificação ou segmentação.
+Buscas RAG e inserções de documentos compartilham a permissão de embedding. Ela não cobre geração de respostas, processamento de mídia, extração, resumização, classificação ou segmentação.
 
-O uso além de uma permissão é cobrado às tarifas normais; consulte [Preços](product-pricing.md). As permissões são reiniciadas diariamente, e o painel mostra o consumo atual. Elas não cobrem inferência de modelo de texto; modelos de assinatura usam uma [cota mensal](#monthly-subscription-model-quota) separada. Para um passo a passo, consulte [API RAG gratuita na AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
+O uso além de uma permissão é cobrado às tarifas normais; consulte [Preços](product-pricing.md). As permissões são reiniciadas diariamente, e o painel mostra o consumo atual. Elas não cobrem inferência de modelo de texto; modelos de assinatura usam uma [cota mensal](#monthly-subscription-model-quota) separada. Para um passo a passo, consulte [API RAG Free na AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
 
 ## Cota mensal de modelo de assinatura
 
-Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. O Max inclui 5× a cota do Pro, e o Ultimate inclui 10× a cota do Pro. [Planos de Coding](coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis, consulte [Modelos de assinatura](../inference/subscription-models/overview.md).
+Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. O Max inclui 5× a cota Pro, e o Ultimate inclui 10× a cota Pro. [Planos de codificação](coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis, consulte [Modelos de assinatura](../inference/subscription-models/overview.md).
 
-Modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados do saldo como de costume. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
+Modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados do saldo normalmente. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
 
-Quando a cota está esgotada, ou o plano não tem nenhuma, uma solicitação a um modelo de assinatura retorna `429 Too Many Requests`. Até a cota ser renovada, selecione outro modelo ou faça upgrade do plano.
+Quando a cota está esgotada, ou o plano não tem nenhuma, uma solicitação para um modelo de assinatura retorna `429 Too Many Requests`. Até a cota ser renovada, selecione outro modelo ou faça upgrade do plano.
 
 Em **Uso e limites**, o gráfico de área mostra tokens de entrada e saída diários por modelo de assinatura. A entrada em cache conta uma vez. As barras mostram a porcentagem da cota compartilhada usada desde o início do ciclo. Um dia sem solicitações não adiciona tokens e deixa a porcentagem inalterada. Solicitações sem contagens de tokens ainda contam para a cota.
 
-A resposta de saldo da conta relata a cota como uma porcentagem usada, em um consumo de assinatura do tipo `InferenceMonthly`. Defina `includeDailyUsage=true` para solicitar `subscriptionModelUsage.dailyUsage`. O array `tokens` de cada modelo segue as datas em `days`, onde `usedPercent` é cumulativo. Se `isPartial` for verdadeiro, algumas contagens de tokens estão faltando. Consulte [Obter Saldo da Conta](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
+A resposta de saldo da conta informa a cota como uma porcentagem usada, em um consumo de assinatura do tipo `InferenceMonthly`. Defina `includeDailyUsage=true` para solicitar `subscriptionModelUsage.dailyUsage`. O array `tokens` de cada modelo segue as datas em `days`, onde `usedPercent` é cumulativo. Se `isPartial` for verdadeiro, algumas contagens de tokens estão faltando. Consulte [Obter saldo da conta](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
 
 ## Estimando PUs e tokens
 
-O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. São aproximações (`≈`), não valores garantidos: o valor exato é relatado nos campos de uso de cada resposta.
+O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. São aproximações (`≈`), não valores garantidos: a quantidade exata é informada nos campos de uso de cada resposta.
 
 **Unidades de processamento Fetch e OCR**
 
@@ -301,11 +303,11 @@ Páginas com camada de texto custam quase nada; páginas escaneadas e imagens pa
 | --- | --- |
 | Consulta de busca RAG, como "como redefino minha senha se perdi o acesso ao meu e-mail?" | ≈ 10–30 |
 | Uma página de texto em inglês, cerca de 500 palavras | ≈ 650–750 |
-| Fragmento de documento RAG de 1.500 caracteres | ≈ 350–400 |
+| Fragmento de documento RAG de 1,500 caracteres | ≈ 350–400 |
 | Reranking Reflex de 50 candidatos com cerca de 300 tokens cada | ≈ 15,000–16,000, já que a consulta é pontuada com cada candidato |
 | Um livro de 300 páginas, cerca de 300 palavras por página | ≈ 110,000–130,000 |
 
-Estimativas de tokens assumem texto em inglês, onde um token tem cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico da conversa e as instruções do sistema são enviados novamente a cada turno.
+As estimativas de tokens assumem texto em inglês, onde um token tem cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico da conversa e as instruções do sistema são enviados novamente a cada turno.
 
 ## Chaves de API públicas
 
@@ -321,4 +323,4 @@ Chaves públicas têm limites adicionais independentes do plano da conta.
 | Por endereço remoto | 100,000/5min, 500,000/30min, 2,000,000/6h, 5,000,000/dia |
 | Global por chave | 500,000/5min, 2,000,000/30min, 10,000,000/6h, 25,000,000/dia |
 
-Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, busca semântica RAG e geração de respostas RAG. Para conclusões de chat, chaves públicas também exigem um UUID completo de AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramenta do lado do servidor. Consulte [Autenticação](../authentication.md).
+Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, busca semântica RAG e geração de respostas RAG. Para conclusões de chat, chaves públicas também exigem um UUID completo de AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](../authentication.md).

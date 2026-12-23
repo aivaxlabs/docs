@@ -78,7 +78,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 See [Summarization pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#summarization).
 
-Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Remote file downloads are limited to **5 MB per file** on every plan. Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 

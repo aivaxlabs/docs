@@ -2,9 +2,9 @@ Source: https://docs.aivax.net/pt-br/docs/data-processing/classification.html
 
 # Classificação de Texto
 
-Use a classificação de texto para ranquear um conjunto fixo de rótulos para um ou mais documentos sem treinar um classificador personalizado. Isso se adequa a tarefas como etiquetagem, triagem ou roteamento de solicitações, onde as categorias são conhecidas antecipadamente e você precisa de um ranqueamento por similaridade em vez de uma resposta gerada.
+Use a classificação de texto para classificar um conjunto fixo de rótulos para um ou mais documentos sem treinar um classificador personalizado. Ela se encaixa em tarefas como marcação, triagem ou roteamento de solicitações, onde as categorias são conhecidas de antemão e você precisa de uma classificação por similaridade em vez de uma resposta gerada.
 
-A AIVAX incorpora (embeds) cada documento e rótulo com o modelo de incorporação padrão e compara seus vetores usando similaridade cosseno. Para cada documento, ele retorna todos os rótulos ordenados do mais semelhante ao menos semelhante.
+A AIVAX incorpora cada documento e rótulo com o modelo de incorporação padrão e compara seus vetores usando similaridade de cosseno. Para cada documento, ela retorna cada rótulo ordenado do mais similar ao menos similar.
 
 Antes de chamar este endpoint, [crie uma chave de API](https://docs.aivax.net/pt-br/docs/authentication.md) e certifique-se de que a conta tenha um saldo positivo.
 
@@ -17,14 +17,16 @@ Antes de chamar este endpoint, [crie uma chave de API](https://docs.aivax.net/pt
 
 ## Comportamento da solicitação
 
-| Propriedade | Tipo | Obrigatório | Descrição |
+| Propriedade | Tipo | Obrigatória | Descrição |
 | --- | --- | --- | --- |
 | `documents` | `string[]` | Sim | Um ou mais documentos não vazios para classificar. Os resultados preservam esta ordem e o índice baseado em zero de cada documento. |
 | `labels` | `string[]` | Sim | Um ou mais rótulos não vazios. Cada rótulo é pontuado para cada documento. |
 
-O endpoint usa o modelo de incorporação padrão e não aceita parâmetro de modelo, limite de pontuação ou limite de resultados.
+Cada documento e rótulo deve conter pelo menos um caractere não espaço. Uma única entrada em branco invalida toda a solicitação.
 
-A seguinte solicitação classifica três documentos, sendo um deles em alemão, contra três rótulos:
+O endpoint usa o modelo de incorporação padrão e não aceita um parâmetro de modelo, limite de pontuação ou limite de resultados.
+
+A seguinte solicitação classifica três documentos, um deles em alemão, em relação a três rótulos:
 
 ```json
 {
@@ -43,7 +45,7 @@ A seguinte solicitação classifica três documentos, sendo um deles em alemão,
 
 ## Leia a resposta
 
-`results` contém um item para cada documento de entrada. Cada array `scores` contém todos os rótulos fornecidos, ordenados por similaridade cosseno decrescente. O exemplo abaixo está abreviado para o primeiro documento:
+`results` contém um item para cada documento de entrada. Cada array `scores` contém cada rótulo fornecido, ordenado por similaridade de cosseno decrescente. O exemplo abaixo é abreviado para o primeiro documento:
 
 ```json
 {
@@ -70,11 +72,11 @@ A seguinte solicitação classifica três documentos, sendo um deles em alemão,
 }
 ```
 
-Uma pontuação mede a similaridade vetorial, não uma probabilidade. Compare as pontuações dentro da mesma solicitação em vez de interpretar um valor como uma confiança percentual.
+Uma pontuação mede a similaridade de vetores, não uma probabilidade. Compare as pontuações dentro da mesma solicitação em vez de interpretar um valor como uma confiança percentual.
 
 ## Geração assíncrona
 
-Adicione `"async": true` para colocar a classificação em fila. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
+Adicione `"async": true` para colocar a classificação na fila. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
 
 ```json
 {
@@ -88,8 +90,8 @@ Adicione `"async": true` para colocar a classificação em fila. A API responde 
 
 Consulte [Preços de classificação de texto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#text-classification).
 
-O número de documentos classificados por minuto e por dia depende do plano; consulte [Limites de processamento de dados](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#data-processing). A cota conta cada item no array `documents` da solicitação, não cada solicitação HTTP. Uma solicitação que excederia qualquer janela ativa retornará `429 Too Many Requests`.
+O número de documentos classificados por minuto e por dia depende do plano; consulte [Limites de processamento de dados](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#data-processing). A cota conta cada item no array `documents` da solicitação, não cada solicitação HTTP. Uma solicitação que exceda qualquer janela ativa retorna `429 Too Many Requests`.
 
-A referência de API embutida contém os detalhes mantidos pelo servidor sobre solicitações, respostas, autenticação e erros:
+A referência da API incorporada contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Classify%20documents)

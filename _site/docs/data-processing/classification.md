@@ -22,6 +22,8 @@ Before calling this endpoint, [create an API key](https://docs.aivax.net/docs/au
 | `documents` | `string[]` | Yes | One or more non-empty documents to classify. Results preserve this order and each document's zero-based index. |
 | `labels` | `string[]` | Yes | One or more non-empty labels. Every label is scored for every document. |
 
+Every document and label must contain at least one non-whitespace character. A single blank entry invalidates the entire request.
+
 The endpoint uses the default embedding model and does not accept a model parameter, score threshold, or result limit.
 
 The following request classifies three documents, one of them in German, against three labels:

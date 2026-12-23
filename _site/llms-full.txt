@@ -958,6 +958,8 @@ For JSONL limits per import, see [Documents](https://docs.aivax.net/docs/rag/doc
 
 ### Data processing
 
+For remote file limits, see [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md#pricing-and-limits), [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md#pricing-and-limits), and [Media Descriptions](https://docs.aivax.net/docs/data-processing/media-descriptions.md#pricing-and-limits).
+
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Text-classification documents | 30/min and 300/day | 500/min | 2,500/min | 10,000/min |
@@ -1409,6 +1411,10 @@ When AIVAX confirms your first subscription payment, you receive a one-time cred
 
 You can use the credit for 365 days for any usage normally charged to your balance. Renewals and plan changes don't grant another credit. The credit does not generate a service invoice (nota fiscal). The subscription is billed separately.
 
+## Partner commissions
+
+See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for commission limits and calculation examples.
+
 ## Credit top-ups
 
 Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
@@ -1762,13 +1768,11 @@ See the Documents and Collections groups of the [API reference](https://inferenc
 
 ## Troubleshoot retrieval
 
-When search results are poor, check the basics first:
+Pick a question and identify the passage that should answer it. Once the document is **Indexed**, run the original question against the collection with [Search](https://docs.aivax.net/docs/rag/semantic-search.md) or the [Console playground](https://docs.aivax.net/docs/rag/observability.md#test-searches-in-the-playground). Read the returned text before changing the documents.
 
-- Confirm the documents are indexed.
-- Test the collection with [Search](https://docs.aivax.net/docs/rag/semantic-search.md) or the Console playground before testing through an AI Gateway.
-- Try a complete question instead of isolated keywords, and compare the query language with the document language.
-- Review whether the answer is split across too many small documents or buried inside a very large one.
-- Check search history and query coverage in [RAG Observability](https://docs.aivax.net/docs/rag/observability.md).
+- **The expected document is missing.** Check whether a filter excludes it. Then try a complete question in the document’s language and compare the results.
+- **The returned text contains only part of the answer.** Check the [chunk boundaries](#chunking-larger-sources). For example, keep a refund deadline and its exceptions together so the reader gets the full rule.
+- **The passage answers the question, but the AI Gateway does not.** Confirm that the gateway uses the same collection. If the gateway search appears in [search history](https://docs.aivax.net/docs/rag/observability.md#search-history), compare its query and results with your direct search.
 
 ## Pricing and limits
 
@@ -3952,7 +3956,7 @@ Once the stream starts, the HTTP status is already `200`. A failure is sent as a
 }
 ```
 
-Check every chunk for `error` and treat it as a failed request. Text already received belongs to an incomplete answer; discard it or mark it as incomplete. For integrated models, provider error details are not returned; for gateways that use your own provider key, the provider's message is returned as is.
+Check every chunk for `error` and treat it as a failed request. Text already received belongs to an incomplete answer; discard it or mark it as incomplete. Use [the error code](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#error-codes) to decide whether to change the request or try again later. An unrecognized rejection can include the original message, while an outage on an integrated model can return a generic message.
 
 ## Streaming with `json_only`
 
@@ -4400,9 +4404,44 @@ If the request still fails, verify in this order:
 
 After a stream starts, the HTTP status is already `200`. A failure is reported as a final chunk with `finish_reason: "error"` and an `error` object with `code` and `message`, followed by `[DONE]`. Check for this chunk instead of relying on the status code; see [Streaming](https://docs.aivax.net/docs/inference/chat-completions/streaming.md#errors-during-a-stream).
 
-For context overflow, check both `error.type` and `error.code` in HTTP error responses and streamed error chunks. Either field may be `context_too_large` or `context_length_exceeded`; AIVAX preserves the rejection message and any original `type` and `code` fields supplied by the provider. Shorten the conversation, reduce attachments or lower the output limit before retrying.
+## Error codes
 
-For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
+Use `error.code` to decide what to do in both HTTP error responses and Chat Completions stream chunks. AIVAX maps recognized provider failures to common codes in the OpenAI-compatible `error` object. Use `error.message` for diagnosis, not for string matching.
+
+For example, a request blocked by a content policy can return this response. The broad `type` is the same as for an invalid parameter, but the `code` tells your application which problem to address.
+
+```json
+{
+    "error": {
+        "message": "The request was rejected by the content policy.",
+        "type": "invalid_request_error",
+        "param": null,
+        "code": "content_policy_violation"
+    }
+}
+```
+
+For other failures, `error.type` can retain the original type or be `null` in a stream. For example, handle `context_length_exceeded` regardless of the value of `error.type`.
+
+| `error.code` | What happened | What to do |
+| --- | --- | --- |
+| `invalid_request_error` | The request was rejected. | Check the HTTP status and message. Correct the request or credentials before resending. |
+| `content_policy_violation` | A content policy blocked the request. | Explain the restriction to the user. Do not resend the same input. |
+| `context_length_exceeded` | The request exceeded the model's context window. | Shorten the conversation, remove attachments or lower the output limit. |
+| `rate_limit_error` | A rate limit or quota was reached. | Reduce concurrency. If a quota is exhausted, wait for it to reset instead of retrying repeatedly. |
+| `overloaded` | The service is at capacity. | Wait before retrying and reduce parallel requests. |
+| `gateway_request_timeout` | The request timed out, possibly before the first token. | Check whether any tools ran before starting another request. |
+| `stream_read_timeout` | The stream stopped delivering data in time. | Mark partial output as incomplete. Do not append a new response to it. |
+| `service_unavailable` | A required service could not complete the request. | Honor `Retry-After` when present. An HTTP `503` can use this code even when a stream would report a more specific failure. |
+| `server_error` | AIVAX encountered an unexpected error. | Retry later if safe. If it persists, report the time, model and error code to support. |
+
+For temporary failures, limit the number of attempts and increase the delay between them. Before repeating a request, check for actions that could run twice, such as sending a message.
+
+### Unrecognized errors
+
+When AIVAX does not recognize a provider's request rejection, it forwards the original message and any available code to your application. If no code is available, a rejected request can return `invalid_request_error`. For an unfamiliar code, use the HTTP status table above. If the stream has already started, treat the error as a failed generation, not a successful `200` response.
+
+This does not mean every provider response is passed through. For integrated models, an outage can return a generic availability message. During Chat Completions streaming, a gateway using your own provider key (BYOK) can return the original provider message. Review messages for sensitive information before logging or displaying them.
 
 ## Interrupted responses
 
@@ -4631,11 +4670,13 @@ Available routing preferences are:
 
 | Preference | Behavior |
 |---|---|
-| `Balanced` | Balances price, speed, and quality. This is the default, except for [async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
-| `Cheapest` | Selects the provider with the lowest applicable input and output token price. |
-| `Fastest` | Prioritizes the provider with the highest available throughput. |
-| `Quality` | Selects the provider that AIVAX ranks highest for quality, without optimizing for price or speed. |
-| `Special` | Includes [special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md) and selects the lowest applicable combined input and output token price. |
+| `Balanced` | Balances price and performance. This is the default, except for [async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
+| `Cheapest` | Favors the lowest applicable combined input and output unit prices. |
+| `Fastest` | Favors provider responsiveness. |
+| `Quality` | Favors provider availability and performance; it does not measure the model's intelligence. |
+| `Special` | Allows, but does not require, [special providers](https://docs.aivax.net/docs/inference/routing/special-providers.md), and favors the lowest applicable combined input and output unit prices. |
+
+These are preferences, not a guarantee of the lowest latency or price. Provider eligibility, including special-provider opt-in, ZDR, tags, and the order of an allowed-provider list, still applies.
 
 ## Configure routing in an AI Gateway
 
@@ -4688,7 +4729,9 @@ Use `routing_options` to choose how providers are selected for one request. The 
 | `preset` | Routing preference: `Balanced`, `Cheapest`, `Fastest`, `Quality`, or `Special`. When omitted, the gateway's saved `routingOption` is used. |
 | `allowed_providers` | Ordered list of provider tags. AIVAX tries the first tag and moves to the next one only when no matching provider is available or compatible with the request. `"*"` matches any provider. When omitted, the gateway's saved `allowedProviders` is used, which defaults to `["*"]`. |
 
-Within each step, `preset` chooses among the matching providers. Without `"*"` at the end, the request fails when none of the listed providers is available. An empty `allowed_providers` list is rejected. Tag matching is case-insensitive.
+Within each step, the `preset` chooses among eligible providers. Provider availability can affect the selected route and its price, even with `Cheapest`. Without `"*"` at the end, the request fails when none of the listed providers is available. An empty `allowed_providers` list is rejected. Tag matching is case-insensitive.
+
+For `@openai/gpt-oss-120b` and `@openai/gpt-oss-20b`, `groq` matches both endpoints. Use `#groq-alt` or `allowed_providers: ["groq-alt"]` to select only the alternate endpoint.
 
 Each provider's tag is shown in the provider details of the dashboard **Models** page, where it can be copied, and returned as `tag` in the provider list of `GET /v1/models`. A tag identifies a provider endpoint, including its region or variant when one exists, such as `azure-us` or `azure-eu`.
 
@@ -8485,7 +8528,9 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
-Remote files are limited to 5 MB each. The number of requests per minute depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Remote downloads for `file` inputs are limited to **5 MB per file** on every plan. The deprecated `preset: "high"` skips this download step.
+
+See [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing) for request rates by plan.
 
 Correct inaccessible media or invalid content before retrying.
 
@@ -8878,6 +8923,8 @@ Before calling this endpoint, [create an API key](https://docs.aivax.net/docs/au
 | `documents` | `string[]` | Yes | One or more non-empty documents to classify. Results preserve this order and each document's zero-based index. |
 | `labels` | `string[]` | Yes | One or more non-empty labels. Every label is scored for every document. |
 
+Every document and label must contain at least one non-whitespace character. A single blank entry invalidates the entire request.
+
 The endpoint uses the default embedding model and does not accept a model parameter, score threshold, or result limit.
 
 The following request classifies three documents, one of them in German, against three labels:
@@ -9136,7 +9183,7 @@ Add `"async": true` to queue the extraction. The API answers with HTTP `202` and
 
 See [Extraction pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#extraction).
 
-Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Remote file downloads are limited to **5 MB per file** on every plan. Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -9226,7 +9273,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 See [Summarization pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#summarization).
 
-Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document limits. Remote files are limited to 5 MB each. The number of processed documents per minute and per day depends on the plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Remote file downloads are limited to **5 MB per file** on every plan. Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -11429,7 +11476,7 @@ Once AIVAX activates an approved offer, clients can include its routing tag in t
 | Flex | A lower-priced offer for workloads that can tolerate more variable latency or capacity. | `flex` (`batch` is an alias). |
 | Priority | A separate offer for latency-sensitive workloads, for example an endpoint with reserved capacity or faster responses. | `priority` (`fast`, `ultrafast`, and `lowlatency` are aliases). |
 
-Within each step of the client's allowed-provider list, `Balanced` prefers eligible Standard endpoints. It considers Flex or Priority when no eligible Standard endpoint matches that step. Clients can also list a tier's full routing tag explicitly. Other routing preferences can select either tier: `Cheapest` can favor a lower-priced Flex offer, while `Fastest` ranks by throughput first and does not guarantee that a Priority offer wins.
+Within each step of the client's allowed-provider list, `Balanced` prefers eligible Standard endpoints. It considers Flex or Priority when no eligible Standard endpoint matches that step. Clients can also list a tier's full routing tag explicitly. Other routing preferences can select either tier: `Cheapest` can favor a lower-priced Flex offer, while `Fastest` favors responsiveness and does not guarantee that a Priority offer wins.
 
 A tier tag does not add `service_tier` to the request body or change the transport. In particular, `batch` is still an online streaming endpoint, not a batch-job API. Configure the endpoint URL or upstream `modelName` so requests reach the service tier you advertised.
 
@@ -12241,6 +12288,23 @@ Announced changes that take effect on a future date and may require action.
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Wednesday, December 23rd, 2026
+
+Breaking changes:
+
+- **Inference — Standardized error codes.** For recognized failures, `error.code` and `error.type` can differ from the original provider values in HTTP responses and streams. Switch to [AIVAX error codes](https://docs.aivax.net/docs/inference/chat-completions/troubleshooting.md#error-codes) such as `context_length_exceeded` and keep a fallback for unrecognized errors.
+
+Fixes:
+
+- **Inference — Provider availability.** Provider availability can affect the selected route and its price, including with `Cheapest`. See [Provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
+
+- **Semantic decisions — Flash model name.** `@perplexity/pplx-decider-flash` resolves to the current Flash model, matching its versioned alias.
+
+Changes:
+
+- **Inference — GPT-OSS endpoint selection.** On `@openai/gpt-oss-120b` and `@openai/gpt-oss-20b`, `groq` still matches both endpoints. Use `groq-alt` to [select only the alternate endpoint](https://docs.aivax.net/docs/inference/routing/setup-routing.md#override-routing-per-request).
+- **Inference — Provider routing preferences.** Routing preferences account for provider performance and availability. See [provider routing](https://docs.aivax.net/docs/inference/routing/setup-routing.md).
 
 ## Tuesday, December 22nd, 2026
 
