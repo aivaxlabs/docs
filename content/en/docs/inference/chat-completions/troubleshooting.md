@@ -31,9 +31,44 @@ If the request still fails, verify in this order:
 
 After a stream starts, the HTTP status is already `200`. A failure is reported as a final chunk with `finish_reason: "error"` and an `error` object with `code` and `message`, followed by `[DONE]`. Check for this chunk instead of relying on the status code; see [Streaming](streaming.md#errors-during-a-stream).
 
-For context overflow, check both `error.type` and `error.code` in HTTP error responses and streamed error chunks. Either field may be `context_too_large` or `context_length_exceeded`; AIVAX preserves the rejection message and any original `type` and `code` fields supplied by the provider. Shorten the conversation, reduce attachments or lower the output limit before retrying.
+## Error codes
 
-For provider outages on integrated models, provider error details are not returned; the message says that the provider is unavailable. For gateways that use your own provider key, the provider's error message is returned as is.
+Use `error.code` to decide what to do in both HTTP error responses and Chat Completions stream chunks. AIVAX maps recognized provider failures to common codes in the OpenAI-compatible `error` object. Use `error.message` for diagnosis, not for string matching.
+
+For example, a request blocked by a content policy can return this response. The broad `type` is the same as for an invalid parameter, but the `code` tells your application which problem to address.
+
+```json
+{
+    "error": {
+        "message": "The request was rejected by the content policy.",
+        "type": "invalid_request_error",
+        "param": null,
+        "code": "content_policy_violation"
+    }
+}
+```
+
+For other failures, `error.type` can retain the original type or be `null` in a stream. For example, handle `context_length_exceeded` regardless of the value of `error.type`.
+
+| `error.code` | What happened | What to do |
+| --- | --- | --- |
+| `invalid_request_error` | The request was rejected. | Check the HTTP status and message. Correct the request or credentials before resending. |
+| `content_policy_violation` | A content policy blocked the request. | Explain the restriction to the user. Do not resend the same input. |
+| `context_length_exceeded` | The request exceeded the model's context window. | Shorten the conversation, remove attachments or lower the output limit. |
+| `rate_limit_error` | A rate limit or quota was reached. | Reduce concurrency. If a quota is exhausted, wait for it to reset instead of retrying repeatedly. |
+| `overloaded` | The service is at capacity. | Wait before retrying and reduce parallel requests. |
+| `gateway_request_timeout` | The request timed out, possibly before the first token. | Check whether any tools ran before starting another request. |
+| `stream_read_timeout` | The stream stopped delivering data in time. | Mark partial output as incomplete. Do not append a new response to it. |
+| `service_unavailable` | A required service could not complete the request. | Honor `Retry-After` when present. An HTTP `503` can use this code even when a stream would report a more specific failure. |
+| `server_error` | AIVAX encountered an unexpected error. | Retry later if safe. If it persists, report the time, model and error code to support. |
+
+For temporary failures, limit the number of attempts and increase the delay between them. Before repeating a request, check for actions that could run twice, such as sending a message.
+
+### Unrecognized errors
+
+When AIVAX does not recognize a provider's request rejection, it forwards the original message and any available code to your application. If no code is available, a rejected request can return `invalid_request_error`. For an unfamiliar code, use the HTTP status table above. If the stream has already started, treat the error as a failed generation, not a successful `200` response.
+
+This does not mean every provider response is passed through. For integrated models, an outage can return a generic availability message. During Chat Completions streaming, a gateway using your own provider key (BYOK) can return the original provider message. Review messages for sensitive information before logging or displaying them.
 
 ## Interrupted responses
 

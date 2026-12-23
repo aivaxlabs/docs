@@ -14,11 +14,13 @@ Available routing preferences are:
 
 | Preference | Behavior |
 |---|---|
-| `Balanced` | Balances price, speed, and quality. This is the default, except for [async generations](/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
-| `Cheapest` | Selects the provider with the lowest applicable input and output token price. |
-| `Fastest` | Prioritizes the provider with the highest available throughput. |
-| `Quality` | Selects the provider that AIVAX ranks highest for quality, without optimizing for price or speed. |
-| `Special` | Includes [special providers](special-providers.md) and selects the lowest applicable combined input and output token price. |
+| `Balanced` | Balances price and performance. This is the default, except for [async generations](/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
+| `Cheapest` | Favors the lowest applicable combined input and output unit prices. |
+| `Fastest` | Favors provider responsiveness. |
+| `Quality` | Favors provider availability and performance; it does not measure the model's intelligence. |
+| `Special` | Allows, but does not require, [special providers](special-providers.md), and favors the lowest applicable combined input and output unit prices. |
+
+These are preferences, not a guarantee of the lowest latency or price. Provider eligibility, including special-provider opt-in, ZDR, tags, and the order of an allowed-provider list, still applies.
 
 ## Configure routing in an AI Gateway
 
@@ -71,7 +73,9 @@ Use `routing_options` to choose how providers are selected for one request. The 
 | `preset` | Routing preference: `Balanced`, `Cheapest`, `Fastest`, `Quality`, or `Special`. When omitted, the gateway's saved `routingOption` is used. |
 | `allowed_providers` | Ordered list of provider tags. AIVAX tries the first tag and moves to the next one only when no matching provider is available or compatible with the request. `"*"` matches any provider. When omitted, the gateway's saved `allowedProviders` is used, which defaults to `["*"]`. |
 
-Within each step, `preset` chooses among the matching providers. Without `"*"` at the end, the request fails when none of the listed providers is available. An empty `allowed_providers` list is rejected. Tag matching is case-insensitive.
+Within each step, the `preset` chooses among eligible providers. Provider availability can affect the selected route and its price, even with `Cheapest`. Without `"*"` at the end, the request fails when none of the listed providers is available. An empty `allowed_providers` list is rejected. Tag matching is case-insensitive.
+
+For `@openai/gpt-oss-120b` and `@openai/gpt-oss-20b`, `groq` matches both endpoints. Use `#groq-alt` or `allowed_providers: ["groq-alt"]` to select only the alternate endpoint.
 
 Each provider's tag is shown in the provider details of the dashboard **Models** page, where it can be copied, and returned as `tag` in the provider list of `GET /v1/models`. A tag identifies a provider endpoint, including its region or variant when one exists, such as `azure-us` or `azure-eu`.
 
