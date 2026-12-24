@@ -28,6 +28,7 @@ Fixes:
 
 Changes:
 
+- **Models — HY4.1 Flash.** Use `@tencent/hy4.1-flash` for an open-weight multimodal reasoning model with a 1M-token context window, image input, and reasoning that can be turned on or off. Routing uses the available providers for the model; see [Providers](/docs/inference/providers.md).
 - **Models — GLM 5.4 Abliterated.** Use `@z-ai/glm-5.4-abliterated` for an unrestricted variant of GLM 5.4 with the `Uncensored` capability. Check the model's available providers before use, and read [Abliterated models](/docs/inference/providers.md#abliterated-models) before sending data.
 
 ## Wednesday, December 23rd, 2026
