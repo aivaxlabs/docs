@@ -14,7 +14,7 @@ Available routing preferences are:
 
 | Preference | Behavior |
 |---|---|
-| `Balanced` | Balances price and performance. This is the default, except for [async generations](/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
+| `Balanced` | Weighs price, latency, uptime and throughput. This is the default, except for [async generations](/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
 | `Cheapest` | Favors the lowest applicable combined input and output unit prices. |
 | `Fastest` | Favors provider responsiveness. |
 | `Quality` | Favors provider availability and performance; it does not measure the model's intelligence. |

@@ -12,12 +12,12 @@ Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence 
 
 Neither Pareto router selects uncensored models.
 
-The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
+The model behind either alias can change over time, and its supported inputs, settings, context window, and output limit can change with it. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
-Each subscription model's context and output limits are listed in [Pricing and limits](#pricing-and-limits).
+Check the [model catalog](https://console.aivax.net/dashboard/models) for reported context and output limits.
 
 As with the other plans, the included usage on the [Coding plans](/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
 
@@ -31,24 +31,7 @@ Subscription models have no per-token price: usage is drawn from the plan's [mon
 
 ### Context and output limits
 
-Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
-
-| Model | Input budget |
-| --- | --- |
-| Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
-| DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
-| DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
-| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
-| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
-| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
-| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
-| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
-| MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
-| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
-| Qwen 4 Max<br>`@aivax-subscription/qwen4-max` | 500K tokens |
-| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
-| Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
-| Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
+Context and output limits vary by model. Check the [model catalog](https://console.aivax.net/dashboard/models) for reported limits; plan-specific input limits may also apply. For Pareto aliases, the selected model and its limits can change over time. If your integration depends on a particular model, select its model ID instead.
 
 ## Availability
 

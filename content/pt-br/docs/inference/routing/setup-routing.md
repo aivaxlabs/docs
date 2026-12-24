@@ -1,12 +1,12 @@
 ---
-{title: Configurar o Roteamento do Provedor,linkTitle: Configurar roteamento,weight: 10,group: Routing,sourceHash: bc16d4acb21f6bcb,aliases: [/docs/pt-br/inference/routing/setup-routing.html]}
+{title: Configurar o Roteamento do Provedor,linkTitle: Configurar roteamento,weight: 10,group: Routing,sourceHash: 02bfa027525a72e8,aliases: [/docs/pt-br/inference/routing/setup-routing.html]}
 ---
 
-# Configuração de roteamento de provedores
+# Configuração do roteamento de provedores
 
-Alguns modelos integrados estão disponíveis por meio de mais de um provedor. O roteamento de provedores permite que o AIVAX escolha entre esses provedores sem alterar o modelo solicitado pela sua aplicação. Isso difere do [roteamento de modelos](/docs/pt-br/inference/ai-gateways/concepts.md#model-routing), que pode selecionar um modelo diferente com base na complexidade da solicitação.
+Alguns modelos integrados estão disponíveis por meio de mais de um provedor. O roteamento de provedores permite que a AIVAX escolha entre esses provedores sem alterar o modelo solicitado pela sua aplicação. Isso difere do [roteamento de modelos](/docs/pt-br/inference/ai-gateways/concepts.md#model-routing), que pode selecionar um modelo diferente com base na complexidade da solicitação.
 
-O AIVAX considera provedores que estejam atualmente disponíveis e compatíveis com a solicitação. Se apenas um provedor for elegível, a preferência de roteamento não altera o resultado. Quando o provedor selecionado falha antes de começar a responder, o AIVAX tenta novamente a solicitação em outro provedor elegível. O roteamento de provedores se aplica apenas a modelos integrados do AIVAX; um gateway bring-your-own-key usa o endpoint do provedor configurado naquele gateway.
+A AIVAX considera provedores que estejam atualmente disponíveis e compatíveis com a solicitação. Se apenas um provedor for elegível, a preferência de roteamento não altera o resultado. Quando o provedor selecionado falha antes de começar a responder, a AIVAX tenta a solicitação novamente em outro provedor elegível. O roteamento de provedores se aplica apenas a modelos integrados da AIVAX; um gateway com chave própria (bring-your-own-key) usa o endpoint do provedor configurado naquele gateway.
 
 Você pode definir o roteamento em três lugares, do mais geral ao mais específico: o [AI Gateway](#configure-routing-in-an-ai-gateway), um sufixo no [nome do modelo](inline-routing.md) e a [solicitação](#override-routing-per-request). As configurações de privacidade da conta podem restringir ainda mais os provedores elegíveis; consulte [ZDR](zdr.md) e [Provedores especiais](special-providers.md).
 
@@ -14,7 +14,7 @@ As preferências de roteamento disponíveis são:
 
 | Preferência | Comportamento |
 |---|---|
-| `Balanced` | Equilibra preço e desempenho. Este é o padrão, exceto para [gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md), que usam `Cheapest` como padrão. |
+| `Balanced` | Pondera preço, latência, tempo de atividade e taxa de transferência. Este é o padrão, exceto para [gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md), que usam `Cheapest` como padrão. |
 | `Cheapest` | Prioriza os menores preços unitários combinados de entrada e saída aplicáveis. |
 | `Fastest` | Prioriza a capacidade de resposta do provedor. |
 | `Quality` | Prioriza a disponibilidade e o desempenho do provedor; não mede a inteligência do modelo. |
@@ -42,7 +42,7 @@ A configuração equivalente do gateway usa `parameters.routingOption` e `parame
 
 `allowedProviders` segue as mesmas regras de `routing_options.allowed_providers` abaixo. O padrão é `["*"]`, e uma lista vazia é rejeitada ao salvar o gateway.
 
-Após salvar, chame o gateway normalmente usando seu ID ou slug como `model`. O AIVAX aplica a preferência de roteamento armazenada, preservando as instruções, ferramentas, configuração de RAG e outras configurações do gateway. Consulte [Usando um AI Gateway](/docs/pt-br/inference/ai-gateways/using-an-ai-gateway.md) para o fluxo de trabalho completo do gateway.
+Após salvar, chame o gateway normalmente usando seu ID ou slug como `model`. A AIVAX aplica a preferência de roteamento armazenada, preservando as instruções, ferramentas, configuração de RAG e outras definições do gateway. Consulte [Usando um AI Gateway](/docs/pt-br/inference/ai-gateways/using-an-ai-gateway.md) para o fluxo completo do gateway.
 
 ## Substituir o roteamento por solicitação
 
@@ -71,23 +71,23 @@ Use `routing_options` para escolher como os provedores são selecionados para um
 | Campo | Descrição |
 |---|---|
 | `preset` | Preferência de roteamento: `Balanced`, `Cheapest`, `Fastest`, `Quality` ou `Special`. Quando omitido, o `routingOption` salvo do gateway é usado. |
-| `allowed_providers` | Lista ordenada de tags de provedor. O AIVAX tenta a primeira tag e passa para a próxima somente quando nenhum provedor correspondente estiver disponível ou compatível com a solicitação. `"*"` corresponde a qualquer provedor. Quando omitido, o `allowedProviders` salvo do gateway é usado, que tem como padrão `["*"]`. |
+| `allowed_providers` | Lista ordenada de tags de provedor. A AIVAX tenta a primeira tag e passa para a próxima apenas quando nenhum provedor correspondente estiver disponível ou compatível com a solicitação. `"*"` corresponde a qualquer provedor. Quando omitido, o `allowedProviders` salvo do gateway é usado, que tem como padrão `["*"]`. |
 
-Dentro de cada etapa, o `preset` escolhe entre provedores elegíveis. A disponibilidade do provedor pode afetar a rota selecionada e seu preço, mesmo com `Cheapest`. Sem `"*"` no final, a solicitação falha quando nenhum dos provedores listados estiver disponível. Uma lista `allowed_providers` vazia é rejeitada. A correspondência de tags não diferencia maiúsculas de minúsculas.
+Dentro de cada etapa, o `preset` escolhe entre os provedores elegíveis. A disponibilidade do provedor pode afetar a rota selecionada e seu preço, mesmo com `Cheapest`. Sem `"*"` no final, a solicitação falha quando nenhum dos provedores listados estiver disponível. Uma lista `allowed_providers` vazia é rejeitada. A correspondência de tags não diferencia maiúsculas de minúsculas.
 
 Para `@openai/gpt-oss-120b` e `@openai/gpt-oss-20b`, `groq` corresponde a ambos os endpoints. Use `#groq-alt` ou `allowed_providers: ["groq-alt"]` para selecionar apenas o endpoint alternativo.
 
-A tag de cada provedor é exibida nos detalhes do provedor na página **Models** do painel, onde pode ser copiada, e é retornada como `tag` na lista de provedores de `GET /v1/models`. Uma tag identifica um endpoint de provedor, incluindo sua região ou variante quando houver uma, como `azure-us` ou `azure-eu`.
+A tag de cada provedor é exibida nos detalhes do provedor na página **Models** do painel, onde pode ser copiada, e é retornada como `tag` na lista de provedores de `GET /v1/models`. Uma tag identifica um endpoint de provedor, incluindo sua região ou variante quando existir, como `azure-us` ou `azure-eu`.
 
-`GET /v1/models` aceita um parâmetro de consulta opcional `filter` com um nome de modelo, como `?filter=@openai/gpt-4o`. A resposta então contém apenas aquele modelo e seus snapshots datados, com a correspondência mais próxima primeiro. Sem `filter`, a lista completa é retornada. Consulte [Modelos descontinuados](#deprecated-models) para saber como distinguir um modelo atual de um antigo.
+`GET /v1/models` aceita um parâmetro de consulta opcional `filter` com um nome de modelo, como `?filter=@openai/gpt-4o`. A resposta então contém apenas esse modelo e seus snapshots datados, com a correspondência mais próxima primeiro. Sem `filter`, a lista completa é retornada. Consulte [Modelos descontinuados](#deprecated-models) para saber como distinguir um modelo atual de um antigo.
 
-Os valores da solicitação substituem o roteamento salvo do gateway apenas para aquela solicitação; eles não atualizam o gateway. Como `routing_options` é uma extensão do AIVAX, envie-o como um campo extra do corpo da solicitação ao usar um SDK compatível com OpenAI.
+Os valores da solicitação substituem o roteamento salvo do gateway apenas para aquela solicitação; eles não atualizam o gateway. Como `routing_options` é uma extensão da AIVAX, envie-o como um campo extra no corpo da solicitação ao usar um SDK compatível com OpenAI.
 
-O campo anterior `routing_preset` está descontinuado, mas ainda é aceito. Substitua `"routing_preset": "Fastest"` por `"routing_options": { "preset": "Fastest" }`. Quando ambos forem enviados, `routing_options.preset` tem precedência.
+O campo anterior `routing_preset` está descontinuado, mas ainda é aceito. Substitua `"routing_preset": "Fastest"` por `"routing_options": { "preset": "Fastest" }`. Quando ambos são enviados, `routing_options.preset` tem precedência.
 
 ## Provedor nas respostas
 
-As respostas para modelos integrados incluem um campo `provider` ao lado de `model` com a tag do provedor que atendeu à solicitação. Em respostas de streaming, cada chunk o inclui. O campo é `null` para gateways que usam suas próprias credenciais de provedor.
+As respostas de modelos integrados incluem um campo `provider` ao lado de `model` com a tag do provedor que atendeu à solicitação. Em respostas de streaming, cada chunk o inclui. O campo é `null` para gateways que usam suas próprias credenciais de provedor.
 
 ```json
 {
@@ -98,7 +98,7 @@ As respostas para modelos integrados incluem um campo `provider` ao lado de `mod
 }
 ```
 
-Se um provedor falhar e o AIVAX tentar novamente a solicitação em outro provedor, `provider` reflete o provedor que produziu a resposta.
+Se um provedor falhar e a AIVAX tentar a solicitação novamente em outro provedor, `provider` reflete o provedor que produziu a resposta.
 
 ## Modelos descontinuados
 
