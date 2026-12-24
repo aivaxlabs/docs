@@ -4670,7 +4670,7 @@ Available routing preferences are:
 
 | Preference | Behavior |
 |---|---|
-| `Balanced` | Balances price and performance. This is the default, except for [async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
+| `Balanced` | Weighs price, latency, uptime and throughput. This is the default, except for [async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), which default to `Cheapest`. |
 | `Cheapest` | Favors the lowest applicable combined input and output unit prices. |
 | `Fastest` | Favors provider responsiveness. |
 | `Quality` | Favors provider availability and performance; it does not measure the model's intelligence. |
@@ -5938,12 +5938,12 @@ Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence 
 
 Neither Pareto router selects uncensored models.
 
-The model behind either alias can change over time, and its supported inputs, settings, and output limit can change with it; the subscription input budget does not change. Both routers share the monthly quota with the other subscription models.
+The model behind either alias can change over time, and its supported inputs, settings, context window, and output limit can change with it. Both routers share the monthly quota with the other subscription models.
 
 ## Available models
 
 All subscription models share the same quota. See [Monthly subscription model quota](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) for a comparison by plan.
-Each subscription model's context and output limits are listed in [Pricing and limits](#pricing-and-limits).
+Check the [model catalog](https://console.aivax.net/dashboard/models) for reported context and output limits.
 
 As with the other plans, the included usage on the [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md) is dynamic, and a full quota is always worth more than the plan price. [AIVAX Coder](https://coder.aivax.net/#models) shows the current value of each plan on each model.
 
@@ -5957,24 +5957,7 @@ Subscription models have no per-token price: usage is drawn from the plan's [mon
 
 ### Context and output limits
 
-Each subscription request has an input budget of 500,000 tokens before any plan-specific input limits. The catalog's total context window adds the model's output budget to that input budget. Output is capped at 262,144 tokens per generation, or the model's lower output limit. Pareto uses the output limit of the model selected for the request.
-
-| Model | Input budget |
-| --- | --- |
-| Claude Haiku 5.5 (Preview)<br>`@aivax-subscription/claude-haiku-5-5` | 500K tokens |
-| DeepSeek V4.1 Flash (1214)<br>`@aivax-subscription/deepseek-v4.1-flash-1214` | 500K tokens |
-| DeepSeek V4.1 Flash (1017)<br>`@aivax-subscription/deepseek-v4.1-flash-1017` | 500K tokens |
-| GLM 5.3<br>`@aivax-subscription/glm-5.3` | 500K tokens |
-| GLM 5.3 Flash<br>`@aivax-subscription/glm-5.3-flash` | 500K tokens |
-| GLM 5.4<br>`@aivax-subscription/glm-5.4` | 500K tokens |
-| Kimi K3.1 Pro<br>`@aivax-subscription/kimi-k3.1-pro` | 500K tokens |
-| MiniMax M3.1 Flash<br>`@aivax-subscription/minimax-m3.1-flash` | 500K tokens |
-| MiniMax M4<br>`@aivax-subscription/minimax-m4` | 500K tokens |
-| Qwen3.8 Max<br>`@aivax-subscription/qwen3.8-max` | 500K tokens |
-| Qwen 4 Max<br>`@aivax-subscription/qwen4-max` | 500K tokens |
-| Grok 4.7<br>`@aivax-subscription/grok-4.7` | 500K tokens |
-| Pareto High<br>`@aivax-subscription/pareto-high` | 500K tokens |
-| Pareto Low<br>`@aivax-subscription/pareto-low` | 500K tokens |
+Context and output limits vary by model. Check the [model catalog](https://console.aivax.net/dashboard/models) for reported limits; plan-specific input limits may also apply. For Pareto aliases, the selected model and its limits can change over time. If your integration depends on a particular model, select its model ID instead.
 
 ## Availability
 
@@ -9023,9 +9006,9 @@ Messy sources, such as tables without headers, OCR output, rambling transcripts,
 
 Supply complete source text whenever possible. Fix headings and remove boilerplate before submitting messy sources.
 
-Segments target about 300 tokens and cover the whole document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
+Without sanitization, segments target about 300 tokens and cover the document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
 
-Use sanitization only when omitted content is genuinely irrelevant to retrieval. Sanitized requests take longer. When exact source wording or full traceability matters, retain and review the source text instead.
+Sanitization may omit passages or entire documents that are less useful for retrieval, and sanitized requests take longer. Use it only when omitted content is genuinely irrelevant. When exact source wording or full traceability matters, retain and review the source text instead.
 
 For the supported request, response, authentication, and error contract, use the API Reference:
 
@@ -12288,6 +12271,20 @@ Announced changes that take effect on a future date and may require action.
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Thursday, December 24th, 2026
+
+Breaking changes:
+
+- **Subscription models — Context and output limits.** Limits now vary by model, and some requests may be rejected or produce shorter output. Check the [model catalog](https://console.aivax.net/dashboard/models) and adjust request sizes; Pareto limits can change with the selected model. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#context-and-output-limits).
+
+Fixes:
+
+- **Inference — Balanced routing.** [`Balanced`](https://docs.aivax.net/docs/inference/routing/setup-routing.md) considers price and provider performance when selecting a route.
+
+Changes:
+
+- **Models — GLM 5.4 Abliterated.** Use `@z-ai/glm-5.4-abliterated` for an unrestricted variant of GLM 5.4 with the `Uncensored` capability. Check the model's available providers before use, and read [Abliterated models](https://docs.aivax.net/docs/inference/providers.md#abliterated-models) before sending data.
 
 ## Wednesday, December 23rd, 2026
 

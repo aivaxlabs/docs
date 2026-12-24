@@ -14,6 +14,20 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Thursday, December 24th, 2026
+
+Breaking changes:
+
+- **Subscription models — Context and output limits.** Limits now vary by model, and some requests may be rejected or produce shorter output. Check the [model catalog](https://console.aivax.net/dashboard/models) and adjust request sizes; Pareto limits can change with the selected model. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md#context-and-output-limits).
+
+Fixes:
+
+- **Inference — Balanced routing.** [`Balanced`](https://docs.aivax.net/docs/inference/routing/setup-routing.md) considers price and provider performance when selecting a route.
+
+Changes:
+
+- **Models — GLM 5.4 Abliterated.** Use `@z-ai/glm-5.4-abliterated` for an unrestricted variant of GLM 5.4 with the `Uncensored` capability. Check the model's available providers before use, and read [Abliterated models](https://docs.aivax.net/docs/inference/providers.md#abliterated-models) before sending data.
+
 ## Wednesday, December 23rd, 2026
 
 Breaking changes:

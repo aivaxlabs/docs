@@ -22,9 +22,9 @@ Messy sources, such as tables without headers, OCR output, rambling transcripts,
 
 Supply complete source text whenever possible. Fix headings and remove boilerplate before submitting messy sources.
 
-Segments target about 300 tokens and cover the whole document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
+Without sanitization, segments target about 300 tokens and cover the document in source order. Boundaries follow the document structure and the meaning of neighboring passages; documents of about that size or smaller are returned as one segment.
 
-Use sanitization only when omitted content is genuinely irrelevant to retrieval. Sanitized requests take longer. When exact source wording or full traceability matters, retain and review the source text instead.
+Sanitization may omit passages or entire documents that are less useful for retrieval, and sanitized requests take longer. Use it only when omitted content is genuinely irrelevant. When exact source wording or full traceability matters, retain and review the source text instead.
 
 For the supported request, response, authentication, and error contract, use the API Reference:
 
