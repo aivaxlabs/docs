@@ -8,6 +8,7 @@ AIVAX accepts API keys via:
 
 - `Authorization: Bearer <API_KEY>` (recommended for server-to-server calls)
 - `Authorization: Basic <BASE64_USERNAME_COLON_API_KEY>`
+- `x-api-key: <API_KEY>`
 - `?api-key=<API_KEY>` (use only when a client or integration cannot send headers, because URLs can be logged by proxies, browsers, and monitoring tools)
 
 ## API key types

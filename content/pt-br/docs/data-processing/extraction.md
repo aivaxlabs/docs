@@ -1,10 +1,10 @@
 ---
-{title: Extração,linkTitle: Extração,weight: 50,group: Data processing,sourceHash: df6af452d7849593,aliases: [/docs/pt-br/data-processing/extraction.html]}
+{title: Extração,linkTitle: Extração,weight: 50,group: Data processing,sourceHash: 6f266887ae04869e,aliases: [/docs/pt-br/data-processing/extraction.html]}
 ---
 
 # Extração
 
-Use a Extração para transformar texto, imagens e PDFs em JSON formatado por um esquema que você define. Ela é adequada para faturas, recibos, formulários, contratos e outros documentos em que sua aplicação precisa dos mesmos campos de cada documento, como um número, um nome de empresa, um total ou uma lista de itens.
+Use a Extração para transformar texto, imagens e PDFs em JSON formatado por um esquema que você define. Ela é adequada para faturas, recibos, formulários, contratos e outros documentos em que sua aplicação precisa dos mesmos campos de cada documento, como um número, um nome de empresa, um total ou uma lista de itens de linha.
 
 Antes de chamar este endpoint, [crie uma chave de API](../authentication.md) e certifique-se de que a conta tenha saldo positivo.
 
@@ -38,7 +38,7 @@ Para um padrão de solicitação que evita que um documento com falha custe o re
 | `documents` | Array de partes de conteúdo | Sim | Um ou mais documentos como partes de conteúdo compatíveis com OpenAI: `text`, `image_url` ou `file`. |
 | `instructions` | String | Não | Orientação que se aplica a cada documento, como qual parte conta como fornecedor. |
 
-Cada propriedade em `responseSchema` é um campo a encontrar. Sua `description` é o critério de busca, então escreva-a como uma definição curta e específica, como "valor total devido" em vez de "total". Objetos aninhados e arrays de objetos são suportados. `$ref` e `$defs` não são; inclua cada definição em linha.
+Cada propriedade em `responseSchema` é um campo a ser encontrado. Sua `description` é o critério de busca, então escreva-a como uma definição curta e específica, como "valor total devido" em vez de "total". Objetos aninhados e arrays de objetos são suportados. `$ref` e `$defs` não são; incorpore cada definição diretamente.
 
 Imagens e arquivos aceitam URLs de dados base64 ou URLs públicas HTTP(S):
 
@@ -46,7 +46,7 @@ Imagens e arquivos aceitam URLs de dados base64 ou URLs públicas HTTP(S):
 - O recurso deve ser acessível sem login.
 - Outros tipos de conteúdo, como áudio ou vídeo, retornam `400 Bad Request`.
 
-A solicitação a seguir extrai campos de fatura de um documento de texto e de um PDF:
+A seguinte solicitação extrai campos de fatura de um documento de texto e de um PDF:
 
 ```json
 {
@@ -107,11 +107,11 @@ A solicitação a seguir extrai campos de fatura de um documento de texto e de u
 
 Os documentos são processados de forma independente. Se algum documento falhar, toda a solicitação retorna um erro em vez de resultados parciais. Documentos que terminaram antes da falha ainda são cobrados e contam para sua cota, então corrija ou remova o documento com falha antes de tentar novamente.
 
-Os valores extraídos são gerados pelo modelo. Verifique valores consequenciais, como quantias e identificadores, em relação ao documento original.
+Os valores extraídos são gerados pelo modelo. Verifique valores importantes, como quantias e identificadores, em relação ao documento original.
 
 ## Geração assíncrona
 
-Adicione `"async": true` para enfileirar a extração. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado depois ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para enfileirar a extração. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
@@ -132,10 +132,10 @@ Adicione `"async": true` para enfileirar a extração. A API responde com HTTP `
 
 Consulte [Preços da Extração](/docs/pt-br/pricing/product-pricing.md#extraction).
 
-Downloads de arquivos remotos são limitados a **5 MB por arquivo** em todos os planos. A Extração e o [Resumo](summarization.md) compartilham as mesmas cotas de documentos; consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing).
+A Extração e o [Resumo](summarization.md) compartilham as mesmas cotas de documentos; consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing).
 
 A cota conta cada item no array `documents` da solicitação, não cada solicitação HTTP. Uma solicitação que exceda qualquer janela ativa retorna `429 Too Many Requests`.
 
-A referência de API incorporada contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
+A referência da API incorporada contém os detalhes de solicitação, resposta, autenticação e erro mantidos pelo servidor:
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Extract%20data%20from%20documents&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>

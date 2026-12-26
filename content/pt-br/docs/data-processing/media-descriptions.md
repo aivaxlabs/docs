@@ -1,5 +1,5 @@
 ---
-{title: Descrições de Mídia,linkTitle: Descrições de Mídia,weight: 10,group: Data processing,aliases: [/docs/pt-br/generations/media-descriptions.html,/docs/pt-br/data-processing/media-descriptions.html],sourceHash: 7918779aaf124a61}
+{title: Descrições de Mídia,linkTitle: Descrições de Mídia,weight: 10,group: Data processing,aliases: [/docs/pt-br/generations/media-descriptions.html,/docs/pt-br/data-processing/media-descriptions.html],sourceHash: 4424afb4eacd3a72}
 ---
 
 # Descrições de Mídia
@@ -12,18 +12,18 @@ Escolha a API mais especializada quando a tarefa se limita a um único meio, com
 
 - **Descrições de Mídia** interpreta imagens, PDFs, áudio e vídeo e retorna texto gerado orientado pelas suas instruções. Use para explicar um gráfico, descrever uma foto ou responder a uma pergunta sobre um vídeo.
 - **[Extração](extraction.md)** lê texto, imagens e PDFs e retorna os campos definidos pelo seu esquema JSON, um objeto por documento. Use quando você precisa dos mesmos campos, como totais ou identificadores, de cada documento. [Resumo](summarization.md) é seu equivalente para resumos curtos.
-- **[Busca e OCR](/docs/pt-br/web-foundation/fetch-and-ocr)** retorna o texto legível de páginas web e documentos. Use quando você precisa do texto completo, por exemplo, para indexá-lo.
+- **[Busca e OCR](/docs/pt-br/web-foundation/fetch-and-ocr)** retorna o texto legível de páginas web e documentos. Use quando você precisa do texto completo, por exemplo para indexá-lo.
 
-## Descreva a mídia ou raciocine sobre ela diretamente
+## Descreva mídia ou raciocine sobre ela diretamente
 
-Existem duas maneiras de extrair informações da mídia, e elas atendem a necessidades diferentes:
+Existem duas maneiras de extrair informações de mídia, e elas atendem a necessidades diferentes:
 
-- **Descreva a mídia, depois decida** — use este endpoint quando você precisa de um artefato de texto reutilizável: uma descrição armazenada para busca, um registro semelhante a uma transcrição para auditoria, ou texto de entrada para um estágio posterior do fluxo de trabalho que é executado de forma independente.
+- **Descreva a mídia, depois decida** — use este endpoint quando você precisa de um artefato de texto reutilizável: uma descrição armazenada para busca, um registro semelhante a uma transcrição para auditoria, ou texto de entrada para uma etapa posterior do fluxo de trabalho que é executada de forma independente.
 - **Inferência multimodal em uma única solicitação** — envie a mídia diretamente para um modelo de chat que suporte o tipo de entrada quando o modelo deve raciocinar sobre ela imediatamente e nenhum artefato intermediário é necessário. Consulte [Inferência](/docs/pt-br/inference/chat-completions/concepts.md).
 
-Prefira Descrições de Mídia quando a orientação de extração é estável e o resultado alimenta vários consumidores. Prefira a inferência multimodal direta quando a pergunta sobre a mídia muda a cada solicitação.
+Prefira Descrições de Mídia quando a orientação de extração é estável e o resultado alimenta vários consumidores. Prefira inferência multimodal direta quando a pergunta sobre a mídia muda a cada solicitação.
 
-## Descreva a mídia
+## Descreva mídia
 
 Forneça mídia à qual a AIVAX possa acessar e use orientações que foquem a extração nas informações de que seu fluxo de trabalho precisa. A instrução opcional `extractionGuidance` restringe a saída — "identifique o assunto principal e o texto visível" para uma imagem, "resuma a sequência de eventos" para um vídeo — portanto, escreva-a como a pergunta que seu fluxo de trabalho precisa que seja respondida.
 
@@ -57,7 +57,7 @@ O objeto opcional `options` seleciona o mecanismo que resolve cada tipo de conte
 - `Ocr` extrai o texto de imagens e arquivos. Com `fileEngine: "Ocr"`, qualquer documento suportado é convertido, não apenas PDFs.
 - `Stt` transcreve a fala em áudio com um modelo de conversão de fala em texto.
 
-Os mecanismos de inferência retornam uma descrição estruturada cuja forma depende do tipo de conteúdo. `Ocr` e `Stt` retornam `{ "textContent": "..." }` e ignoram `extractionGuidance`. Os mecanismos correspondem aos de [Pré-processamento multimodal](/docs/pt-br/inference/chat-completions/multimodal-pre-processing.md).
+Mecanismos de inferência retornam uma descrição estruturada cuja forma depende do tipo de conteúdo. `Ocr` e `Stt` retornam `{ "textContent": "..." }` e ignoram `extractionGuidance`. Os mecanismos correspondem aos de [Pré-processamento multimodal](/docs/pt-br/inference/chat-completions/multimodal-pre-processing.md).
 
 A propriedade `preset` está obsoleta. Ela não pode ser combinada com `options`; uma solicitação que envia ambos é rejeitada com `400`.
 
@@ -73,8 +73,8 @@ A referência incorporada é a fonte da verdade para formas de mídia aceitas, o
 
 Consulte [Preços de descrições de mídia](/docs/pt-br/pricing/product-pricing.md#media-descriptions).
 
-Downloads remotos para entradas `file` são limitados a **5 MB por arquivo** em todos os planos. O `preset: "high"` obsoleto ignora esta etapa de download.
+Downloads remotos para entradas `file` estão sujeitos a um limite por arquivo em todos os planos; consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing). O `preset: "high"` obsoleto ignora esta etapa de download.
 
 Consulte [Limites de processamento de dados](/docs/pt-br/pricing/plans-and-limits.md#data-processing) para taxas de solicitação por plano.
 
-Corrija a mídia inacessível ou o conteúdo inválido antes de tentar novamente.
+Corrija mídia inacessível ou conteúdo inválido antes de tentar novamente.

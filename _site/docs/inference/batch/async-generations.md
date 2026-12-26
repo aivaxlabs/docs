@@ -170,7 +170,7 @@ GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 
 A queued request costs the same as the equivalent synchronous request, and its cost is stored with the result.
 
-A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`.
+See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for request and response size limits.
 
 ## Reduce cost
 

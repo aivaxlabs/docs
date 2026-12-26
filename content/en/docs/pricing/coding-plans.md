@@ -37,7 +37,7 @@ Moving from an Enterprise plan to a coding plan lowers every platform limit to t
 
 ## Subscribing
 
-Subscribe or switch with the subscriptions API, sending `CoderLite` or `CoderPlus` as the plan to [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lists every plan with its `category`, `Enterprise` or `Coding`.
+Subscribe or switch with the subscriptions API, sending `CoderLite` or `CoderPlus` as the plan to [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lists every plan with its `category` (`Enterprise` or `Coding`) and `availability` (`AllowPurchases`, `AllowRenewals` or `NotRenewable`).
 
 Billing follows the same rules as the Enterprise plans. A new subscription charges the full monthly price and renews one month after payment confirmation; a mid-cycle change to a plan with a higher monthly price is charged now for the remaining days of the current cycle, discounting the unused days already paid; a change to a plan with a lower monthly price takes effect at the next renewal. See [Subscription renewal](product-pricing.md#subscription-renewal).
 

@@ -1,20 +1,20 @@
 ---
-{title: Limites de Inferência,linkTitle: Limites,weight: 140,group: Inference,sourceHash: ab866df12766060c,aliases: [/docs/pt-br/inference/chat-completions/limits.html]}
+{title: Limites de Inferência,linkTitle: Limites,weight: 140,group: Inference,sourceHash: d33ad8fa637752e3,aliases: [/docs/pt-br/inference/chat-completions/limits.html]}
 ---
 
 # Limites de inferência
 
-Esta página lista os limites aplicáveis às solicitações `chat/completions`. As taxas de solicitação e os limites do plano, em nível de conta, estão documentados em [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
+Esta página lista os limites que se aplicam a solicitações `chat/completions`. As taxas de solicitação em nível de conta e os limites de plano estão documentados em [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
 
 ## Limites de taxa
 
-As solicitações contam para os limites do plano da conta para modelos integrados ou BYOK (Bring Your Own Key) e retornam `429 Too Many Requests` quando um limite é atingido. Solicitações a modelos de assinatura também retornam `429` quando a cota mensal do modelo de assinatura do plano é esgotada. Consulte [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
+As solicitações contam para os limites do plano da conta para modelos integrados ou BYOK e retornam `429 Too Many Requests` quando um limite é atingido. Solicitações para modelos de assinatura também retornam `429` quando a cota mensal de modelos de assinatura do plano é esgotada. Consulte [Planos e limites](/docs/pt-br/pricing/plans-and-limits.md).
 
 ## Janela de contexto
 
 A janela de contexto é o tamanho máximo de entrada do modelo. Um gateway pode definir um limite inferior com `contextMaximumSize` e escolher o que acontece quando uma conversa excede esse limite; consulte [Truncamento de contexto](context-truncation.md).
 
-Contas gratuitas não verificadas também possuem um limite de contexto de entrada em nível de plano, mesmo quando o modelo ou o gateway permite mais. Verifique [Contas verificadas](/docs/pt-br/pricing/plans-and-limits.md#verified-accounts) e [Planos de codificação](/docs/pt-br/pricing/coding-plans.md#plans) para limites específicos do plano.
+Contas Free não verificadas também têm um limite de contexto de entrada em nível de plano, mesmo quando o modelo ou o gateway permite mais. Consulte [Contas verificadas](/docs/pt-br/pricing/plans-and-limits.md#verified-accounts) e [Planos de codificação](/docs/pt-br/pricing/coding-plans.md#plans) para limites específicos do plano.
 
 ## Fontes de instrução remotas
 
@@ -22,39 +22,41 @@ Cada resposta de fonte de instrução remota pode ter no máximo 5 MB. Consulte 
 
 ## Comprimento da saída
 
-`max_completion_tokens` limita a saída gerada. `max_tokens` é aceito como um alias. Quando omitido, aplica-se o padrão do modelo.
+`max_completion_tokens` limita a saída gerada. `max_tokens` é aceito como alias. Quando omitido, aplica-se o padrão do modelo.
 
 ## Token de conversa
 
 - `conversation_token` aceita qualquer string não vazia com 128 caracteres ou menos.
-- O estado das ferramentas no lado do servidor é mantido por uma hora após seu último uso.
+- O estado da ferramenta no lado do servidor é mantido por uma hora após seu último uso.
 - `idempotency_key` é um alias obsoleto de `conversation_token`.
 
 Consulte [Reutilização de sessão](session-reuse.md).
 
 ## Saída estruturada
 
-O JSON Healing faz 3 tentativas por padrão. `healing_options.max_attempts` aceita valores de 1 a 10. Consulte [JSON Healing](/docs/pt-br/inference/structured-responses/json-healing.md).
+O JSON Healing faz 3 tentativas por padrão. `healing_options.max_attempts` aceita de 1 a 10. Consulte [JSON Healing](/docs/pt-br/inference/structured-responses/json-healing.md).
 
 ## Mídia
 
-- Solicitações com arquivos ou vídeos exigem um saldo mínimo de conta mais alto do que solicitações com imagens ou áudio.
-- URLs de mídia externa devem ser acessíveis sem autenticação. Aplicam-se limites de tamanho específicos do provedor.
+- Solicitações com arquivos ou vídeos exigem um saldo mínimo de conta maior do que solicitações com imagens ou áudio.
+- URLs de mídia externas devem ser acessíveis sem autenticação. Aplicam-se limites de tamanho específicos do provedor.
 - Vídeos grandes devem ser enviados por URL em vez de base64.
 
 Consulte [Entrada e multimodalidade](input-and-multimodality.md#media-requirements).
 
 ## Duração da solicitação
 
-Uma solicitação pode executar várias gerações e chamadas de ferramentas. Em `https://inference.aivax.net`, uma solicitação não streaming que excede o tempo limite do proxy retorna `524`. Use streaming ou envie solicitações longas para o host de inferência direto; consulte [Inferência de longa duração](concepts.md#long-running-inference).
+Uma solicitação pode executar várias gerações e chamadas de ferramenta. Em `https://inference.aivax.net`, uma solicitação não-streaming que excede o tempo limite do proxy retorna `524`. Use streaming ou envie solicitações longas para o host de inferência direto; consulte [Inferência de longa duração](concepts.md#long-running-inference).
+
+Cada tentativa de chamar um modelo tem 180 segundos para começar a produzir texto, raciocínio ou uma chamada de ferramenta. Keep-alives e atualizações de uso não estendem esse prazo. O limite se aplica tanto a solicitações streaming quanto não-streaming. O limite de 180 segundos se aplica à primeira saída do modelo, não à duração total da solicitação. Consulte [Streaming](streaming.md#pricing-and-limits).
 
 ## Chaves de API públicas
 
-Chaves públicas são projetadas para código executado em navegadores. Com uma chave pública, `chat/completions`:
+Chaves públicas são projetadas para código que roda em um navegador. Com uma chave pública, `chat/completions`:
 
 - aceita apenas o ID completo de um gateway em `model`, não slugs ou nomes de modelos integrados;
 - aceita apenas estes campos de solicitação: `model`, `messages`, `prompt`, `temperature`, `top_p`, `top_k`, `seed`, `tools`, `reasoning_effort`, `max_completion_tokens`, `stream`, `conversation_token` e `idempotency_key`. Qualquer outro campo retorna `400 Bad Request`;
-- não utiliza as fontes MCP do gateway, funções de protocolo, ferramentas embutidas, shell ou habilidades;
-- aplica limites de taxa de solicitação e token por chave e por endereço remoto. Consulte [Chaves de API públicas](/docs/pt-br/pricing/plans-and-limits.md#public-api-keys) para os valores.
+- não usa as fontes MCP do gateway, funções de protocolo, ferramentas integradas, shell ou skills;
+- aplica limites de taxa de solicitação e de tokens por chave e por endereço remoto. Consulte [Chaves de API públicas](/docs/pt-br/pricing/plans-and-limits.md#public-api-keys) para os valores.
 
 Consulte [Autenticação](/docs/pt-br/authentication.md) antes de expor uma chave pública.

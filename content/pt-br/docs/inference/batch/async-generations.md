@@ -1,16 +1,16 @@
 ---
-{title: Gerações Assíncronas,linkTitle: Gerações assíncronas,weight: 20,group: Batch Processing,sourceHash: 61834181b22744c2,aliases: [/docs/pt-br/inference/batch/async-generations.html]}
+{title: Gerações Assíncronas,linkTitle: Gerações assíncronas,weight: 20,group: Batch Processing,sourceHash: 676804e7fc5dd5a5,aliases: [/docs/pt-br/inference/batch/async-generations.html]}
 ---
 
 # Gerações assíncronas
 
 Gerações assíncronas enfileiram uma única solicitação de API e a executam em segundo plano. Em vez de manter uma conexão aberta até que o resultado esteja pronto, você recebe um ID e, em seguida, busca o resultado armazenado posteriormente ou permite que a AIVAX notifique seu serviço quando ele estiver concluído.
 
-Use gerações assíncronas quando uma solicitação for lenta, quando um chamador não puder manter uma conexão aberta ou quando muitas solicitações independentes devem ser executadas sem controle de concorrência do lado do cliente. Use [Fluxos de trabalho em lote](workflows.md) quando a mesma instrução deve ser aplicada a uma lista de entradas com validação, novas tentativas e exportação.
+Use gerações assíncronas quando uma solicitação for lenta, quando um chamador não puder manter uma conexão aberta ou quando muitas solicitações independentes precisarem ser executadas sem controle de concorrência do lado do cliente. Use [Fluxos de trabalho em lote](workflows.md) quando a mesma instrução deve ser aplicada a uma lista de entradas com validação, novas tentativas e exportação.
 
 ## Enfileirar uma solicitação
 
-Adicione `async` ao corpo de qualquer [solicitação compatível](#supported-endpoints). O restante do corpo é o mesmo da solicitação síncrona.
+Adicione `async` ao corpo de qualquer [solicitação compatível](#supported-endpoints). O restante do corpo é o mesmo que o da solicitação síncrona.
 
 ```json
 {
@@ -82,7 +82,7 @@ O mesmo campo `async` funciona nestas solicitações:
 | [Traduções](/docs/pt-br/data-processing/translations.md#async-generation) | `POST /api/v1/generations/translate` |
 | [Segmentação de texto](/docs/pt-br/data-processing/text-segmentation.md#async-generation) | `POST /api/v1/generations/segment` |
 | [Classificação de texto](/docs/pt-br/data-processing/classification.md#async-generation) | `POST /api/v1/generations/classify` |
-| [Geração de imagem](/docs/pt-br/generations/images.md#async-generation) | `POST /api/v1/generations/images` |
+| [Geração de imagens](/docs/pt-br/generations/images.md#async-generation) | `POST /api/v1/generations/images` |
 | [Fala para texto](/docs/pt-br/generations/audio-transcriptions.md#async-generation) | `POST /api/v1/generations/audio/transcriptions` |
 | [Texto para fala](/docs/pt-br/generations/speech.md#async-generation) | `POST /api/v1/generations/speech` |
 | [Testes Agênticos](/docs/pt-br/inference/agentic-tests.md#async-generation) | `POST /api/v1/generations/agentic-tests` |
@@ -102,7 +102,7 @@ Um item passa por estes status:
 | --- | --- |
 | `pending` | Enfileirado e aguardando execução. |
 | `retrying` | Uma tentativa anterior falhou com um erro passível de nova tentativa e outra tentativa está agendada. |
-| `processing` | Em execução agora. |
+| `processing` | Em execução no momento. |
 | `done` | Concluído. O resultado armazenado pode ser um sucesso ou um erro; verifique seu código de status. |
 | `cancelled` | Cancelado por você. Não será executado novamente. |
 
@@ -145,7 +145,7 @@ A notificação não traz resultado nem desfecho, portanto `done` também abrang
 
 As URLs de webhook devem ser URLs HTTP ou HTTPS públicas. Quando a conta possui uma chave de hook, cada solicitação inclui `X-Request-Nonce`; verifique-a conforme descrito em [Autenticação de hook](/docs/pt-br/authentication.md#hook-authentication) antes de confiar na notificação.
 
-A entrega não é repetida. Se o seu serviço puder ficar indisponível, consulte também o [endpoint de lista](#manage-queued-generations) para itens `done`.
+A entrega não é repetida. Se o seu serviço puder ficar indisponível, consulte também o [endpoint de listagem](#manage-queued-generations) para itens `done`.
 
 Para um exemplo em Python que coleta resultados por tag, enfileira novamente apenas as falhas e verifica o nonce do webhook, consulte [API LLM assíncrona: enfileire a solicitação, obtenha um ID, busque o resultado posteriormente](https://aivax.net/blog/async-llm-api-queue-request-fetch-result-later/).
 
@@ -157,7 +157,7 @@ Autentique solicitações de gerenciamento com uma chave de API da AIVAX. Todas 
 | --- | --- |
 | `GET /api/v1/async-generations` | Lista itens como resumos, sem corpos de solicitação ou resposta. Filtre com `status`, `tags` (separadas por vírgula; um item deve ter todas elas), `limit` (padrão 50, máximo 100) e `offset`. |
 | `GET /api/v1/async-generations/<id>` | Retorna o item com sua solicitação e resposta. Corpos JSON são incorporados como JSON; outro conteúdo é retornado como base64. |
-| `GET /api/v1/async-generations/<id>/response` | Retorna a resposta armazenada tal como foi produzida, com seu código de status e tipo de conteúdo originais. Use-a para consumir o resultado como se a solicitação tivesse sido síncrona. Retorna `404` até que o item tenha uma resposta armazenada. |
+| `GET /api/v1/async-generations/<id>/response` | Retorna a resposta armazenada tal como foi produzida, com seu código de status e tipo de conteúdo originais. Use-o para consumir o resultado como se a solicitação tivesse sido síncrona. Retorna `404` até que o item tenha uma resposta armazenada. |
 | `PUT /api/v1/async-generations/<id>/cancel` | Cancela um item que está `pending`, `retrying` ou `done` com um código de status de erro. Qualquer outro item retorna `409`. |
 | `PUT /api/v1/async-generations/cancel?scope=<scope>` | Cancela em massa. `scope` é `pending`, `failed` ou `all`. |
 | `DELETE /api/v1/async-generations/<id>` | Exclui um item. Retorna `409` enquanto ele estiver `processing`. |
@@ -172,7 +172,7 @@ GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 
 Uma solicitação enfileirada custa o mesmo que a solicitação síncrona equivalente, e seu custo é armazenado com o resultado.
 
-Um corpo de solicitação acima de 12 MB é rejeitado com `400`. Uma resposta maior que 12 MB não é armazenada, e o item termina com status `507`.
+Consulte [Limites de Lote e Testes Agênticos](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para limites de tamanho da solicitação e da resposta.
 
 ## Reduzir custo
 

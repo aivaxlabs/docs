@@ -14,17 +14,17 @@ Model:     @aivax-subscription/kimi-k3.1-pro
 
 Todo modelo de assinatura:
 
-- tem um orçamento de entrada e um orçamento de saída por geração que juntos formam a janela de contexto total; consulte [limites de contexto e saída](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits);
+- tem um orçamento de entrada e um orçamento de saída por geração que, juntos, formam a janela de contexto total; consulte [limites de contexto e saída](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits);
 - aceita os esforços de raciocínio `max`, `high` e `low` (MiniMax M3.1 Flash e MiniMax M4 também aceitam `xhigh` e `medium`);
-- é identificado por `flags.isSubscription` ou `_details.provider_model.subscription`.
+- é identificado a partir de `flags.isSubscription` ou `_details.provider_model.subscription`.
 
-Para configuração manual, use o orçamento de entrada da [tabela de limites](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits) para campos que contam apenas a entrada. Para campos que contam entrada e saída juntas, use a janela de contexto total do modelo a partir do catálogo. Uma configuração menor de contexto ou saída em um cliente ainda pode ser usada se você quiser que ele compacte mais cedo ou gere menos.
+Para configuração manual, use o limite de entrada informado pelo modelo no catálogo (consulte [Limites de contexto e saída](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits)) para campos que contam apenas a entrada. Para campos que contam entrada e saída juntas, use a janela de contexto total do modelo no catálogo. Os exemplos abaixo usam 500000 e 32000 como valores iniciais; defina cada campo com o limite informado do modelo selecionado. Uma configuração menor de contexto ou saída em um cliente ainda pode ser usada se você quiser que ele compacte mais cedo ou gere menos.
 
 Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) para a lista completa. Para usar o endpoint a partir de um SDK, consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md). Para declará-lo como um AI Gateway, consulte [AI Gateways](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md).
 
 ## Avi
 
-O Avi é um cliente de desktop da AIVAX com um provedor AIVAX dedicado, portanto o endpoint e a lista de modelos já estão registrados.
+O Avi é um cliente desktop da AIVAX com um provedor AIVAX dedicado, portanto o endpoint e a lista de modelos já estão registrados.
 
 1. Abra **Settings**, depois **AIVAX**, e entre com sua conta, via OAuth ou com uma chave de API.
 2. No composer, abra o seletor de modelos e escolha uma entrada do provedor **AIVAX**.
@@ -50,7 +50,7 @@ supports_websockets = false
 
 Selecione o modelo com `codex --model "@aivax-subscription/glm-5.3"`, com `-c model=...` ou com `/model` na TUI.
 
-O Codex não conhece os modelos AIVAX, portanto defina `model_context_window` você mesmo e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser a lista pré-preenchida. O endpoint é stateless e suporta apenas ferramentas de função: ferramentas hospedadas, como busca na web, e outros tipos de ferramenta (`custom`, `namespace`) são ignorados.
+O Codex não conhece os modelos AIVAX, portanto defina `model_context_window` você mesmo e espere um aviso de metadados no seletor; forneça `model_catalog_json` se quiser a lista pré-preenchida. O endpoint não tem estado e suporta apenas ferramentas de função: ferramentas hospedadas, como busca na web, e outros tipos de ferramenta (`custom`, `namespace`) são ignorados.
 
 ## Claude Code
 
@@ -71,7 +71,7 @@ O Claude Code CLI tem como alvo a [Anthropic Messages API](https://docs.aivax.ne
 }
 ```
 
-`ANTHROPIC_BASE_URL` não leva o sufixo `/v1`, porque o Claude Code anexa os caminhos da Anthropic por conta própria. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário o Claude Code abre sua tela de login; use `/status` para confirmar a URL base e a origem da credencial.
+`ANTHROPIC_BASE_URL` não leva o sufixo `/v1`, porque o Claude Code anexa os caminhos da Anthropic por conta própria. `ANTHROPIC_AUTH_TOKEN` deve ser definido com um valor não vazio, caso contrário o Claude Code abre a tela de login; use `/status` para confirmar a URL base e a origem da credencial.
 
 A descoberta de modelos do gateway mantém apenas nomes de modelos contendo `claude` ou `anthropic`, portanto os nomes `@aivax-subscription/` devem ser definidos explicitamente por meio das variáveis acima. Mantenha o alias Haiku apontando também para um modelo de assinatura, porque títulos de sessão e outras tarefas em segundo plano o utilizam. Apenas ferramentas do cliente são suportadas: ferramentas de servidor da Anthropic, como a busca na web usada pela ferramenta WebSearch, são ignoradas.
 
@@ -112,10 +112,10 @@ Se uma requisição falhar na contabilidade de uso em streaming, adicione `"comp
 
 O VS Code inclui um provedor **Custom Endpoint** de primeira parte para Bring Your Own Key, que aceita qualquer endpoint Chat Completions, Responses ou Anthropic Messages.
 
-1. Abra a visualização de Chat, abra o seletor de modelos e escolha **Manage Language Models** (ou execute **Chat: Manage Language Models** na Paleta de Comandos).
+1. Abra a visualização Chat, abra o seletor de modelos e escolha **Manage Language Models** (ou execute **Chat: Manage Language Models** na Paleta de Comandos).
 2. Escolha **Add Models** e depois **Custom Endpoint**.
 3. Defina o tipo de API como **Chat Completions**, insira a URL base e a chave da AIVAX e adicione os nomes dos modelos.
-4. Selecione os modelos no seletor de Chat.
+4. Selecione os modelos no seletor do Chat.
 
 Os modelos são armazenados em `chatLanguageModels.json`:
 
@@ -142,7 +142,7 @@ Os modelos são armazenados em `chatLanguageModels.json`:
 ]
 ```
 
-Forneça a URL completa do endpoint para que o VS Code não anexe um caminho por você. As capacidades são declaradas manualmente: o modo agente precisa de `toolCalling: true`, e os limites de tokens que você inserir são os que o gerenciador de contexto usa.
+Informe a URL completa do endpoint para que o VS Code não anexe um caminho por conta própria. As capacidades são declaradas manualmente: o modo agente precisa de `toolCalling: true`, e os limites de tokens que você inserir são os que o gerenciador de contexto usa.
 
 Se preferir uma extensão em vez do provedor integrado, Continue, Cline e Roo Code expõem um provedor OpenAI-Compatible onde a mesma URL base e os mesmos nomes de modelos se aplicam.
 
@@ -156,7 +156,7 @@ O Visual Studio 2026 18.12 e versões posteriores aceitam qualquer endpoint comp
 4. Adicione os nomes dos modelos `@aivax-subscription/`, defina o formato de API de cada modelo como **Completions**, seu tamanho de contexto como 500000 e ative a chamada de ferramentas.
 5. Selecione o modelo no seletor e trabalhe no Agent Mode, que é a experiência suportada pelo BYOM.
 
-A conexão fica nas configurações da IDE. As capacidades são declaradas por modelo, como no VS Code.
+A conexão fica nas configurações do IDE. As capacidades são declaradas por modelo, como no VS Code.
 
 ## Pi Agent
 
@@ -200,7 +200,7 @@ A referência de runtime é `aivax/@aivax-subscription/kimi-k3.1-pro`, opcionalm
 
 ## DeepSeek harness
 
-O DeepSeek harness armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a UI web e `headless` para execuções no terminal. A rota interativa é **Settings**, **Models**, **Add model provider**, **Custom model API**.
+O harness DeepSeek armazena provedores em `$DSH_HOME/profiles/<profile>/cordis.patch.yml`, onde o perfil é `web` para a UI web e `headless` para execuções no terminal. A rota interativa é **Settings**, **Models**, **Add model provider**, **Custom model API**.
 
 ```yaml
 - id: agent-default-model

@@ -201,6 +201,8 @@ If a subscription checkout is pending, use the payment link shown in the account
 
 Paid plans are billed for one full month and renew one month after each cycle's payment is confirmed. Upgrading mid-cycle charges the remaining days of the current cycle minus the unused days already paid, keeping the same renewal date; downgrades and cancellations take effect at the next renewal.
 
+A plan's `availability` in `GET /api/v1/subscriptions` and `GET /api/v1/information/plans.json` shows whether it accepts new subscriptions and renewals. `AllowPurchases` accepts both, `AllowRenewals` keeps renewing existing subscriptions without accepting new ones, and `NotRenewable` does not renew and returns the account to Free at the end of the paid cycle. New subscriptions and changes to another plan require `AllowPurchases`.
+
 If your renewal payment fails, all included quotas pause immediately, even during the grace period. Subscription models stop accepting requests without charging your balance. OCR, RAG embeddings and Reflex reranking are charged to your balance at normal rates.
 
 Pay the renewal invoice in your account to resume using your remaining quotas. If you change plans instead, the new plan's allowances apply once the change takes effect.
@@ -219,7 +221,19 @@ You can use the credit for 365 days for any usage normally charged to your balan
 
 ## Partner commissions
 
-See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for commission limits and calculation examples.
+When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
+
+| Client plan | Maximum eligible amount per invoice (USD) |
+| --- | --- |
+| Coder Lite | No limit |
+| Coder Plus | No limit |
+| Pro | $10 |
+| Max | $40 |
+| Ultimate | $100 |
+
+For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+
+See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for the console and API fields that report the eligible amount.
 
 ## Credit top-ups
 

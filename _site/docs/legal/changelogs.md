@@ -14,6 +14,36 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+- **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Saturday, December 26th, 2026
+
+Breaking changes:
+
+- **Models — Removed models.** The following models are no longer offered for new selections: `@unbiased/pareto-26.10`, `@unbiased/pareto-26.9`, `@meituan/longcat-2.0`, `@minimax/m2`, `@minimax/m2.1`, `@nex-agi/nex-n2.6`, `@nex-agi/nex-n2.5-pro`, `@nex-agi/nex-n2.5-mini`, `@thinkingmachines/inkling-small`, `@z-ai/glm-5-turbo`, `@tencent/hy3`, `@tencent/hy4-preview`, `@moonshotai/kimi-k2`, `@moonshotai/kimi-k2-thinking`, `@qwen/qwen3.8-flash-next`, `@qwen/qwen3-next-80b-a3b-think`, `@inclusionai/ling-3.0-flash-vl`, `@upstage/solar-mini4`, `@x-ai/grok-build-0.1`, Inception Mercury 2, 2.5 and 3, MiMo-V2.5 and V2.5 Pro, o3, o3-mini, o4-mini, Gemini 2.5 Pro, Gemini 2.5 Flash and Step 5 Preview. The routing aliases `@model-router/pareto:latest` and `@model-router/mercury:latest` were also removed from the catalog. Existing gateways and workflows that still name a removed model or alias keep resolving to a current successor until January 15th, 2027; after that date they stop resolving. Point gateways at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) before then.
+- **Models — Ember-1 and Savant 1.4 deprecated.** `@fireworks/ember-1` and `@subq/savant-1.4` are deprecated and no longer offered by default. For Savant, use `@subq/savant-1.5`.
+- **Semantic decisions — Removed models.** `@liquid/d1`, `@liquid/d1.1`, `@liquid/d1.2-ultra`, `@nace-ai/drex-v1.5`, `@nace-ai/drex-max`, `@nace-ai/drex-v2.0` and `@inception/mercury-decide` are no longer offered as decision models. Existing selections keep resolving to a current successor until January 15th, 2027.
+
+Fixes:
+
+- **Transcription — Whisper Large v3 Turbo price.** `@openai/whisper-large-v3-turbo` is now billed at $0.012/hour.
+
+Changes:
+
+- **Models — New text models.** You can select `@moonshotai/kimi-k3.2-flash`, `@meta/muse-ember-1.1`, `@thinkingmachines/inkling-2-small`, `@inclusionai/ling-3.2-flash` and `@inclusionai/ling-3.2-air` by [model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Models — Reasoning effort options.** Claude Sonnet 5.5 and Fable 5.1 no longer offer the `none` effort level, GLM 5.2 now offers the full effort list including `minimal` and `none`, Beam 1.0 no longer offers `minimal`, and Ember-1 now offers `none`.
+- **Image models — New models and corrected prices.** `@sourceful/riverflow-v2.7-pro`, `@meta/muse-image-2` and `@openmoss/moss-image` are available, and prices for several existing image models have been corrected. See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md).
+- **Transcription — New models.** Inworld STT 1.5, Voxtral Small and Mini Transcribe 3.1, Azure LLM Speech, Parakeet Ultra and Muse Voice Transcribe 1.0 are available.
+- **Text to speech — New models.** Inworld TTS 2, Inworld TTS 2 Flash, Chatterbox Multilingual and Chatterbox Turbo are available as gateway audio sources.
+- **Reranking — Voyage Rerank 2.5.** `@voyageai/rerank-2.5` and `@voyageai/rerank-2.5-lite` are available.
+- **Semantic decisions — New model and broader image support.** `@subquadratic/subq-snap-1.3` is available, and several decision models now accept image input.
+
+## Friday, December 25th, 2026
+
+Changes:
+
+- **Subscriptions — Plan availability.** Subscription plans now report an `availability` value in `GET /api/v1/subscriptions` and `GET /api/v1/information/plans.json`: `AllowPurchases` accepts new subscriptions and renewals, `AllowRenewals` only renews existing subscriptions, and `NotRenewable` ends the subscription at the end of the paid cycle and returns the account to Free. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
+
 ## Thursday, December 24th, 2026
 
 Breaking changes:

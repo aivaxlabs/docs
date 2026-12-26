@@ -203,6 +203,8 @@ If a subscription checkout is pending, use the payment link shown in the account
 
 Paid plans are billed for one full month and renew one month after each cycle's payment is confirmed. Upgrading mid-cycle charges the remaining days of the current cycle minus the unused days already paid, keeping the same renewal date; downgrades and cancellations take effect at the next renewal.
 
+A plan's `availability` in `GET /api/v1/subscriptions` and `GET /api/v1/information/plans.json` shows whether it accepts new subscriptions and renewals. `AllowPurchases` accepts both, `AllowRenewals` keeps renewing existing subscriptions without accepting new ones, and `NotRenewable` does not renew and returns the account to Free at the end of the paid cycle. New subscriptions and changes to another plan require `AllowPurchases`.
+
 If your renewal payment fails, all included quotas pause immediately, even during the grace period. Subscription models stop accepting requests without charging your balance. OCR, RAG embeddings and Reflex reranking are charged to your balance at normal rates.
 
 Pay the renewal invoice in your account to resume using your remaining quotas. If you change plans instead, the new plan's allowances apply once the change takes effect.

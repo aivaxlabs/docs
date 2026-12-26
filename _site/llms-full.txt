@@ -359,6 +359,7 @@ AIVAX accepts API keys via:
 
 - `Authorization: Bearer <API_KEY>` (recommended for server-to-server calls)
 - `Authorization: Basic <BASE64_USERNAME_COLON_API_KEY>`
+- `x-api-key: <API_KEY>`
 - `?api-key=<API_KEY>` (use only when a client or integration cannot send headers, because URLs can be logged by proxies, browsers, and monitoring tools)
 
 ## API key types
@@ -828,7 +829,7 @@ AIVAX has a **Free** plan and three Enterprise plans: **Pro**, **Max**, and **Ul
 
 For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing). Coding plan prices and limits are listed in [Coding plans](https://docs.aivax.net/docs/pricing/coding-plans.md).
 
-An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
+An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are listed below.
 
 ## How do these limits work?
 
@@ -954,11 +955,18 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 
 The reranking request limit applies to the [reranking endpoint](https://docs.aivax.net/docs/rag/reflex.md) and to RAG searches that use a reranker. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](https://docs.aivax.net/docs/rag/collections.md), [Documents](https://docs.aivax.net/docs/rag/documents.md), and [Reflex](https://docs.aivax.net/docs/rag/reflex.md).
 
-For JSONL limits per import, see [Documents](https://docs.aivax.net/docs/rag/documents.md#pricing-and-limits). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+| JSONL import | Free | Pro | Max | Ultimate |
+| --- | --- | --- | --- | --- |
+| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+
+Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
+
+If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
 ### Data processing
 
-For remote file limits, see [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md#pricing-and-limits), [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md#pricing-and-limits), and [Media Descriptions](https://docs.aivax.net/docs/data-processing/media-descriptions.md#pricing-and-limits).
+Remote file downloads are limited to **5 MB per file** on every plan. For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
@@ -978,7 +986,7 @@ Classification, extraction, summarization, and segmentation limits count every i
 | Standalone text-to-speech requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
 | Standalone audio-transcription requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
 
-Text-to-speech and transcription have separate quotas with the same values. [Voice Sessions](https://docs.aivax.net/docs/inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](https://docs.aivax.net/docs/generations/speech.md) and [Speech-to-text](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
+Text-to-speech and transcription have separate quotas with the same values. Decoded audio is limited to 75 MB per request. [Voice Sessions](https://docs.aivax.net/docs/inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](https://docs.aivax.net/docs/generations/speech.md) and [Speech-to-text](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
 
 ### Built-in tools and web search
 
@@ -995,13 +1003,13 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits) for request limits.
+Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Media generation MCP
 
-See [Media Generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-generation-mcp.md) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references. See [Media Generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-generation-mcp.md) and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Batch and Agentic Tests
 
@@ -1012,11 +1020,11 @@ See [Media Generation MCP](https://docs.aivax.net/docs/mcp-utilities/media-gener
 | Concurrent Agentic Test runs | 1 | 4 | 6 | 8 |
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
-Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
+Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
 
 ### Agentic Test configuration
 
-Each test accepts up to 16 `resources` and 16 `hooks`.
+Each test accepts up to 16 `resources` and 16 `hooks`. Scheduled runs must use a cron expression with an interval of at least five minutes.
 
 ### Reflex requests
 
@@ -1024,7 +1032,7 @@ Each request accepts up to 15,000 candidate documents and returns up to 50 ranke
 
 ### Web search
 
-See [Web Search pricing and limits](https://docs.aivax.net/docs/web-foundation/web-search.md#pricing-and-limits) for the per-request result limit.
+Direct API requests accept `topn` from 1 to 25. See [Web Search pricing and limits](https://docs.aivax.net/docs/web-foundation/web-search.md#pricing-and-limits).
 
 ### Fetch and OCR
 
@@ -1061,7 +1069,24 @@ Two limits apply to every session of the chat client, on all channels:
 | Characters across all search terms | 500 |
 | Characters returned per get document call | 100,000 |
 
+### Documentation MCP
+
+`aivax_search_documentation` accepts at most 10 search terms and 500 total characters per call. See [Documentation MCP](https://docs.aivax.net/docs/mcp-utilities/documentation-mcp.md#pricing-and-limits).
+
 ### Document filters
+
+These limits apply to every filter, including filters used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
 
 See [Document filters pricing and limits](https://docs.aivax.net/docs/rag/document-filters.md#pricing-and-limits).
 
@@ -1074,6 +1099,10 @@ These limits apply to every plan. See [Built-in tools and web search](#built-in-
 | Time per command | 60 seconds |
 | Output returned to the model | 4,096 characters |
 | Shell file API upload | 100 MB maximum request body |
+
+### Provider endpoints
+
+Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens. See [Providers](https://docs.aivax.net/docs/partners/providers.md#pricing-and-limits) for the pricing tier schema.
 
 ## Included daily subscription allowances
 
@@ -1184,7 +1213,7 @@ Moving from an Enterprise plan to a coding plan lowers every platform limit to t
 
 ## Subscribing
 
-Subscribe or switch with the subscriptions API, sending `CoderLite` or `CoderPlus` as the plan to [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lists every plan with its `category`, `Enterprise` or `Coding`.
+Subscribe or switch with the subscriptions API, sending `CoderLite` or `CoderPlus` as the plan to [Change Plan](https://inference.aivax.net/apidocs/llms.txt?endpoint=POST%20%2Fapi%2Fv1%2Fsubscriptions%2Fplan). `GET /api/v1/subscriptions` lists every plan with its `category` (`Enterprise` or `Coding`) and `availability` (`AllowPurchases`, `AllowRenewals` or `NotRenewable`).
 
 Billing follows the same rules as the Enterprise plans. A new subscription charges the full monthly price and renews one month after payment confirmation; a mid-cycle change to a plan with a higher monthly price is charged now for the remaining days of the current cycle, discounting the unused days already paid; a change to a plan with a lower monthly price takes effect at the next renewal. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
 
@@ -1395,6 +1424,8 @@ If a subscription checkout is pending, use the payment link shown in the account
 
 Paid plans are billed for one full month and renew one month after each cycle's payment is confirmed. Upgrading mid-cycle charges the remaining days of the current cycle minus the unused days already paid, keeping the same renewal date; downgrades and cancellations take effect at the next renewal.
 
+A plan's `availability` in `GET /api/v1/subscriptions` and `GET /api/v1/information/plans.json` shows whether it accepts new subscriptions and renewals. `AllowPurchases` accepts both, `AllowRenewals` keeps renewing existing subscriptions without accepting new ones, and `NotRenewable` does not renew and returns the account to Free at the end of the paid cycle. New subscriptions and changes to another plan require `AllowPurchases`.
+
 If your renewal payment fails, all included quotas pause immediately, even during the grace period. Subscription models stop accepting requests without charging your balance. OCR, RAG embeddings and Reflex reranking are charged to your balance at normal rates.
 
 Pay the renewal invoice in your account to resume using your remaining quotas. If you change plans instead, the new plan's allowances apply once the change takes effect.
@@ -1413,7 +1444,19 @@ You can use the credit for 365 days for any usage normally charged to your balan
 
 ## Partner commissions
 
-See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for commission limits and calculation examples.
+When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
+
+| Client plan | Maximum eligible amount per invoice (USD) |
+| --- | --- |
+| Coder Lite | No limit |
+| Coder Plus | No limit |
+| Pro | $10 |
+| Max | $40 |
+| Ultimate | $100 |
+
+For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+
+See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-commissions) for the console and API fields that report the eligible amount.
 
 ## Credit top-ups
 
@@ -1778,12 +1821,7 @@ Pick a question and identify the passage that should answer it. Once the documen
 
 See [Media Injector pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-injector).
 
-| JSONL import | Free | Pro | Max | Ultimate |
-| --- | --- | --- | --- | --- |
-| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
-
-Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
+Multipart imports count all lines, including blank lines, and must stay **below** the per-import limit. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the per-import limit. See [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections) for JSONL import limits per plan.
 
 If a default import exceeds the per-import limit, split it into multiple imports. Never split a sync across requests: each sync must contain the entire collection, because it can delete documents absent from that request.
 
@@ -2314,18 +2352,7 @@ Automatic gateway RAG, which searches before the model call, does not apply filt
 
 ## Pricing and limits
 
-These limits apply to every filter, including filters used by memory search and the Collections MCP.
-
-| Limit | Value |
-| --- | --- |
-| Filter length | 2,048 characters per string |
-| Conditions | 32 per string |
-| Nesting of parentheses and `not` | 8 levels |
-| Values in one `in` list | 100 |
-| Length of a text value or metadata key | 256 characters |
-| Keys in a metadata path | 8 |
-| Minimum `contains` length | 3 characters |
-| Execution time | 10 seconds |
+These limits apply to every filter, including filters used by memory search and the Collections MCP. See [Document filter limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#document-filters) for the per-string length, condition-count, nesting, list-size, text-length, metadata-path, minimum-match, and execution-time limits.
 
 <span id="limits"></span>
 
@@ -3937,7 +3964,7 @@ Disable it only when nothing between your client and AIVAX closes idle connectio
 
 ## Pricing and limits
 
-Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration.
+Each attempt to call a model has a deadline to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests and to the first model output, not the total request duration. See [Inference limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#request-duration) for the deadline.
 
 ## Errors during a stream
 
@@ -4359,6 +4386,8 @@ See [Input and multimodality](https://docs.aivax.net/docs/inference/chat-complet
 ## Request duration
 
 A request can run several generations and tool calls. On `https://inference.aivax.net`, a non-streaming request that exceeds the proxy timeout returns `524`. Use streaming, or send long requests to the direct inference host; see [Long-running inference](https://docs.aivax.net/docs/inference/chat-completions/concepts.md#long-running-inference).
+
+Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration. See [Streaming](https://docs.aivax.net/docs/inference/chat-completions/streaming.md#pricing-and-limits).
 
 ## Public API keys
 
@@ -6005,7 +6034,7 @@ Every subscription model:
 - accepts the `max`, `high`, and `low` reasoning efforts (MiniMax M3.1 Flash and MiniMax M4 also accept `xhigh` and `medium`);
 - is identified from `flags.isSubscription` or `_details.provider_model.subscription`.
 
-For manual setup, use the input budget from [the limits table](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits) for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
+For manual setup, use the model's reported input limit from the catalog (see [Context and output limits](https://docs.aivax.net/docs/inference/subscription-models/overview.md#pricing-and-limits)) for fields that count input only. For fields that count input and output together, use the model's total context window from the catalog. The examples below use 500000 and 32000 as starting values; set each field to the selected model's reported limit. A lower context or output setting in a client can still be used if you want it to compact earlier or generate less.
 
 See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) for the full list. To use the endpoint from an SDK, see [Authentication](https://docs.aivax.net/docs/authentication.md). To declare it as an AI Gateway, see [AI Gateways](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md).
 
@@ -6532,7 +6561,7 @@ Tuning guidance:
 
 ## Pricing and limits
 
-See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression with an interval of at least five minutes.
+See [Agentic Tests pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression that meets the minimum interval listed there.
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 
@@ -8077,7 +8106,7 @@ GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 
 A queued request costs the same as the equivalent synchronous request, and its cost is stored with the result.
 
-A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`.
+See [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for request and response size limits.
 
 ## Reduce cost
 
@@ -8138,7 +8167,7 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-Direct API requests accept `topn` from 1 to 25. See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search).
+Direct API requests accept `topn` within the range in [Web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#web-search). See [Web and X search pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#web-and-x-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
@@ -8320,7 +8349,7 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 
 See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#image-generation) and the [shared daily limit](https://docs.aivax.net/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
-The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Each data URI can contain up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100.
+Reference-image counts are subject to the API limit and the model-specific `maxReferenceImages` limit reported by the image model catalog; use the lower of the two limits to avoid a provider rejection. Output dimensions and `quality` must meet the validation ranges in [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation).
 
 If a request fails, revise the reported validation issue before retrying.
 
@@ -8434,7 +8463,7 @@ Add `"async": true` to queue the transcription, which is useful for long recordi
 
 Transcription price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#speech-to-text).
 
-Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation, with the same values. Decoded audio is limited to 75 MB per request. Correct invalid or inaccessible audio before retrying a failed request.
+Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation, with the same values. Correct invalid or inaccessible audio before retrying a failed request.
 
 ---
 
@@ -8511,7 +8540,7 @@ The embedded reference is the source of truth for accepted media forms, request 
 
 See [Media descriptions pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#media-descriptions).
 
-Remote downloads for `file` inputs are limited to **5 MB per file** on every plan. The deprecated `preset: "high"` skips this download step.
+Remote downloads for `file` inputs are subject to a per-file limit on every plan; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing). The deprecated `preset: "high"` skips this download step.
 
 See [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing) for request rates by plan.
 
@@ -8856,7 +8885,7 @@ These limits apply in addition to the account-level request quota above. Each mo
 
 Most decision models are text-only. The `maxImages` field of the [model listing](#discover-models-programmatically) is the number of images a model accepts per request.
 
-For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
+For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image and the text in `state` within the size guidance in [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing) before sending a request.
 
 Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 
@@ -9166,7 +9195,7 @@ Add `"async": true` to queue the extraction. The API answers with HTTP `202` and
 
 See [Extraction pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#extraction).
 
-Remote file downloads are limited to **5 MB per file** on every plan. Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Extraction and [Summarization](https://docs.aivax.net/docs/data-processing/summarization.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -9256,7 +9285,7 @@ Add `"async": true` to queue the summary, which is useful for large files. The A
 
 See [Summarization pricing](https://docs.aivax.net/docs/pricing/product-pricing.md#summarization).
 
-Remote file downloads are limited to **5 MB per file** on every plan. Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
+Summarization and [Extraction](https://docs.aivax.net/docs/data-processing/extraction.md) share the same document quotas; see [Data processing limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#data-processing).
 
 The quota counts every item in the request's `documents` array, not each HTTP request. A request that would exceed any active window returns `429 Too Many Requests`.
 
@@ -10876,7 +10905,7 @@ Choose `search_type` from the kind of answer you need:
 
 ## Pricing and limits
 
-Both tools are rate limited per account and return `429 Too Many Requests` when the limit is exceeded. `aivax_search_documentation` also accepts at most 10 search terms and 500 total characters per call.
+Both tools are rate limited per account and return `429 Too Many Requests` when the limit is exceeded. `aivax_search_documentation` also has per-call search limits; see [Documentation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#documentation-mcp).
 
 ## Security guidance
 
@@ -11277,7 +11306,7 @@ Voices differ per speech model. For voice selection and text preparation guidanc
 
 ## Pricing and limits {#pricing-and-limits}
 
-The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references.
+The `generate_image` tool accepts public HTTP(S) reference image URLs per call, subject to the tool limit in [Media generation MCP limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#media-generation-mcp) and the model limit reported by `list_models`; use the lower of the two limits. Data URIs are not accepted.
 
 Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 
@@ -11380,17 +11409,7 @@ Each managed client account has a dedicated partner integration API key for infe
 
 ### Subscription commissions
 
-When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's limit below. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded.
-
-| Client plan | Maximum eligible amount per invoice (USD) |
-| --- | --- |
-| Coder Lite | No limit |
-| Coder Plus | No limit |
-| Pro | $10 |
-| Max | $40 |
-| Ultimate | $100 |
-
-For example, at a 50% commission rate, a $99 Max subscription earns you **$20** ($40 × 50%). If a discount brings the pre-tax amount down to $30, you earn **$15** ($30 × 50%).
+When a client pays for a subscription or renewal, your commission rate applies to the amount paid before taxes, subject to the plan's maximum eligible amount. AIVAX uses the rules in effect when it confirms payment, even if the invoice was issued earlier. Changes to these limits do not affect commissions already recorded. See [Partner commissions](https://docs.aivax.net/docs/pricing/product-pricing.md#partner-commissions) for the maximum eligible amount per plan and calculation examples.
 
 In **Commissions received**, check **Eligible amount (USD)** to see the base for each commission. In the API, `commissionBaseUsd` gives you that amount and `invoiceSubtotalUsd` gives you the full pre-tax subtotal.
 
@@ -11560,7 +11579,7 @@ All URLs in the snapshot use HTTPS and must not contain credentials.
 
 ## Pricing and limits
 
-Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
+Your endpoint must meet the response-time, snapshot-size, and listed-price limits in [Provider endpoint limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#provider-endpoints).
 
 Each endpoint has a `pricing` array of tiers. All prices are non-negative USD amounts per million tokens before discount. `inputPerMillionTokens` and `outputPerMillionTokens` are required. `cachedInputPerMillionTokens` and `audioPricingPerMillionTokens` are optional and may be `null`: an omitted or null price means it was not provided, not that the price is zero.
 
@@ -12271,6 +12290,36 @@ Announced changes that take effect on a future date and may require action.
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+- **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Saturday, December 26th, 2026
+
+Breaking changes:
+
+- **Models — Removed models.** The following models are no longer offered for new selections: `@unbiased/pareto-26.10`, `@unbiased/pareto-26.9`, `@meituan/longcat-2.0`, `@minimax/m2`, `@minimax/m2.1`, `@nex-agi/nex-n2.6`, `@nex-agi/nex-n2.5-pro`, `@nex-agi/nex-n2.5-mini`, `@thinkingmachines/inkling-small`, `@z-ai/glm-5-turbo`, `@tencent/hy3`, `@tencent/hy4-preview`, `@moonshotai/kimi-k2`, `@moonshotai/kimi-k2-thinking`, `@qwen/qwen3.8-flash-next`, `@qwen/qwen3-next-80b-a3b-think`, `@inclusionai/ling-3.0-flash-vl`, `@upstage/solar-mini4`, `@x-ai/grok-build-0.1`, Inception Mercury 2, 2.5 and 3, MiMo-V2.5 and V2.5 Pro, o3, o3-mini, o4-mini, Gemini 2.5 Pro, Gemini 2.5 Flash and Step 5 Preview. The routing aliases `@model-router/pareto:latest` and `@model-router/mercury:latest` were also removed from the catalog. Existing gateways and workflows that still name a removed model or alias keep resolving to a current successor until January 15th, 2027; after that date they stop resolving. Point gateways at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md) before then.
+- **Models — Ember-1 and Savant 1.4 deprecated.** `@fireworks/ember-1` and `@subq/savant-1.4` are deprecated and no longer offered by default. For Savant, use `@subq/savant-1.5`.
+- **Semantic decisions — Removed models.** `@liquid/d1`, `@liquid/d1.1`, `@liquid/d1.2-ultra`, `@nace-ai/drex-v1.5`, `@nace-ai/drex-max`, `@nace-ai/drex-v2.0` and `@inception/mercury-decide` are no longer offered as decision models. Existing selections keep resolving to a current successor until January 15th, 2027.
+
+Fixes:
+
+- **Transcription — Whisper Large v3 Turbo price.** `@openai/whisper-large-v3-turbo` is now billed at $0.012/hour.
+
+Changes:
+
+- **Models — New text models.** You can select `@moonshotai/kimi-k3.2-flash`, `@meta/muse-ember-1.1`, `@thinkingmachines/inkling-2-small`, `@inclusionai/ling-3.2-flash` and `@inclusionai/ling-3.2-air` by [model name](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Models — Reasoning effort options.** Claude Sonnet 5.5 and Fable 5.1 no longer offer the `none` effort level, GLM 5.2 now offers the full effort list including `minimal` and `none`, Beam 1.0 no longer offers `minimal`, and Ember-1 now offers `none`.
+- **Image models — New models and corrected prices.** `@sourceful/riverflow-v2.7-pro`, `@meta/muse-image-2` and `@openmoss/moss-image` are available, and prices for several existing image models have been corrected. See [Image generation pricing](https://docs.aivax.net/docs/pricing/product-pricing.md).
+- **Transcription — New models.** Inworld STT 1.5, Voxtral Small and Mini Transcribe 3.1, Azure LLM Speech, Parakeet Ultra and Muse Voice Transcribe 1.0 are available.
+- **Text to speech — New models.** Inworld TTS 2, Inworld TTS 2 Flash, Chatterbox Multilingual and Chatterbox Turbo are available as gateway audio sources.
+- **Reranking — Voyage Rerank 2.5.** `@voyageai/rerank-2.5` and `@voyageai/rerank-2.5-lite` are available.
+- **Semantic decisions — New model and broader image support.** `@subquadratic/subq-snap-1.3` is available, and several decision models now accept image input.
+
+## Friday, December 25th, 2026
+
+Changes:
+
+- **Subscriptions — Plan availability.** Subscription plans now report an `availability` value in `GET /api/v1/subscriptions` and `GET /api/v1/information/plans.json`: `AllowPurchases` accepts new subscriptions and renewals, `AllowRenewals` only renews existing subscriptions, and `NotRenewable` ends the subscription at the end of the paid cycle and returns the account to Free. See [Subscription renewal](https://docs.aivax.net/docs/pricing/product-pricing.md#subscription-renewal).
 
 ## Thursday, December 24th, 2026
 
