@@ -8,7 +8,7 @@ AIVAX has a **Free** plan and three Enterprise plans: **Pro**, **Max**, and **Ul
 
 For subscription prices, see the [AIVAX pricing page](https://aivax.net/pricing). Coding plan prices and limits are listed in [Coding plans](coding-plans.md).
 
-An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are documented on each product page.
+An em dash (`—`) means the plan does not impose a limit, and `Not available` means the feature is unavailable on the plan. Model, gateway, provider, or product-specific limits may still apply. Limits that are the same on every plan, such as file sizes or results per request, are listed below.
 
 ## How do these limits work?
 
@@ -134,11 +134,18 @@ Account-wide rate limits are shared across the account's API keys. An API reques
 
 The reranking request limit applies to the [reranking endpoint](../rag/reflex.md) and to RAG searches that use a reranker. Document limits count stored documents; updating an existing document is not affected. Once a limit is reached, creating a document returns `400 Bad Request`. See [Collections](../rag/collections.md), [Documents](../rag/documents.md), and [Reflex](../rag/reflex.md).
 
-For JSONL limits per import, see [Documents](../rag/documents.md#pricing-and-limits). If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+| JSONL import | Free | Pro | Max | Ultimate |
+| --- | --- | --- | --- | --- |
+| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
+| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
+
+Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
+
+If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
 
 ### Data processing
 
-For remote file limits, see [Extraction](/docs/data-processing/extraction.md#pricing-and-limits), [Summarization](/docs/data-processing/summarization.md#pricing-and-limits), and [Media Descriptions](/docs/data-processing/media-descriptions.md#pricing-and-limits).
+Remote file downloads are limited to **5 MB per file** on every plan. For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
 
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
@@ -158,7 +165,7 @@ Classification, extraction, summarization, and segmentation limits count every i
 | Standalone text-to-speech requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
 | Standalone audio-transcription requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
 
-Text-to-speech and transcription have separate quotas with the same values. [Voice Sessions](../inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](../generations/speech.md) and [Speech-to-text](../generations/audio-transcriptions.md).
+Text-to-speech and transcription have separate quotas with the same values. Decoded audio is limited to 75 MB per request. [Voice Sessions](../inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](../generations/speech.md) and [Speech-to-text](../generations/audio-transcriptions.md).
 
 ### Built-in tools and web search
 
@@ -175,13 +182,13 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-See [Image Generation](../generations/images.md#pricing-and-limits) for request limits.
+Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](../generations/images.md#pricing-and-limits).
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Media generation MCP
 
-See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md) for tool limits and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
+The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references. See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md) and [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
 ### Batch and Agentic Tests
 
@@ -192,11 +199,11 @@ See [Media Generation MCP](../mcp-utilities/media-generation-mcp.md) for tool li
 | Concurrent Agentic Test runs | 1 | 4 | 6 | 8 |
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
-Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. See [Batch](../inference/batch/workflows.md#limits), [Async generations](../inference/batch/async-generations.md), and [Agentic Tests](../inference/agentic-tests.md#pricing-and-limits).
+Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. See [Batch](../inference/batch/workflows.md#limits), [Async generations](../inference/batch/async-generations.md), and [Agentic Tests](../inference/agentic-tests.md#pricing-and-limits).
 
 ### Agentic Test configuration
 
-Each test accepts up to 16 `resources` and 16 `hooks`.
+Each test accepts up to 16 `resources` and 16 `hooks`. Scheduled runs must use a cron expression with an interval of at least five minutes.
 
 ### Reflex requests
 
@@ -204,7 +211,7 @@ Each request accepts up to 15,000 candidate documents and returns up to 50 ranke
 
 ### Web search
 
-See [Web Search pricing and limits](../web-foundation/web-search.md#pricing-and-limits) for the per-request result limit.
+Direct API requests accept `topn` from 1 to 25. See [Web Search pricing and limits](../web-foundation/web-search.md#pricing-and-limits).
 
 ### Fetch and OCR
 
@@ -241,7 +248,24 @@ Two limits apply to every session of the chat client, on all channels:
 | Characters across all search terms | 500 |
 | Characters returned per get document call | 100,000 |
 
+### Documentation MCP
+
+`aivax_search_documentation` accepts at most 10 search terms and 500 total characters per call. See [Documentation MCP](../mcp-utilities/documentation-mcp.md#pricing-and-limits).
+
 ### Document filters
+
+These limits apply to every filter, including filters used by memory search and the Collections MCP.
+
+| Limit | Value |
+| --- | --- |
+| Filter length | 2,048 characters per string |
+| Conditions | 32 per string |
+| Nesting of parentheses and `not` | 8 levels |
+| Values in one `in` list | 100 |
+| Length of a text value or metadata key | 256 characters |
+| Keys in a metadata path | 8 |
+| Minimum `contains` length | 3 characters |
+| Execution time | 10 seconds |
 
 See [Document filters pricing and limits](../rag/document-filters.md#pricing-and-limits).
 
@@ -254,6 +278,10 @@ These limits apply to every plan. See [Built-in tools and web search](#built-in-
 | Time per command | 60 seconds |
 | Output returned to the model | 4,096 characters |
 | Shell file API upload | 100 MB maximum request body |
+
+### Provider endpoints
+
+Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens. See [Providers](../partners/providers.md#pricing-and-limits) for the pricing tier schema.
 
 ## Included daily subscription allowances
 

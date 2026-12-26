@@ -164,7 +164,7 @@ Voices differ per speech model. For voice selection and text preparation guidanc
 
 ## Pricing and limits {#pricing-and-limits}
 
-The `generate_image` tool accepts up to four public HTTP(S) reference image URLs per call. Data URIs are not accepted. Use the lower of four and the model limit reported by `list_models`; zero means the model does not accept references.
+The `generate_image` tool accepts public HTTP(S) reference image URLs per call, subject to the tool limit in [Media generation MCP limits](../pricing/plans-and-limits.md#media-generation-mcp) and the model limit reported by `list_models`; use the lower of the two limits. Data URIs are not accepted.
 
 Generation calls use the same pricing and quotas as the generation APIs, and AIVAX charges the authenticated account. See the references below for rates and quotas:
 

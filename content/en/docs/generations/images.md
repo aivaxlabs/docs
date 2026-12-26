@@ -58,6 +58,6 @@ Add `"async": true` to queue the generation instead of keeping the request open.
 
 See [Image generation pricing](../pricing/product-pricing.md#image-generation) and the [shared daily limit](../pricing/plans-and-limits.md#built-in-tools-and-web-search).
 
-The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Each data URI can contain up to 8 MB of image data. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100.
+Reference-image counts are subject to the API limit and the model-specific `maxReferenceImages` limit reported by the image model catalog; use the lower of the two limits to avoid a provider rejection. Output dimensions and `quality` must meet the validation ranges in [Image generation limits](../pricing/plans-and-limits.md#image-generation).
 
 If a request fails, revise the reported validation issue before retrying.

@@ -199,12 +199,7 @@ Pick a question and identify the passage that should answer it. Once the documen
 
 See [Media Injector pricing](/docs/pricing/product-pricing.md#media-injector).
 
-| JSONL import | Free | Pro | Max | Ultimate |
-| --- | --- | --- | --- | --- |
-| Multipart lines (fewer than) | 1,000 | 5,000 | 100,000 | 1,000,000 |
-| WebSocket lines (up to) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
-
-Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
+Multipart imports count all lines, including blank lines, and must stay **below** the per-import limit. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the per-import limit. See [RAG and collections limits](../pricing/plans-and-limits.md#rag-and-collections) for JSONL import limits per plan.
 
 If a default import exceeds the per-import limit, split it into multiple imports. Never split a sync across requests: each sync must contain the entire collection, because it can delete documents absent from that request.
 

@@ -44,6 +44,6 @@ Add `"async": true` to queue the search, which is useful for scheduled monitors 
 
 ## Pricing and limits
 
-Direct API requests accept `topn` from 1 to 25. See [Web and X search pricing](/docs/pricing/product-pricing.md#web-and-x-search).
+Direct API requests accept `topn` within the range in [Web search limits](/docs/pricing/plans-and-limits.md#web-search). See [Web and X search pricing](/docs/pricing/product-pricing.md#web-and-x-search).
 
 Built-in web search and X/Twitter search have daily plan limits, and X/Twitter search is not available on Free; see [Built-in tools and web search limits](/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search).

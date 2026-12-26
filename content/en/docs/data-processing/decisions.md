@@ -337,7 +337,7 @@ These limits apply in addition to the account-level request quota above. Each mo
 
 Most decision models are text-only. The `maxImages` field of the [model listing](#discover-models-programmatically) is the number of images a model accepts per request.
 
-For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image under about 300 KB before encoding and the text in `state` under roughly 2,000 tokens.
+For `@cloudflare/clef` and `@cloudflare/clef-flash`, keep each image and the text in `state` within the size guidance in [Data processing limits](../pricing/plans-and-limits.md#data-processing) before sending a request.
 
 Check each model's limits in the [Models catalog](https://aivax.net/models#decisions) before sending a request.
 

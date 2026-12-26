@@ -87,7 +87,7 @@ Disable it only when nothing between your client and AIVAX closes idle connectio
 
 ## Pricing and limits
 
-Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration.
+Each attempt to call a model has a deadline to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests and to the first model output, not the total request duration. See [Inference limits](limits.md#request-duration) for the deadline.
 
 ## Errors during a stream
 

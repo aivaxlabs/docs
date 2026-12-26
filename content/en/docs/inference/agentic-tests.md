@@ -210,7 +210,7 @@ Tuning guidance:
 
 ## Pricing and limits
 
-See [Agentic Tests pricing](/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression with an interval of at least five minutes.
+See [Agentic Tests pricing](/docs/pricing/product-pricing.md#agentic-tests) and [Agentic Test configuration limits](/docs/pricing/plans-and-limits.md#agentic-test-configuration). Scheduled runs must use a cron expression that meets the minimum interval listed there.
 
 New runs per minute and concurrent runs per account depend on the plan; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests). Both are shared across the account's API keys. Manual runs and direct evaluations above the new-run quota return `429 Too Many Requests`; use bounded retries with backoff.
 

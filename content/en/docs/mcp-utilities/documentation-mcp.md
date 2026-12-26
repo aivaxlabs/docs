@@ -159,7 +159,7 @@ Choose `search_type` from the kind of answer you need:
 
 ## Pricing and limits
 
-Both tools are rate limited per account and return `429 Too Many Requests` when the limit is exceeded. `aivax_search_documentation` also accepts at most 10 search terms and 500 total characters per call.
+Both tools are rate limited per account and return `429 Too Many Requests` when the limit is exceeded. `aivax_search_documentation` also has per-call search limits; see [Documentation MCP limits](../pricing/plans-and-limits.md#documentation-mcp).
 
 ## Security guidance
 

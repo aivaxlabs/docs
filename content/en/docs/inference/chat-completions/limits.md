@@ -48,6 +48,8 @@ See [Input and multimodality](input-and-multimodality.md#media-requirements).
 
 A request can run several generations and tool calls. On `https://inference.aivax.net`, a non-streaming request that exceeds the proxy timeout returns `524`. Use streaming, or send long requests to the direct inference host; see [Long-running inference](concepts.md#long-running-inference).
 
+Each attempt to call a model has 180 seconds to start producing text, reasoning, or a tool call. Keep-alives and usage updates do not extend this deadline. The limit applies to both streaming and non-streaming requests. The 180-second limit applies to the first model output, not the total request duration. See [Streaming](streaming.md#pricing-and-limits).
+
 ## Public API keys
 
 Public keys are designed for code that runs in a browser. With a public key, `chat/completions`:

@@ -158,7 +158,7 @@ All URLs in the snapshot use HTTPS and must not contain credentials.
 
 ## Pricing and limits
 
-Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens.
+Your endpoint must meet the response-time, snapshot-size, and listed-price limits in [Provider endpoint limits](/docs/pricing/plans-and-limits.md#provider-endpoints).
 
 Each endpoint has a `pricing` array of tiers. All prices are non-negative USD amounts per million tokens before discount. `inputPerMillionTokens` and `outputPerMillionTokens` are required. `cachedInputPerMillionTokens` and `audioPricingPerMillionTokens` are optional and may be `null`: an omitted or null price means it was not provided, not that the price is zero.
 
