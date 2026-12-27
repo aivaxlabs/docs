@@ -69,6 +69,16 @@ Keys belong to an account and can have a label, expiration, and type. Expired ke
 
 Create separate keys for separate applications. If one integration is compromised, you can revoke only that key without affecting other services. Use labels to identify each key's owner and application, and expiration dates to plan renewals.
 
+## Security alerts
+
+AIVAX sends an e-mail alert and a console notification when it detects a login or API key use from an unusual country, or an unusual spike in consumption. Check the alert details to confirm whether the activity was yours.
+
+If you do not recognize the activity:
+
+1. Revoke the affected API keys in **My account → API Keys**.
+2. [Reset the login key](#reset-the-login-key-in-security) and review the authenticators in **My account → Security**.
+3. Contact [AIVAX support](https://aivax.net/contact/).
+
 ## OAuth authorization
 
 OAuth lets a third-party application ask an AIVAX account holder for an application key instead of asking them to copy an API key. Use it when the person who owns the account is not the developer of the application.

@@ -237,7 +237,7 @@ See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-com
 
 ## Credit top-ups
 
-Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
+Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment. Each account can create up to 3 credit top-up links per hour, shared across all payment methods; requests above this limit return `429 Too Many Requests`, so wait before trying again.
 
 When available, select **Crypto** in **Add credits** for a one-time top-up of at least $10.00. The **Subtotal** excludes taxes. The **AIVAX invoice** already includes the credits, any AIVAX service fee and taxes. You pay NOWPayments processing and network fees in addition to that invoice. For example, a $10.00 top-up on Free gives you $10.00 in credits and a $12.11 AIVAX invoice before crypto fees.
 

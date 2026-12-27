@@ -27,7 +27,7 @@ Site · WhatsApp · Telegram → Cliente de chat ou integração → Mesmo gatew
 ## Aprofunde-se
 
 - Em Aprender: [Integrando canais: WhatsApp, chat web, e-mail, voz](https://docs.aivax.net/pt-br/learn/tools-and-integrations/integrating-channels.md), [Webhooks, eventos e automações](https://docs.aivax.net/pt-br/learn/tools-and-integrations/webhooks-events-and-automations.md) e [Agente de suporte ao cliente, passo a passo](https://docs.aivax.net/pt-br/learn/guides/customer-support-agent.md).
-- Na Documentação: [Clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients.md) explica sessões, limites, aparência e as integrações do Telegram e WhatsApp. [Gateways de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) é onde o comportamento compartilhado reside.
+- Na Documentação: [Clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/index.md) explica sessões, limites, aparência e as integrações do Telegram e WhatsApp. [Gateways de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) é onde o comportamento compartilhado reside.
 
 Isso encerra a série até agora. Pipi vai tirar uma soneca; os outros módulos de Aprendizado cobrem cada uma dessas ideias em profundidade.
 

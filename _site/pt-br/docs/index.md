@@ -15,7 +15,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 
 - [Planos e Limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md)
 - [Planos de Codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md)
-- [Precificação de Produto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
+- [Precificação de Produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md)
 - [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/pricing/data-sharing.md)
 
 ## RAG e coleções
@@ -68,20 +68,18 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 - [Orientações para Apresentação no Chat](https://docs.aivax.net/pt-br/docs/inference/response-rendering/chat-presentation-guidance.md)
 - [Exemplo bruto de múltiplas interações](https://docs.aivax.net/pt-br/docs/inference/response-rendering/raw-multi-turn-example.md)
 - [Explicações das Ferramentas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/tool-explanations.md)
-- [Fluxos de Trabalho em Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md)
 - [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
-- [Gerações Assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md)
 - [Gerenciando Sessões de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
 - [Cliente de Chat Web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md)
+- [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 - [Visão Geral dos Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md)
 - [Integração do Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
-- [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 - [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md)
 - [Voz e Tempo Real](https://docs.aivax.net/pt-br/docs/inference/voice-session.md)
 - [Trabalhadores de Gateway](https://docs.aivax.net/pt-br/docs/inference/workers.md)
 - [Habilidades](https://docs.aivax.net/pt-br/docs/inference/skills.md)
-- [Processamento em Lote](https://docs.aivax.net/pt-br/docs/inference/batch.md)
-- [Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients.md)
+- [Fluxos de Trabalho em Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md)
+- [Gerações Assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md)
 
 ## Fundação Web
 

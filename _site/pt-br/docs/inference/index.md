@@ -59,22 +59,17 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 - [Exemplo bruto de múltiplas interações](https://docs.aivax.net/pt-br/docs/inference/response-rendering/raw-multi-turn-example.md)
 - [Explicações das Ferramentas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/tool-explanations.md)
 
-- [Fluxos de Trabalho em Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md)
+## Clientes de Chat
 
 - [Visão Geral dos Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md)
-
-- [Gerações Assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md)
-
 - [Gerenciando Sessões de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md)
-
 - [Cliente de Chat Web](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md)
+- [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 
 ## Modelos de Assinatura
 
 - [Visão Geral dos Modelos de Assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md)
 - [Integração do Harness](https://docs.aivax.net/pt-br/docs/inference/subscription-models/integration.md)
-
-- [Integrações de Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md)
 
 - [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md)
 
@@ -84,7 +79,8 @@ Source: https://docs.aivax.net/pt-br/docs/inference/index.html
 
 - [Habilidades](https://docs.aivax.net/pt-br/docs/inference/skills.md)
 
-- [Processamento em Lote](https://docs.aivax.net/pt-br/docs/inference/batch.md)
+## Processamento em Lote
 
-- [Clientes de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients.md)
+- [Fluxos de Trabalho em Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md)
+- [Gerações Assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md)
 

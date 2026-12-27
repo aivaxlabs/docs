@@ -88,7 +88,7 @@ A unidade [loops de planejamento e raciocínio](https://docs.aivax.net/pt-br/lea
 
 No AIVAX, [habilidades](https://docs.aivax.net/pt-br/docs/inference/skills.md) contêm instruções reutilizáveis. [Pipelines de processamento](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md) configuram o processamento em torno das solicitações do modelo; eles não são o mesmo conceito que um processo completo de aprovação comercial. Mantenha o procedimento comercial e seus controles externos necessários explícitos em vez de assumir que a palavra “pipeline” os fornece automaticamente.
 
-[Batch](https://docs.aivax.net/pt-br/docs/inference/batch.md) aplica um fluxo de trabalho de IA a muitas entradas independentes em segundo plano. Pode ser adequado para tarefas como preparar resumos separados para muitos clientes. Não é um substituto para uma sequência dependente em que o próximo passo de um cliente aguarda a aprovação ou o resultado de outro passo. Escolha o mecanismo de execução de acordo com as dependências do trabalho.
+[Batch](https://docs.aivax.net/pt-br/docs/inference/batch/index.md) aplica um fluxo de trabalho de IA a muitas entradas independentes em segundo plano. Pode ser adequado para tarefas como preparar resumos separados para muitos clientes. Não é um substituto para uma sequência dependente em que o próximo passo de um cliente aguarda a aprovação ou o resultado de outro passo. Escolha o mecanismo de execução de acordo com as dependências do trabalho.
 
 O que vem a seguir: aprenda a expressar papéis, limites e procedimentos claramente em [Escrevendo prompts e instruções bons](https://docs.aivax.net/pt-br/learn/agents/writing-good-prompts-and-instructions.md).
 

@@ -420,6 +420,16 @@ Keys belong to an account and can have a label, expiration, and type. Expired ke
 
 Create separate keys for separate applications. If one integration is compromised, you can revoke only that key without affecting other services. Use labels to identify each key's owner and application, and expiration dates to plan renewals.
 
+## Security alerts
+
+AIVAX sends an e-mail alert and a console notification when it detects a login or API key use from an unusual country, or an unusual spike in consumption. Check the alert details to confirm whether the activity was yours.
+
+If you do not recognize the activity:
+
+1. Revoke the affected API keys in **My account → API Keys**.
+2. [Reset the login key](#reset-the-login-key-in-security) and review the authenticators in **My account → Security**.
+3. Contact [AIVAX support](https://aivax.net/contact/).
+
 ## OAuth authorization
 
 OAuth lets a third-party application ask an AIVAX account holder for an application key instead of asking them to copy an API key. Use it when the person who owns the account is not the developer of the application.
@@ -1460,7 +1470,7 @@ See [Partners](https://docs.aivax.net/docs/partners/partners.md#subscription-com
 
 ## Credit top-ups
 
-Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment.
+Adding credits charges the amount you choose plus the payment processor fee and the [taxes on payments](#taxes-on-payments). Only the amount you choose is added to your balance. On Free, a service fee of 5% of the amount, with a $0.20 minimum, is also added; paid plans pay no service fee. For cards and Pix, the minimum top-up before fees and taxes is the USD equivalent of R$5.00. The dashboard shows the current minimum and the total before you confirm the payment. Each account can create up to 3 credit top-up links per hour, shared across all payment methods; requests above this limit return `429 Too Many Requests`, so wait before trying again.
 
 When available, select **Crypto** in **Add credits** for a one-time top-up of at least $10.00. The **Subtotal** excludes taxes. The **AIVAX invoice** already includes the credits, any AIVAX service fee and taxes. You pay NOWPayments processing and network fees in addition to that invoice. For example, a $10.00 top-up on Free gives you $10.00 in credits and a $12.11 AIVAX invoice before crypto fees.
 
@@ -12295,8 +12305,17 @@ Announced changes that take effect on a future date and may require action.
 
 ## Sunday, December 27th, 2026
 
+Breaking changes:
+
+- **Billing — Credit top-up link limit.** Each account can now create up to 3 credit top-up links per hour, shared across payment methods, instead of 3 per minute and 10 every 2 hours. Requests above the limit return `429 Too Many Requests`; wait before creating another link instead of retrying in a loop. See [Credit top-ups](https://docs.aivax.net/docs/pricing/product-pricing.md#credit-top-ups).
+
+Fixes:
+
+- **RAG — Search delays.** [Semantic searches](https://docs.aivax.net/docs/rag/semantic-search.md) complete faster. [Reflex reranking](https://docs.aivax.net/docs/rag/reflex.md) and [summarization](https://docs.aivax.net/docs/data-processing/summarization.md) continue when a supporting service is unavailable.
+
 Changes:
 
+- **Account — Security alerts.** AIVAX sends an e-mail alert and a console notification when it detects a login or API key use from an unusual country, or an unusual spike in consumption. If you do not recognize the activity, revoke the affected API keys, reset the login key, and contact support; see [Security alerts](https://docs.aivax.net/docs/authentication.md#security-alerts).
 - **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now rank only variants with complete results in the selected LiveBench edition. This can change which model handles a request without changing your gateway settings.
 - **Models — Discover.** Compare models by intelligence, time, cost and output tokens per task in [Discover](https://console.aivax.net/dashboard/models). You can also browse the latest text, audio, image and decision models and check available discounts.
 

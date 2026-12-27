@@ -1,10 +1,10 @@
 ---
-{title: Autenticação,linkTitle: Autenticação,weight: 20,group: Introduction,sourceHash: 07e3264abe7441b7,aliases: [/docs/pt-br/authentication.html]}
+{title: Autenticação,linkTitle: Autenticação,weight: 20,group: Introduction,sourceHash: dde8474cc1df1e7f,aliases: [/docs/pt-br/authentication.html]}
 ---
 
 # Autenticação
 
-A AIVAX autentica solicitações de API com chaves de API da conta. Uma chave de login é uma credencial separada e apenas abre o console.
+A AIVAX autentica solicitações de API com chaves de API da conta. Uma chave de login é uma credencial separada e só abre o console.
 
 A AIVAX aceita chaves de API via:
 
@@ -17,7 +17,7 @@ A AIVAX aceita chaves de API via:
 
 Um tipo de chave decide quais rotas o chamador pode usar. Escolha-o a partir de onde o código é executado e de quem é o proprietário da conta.
 
-Se o seu código é executado no seu servidor, use uma chave privada e mantenha-a fora de pacotes de cliente, registros e repositórios públicos. Se o seu código é executado em um navegador ou em outro ambiente em que o usuário final pode inspecionar a chave, use uma chave pública, que é limitada a rotas projetadas para acesso público. As chaves de aplicativo são um terceiro tipo: um titular da conta as aprova para um aplicativo de terceiros por meio de [OAuth](oauth.md).
+Se o seu código é executado no seu servidor, use uma chave privada e mantenha-a fora de pacotes de cliente, registros e repositórios públicos. Se o seu código é executado em um navegador ou em outro ambiente em que o usuário final pode inspecionar a chave, use uma chave pública, que é limitada a rotas projetadas para acesso público. Chaves de aplicativo são um terceiro tipo: um titular da conta as aprova para um aplicativo de terceiros por meio de [OAuth](oauth.md).
 
 | Tipo | Prefixo | Uso pretendido | Acesso |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Cada tipo de chave concede um conjunto fixo de permissões, e cada rota requer a
 
 ### Chaves privadas
 
-Use uma chave privada para serviços de backend, gerenciamento de conta, listagem de modelos, gerenciamento de coleções, operações em lote e qualquer fluxo que precise de toda a superfície de ferramentas do gateway.
+Use uma chave privada para serviços de back-end, gerenciamento de conta, listagem de modelos, gerenciamento de coleções, operações em lote e qualquer fluxo que precise de toda a superfície de ferramentas do gateway.
 
 Chaves privadas não podem listar, criar ou excluir chaves de API, rotacionar o salt da conta, gerenciar autenticadores ou redefinir a chave de login. Use o painel para essas operações.
 
@@ -48,12 +48,12 @@ Uma chave pública não pode:
 
 - ler ou alterar recursos da conta;
 - abrir sessões de voz;
-- usar os endpoints de busca na web e de fetch.
+- usar os endpoints de busca na web e de recuperação.
 
 Quando uma chave pública chama conclusões de chat:
 
 - O `model` deve ser um UUID completo do AI Gateway; chamadas diretas a modelos integrados e pesquisa por slug do gateway não estão disponíveis.
-- Fontes MCP, funções de protocolo, ferramentas integradas, Bash, skills e outras opções avançadas são removidas da solicitação.
+- Fontes MCP, funções de protocolo, ferramentas integradas, Bash, habilidades e outras opções avançadas são removidas da solicitação.
 - Apenas estes parâmetros de solicitação são aceitos: `model`, `messages`, `prompt`, `temperature`, `top_p`, `top_k`, `seed`, `tools`, `reasoning_effort`, `max_completion_tokens`, `conversation_token`, `idempotency_key` e `stream`.
 - Limites de taxa de solicitação e de tokens são aplicados tanto globalmente por chave quanto por endereço remoto. Consulte [Chaves de API públicas](pricing/plans-and-limits.md#public-api-keys) para os valores atuais.
 
@@ -65,21 +65,31 @@ Use uma chave de aplicativo quando um aplicativo de terceiros deve chamar a AIVA
 
 ## Gerenciar chaves
 
-Crie e revogue chaves de API em **Minha conta → Chaves de API** no painel da AIVAX. A coluna **ID** permite copiar o identificador da chave sem expor a própria chave. **Uso** mostra as cobranças faturáveis atribuídas à chave em USD nas últimas 24 horas e no mês-calendário atual. Cobranças não atribuídas à chave não são incluídas.
+Crie e revogue chaves de API em **Minha conta → Chaves de API** no painel da AIVAX. A coluna **ID** permite copiar o identificador da chave sem expor a própria chave. **Uso** mostra as cobranças faturáveis atribuídas à chave em USD nas últimas 24 horas e no mês civil atual. Cobranças não atribuídas à chave não são incluídas.
 
 As chaves pertencem a uma conta e podem ter um rótulo, data de expiração e tipo. Chaves expiradas são rejeitadas.
 
-Crie chaves separadas para aplicativos separados. Se uma integração for comprometida, você pode revogar apenas essa chave sem afetar outros serviços. Use rótulos para identificar o proprietário e o aplicativo de cada chave e datas de expiração para planejar renovações.
+Crie chaves separadas para aplicativos separados. Se uma integração for comprometida, você pode revogar apenas aquela chave sem afetar outros serviços. Use rótulos para identificar o proprietário e o aplicativo de cada chave e datas de expiração para planejar renovações.
+
+## Alertas de segurança
+
+A AIVAX envia um alerta por e-mail e uma notificação no console quando detecta um login ou uso de chave de API de um país incomum, ou um pico incomum no consumo. Verifique os detalhes do alerta para confirmar se a atividade foi sua.
+
+Se você não reconhecer a atividade:
+
+1. Revogue as chaves de API afetadas em **Minha conta → Chaves de API**.
+2. [Redefina a chave de login](#reset-the-login-key-in-security) e revise os autenticadores em **Minha conta → Segurança**.
+3. Entre em contato com o [suporte da AIVAX](https://aivax.net/contact/).
 
 ## Autorização OAuth
 
-O OAuth permite que um aplicativo de terceiros peça a um titular de conta AIVAX uma chave de aplicativo em vez de pedir que ele copie uma chave de API. Use-o quando a pessoa que possui a conta não é a desenvolvedora do aplicativo.
+O OAuth permite que um aplicativo de terceiros peça a um titular de conta da AIVAX uma chave de aplicativo em vez de pedir que ele copie uma chave de API. Use-o quando a pessoa que possui a conta não é a desenvolvedora do aplicativo.
 
 O titular da conta revisa a solicitação no console, escolhe por quanto tempo o acesso dura e pode revogá-lo a qualquer momento. Consulte [OAuth](oauth.md) para o fluxo completo, permissões e tratamento de callback.
 
-## Envie uma chave com autenticação Bearer
+## Enviar uma chave com autenticação Bearer
 
-Use este padrão quando um SDK compatível com OpenAI deve chamar a AIVAX. Passe a chave AIVAX como a chave de API do SDK e defina a URL base como `https://inference.aivax.net/v1`.
+Use este padrão quando um SDK compatível com OpenAI deve chamar a AIVAX. Passe a chave da AIVAX como a chave de API do SDK e defina a URL base como `https://inference.aivax.net/v1`.
 
 ```python
 from openai import OpenAI
@@ -92,9 +102,9 @@ client = OpenAI(
 
 ## Autenticação de hook
 
-A autenticação de hook permite que o seu serviço verifique solicitações de saída da AIVAX. Use-a para workers do AI Gateway e funções de protocolo do lado do servidor.
+A autenticação de hook permite que seu serviço verifique solicitações de saída da AIVAX. Use-a para workers do AI Gateway e funções de protocolo do lado do servidor.
 
-Esta é a direção reversa da autenticação normal de API: a AIVAX chama o seu serviço, e o seu serviço verifica se a solicitação vem da configuração da sua conta usando `X-Request-Nonce`.
+Esta é a direção inversa da autenticação normal de API: a AIVAX chama seu serviço, e seu serviço verifica se a solicitação vem da configuração da sua conta usando `X-Request-Nonce`.
 
 Se a sua conta tiver uma chave de hook, a AIVAX envia:
 
@@ -161,16 +171,16 @@ if (!(await bcrypt.compare(hookKey, nonce))) {
 
 ## Entrada no console
 
-O console em `console.aivax.net` entra com a chave de login enviada por e-mail quando a conta é criada. Use esta seção quando precisar abrir o console, adicionar um autenticador ou recuperar uma chave de login.
+O console em `console.aivax.net` faz login com a chave de login enviada por e-mail quando a conta é criada. Use esta seção quando precisar abrir o console, adicionar um autenticador ou recuperar uma chave de login.
 
-Uma chave de login não é uma chave de API. Ela apenas abre uma sessão de console. As chaves de API continuam chamando a API sem uma chave de login ou código de autenticador.
+Uma chave de login não é uma chave de API. Ela só abre uma sessão no console. As chaves de API continuam chamando a API sem uma chave de login ou código de autenticador.
 
 ### Autenticação de dois fatores
 
 Titulares de conta podem adicionar um ou mais aplicativos autenticadores em **Minha conta**, **Segurança**. Use um autenticador quando o login no console deve exigir um código atual, além da chave de login.
 
 1. Adicione um ou mais aplicativos autenticadores em **Minha conta**, **Segurança**.
-2. Confirme o código de seis dígitos daquele aplicativo. O código QR e o segredo são exibidos apenas enquanto esse código é confirmado.
+2. Confirme o código de seis dígitos desse aplicativo. O código QR e o segredo são exibidos apenas enquanto esse código é confirmado.
 3. Após a confirmação, o segredo não pode ser visualizado novamente.
 
 Quando pelo menos um autenticador é confirmado:
@@ -185,13 +195,13 @@ Remover o último autenticador desativa o prompt. Desativar a autenticação de 
 
 ### Recuperar acesso
 
-A página de login vincula ao suporte da conta. Use estes caminhos quando o titular da conta não consegue entrar.
+A página de login vincula ao suporte da conta. Use estes caminhos quando o titular da conta não consegue fazer login.
 
 #### Recuperar chave de login
 
 **Recuperar chave de login** pede o e-mail de registro. Quando o e-mail pertence a uma conta, a mensagem contém:
 
-- um link de login de uso único;
+- um link de login único;
 - um link para redefinir a chave de login.
 
 Ambos os links expiram em uma hora.
@@ -210,6 +220,6 @@ Redefinir a chave de login em **Segurança** pede confirmação e, em seguida, f
 
 - Uma nova chave é enviada por e-mail.
 - As sessões do console são desconectadas.
-- O login salvo no navegador é limpo.
+- O login salvo do navegador é limpo.
 
 As chaves de API continuam funcionando.

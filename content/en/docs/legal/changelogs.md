@@ -20,8 +20,17 @@ Announced changes that take effect on a future date and may require action.
 
 ## Sunday, December 27th, 2026
 
+Breaking changes:
+
+- **Billing — Credit top-up link limit.** Each account can now create up to 3 credit top-up links per hour, shared across payment methods, instead of 3 per minute and 10 every 2 hours. Requests above the limit return `429 Too Many Requests`; wait before creating another link instead of retrying in a loop. See [Credit top-ups](/docs/pricing/product-pricing.md#credit-top-ups).
+
+Fixes:
+
+- **RAG — Search delays.** [Semantic searches](/docs/rag/semantic-search.md) complete faster. [Reflex reranking](/docs/rag/reflex.md) and [summarization](/docs/data-processing/summarization.md) continue when a supporting service is unavailable.
+
 Changes:
 
+- **Account — Security alerts.** AIVAX sends an e-mail alert and a console notification when it detects a login or API key use from an unusual country, or an unusual spike in consumption. If you do not recognize the activity, revoke the affected API keys, reset the login key, and contact support; see [Security alerts](/docs/authentication.md#security-alerts).
 - **Subscription models — Pareto routing.** [Pareto High and Low](/docs/inference/subscription-models/overview.md) now rank only variants with complete results in the selected LiveBench edition. This can change which model handles a request without changing your gateway settings.
 - **Models — Discover.** Compare models by intelligence, time, cost and output tokens per task in [Discover](https://console.aivax.net/dashboard/models). You can also browse the latest text, audio, image and decision models and check available discounts.
 
