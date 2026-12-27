@@ -16,6 +16,13 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Sunday, December 27th, 2026
+
+Changes:
+
+- **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now rank only variants with complete results in the selected LiveBench edition. This can change which model handles a request without changing your gateway settings.
+- **Models — Discover.** Compare models by intelligence, time, cost and output tokens per task in [Discover](https://console.aivax.net/dashboard/models). You can also browse the latest text, audio, image and decision models and check available discounts.
+
 ## Saturday, December 26th, 2026
 
 Breaking changes:

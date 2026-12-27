@@ -88,7 +88,7 @@ Um **canal** é o local onde os clientes interagem com o serviço. O chat web po
 
 Mantenha as políticas e as ações permitidas consistentes entre os canais, mas adapte a apresentação. Mensagens curtas funcionam melhor em telefones. Não assuma que o histórico é transferido entre canais, a menos que o aplicativo vincule as identidades de forma segura e tenha uma base adequada de tratamento de dados. Explique o que será transferido.
 
-Relacionado: no AIVAX, um [gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) armazena a configuração reutilizável do agente, enquanto [clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/index.md) fornecem opções documentadas de cliente e integração voltadas para o usuário. A configuração do canal em si não estabelece as regras de autorização de cliente da loja.
+Relacionado: no AIVAX, um [gateway de IA](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) armazena a configuração reutilizável do agente, enquanto [clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients.md) fornecem opções documentadas de cliente e integração voltadas para o usuário. A configuração do canal em si não estabelece as regras de autorização de cliente da loja.
 
 ## Testar, medir e decidir se expande
 

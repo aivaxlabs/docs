@@ -6,7 +6,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
+Choose Pareto High to prioritize the model’s LiveBench score, or Pareto Low to prioritize value for the same quota. Only variants with complete measurements in the selected LiveBench edition qualify. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
 Neither Pareto router selects uncensored models.
 

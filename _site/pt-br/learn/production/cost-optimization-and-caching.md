@@ -67,7 +67,7 @@ Experimentos independentes ilustrativos, não preços ou economias esperadas. Ac
 
 Para **processamento em lote**, itens independentes são tratados como um grupo em segundo plano, em vez de durante uma conversa ao vivo. Um trabalho de classificação de tickets noturno pode tolerar espera de forma que um cliente ativo não pode. O trabalho em lote pode simplificar o agendamento, controlar trabalho simultâneo e evitar a repetição de itens concluídos. Não presuma que ele seja automaticamente descontado: termos do provedor e o fluxo de trabalho escolhido determinam seu custo.
 
-Relacionado: no AIVAX, processar listas de itens independentes dessa forma é chamado de [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/index.md). Para tarifas reais, [veja a precificação atual](https://docs.aivax.net/pt-br/docs/pricing/index.md) em vez de usar as figuras ilustrativas nesta unidade.
+Relacionado: no AIVAX, processar listas de itens independentes dessa forma é chamado de [Batch](https://docs.aivax.net/pt-br/docs/inference/batch.md). Para tarifas reais, [veja a precificação atual](https://docs.aivax.net/pt-br/docs/pricing/index.md) em vez de usar as figuras ilustrativas nesta unidade.
 
 ## Defina um orçamento ao redor do experimento
 

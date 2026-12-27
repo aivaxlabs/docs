@@ -5963,7 +5963,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s Artificial Analysis Intelligence Index score, or Pareto Low to prioritize value for the same quota. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
+Choose Pareto High to prioritize the model’s LiveBench score, or Pareto Low to prioritize value for the same quota. Only variants with complete measurements in the selected LiveBench edition qualify. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
 Neither Pareto router selects uncensored models.
 
@@ -12292,6 +12292,13 @@ Announced changes that take effect on a future date and may require action.
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Sunday, December 27th, 2026
+
+Changes:
+
+- **Subscription models — Pareto routing.** [Pareto High and Low](https://docs.aivax.net/docs/inference/subscription-models/overview.md) now rank only variants with complete results in the selected LiveBench edition. This can change which model handles a request without changing your gateway settings.
+- **Models — Discover.** Compare models by intelligence, time, cost and output tokens per task in [Discover](https://console.aivax.net/dashboard/models). You can also browse the latest text, audio, image and decision models and check available discounts.
 
 ## Saturday, December 26th, 2026
 
