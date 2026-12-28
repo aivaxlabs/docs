@@ -167,6 +167,8 @@ A test can run automatically from a standard five-field cron expression. For exa
 
 Scheduled runs use the same new-run quota as manual runs and direct evaluations. If the quota is exhausted when a test is due, no run is created.
 
+While the account is suspended, AIVAX does not create a scheduled run when a test becomes due, and a run that is already pending does not start. After the suspension ends, an overdue scheduled run can be created and pending runs can start.
+
 Disable scheduling when you want to preserve the test definition without creating new scheduled runs. Manual runs remain available from the test page.
 
 ### Failure and recovery notifications
