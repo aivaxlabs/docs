@@ -110,7 +110,7 @@ Use a cursor when the first page is not enough and you want the next slice of th
 
 Later pages keep the same order without additional embedding or reranking charges. With `includeSummary: true`, each request generates a new summary when the page has text, even if you reuse a cursor. Each summary counts as one document and is billed at the [summarization rate](/docs/data-processing/summarization.md#pricing-and-limits).
 
-A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
+A cursor expires without use after the period in [RAG and collections limits](/docs/pricing/plans-and-limits.md#rag-and-collections) and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
 
 ## Find similar documents
 

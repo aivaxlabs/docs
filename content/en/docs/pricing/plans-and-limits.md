@@ -141,7 +141,7 @@ The reranking request limit applies to the [reranking endpoint](../rag/reflex.md
 
 Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
 
-If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan. Search cursors expire after 10 minutes without use.
 
 ### Data processing
 
@@ -182,7 +182,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](../generations/images.md#pricing-and-limits).
+Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. `count` generates 1 to 4 images per prompt. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](../generations/images.md#pricing-and-limits).
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
@@ -199,7 +199,7 @@ The `generate_image` tool accepts up to four public HTTP(S) reference image URLs
 | Concurrent Agentic Test runs | 1 | 4 | 6 | 8 |
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
-Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. See [Batch](../inference/batch/workflows.md#limits), [Async generations](../inference/batch/async-generations.md), and [Agentic Tests](../inference/agentic-tests.md#pricing-and-limits).
+Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. Async generations are deleted 15 days after creation while pending or retrying, 1 hour after cancellation, and 90 days after completion. See [Batch](../inference/batch/workflows.md#limits), [Async generations](../inference/batch/async-generations.md), and [Agentic Tests](../inference/agentic-tests.md#pricing-and-limits).
 
 ### Agentic Test configuration
 
@@ -219,7 +219,7 @@ Each item can be up to 50 MB.
 
 ### Memory
 
-Each memory's content is limited to 10 KB.
+Each memory's content is limited to 10 KB. Memory search returns up to 10 results.
 
 ### Batch imports
 

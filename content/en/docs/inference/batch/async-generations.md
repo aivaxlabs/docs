@@ -118,13 +118,7 @@ Other outcomes are final:
 
 ### Retention
 
-Items are deleted automatically:
-
-| Item | Deleted |
-| --- | --- |
-| `pending` or `retrying` | 15 days after creation. |
-| `cancelled` | 1 hour after cancellation. |
-| `done` | 90 days after completion. |
+Items are deleted automatically after the retention periods in [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
 Fetch and store the results you need before they expire.
 

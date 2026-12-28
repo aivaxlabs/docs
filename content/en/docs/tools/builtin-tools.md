@@ -176,8 +176,8 @@ Only memories belonging to the current user can be replaced or deleted. The form
 
 | Argument | Behavior |
 | --- | --- |
-| `query` | A text query for semantic search over the current user's memories. Returns up to 10 results. |
-| `filter` | A string using [AIVAX document filter syntax](/docs/rag/document-filters). Returns up to 10 matching memories, newest first. |
+| `query` | A text query for semantic search over the current user's memories. See [Memory limits](/docs/pricing/plans-and-limits.md#memory) for the result limit. |
+| `filter` | A string using [AIVAX document filter syntax](/docs/rag/document-filters). Returns matching memories, newest first; see [Memory limits](/docs/pricing/plans-and-limits.md#memory) for the result limit. |
 
 Each result contains `id`, `content`, `createdAt`, `updatedAt`, and `expiresAt` (`null` when the memory never expires). Expired memories are never returned. Use `query` to find meaning; use `filter` for exact text, metadata, or creation and update dates:
 

@@ -15,7 +15,7 @@ Select an image-generation model available to the authenticated account. Model a
 When several models are available, compare them by capability:
 
 - **Reference images:** only some models accept `referenceImages`.
-- **Variations:** decide how many images you need per prompt; `count` accepts 1 to 4.
+- **Variations:** decide how many images you need per prompt; see [Image generation limits](../pricing/plans-and-limits.md#image-generation) for the accepted `count` range.
 - **Wait time:** image requests on some models take a while. For those, send the request to `https://direct.inference.aivax.net` and raise your client timeout, as described in [long-running inference](../overview.md#long-running-inference).
 
 ## Generate an image
