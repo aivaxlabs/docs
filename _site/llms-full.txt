@@ -596,8 +596,10 @@ Authorization is a browser handoff. Your application creates a request, the pers
 1. Your application creates an authorization request with its name, the reason it needs access, the permissions it wants and the address that receives the result.
 2. Your application sends the person to the authorization address returned by AIVAX.
 3. The person signs in to the AIVAX console if needed, reviews the request and chooses how long the access lasts: 1 day, 7 days, 90 days or 1 year.
-4. AIVAX redirects the person back to your application with an access token, or with an error if access was denied.
+4. AIVAX redirects the person back to your application with an access token — or, for [verified providers](#verified-providers-exchange-a-code-for-the-token), with a short-lived authorization code — or with an error if access was denied.
 5. Your application calls the AIVAX API with the token, like any other API key.
+
+Registered verified providers use a stricter authorization code flow instead of receiving the token in the redirect. See [Verified providers: exchange a code for the token](#verified-providers-exchange-a-code-for-the-token). The common flow above is unchanged for applications that do not use it.
 
 No refresh token is issued. When the token expires or is revoked, start a new authorization.
 
@@ -617,6 +619,7 @@ The request body has:
 - `reason`: why your application needs access, from 3 to 500 characters and at most 6 lines. Be specific, for example "Summarize your meeting notes with your AI gateways".
 - `permissions`: the [permissions](#permissions) your application needs.
 - `returnUrl`: the address that receives the result.
+- `state` (verified providers only): a required random value from 32 to 128 characters using only base64url characters. Keep it bound to the person's session in your application. AIVAX binds it to the authorization request, returns it in the callback, and verifies the same value when the code is exchanged.
 
 ### Return URL
 
@@ -628,6 +631,8 @@ The `returnUrl` must:
 - not point to the AIVAX console;
 - not repeat query parameters;
 - not already contain `access_token`, `expires_in` or `error` in its query.
+
+Verified providers have stricter registration requirements: the name shown to the person is always the registered provider name, replacing the `clientName` you send, and `returnUrl` must be the exact registered callback address over HTTPS, without `code` or `state` parameters already present. A variation of the registered address is not accepted.
 
 ### Response
 
@@ -661,9 +666,9 @@ If the person denies access, the query has `error=access_denied` instead.
 
 Query parameters already present in `returnUrl` are kept.
 
-### Check state
+### Check state (standard flow)
 
-Add your own random `state` value when you create the request. This check confirms that the callback belongs to a request your application started.
+In the standard flow, add your own random `state` value when you create the request. This check confirms that the callback belongs to a request your application started.
 
 1. Store `state` in the person's session.
 2. Compare it in the callback.
@@ -701,6 +706,53 @@ app.get("/oauth/callback", async (req, res) => {
 });
 ```
 
+## Verified providers: exchange a code for the token
+
+This flow is for registered verified providers. It keeps the access token out of the browser redirect: the callback receives a short-lived code, and only your server exchanges that code for the token.
+
+### Create the request from your server
+
+Send the provider secret only from your server, never from a browser, client bundle, log or public repository. Send it in the `X-OAuth-Provider-Secret` header when you create the authorization request with `POST /api/v1/auth/oauth`, using the same request body as the common flow plus the required `state` described above. The browser receives only the returned `authorizationUrl`; send the person to that address as in the common flow.
+
+### Receive the code
+
+After approval, AIVAX redirects the person to the exact registered HTTPS callback with:
+
+- `code`: a single-use authorization code that expires after 60 seconds;
+- `state`: the same `state` value bound to the authorization request and to the session in your application.
+
+If the person denies access, the callback has `error` and the same `state` instead of a code. Verify that the returned `state` matches the value stored for the session before doing anything else, and do not exchange a callback that carries an error.
+
+### Exchange the code on your server
+
+Exchange the code promptly, from your server, with `POST /api/v1/auth/oauth/token`. Send the same `X-OAuth-Provider-Secret` header and a JSON body with `code` and `state`:
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Exchange%20OAuth%20Authorization%20Code)
+
+```javascript
+const response = await fetch("https://inference.aivax.net/api/v1/auth/oauth/token", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-OAuth-Provider-Secret": process.env.AIVAX_OAUTH_PROVIDER_SECRET
+  },
+  body: JSON.stringify({ code, state })
+});
+
+if (!response.ok) {
+  throw new Error("Authorization failed. Start a new login.");
+}
+
+const { data } = await response.json();
+await saveAivaxToken(req.session.userId, {
+  token: data.access_token,
+  tokenType: data.token_type,
+  expiresAt: Date.now() + data.expires_in * 1000
+});
+```
+
+The response `data` object has `data.access_token`, `data.token_type` (`Bearer`) and `data.expires_in`. Store the token as a secret on your server and use it as described below. If the code has expired, was already used, or the `state` does not match, start a new authorization instead of retrying the exchange.
+
 ## Use the token
 
 Send the token like any other API key, preferably in the `Authorization` header. For OpenAI-compatible SDKs, pass it as the API key and set the base URL to `https://inference.aivax.net/v1`.
@@ -732,6 +784,7 @@ Request only what your application uses. The console shows each permission to th
 - `ManagementAnalytics`: read balance, consumption and billing information.
 - `Account`: payments, subscriptions, plan changes, notifications and other account-level operations.
 - `WebUtilities`: web search and URL fetching.
+- `AccountRole`: verified providers only, and only when the provider registration allows this grant; a request without that allowance is rejected. It grants access to additional protected account information: `GET /api/v1/accounts` includes the boolean `isAdmin`, which reports whether the account holder has an administrator account. Without the grant the field is omitted entirely, so a missing field means "not granted", not `false`. It is informational only and does not grant administrator access to the API.
 
 `ManagementKeys` cannot be requested, so application keys can never list, create or delete API keys or manage the account credentials.
 
@@ -12302,6 +12355,14 @@ Announced changes that take effect on a future date and may require action.
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
+
+## Tuesday, December 29th, 2026
+
+Changes:
+
+- **Account — Security alerts do not suspend accounts.** AIVAX continues to send e-mail alerts and console notifications for unusual logins, API key use, and consumption spikes. These alerts no longer suspend your account; [review any activity you do not recognize](https://docs.aivax.net/docs/authentication.md#security-alerts).
+
+- **OAuth — Secure code exchange for verified providers.** Registered providers can exchange a single-use code on their server within 60 seconds instead of receiving an access token in the redirect. With permission and user consent, they can request additional protected account information through `AccountRole`, which reports `isAdmin` without granting administrative access; see [OAuth](https://docs.aivax.net/docs/oauth.md#verified-providers-exchange-a-code-for-the-token).
 
 ## Sunday, December 27th, 2026
 
