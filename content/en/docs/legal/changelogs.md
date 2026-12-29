@@ -18,6 +18,12 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Tuesday, December 29th, 2026
+
+Changes:
+
+- **OAuth — Secure code exchange for verified providers.** Registered providers can exchange a single-use code on their server within 60 seconds instead of receiving an access token in the redirect. With permission and user consent, they can request additional protected account information through `AccountRole`, which reports `isAdmin` without granting administrative access; see [OAuth](/docs/oauth.md#verified-providers-exchange-a-code-for-the-token).
+
 ## Sunday, December 27th, 2026
 
 Breaking changes:
