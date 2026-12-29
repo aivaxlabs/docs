@@ -23,8 +23,20 @@ Announced changes that take effect on a future date and may require action.
 Changes:
 
 - **Account — Security alerts do not suspend accounts.** AIVAX continues to send e-mail alerts and console notifications for unusual logins, API key use, and consumption spikes. These alerts no longer suspend your account; [review any activity you do not recognize](/docs/authentication.md#security-alerts).
-
 - **OAuth — Secure code exchange for verified providers.** Registered providers can exchange a single-use code on their server within 60 seconds instead of receiving an access token in the redirect. With permission and user consent, they can request additional protected account information through `AccountRole`, which reports `isAdmin` without granting administrative access; see [OAuth](/docs/oauth.md#verified-providers-exchange-a-code-for-the-token).
+
+## Monday, December 28th, 2026
+
+Breaking changes:
+
+- **Chat clients — Prompt context in conversation logs.** When conversation logging is enabled, [Send Prompt `context`](/docs/inference/chat-clients/web-client.md#add-disposable-context-to-the-last-user-message) now appears in Conversations and exports, even with `commit: false`. Omit or redact data that must stay out of logs; session history still excludes `context`.
+
+Fixes:
+
+- **Batch — Saved results.** Completed items keep their output and confidence score if a [batch workflow](/docs/inference/batch/workflows.md) takes longer to finish because of a temporary service error.
+- **RAG — Search terms.** For v1 [semantic searches](/docs/rag/semantic-search.md) and answer generation, an invalid `terms` field type returns `400 Bad Request`. Send a string or an array of strings.
+- **Account — CAPTCHA verification.** During registration and [OAuth authorization](/docs/oauth.md), a temporary verification outage returns `503 Service Unavailable`. Try again later.
+- **Inference — Response errors.** If the model service sends malformed JSON, [chat completions](/docs/inference/chat-completions/streaming.md) report a service error in an open stream or return `503 Service Unavailable` before the response starts.
 
 ## Sunday, December 27th, 2026
 

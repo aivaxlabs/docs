@@ -125,7 +125,7 @@ Protocol function sources let a gateway load its protocol functions from one or 
 
 You can use both in the same gateway. Function names must remain unique after inline functions, sourced functions, MCP tools, built-in tools, and raw tools are combined.
 
-Each source URL is an HTTP endpoint that returns a JSON object with a `functions` array. AIVAX fetches the source before each inference and converts each returned definition into a server-side tool. Definitions are reused for up to 10 minutes, so catalog changes can take that long to appear.
+Each source URL is an HTTP endpoint that returns a JSON object with a `functions` array. AIVAX fetches the source before each inference and converts each returned definition into a server-side tool. Definitions are reused for the period in [Remote definition caching limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#remote-definition-caching), so catalog changes can take that long to appear.
 
 <img src="/assets/diagrams/protocol-functions-2.drawio.svg">
 

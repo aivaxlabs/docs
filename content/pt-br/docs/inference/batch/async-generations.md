@@ -1,16 +1,16 @@
 ---
-{title: Gerações Assíncronas,linkTitle: Gerações assíncronas,weight: 20,group: Batch Processing,sourceHash: 676804e7fc5dd5a5,aliases: [/docs/pt-br/inference/batch/async-generations.html]}
+{title: Gerações Assíncronas,linkTitle: Gerações assíncronas,weight: 20,group: Batch Processing,sourceHash: a246960e12f9f713,aliases: [/docs/pt-br/inference/batch/async-generations.html]}
 ---
 
 # Gerações assíncronas
 
 Gerações assíncronas enfileiram uma única solicitação de API e a executam em segundo plano. Em vez de manter uma conexão aberta até que o resultado esteja pronto, você recebe um ID e, em seguida, busca o resultado armazenado posteriormente ou permite que a AIVAX notifique seu serviço quando ele estiver concluído.
 
-Use gerações assíncronas quando uma solicitação for lenta, quando um chamador não puder manter uma conexão aberta ou quando muitas solicitações independentes precisarem ser executadas sem controle de concorrência do lado do cliente. Use [Fluxos de trabalho em lote](workflows.md) quando a mesma instrução deve ser aplicada a uma lista de entradas com validação, novas tentativas e exportação.
+Use gerações assíncronas quando uma solicitação for lenta, quando um chamador não puder manter uma conexão aberta ou quando muitas solicitações independentes precisarem ser executadas sem controle de concorrência do lado do cliente. Use [fluxos de trabalho em lote](workflows.md) quando a mesma instrução deve ser aplicada a uma lista de entradas com validação, novas tentativas e exportação.
 
 ## Enfileirar uma solicitação
 
-Adicione `async` ao corpo de qualquer [solicitação compatível](#supported-endpoints). O restante do corpo é o mesmo que o da solicitação síncrona.
+Adicione `async` ao corpo de qualquer [solicitação compatível](#supported-endpoints). O restante do corpo é o mesmo da solicitação síncrona.
 
 ```json
 {
@@ -54,9 +54,9 @@ Use a forma de objeto para marcar o item, registrar webhooks ou alterar o tempo 
 | Campo | Descrição |
 | --- | --- |
 | `enabled` | Defina como `true` para enfileirar a solicitação. |
-| `tags` | Até 16 rótulos, cada um com 1–64 caracteres. Use-os para encontrar itens posteriormente. |
-| `webhooks` | Até 4 URLs HTTP ou HTTPS públicas notificadas quando o item estiver concluído. Consulte [Webhooks](#webhooks). |
-| `timeout` | Segundos permitidos para cada tentativa de execução, de 10 a 3.600. O padrão é 3.600. |
+| `tags` | Rótulos usados para encontrar itens posteriormente; consulte [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para os limites de quantidade e comprimento. |
+| `webhooks` | URLs HTTP ou HTTPS públicas notificadas quando o item estiver concluído; consulte [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para o limite de URL. Consulte [Webhooks](#webhooks). |
+| `timeout` | Segundos permitidos para cada tentativa de execução; consulte [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para a faixa aceita e o padrão. |
 
 `"async": true` é o mesmo que `{ "enabled": true }`. As tags também podem ser enviadas como um array `async_tags` de nível superior.
 
@@ -64,9 +64,9 @@ Use a forma de objeto para marcar o item, registrar webhooks ou alterar o tempo 
 
 - `async` não pode ser combinado com `stream: true`; a solicitação falha com `400`.
 - O enfileiramento não está disponível com [chaves de API públicas](/docs/pt-br/authentication.md#public-keys).
-- Uma conta pode desativar o recurso com o parâmetro de conta **Gerações assíncronas**, que está ativado por padrão. Enquanto estiver desativado, solicitações de enfileiramento falham com `403`, e itens já enfileirados aguardam até que ele seja reativado.
-- Cada plano limita quantos itens uma conta pode enfileirar por hora; acima disso, o enfileiramento retorna `429`. Consulte [Limites de Lote e Testes Agênticos](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests).
-- Os limites de tamanho da solicitação e da resposta estão listados em [Preços e limites](#pricing-and-limits).
+- Uma conta pode desativar o recurso com o parâmetro de conta **Async generations**, que está ativado por padrão. Enquanto estiver desativado, solicitações de enfileiramento falham com `403`, e itens já enfileirados aguardam até que ele seja reativado.
+- Cada plano limita quantos itens uma conta pode enfileirar por hora; acima disso, o enfileiramento retorna `429`. Consulte [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests).
+- Os limites de tamanho de solicitação e resposta estão listados em [Preços e limites](#pricing-and-limits).
 
 ## Endpoints compatíveis
 
@@ -74,21 +74,21 @@ O mesmo campo `async` funciona nestas solicitações:
 
 | Produto | Endpoint |
 | --- | --- |
-| [Conclusões de chat](/docs/pt-br/inference/chat-completions/concepts.md#async-generation) | `POST /v1/chat/completions` |
-| [Respostas e Mensagens](/docs/pt-br/inference/ai-gateways/using-sdks.md#async-generation) | `POST /v1/responses`, `POST /v1/messages` |
-| [Decisões semânticas](/docs/pt-br/data-processing/decisions.md#async-generation) | `POST /api/v1/generations/decisions` |
-| [Extração](/docs/pt-br/data-processing/extraction.md#async-generation) | `POST /api/v1/generations/extract` |
-| [Resumo](/docs/pt-br/data-processing/summarization.md#async-generation) | `POST /api/v1/generations/summarize` |
-| [Traduções](/docs/pt-br/data-processing/translations.md#async-generation) | `POST /api/v1/generations/translate` |
-| [Segmentação de texto](/docs/pt-br/data-processing/text-segmentation.md#async-generation) | `POST /api/v1/generations/segment` |
-| [Classificação de texto](/docs/pt-br/data-processing/classification.md#async-generation) | `POST /api/v1/generations/classify` |
-| [Geração de imagens](/docs/pt-br/generations/images.md#async-generation) | `POST /api/v1/generations/images` |
-| [Fala para texto](/docs/pt-br/generations/audio-transcriptions.md#async-generation) | `POST /api/v1/generations/audio/transcriptions` |
-| [Texto para fala](/docs/pt-br/generations/speech.md#async-generation) | `POST /api/v1/generations/speech` |
-| [Testes Agênticos](/docs/pt-br/inference/agentic-tests.md#async-generation) | `POST /api/v1/generations/agentic-tests` |
-| [Reordenadores](/docs/pt-br/rag/reranking.md#async-generation) | `POST /api/v1/generations/rerank` |
-| [Pesquisa na Web](/docs/pt-br/web-foundation/web-search.md#async-generation) | `POST /api/v1/web/search` |
-| [Busca e OCR](/docs/pt-br/web-foundation/fetch-and-ocr.md#async-generation) | `POST /api/v1/web/fetch` |
+| [Chat completions](/docs/pt-br/inference/chat-completions/concepts.md#async-generation) | `POST /v1/chat/completions` |
+| [Responses and Messages](/docs/pt-br/inference/ai-gateways/using-sdks.md#async-generation) | `POST /v1/responses`, `POST /v1/messages` |
+| [Semantic decisions](/docs/pt-br/data-processing/decisions.md#async-generation) | `POST /api/v1/generations/decisions` |
+| [Extraction](/docs/pt-br/data-processing/extraction.md#async-generation) | `POST /api/v1/generations/extract` |
+| [Summarization](/docs/pt-br/data-processing/summarization.md#async-generation) | `POST /api/v1/generations/summarize` |
+| [Translations](/docs/pt-br/data-processing/translations.md#async-generation) | `POST /api/v1/generations/translate` |
+| [Text segmentation](/docs/pt-br/data-processing/text-segmentation.md#async-generation) | `POST /api/v1/generations/segment` |
+| [Text classification](/docs/pt-br/data-processing/classification.md#async-generation) | `POST /api/v1/generations/classify` |
+| [Image generation](/docs/pt-br/generations/images.md#async-generation) | `POST /api/v1/generations/images` |
+| [Speech-to-text](/docs/pt-br/generations/audio-transcriptions.md#async-generation) | `POST /api/v1/generations/audio/transcriptions` |
+| [Text-to-speech](/docs/pt-br/generations/speech.md#async-generation) | `POST /api/v1/generations/speech` |
+| [Agentic Tests](/docs/pt-br/inference/agentic-tests.md#async-generation) | `POST /api/v1/generations/agentic-tests` |
+| [Rerankers](/docs/pt-br/rag/reranking.md#async-generation) | `POST /api/v1/generations/rerank` |
+| [Web Search](/docs/pt-br/web-foundation/web-search.md#async-generation) | `POST /api/v1/web/search` |
+| [Fetch and OCR](/docs/pt-br/web-foundation/fetch-and-ocr.md#async-generation) | `POST /api/v1/web/fetch` |
 
 ## Como um item é executado
 
@@ -102,29 +102,23 @@ Um item passa por estes status:
 | --- | --- |
 | `pending` | Enfileirado e aguardando execução. |
 | `retrying` | Uma tentativa anterior falhou com um erro passível de nova tentativa e outra tentativa está agendada. |
-| `processing` | Em execução no momento. |
+| `processing` | Em execução agora. |
 | `done` | Concluído. O resultado armazenado pode ser um sucesso ou um erro; verifique seu código de status. |
 | `cancelled` | Cancelado por você. Não será executado novamente. |
 
 ### Novas tentativas
 
-Falhas temporárias são repetidas automaticamente. Quando as novas tentativas se esgotam, o item termina como `done` com o código de status de erro da última tentativa.
+Falhas temporárias são tentadas novamente automaticamente. Quando as novas tentativas se esgotam, o item termina como `done` com o código de status de erro da última tentativa.
 
 Outros resultados são finais:
 
-- Uma tentativa que excede seu `timeout` é armazenada com status `408` e não é repetida.
+- Uma tentativa que excede seu `timeout` é armazenada com status `408` e não é tentada novamente.
 - Uma resposta de tamanho excessivo não é armazenada; o item termina com status `507`. Consulte [Preços e limites](#pricing-and-limits).
-- Quando a chave de API que enfileirou o item foi excluída ou expirou antes da execução do item, o item termina com status `401`.
+- Quando a chave de API que enfileirou o item foi excluída ou expirou antes de o item ser executado, o item termina com status `401`.
 
 ### Retenção
 
-Os itens são excluídos automaticamente:
-
-| Item | Excluído |
-| --- | --- |
-| `pending` ou `retrying` | 15 dias após a criação. |
-| `cancelled` | 1 hora após o cancelamento. |
-| `done` | 90 dias após a conclusão. |
+Os itens são excluídos automaticamente após os períodos de retenção em [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
 Busque e armazene os resultados de que você precisa antes que expirem.
 
@@ -145,9 +139,9 @@ A notificação não traz resultado nem desfecho, portanto `done` também abrang
 
 As URLs de webhook devem ser URLs HTTP ou HTTPS públicas. Quando a conta possui uma chave de hook, cada solicitação inclui `X-Request-Nonce`; verifique-a conforme descrito em [Autenticação de hook](/docs/pt-br/authentication.md#hook-authentication) antes de confiar na notificação.
 
-A entrega não é repetida. Se o seu serviço puder ficar indisponível, consulte também o [endpoint de listagem](#manage-queued-generations) para itens `done`.
+A entrega não é tentada novamente. Se o seu serviço puder ficar indisponível, consulte também o [endpoint de listagem](#manage-queued-generations) para itens `done`.
 
-Para um exemplo em Python que coleta resultados por tag, enfileira novamente apenas as falhas e verifica o nonce do webhook, consulte [API LLM assíncrona: enfileire a solicitação, obtenha um ID, busque o resultado posteriormente](https://aivax.net/blog/async-llm-api-queue-request-fetch-result-later/).
+Para um exemplo em Python que coleta resultados por tag, enfileira novamente apenas as falhas e verifica o nonce do webhook, consulte [Async LLM API: queue the request, get an ID, fetch the result later](https://aivax.net/blog/async-llm-api-queue-request-fetch-result-later/).
 
 ## Gerenciar gerações enfileiradas
 
@@ -157,8 +151,8 @@ Autentique solicitações de gerenciamento com uma chave de API da AIVAX. Todas 
 | --- | --- |
 | `GET /api/v1/async-generations` | Lista itens como resumos, sem corpos de solicitação ou resposta. Filtre com `status`, `tags` (separadas por vírgula; um item deve ter todas elas), `limit` (padrão 50, máximo 100) e `offset`. |
 | `GET /api/v1/async-generations/<id>` | Retorna o item com sua solicitação e resposta. Corpos JSON são incorporados como JSON; outro conteúdo é retornado como base64. |
-| `GET /api/v1/async-generations/<id>/response` | Retorna a resposta armazenada tal como foi produzida, com seu código de status e tipo de conteúdo originais. Use-o para consumir o resultado como se a solicitação tivesse sido síncrona. Retorna `404` até que o item tenha uma resposta armazenada. |
-| `PUT /api/v1/async-generations/<id>/cancel` | Cancela um item que está `pending`, `retrying` ou `done` com um código de status de erro. Qualquer outro item retorna `409`. |
+| `GET /api/v1/async-generations/<id>/response` | Retorna a resposta armazenada como foi produzida, com seu código de status e tipo de conteúdo originais. Use-a para consumir o resultado como se a solicitação tivesse sido síncrona. Retorna `404` até que o item tenha uma resposta armazenada. |
+| `PUT /api/v1/async-generations/<id>/cancel` | Cancela um item que esteja `pending`, `retrying` ou `done` com um código de status de erro. Qualquer outro item retorna `409`. |
 | `PUT /api/v1/async-generations/cancel?scope=<scope>` | Cancela em massa. `scope` é `pending`, `failed` ou `all`. |
 | `DELETE /api/v1/async-generations/<id>` | Exclui um item. Retorna `409` enquanto ele estiver `processing`. |
 
@@ -172,7 +166,7 @@ GET /api/v1/async-generations?status=done&tags=nightly-report&limit=100
 
 Uma solicitação enfileirada custa o mesmo que a solicitação síncrona equivalente, e seu custo é armazenado com o resultado.
 
-Consulte [Limites de Lote e Testes Agênticos](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para limites de tamanho da solicitação e da resposta.
+Consulte [limites de Batch and Agentic Tests](/docs/pt-br/pricing/plans-and-limits.md#batch-and-agentic-tests) para os limites de tamanho de solicitação e resposta.
 
 ## Reduzir custo
 

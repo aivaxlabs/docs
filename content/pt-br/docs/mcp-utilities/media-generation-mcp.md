@@ -1,5 +1,5 @@
 ---
-{title: Geração de mídia MCP,linkTitle: Geração de mídia MCP,weight: 50,group: MCP Utilities,sourceHash: f4742d21f4a11d4c,aliases: [/docs/pt-br/mcp-utilities/media-generation-mcp.html]}
+{title: Geração de mídia MCP,linkTitle: Geração de mídia MCP,weight: 50,group: MCP Utilities,sourceHash: c58c3e3ee2635618,aliases: [/docs/pt-br/mcp-utilities/media-generation-mcp.html]}
 ---
 
 # MCP de geração de mídia
@@ -8,10 +8,10 @@ O MCP de geração de mídia oferece a um cliente MCP hospedado geração de ima
 
 A AIVAX hospeda este servidor MCP e realiza as gerações para a conta autenticada. As ferramentas usam os mesmos modelos, cobrança e limites aplicáveis de [Geração de Imagens](/docs/pt-br/generations/images) e [Geração de Fala](/docs/pt-br/generations/speech).
 
-Com as ferramentas ativadas, um cliente pode:
+Com as ferramentas habilitadas, um cliente pode:
 
-- listar os modelos de imagem ou fala disponíveis;
-- gerar de uma a quatro imagens a partir de um prompt;
+- listar modelos de imagem ou fala disponíveis;
+- gerar imagens a partir de um prompt;
 - sintetizar fala e receber uma URL de MP3.
 
 ## Endpoint
@@ -32,7 +32,7 @@ Para tipos de chave e opções de autenticação, consulte [Autenticação](/doc
 
 ## Exemplo de configuração
 
-A configuração do cliente informa ao cliente MCP onde se conectar e quais ferramentas ativar. O formato exato depende do cliente; para o Claude Code, consulte [como gerar imagens no Claude Code com este MCP](https://aivax.net/blog/generate-images-and-speech-from-claude-code-with-mcp/). Use o exemplo a seguir quando o cliente deve ver todas as ferramentas:
+A configuração do cliente informa ao cliente MCP onde se conectar e quais ferramentas habilitar. O formato exato depende do cliente; para o Claude Code, consulte [como gerar imagens no Claude Code com este MCP](https://aivax.net/blog/generate-images-and-speech-from-claude-code-with-mcp/). Use o exemplo a seguir quando o cliente deve ver todas as ferramentas:
 
 ```json
 {
@@ -49,27 +49,27 @@ A configuração do cliente informa ao cliente MCP onde se conectar e quais ferr
 }
 ```
 
-Depois que o cliente se conectar, ele poderá descobrir e chamar as ferramentas ativadas por meio dos métodos padrão do MCP `tools/list` e `tools/call`.
+Depois que o cliente se conectar, ele poderá descobrir e chamar as ferramentas habilitadas por meio dos métodos padrão do MCP `tools/list` e `tools/call`.
 
 ## Selecione quais ferramentas são expostas
 
 `X-Mcp-Enabled-Tools` é um cabeçalho de solicitação opcional. Use-o quando um cliente deve ver apenas geração de imagens, apenas geração de fala ou um conjunto menor de ferramentas.
 
-Forneça uma lista de permissão separada por vírgulas contendo qualquer um dos valores `list_models`, `generate_image` e `generate_speech`.
+Forneça uma lista de permissão separada por vírgulas contendo qualquer um de `list_models`, `generate_image` e `generate_speech`.
 
-Exponha apenas a geração de imagens:
+Exponha apenas geração de imagens:
 
 ```text
 X-Mcp-Enabled-Tools: list_models, generate_image
 ```
 
-Exponha apenas a geração de fala:
+Exponha apenas geração de fala:
 
 ```text
 X-Mcp-Enabled-Tools: list_models, generate_speech
 ```
 
-Se o cabeçalho for omitido, todas as ferramentas são expostas. Mantenha `list_models` ativado junto com uma ferramenta de geração para que o agente possa descobrir nomes de modelos válidos. Clientes MCP podem armazenar em cache a descoberta de ferramentas, portanto reconecte ou atualize o servidor após alterar este cabeçalho.
+Se o cabeçalho for omitido, todas as ferramentas são expostas. Mantenha `list_models` habilitado junto com uma ferramenta de geração para que o agente possa descobrir nomes de modelo válidos. Clientes MCP podem armazenar em cache a descoberta de ferramentas, portanto reconecte ou atualize o servidor após alterar este cabeçalho.
 
 ## Ferramentas
 
@@ -79,7 +79,7 @@ Estas são as operações que o servidor pode expor. Chame uma quando o cliente 
 
 `list_models` lista os modelos disponíveis para geração de imagens ou geração de fala. Use-o antes de uma chamada de geração quando o agente precisar de um nome de modelo válido, uma descrição ou preços.
 
-Cada resultado inclui a descrição e o preço do modelo. Modelos de imagem também informam um limite informativo de imagens de referência; zero significa que referências não são suportadas. A ferramenta `generate_image` aceita no máximo quatro referências, mas o provedor pode rejeitar solicitações que excedam o limite do modelo.
+Cada resultado inclui a descrição e o preço do modelo. Modelos de imagem também informam um limite de imagem de referência informativo; zero significa que referências não são suportadas. A ferramenta `generate_image` aceita um número limitado de referências (consulte [Preços e limites](#pricing-and-limits)); o provedor pode rejeitar solicitações que excedam o limite do modelo.
 
 Entrada:
 
@@ -95,11 +95,11 @@ Exemplo de argumentos:
 }
 ```
 
-A ferramenta retorna a lista de modelos como texto MCP. Use o nome do modelo retornado como o argumento `model` da ferramenta de geração correspondente. Chamar esta ferramenta não gera custo.
+A ferramenta retorna a lista de modelos como texto MCP. Use o nome do modelo retornado como o argumento `model` da ferramenta de geração correspondente. Chamar esta ferramenta não tem custo.
 
 ### `generate_image`
 
-`generate_image` cria de uma a quatro imagens a partir de um prompt e retorna suas URLs. Use-a quando o cliente precisa de imagens e já possui um nome de modelo de imagem obtido de `list_models`.
+`generate_image` cria imagens a partir de um prompt e retorna suas URLs. Consulte [Preços e limites](#pricing-and-limits) para a contagem por chamada. Use-o quando o cliente precisar de imagens e já tiver um nome de modelo de imagem de `list_models`.
 
 Entrada:
 
@@ -129,13 +129,13 @@ A ferramenta retorna texto MCP com:
 - o erro de cada imagem com falha;
 - o custo total.
 
-Imagens com falha não são cobradas. As URLs são acessíveis publicamente, portanto qualquer pessoa com uma URL pode abrir a imagem. Baixe e armazene as imagens se o seu fluxo de trabalho precisar mantê-las sob seu próprio controle de acesso.
+Imagens com falha não são cobradas. As URLs são publicamente acessíveis, portanto qualquer pessoa com uma URL pode abrir a imagem. Baixe e armazene as imagens se o seu fluxo de trabalho precisar mantê-las sob seu próprio controle de acesso.
 
 Para orientação sobre prompts e comportamento de imagens de referência, consulte [Geração de Imagens](/docs/pt-br/generations/images).
 
 ### `generate_speech`
 
-`generate_speech` sintetiza fala a partir de texto e retorna a URL do áudio MP3 gerado. Use-a quando o cliente precisa de áudio falado e já possui um nome de modelo de fala obtido de `list_models`.
+`generate_speech` sintetiza fala a partir de texto e retorna a URL do áudio MP3 gerado. Use-o quando o cliente precisar de áudio falado e já tiver um nome de modelo de fala de `list_models`.
 
 Entrada:
 
@@ -156,17 +156,17 @@ Exemplo de argumentos:
 }
 ```
 
-A ferramenta retorna a URL do áudio MP3 como texto MCP. A URL é acessível publicamente, portanto qualquer pessoa com ela pode reproduzir o áudio.
+A ferramenta retorna a URL do áudio MP3 como texto MCP. A URL é publicamente acessível, portanto qualquer pessoa com ela pode reproduzir o áudio.
 
-Ao contrário da API de Geração de Fala, a ferramenta retorna apenas uma URL de MP3, não áudio embutido ou outros formatos. Converta o arquivo baixado se o seu fluxo de trabalho precisar de WAV ou OGG.
+Ao contrário da API de Geração de Fala, a ferramenta retorna apenas uma URL de MP3, não áudio em linha ou outros formatos. Converta o arquivo baixado se o seu fluxo de trabalho precisar de WAV ou OGG.
 
-As vozes diferem por modelo de fala. Para seleção de voz e orientação sobre preparação de texto, consulte [Geração de Fala](/docs/pt-br/generations/speech).
+As vozes diferem por modelo de fala. Para orientação sobre seleção de voz e preparação de texto, consulte [Geração de Fala](/docs/pt-br/generations/speech).
 
 ## Preços e limites {#pricing-and-limits}
 
 A ferramenta `generate_image` aceita URLs públicas de imagens de referência HTTP(S) por chamada, sujeitas ao limite da ferramenta em [Limites do MCP de geração de mídia](../pricing/plans-and-limits.md#media-generation-mcp) e ao limite do modelo informado por `list_models`; use o menor dos dois limites. Data URIs não são aceitas.
 
-As chamadas de geração usam os mesmos preços e cotas das APIs de geração, e a AIVAX cobra da conta autenticada. Consulte as referências abaixo para taxas e cotas:
+As chamadas de geração usam os mesmos preços e cotas das APIs de geração, e a AIVAX cobra a conta autenticada. Consulte as referências abaixo para tarifas e cotas:
 
 - [Preços de geração de imagens](../pricing/product-pricing.md#image-generation) e [Limites do MCP de geração de mídia](../pricing/plans-and-limits.md#media-generation-mcp) para `generate_image`.
 - [Geração de Fala](/docs/pt-br/generations/speech#pricing-limits-and-errors) para `generate_speech`.
@@ -174,12 +174,12 @@ As chamadas de geração usam os mesmos preços e cotas das APIs de geração, e
 
 É necessário um saldo positivo na conta para usar estas ferramentas.
 
-## Orientações de segurança
+## Orientação de segurança
 
-Use estas orientações antes de conectar um cliente ou publicar um arquivo gerado. O MCP é executado com a sua chave de API, e as URLs de mídia que ele retorna são públicas.
+Use esta orientação antes de conectar um cliente ou publicar um arquivo gerado. O MCP é executado com a sua chave de API, e as URLs de mídia que ele retorna são públicas.
 
 - Use o MCP apenas a partir de clientes confiáveis.
 - Mantenha a chave de API no armazenamento seguro de segredos do cliente.
 - Não coloque a chave em controle de código-fonte, código do lado do navegador, prompts compartilhados ou logs.
 
-As URLs de mídia gerada são públicas. Não gere imagens ou áudio contendo informações pessoais, confidenciais ou de outra forma sensíveis, a menos que o fluxo de trabalho leve em conta essa exposição. Revise os ativos gerados quanto à precisão e adequação antes de publicá-los.
+As URLs de mídia geradas são públicas. Não gere imagens ou áudio contendo informações pessoais, confidenciais ou de outra forma sensíveis, a menos que o fluxo de trabalho leve em conta essa exposição. Revise os ativos gerados quanto à precisão e adequação antes de publicá-los.

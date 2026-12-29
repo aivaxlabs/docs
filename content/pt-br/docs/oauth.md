@@ -4,7 +4,7 @@
 
 # OAuth
 
-O OAuth permite que sua aplicação use a conta AIVAX de uma pessoa para seus recursos de IA. Em vez de criar seu próprio acesso a modelos, faturamento e limites, sua aplicação pede permissão ao titular da conta, e a AIVAX lhe fornece um token de acesso limitado ao que a pessoa aprovou.
+O OAuth permite que sua aplicação use a conta AIVAX de uma pessoa para seus recursos de IA. Em vez de criar seu próprio acesso a modelos, faturamento e limites, sua aplicação pede permissão ao titular da conta, e a AIVAX fornece a ela um token de acesso limitado ao que a pessoa aprovou.
 
 Ele foi projetado para aplicações que precisam de recursos de IA, mas não devem possuí-los: apps de desktop e mobile, plugins de editor, extensões de navegador, ferramentas de automação e produtos SaaS em que cada usuário traz sua própria conta AIVAX. O titular da conta mantém o controle sobre a conta. As solicitações feitas com o token usam os modelos, gateways de IA, coleções e saldo dessa conta, e a pessoa pode revogar o acesso a qualquer momento.
 
@@ -32,7 +32,7 @@ Nenhum token de atualização é emitido. Quando o token expirar ou for revogado
 
 Use esta chamada quando sua aplicação estiver pronta para enviar uma pessoa ao console da AIVAX. Este endpoint não requer autenticação.
 
-O endpoint documenta um período de retenção de dez minutos para solicitações pendentes, embora `expiresIn` informe 3600 segundos. Conclua a autorização em dez minutos; se a solicitação expirar antes da aprovação, crie uma nova e envie a pessoa para o novo endereço.
+O endpoint documenta um período de retenção de dez minutos para solicitações pendentes, embora `expiresIn` informe 3600 segundos. Conclua a autorização em até dez minutos; se a solicitação expirar antes da aprovação, crie uma nova e envie a pessoa para o novo endereço.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Create%20OAuth%20Authorization%20Request&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
@@ -64,11 +64,11 @@ Provedores verificados têm requisitos de registro mais rigorosos: o nome exibid
 A resposta contém:
 
 - `authorizationUrl`: o endereço do console onde a pessoa aprova a solicitação.
-- `expiresIn`: tempo de vida da solicitação informado, em segundos.
+- `expiresIn`: a vida útil informada da solicitação em segundos.
 
 Cada solicitação pode ser aprovada ou negada uma vez.
 
-## Enviar a pessoa para o console
+## Envie a pessoa para o console
 
 Abra o endereço retornado no navegador da pessoa. Faça isso antes que a solicitação expire.
 
@@ -76,7 +76,7 @@ Abra o endereço retornado no navegador da pessoa. Faça isso antes que a solici
 2. O console pede que ela faça login quando não estiver logada e retorna à solicitação em seguida.
 3. O console mostra o nome da sua aplicação, o motivo, as permissões solicitadas e o endereço de retorno completo.
 
-## Receber o token
+## Receba o token
 
 Seu `returnUrl` recebe a decisão como parâmetros de consulta. Trate esse callback no seu servidor e, em seguida, armazene o token como um segredo.
 
@@ -85,13 +85,13 @@ Seu `returnUrl` recebe a decisão como parâmetros de consulta. Trate esse callb
 Após a aprovação, a AIVAX redireciona a pessoa para `returnUrl` com estes parâmetros de consulta:
 
 - `access_token`: a chave da aplicação, começando com `sk-aiv-apk`.
-- `expires_in`: o tempo de vida do token, em segundos.
+- `expires_in`: a vida útil do token, em segundos.
 
 Se a pessoa negar o acesso, a consulta terá `error=access_denied` em vez disso.
 
 Parâmetros de consulta já presentes em `returnUrl` são mantidos.
 
-### Verificar o state (fluxo padrão)
+### Verifique o state (fluxo padrão)
 
 No fluxo padrão, adicione seu próprio valor aleatório de `state` quando criar a solicitação. Essa verificação confirma que o callback pertence a uma solicitação iniciada pela sua aplicação.
 
@@ -99,7 +99,7 @@ No fluxo padrão, adicione seu próprio valor aleatório de `state` quando criar
 2. Compare-o no callback.
 3. Aceite o resultado somente quando os valores coincidirem.
 
-### Armazenar o token no servidor
+### Armazene o token no servidor
 
 O token chega em uma URL. Trate o callback como sensível:
 
@@ -133,22 +133,22 @@ app.get("/oauth/callback", async (req, res) => {
 
 ## Provedores verificados: troque um código pelo token
 
-Este fluxo é para provedores verificados registrados. Ele mantém o token de acesso fora do redirecionamento do navegador: o callback recebe um código de curta duração, e somente o seu servidor troca esse código pelo token.
+Este fluxo é para provedores verificados registrados. Ele mantém o token de acesso fora do redirecionamento do navegador: o callback recebe um código de curta duração, e somente seu servidor troca esse código pelo token.
 
-### Criar a solicitação a partir do seu servidor
+### Crie a solicitação a partir do seu servidor
 
 Envie o segredo do provedor somente a partir do seu servidor, nunca de um navegador, pacote de cliente, log ou repositório público. Envie-o no cabeçalho `X-OAuth-Provider-Secret` quando criar a solicitação de autorização com `POST /api/v1/auth/oauth`, usando o mesmo corpo de solicitação do fluxo comum mais o `state` obrigatório descrito acima. O navegador recebe apenas o `authorizationUrl` retornado; envie a pessoa para esse endereço como no fluxo comum.
 
-### Receber o código
+### Receba o código
 
 Após a aprovação, a AIVAX redireciona a pessoa para o callback HTTPS registrado exato com:
 
 - `code`: um código de autorização de uso único que expira após 60 segundos;
 - `state`: o mesmo valor de `state` vinculado à solicitação de autorização e à sessão em sua aplicação.
 
-Se a pessoa negar o acesso, o callback terá `error` e o mesmo `state` em vez de um código. Verifique se o `state` retornado corresponde ao valor armazenado para a sessão antes de fazer qualquer outra coisa e não troque um callback que contenha um erro.
+Se a pessoa negar o acesso, o callback terá `error` e o mesmo `state` em vez de um código. Verifique se o `state` retornado corresponde ao valor armazenado para a sessão antes de fazer qualquer outra coisa, e não troque um callback que contenha um erro.
 
-### Trocar o código no seu servidor
+### Troque o código no seu servidor
 
 Troque o código prontamente, a partir do seu servidor, com `POST /api/v1/auth/oauth/token`. Envie o mesmo cabeçalho `X-OAuth-Provider-Secret` e um corpo JSON com `code` e `state`:
 
@@ -178,7 +178,7 @@ await saveAivaxToken(req.session.userId, {
 
 O objeto `data` da resposta contém `data.access_token`, `data.token_type` (`Bearer`) e `data.expires_in`. Armazene o token como um segredo no seu servidor e use-o conforme descrito abaixo. Se o código tiver expirado, já tiver sido usado ou o `state` não corresponder, inicie uma nova autorização em vez de tentar a troca novamente.
 
-## Usar o token
+## Use o token
 
 Envie o token como qualquer outra chave de API, de preferência no cabeçalho `Authorization`. Para SDKs compatíveis com OpenAI, passe-o como a chave de API e defina a URL base como `https://inference.aivax.net/v1`.
 
@@ -191,16 +191,16 @@ client = OpenAI(
 )
 ```
 
-O uso feito com o token é cobrado da conta que autorizou sua aplicação. Cada chave de aplicação pode chamar `GET /api/v1/accounts` para ler o identificador da conta, o nome e o e-mail, para que sua aplicação possa mostrar a qual conta está conectada.
+O uso feito com o token é cobrado da conta que autorizou sua aplicação. Cada chave de aplicação pode chamar `GET /api/v1/accounts` para ler o identificador, nome e e-mail da conta, para que sua aplicação possa mostrar a qual conta está conectada.
 
 Uma solicitação que precisa de uma permissão que o token não possui retorna `403 Forbidden`, e a mensagem de erro indica as permissões ausentes. Um token revogado ou expirado retorna `401 Unauthorized`; peça à pessoa para se conectar novamente.
 
 ## Permissões
 
-Solicite apenas o que sua aplicação usa. O console mostra cada permissão para a pessoa antes que ela a aprove.
+Solicite apenas o que sua aplicação usa. O console mostra cada permissão à pessoa antes que ela a aprove.
 
 - `InferenceText`: conclusões de chat com modelos e gateways de IA.
-- `InferenceGenerations`: gerações de imagem, fala, transcrição, decisão, extração e outras gerações.
+- `InferenceGenerations`: geração de imagens, fala, transcrição, decisão, extração e outras gerações.
 - `InferenceRealtime`: sessões de voz em tempo real.
 - `ResourcesRead`: ler gateways de IA, clientes de chat, batch, skills, arquivos de sandbox de shell e outros recursos, e listar modelos.
 - `ResourcesWrite`: criar, editar e excluir esses recursos.

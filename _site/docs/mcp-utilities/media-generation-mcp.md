@@ -9,7 +9,7 @@ AIVAX hosts this MCP server and performs the generations for the authenticated a
 With the tools enabled, a client can:
 
 - list available image or speech models;
-- generate one to four images from a prompt;
+- generate images from a prompt;
 - synthesize speech and receive an MP3 URL.
 
 ## Endpoint
@@ -77,7 +77,7 @@ These are the operations the server can expose. Call one when the client needs a
 
 `list_models` lists the models available for image generation or speech generation. Use it before a generation call when the agent needs a valid model name, a description, or pricing.
 
-Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts at most four references, but the provider may reject requests that exceed the model's limit.
+Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts a limited number of references (see [Pricing and limits](#pricing-and-limits)); the provider may reject requests that exceed the model's limit.
 
 Input:
 
@@ -97,7 +97,7 @@ The tool returns the model list as MCP text. Use the returned model name as the 
 
 ### `generate_image`
 
-`generate_image` creates one to four images from a prompt and returns their URLs. Use it when the client needs images and already has an image model name from `list_models`.
+`generate_image` creates images from a prompt and returns their URLs. See [Pricing and limits](#pricing-and-limits) for the per-call count. Use it when the client needs images and already has an image model name from `list_models`.
 
 Input:
 

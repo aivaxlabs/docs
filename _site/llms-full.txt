@@ -1025,7 +1025,7 @@ The reranking request limit applies to the [reranking endpoint](https://docs.aiv
 
 Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
 
-If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan. Search cursors expire after 10 minutes without use.
 
 ### Data processing
 
@@ -1066,7 +1066,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
+Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. `count` generates 1 to 4 images per prompt. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
@@ -1083,7 +1083,7 @@ The `generate_image` tool accepts up to four public HTTP(S) reference image URLs
 | Concurrent Agentic Test runs | 1 | 4 | 6 | 8 |
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
-Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
+Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. Async generations are deleted 15 days after creation while pending or retrying, 1 hour after cancellation, and 90 days after completion. Each queued item accepts up to 16 tags of 1–64 characters and up to 4 webhook URLs; `timeout` allows 10 to 3,600 seconds per execution attempt and defaults to 3,600. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
 
 ### Agentic Test configuration
 
@@ -1103,7 +1103,7 @@ Each item can be up to 50 MB.
 
 ### Memory
 
-Each memory's content is limited to 10 KB.
+Each memory's content is limited to 10 KB. Memory search returns up to 10 results.
 
 ### Batch imports
 
@@ -1123,6 +1123,8 @@ Two limits apply to every session of the chat client, on all channels:
 |---|---|---|
 | `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
 | `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+
+Session lifetime (`expires`) accepts 600 seconds (10 minutes) through 7,776,000 seconds (90 days) and defaults to 3,600 seconds (one hour). See [Managing Chat Client Sessions](https://docs.aivax.net/docs/inference/chat-clients/managing-sessions.md).
 
 ### Collections MCP
 
@@ -1166,6 +1168,10 @@ These limits apply to every plan. See [Built-in tools and web search](#built-in-
 ### Provider endpoints
 
 Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens. See [Providers](https://docs.aivax.net/docs/partners/providers.md#pricing-and-limits) for the pricing tier schema.
+
+### Remote definition caching
+
+Remote instruction sources and MCP tool lists, server instructions, and remote skills are cached for 600 seconds by default; `cacheDuration` accepts 0 to 86,400 seconds. Protocol function sources are reused for up to 10 minutes and cannot be configured. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md#remote-definitions).
 
 ## Included daily subscription allowances
 
@@ -1424,11 +1430,12 @@ The price is approximate and depends on the selected engine. `InferenceHigh` cos
 
 ### Summarization
 
-Summarization is billed for the input tokens of each document. Output tokens are not billed.
+Summarization is billed for the input tokens of each document. Output tokens are billed only when the model that generates the summary charges for output tokens.
 
 | Description | Pricing |
 | --- | ---: |
-| Summarization input | **$0.04/M tokens** |
+| Summarization input | Rate of the model used |
+| Summarization output | Rate of the model used, when billed |
 
 ### Text segmentation
 
@@ -2002,7 +2009,7 @@ Use a cursor when the first page is not enough and you want the next slice of th
 
 Later pages keep the same order without additional embedding or reranking charges. With `includeSummary: true`, each request generates a new summary when the page has text, even if you reuse a cursor. Each summary counts as one document and is billed at the [summarization rate](https://docs.aivax.net/docs/data-processing/summarization.md#pricing-and-limits).
 
-A cursor expires after 10 minutes without use and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
+A cursor expires without use after the period in [RAG and collections limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#rag-and-collections) and then returns `410 Gone`; repeat the request without `cursor` to run the query again. A cursor sent with a different request body is rejected with `400 Bad Request`. To see more than `candidates` results, raise `candidates`.
 
 ## Find similar documents
 
@@ -3692,13 +3699,7 @@ This matters when you resend the full history: an image attached in the first tu
 
 ## Remote definitions
 
-AIVAX caches resources that a gateway fetches from your servers:
-
-| Resource | Default cache | Configurable |
-| --- | --- | --- |
-| [Remote instruction sources](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#instructions) | 600 seconds | 0 to 86,400 seconds per source |
-| [MCP](https://docs.aivax.net/docs/tools/mcp.md) tool lists, server instructions, and remote skills | 600 seconds | `cacheDuration`, 0 to 86,400 seconds |
-| [Protocol function sources](https://docs.aivax.net/docs/tools/protocol-functions.md) | 10 minutes | No |
+AIVAX caches resources that a gateway fetches from your servers. Default durations, configurable ranges, and the protocol source reuse period are listed in [Remote definition caching limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#remote-definition-caching).
 
 Tool calls are never cached: every MCP tool or protocol function call reaches your server.
 
@@ -5587,7 +5588,7 @@ The response contains:
 
 Anyone with the access key or the link can use the session. Give them only to the user who owns the conversation, and keep them out of logs.
 
-`expires` sets the session lifetime in seconds, counted from creation or refresh. It accepts 600 seconds (10 minutes) through 7,776,000 seconds (90 days) and defaults to 3,600 seconds (one hour).
+`expires` sets the session lifetime in seconds, counted from creation or refresh; see [Chat client sessions limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#chat-client-sessions) for the accepted range and default.
 
 ## Identify users with a tag
 
@@ -5740,7 +5741,11 @@ Use `context` to give the model material that belongs to the current turn only, 
 
 The parts are inserted at the beginning of the last user message of the conversation, before the user's own content. When a tool returned media in a previous step, the context still goes into the message written by the user, not the tool output.
 
-The context is disposable: it is never saved to the session history or to the stored conversation, even when `commit` is `true`, and it is not returned in `createdMessages`. Send it again on each request that needs it. Media parts follow the same rules as attachments in `prompt`: they are forwarded as multimodal content or converted to text according to the model and the gateway's multimodal settings, and that processing is billed as usual.
+The session does not keep `context` in its history or return it in `createdMessages`, even with `commit: true`. Send it again on each request that needs it.
+
+**Conversation logs are separate from session history.** When conversation logging is enabled, Conversations records `context` at the beginning of the last user message, even with `commit: false`. Anyone with access to that log can view or export it. Omit or redact content you do not want to appear in logs.
+
+Media parts follow the same rules as attachments in `prompt`: they are forwarded as multimodal content or converted to text according to the model and the gateway's multimodal settings, and that processing is billed as usual.
 
 `context` is the cache-friendly way to send changing information. Unlike `extraContext` and `instructions`, it does not change the system instructions, so the cached part of the conversation is kept up to the last user message. Like every other context field, it is sent to the model: do not include secrets or data the model should not see.
 
@@ -6580,6 +6585,8 @@ Use the judge opinions to identify the turn where the conversation improved, bec
 A test can run automatically from a standard five-field cron expression. For example, `*/15 * * * *` runs every 15 minutes.
 
 Scheduled runs use the same new-run quota as manual runs and direct evaluations. If the quota is exhausted when a test is due, no run is created.
+
+While the account is suspended, AIVAX does not create a scheduled run when a test becomes due, and a run that is already pending does not start. After the suspension ends, an overdue scheduled run can be created and pending runs can start.
 
 Disable scheduling when you want to preserve the test definition without creating new scheduled runs. Manual runs remain available from the test page.
 
@@ -8051,9 +8058,9 @@ Use the object form to tag the item, register webhooks, or change the timeout:
 | Field | Description |
 | --- | --- |
 | `enabled` | Set to `true` to queue the request. |
-| `tags` | Up to 16 labels, each 1–64 characters. Use them to find items later. |
-| `webhooks` | Up to 4 public HTTP or HTTPS URLs notified when the item is done. See [Webhooks](#webhooks). |
-| `timeout` | Seconds allowed for each execution attempt, from 10 to 3,600. The default is 3,600. |
+| `tags` | Labels used to find items later; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the count and length limits. |
+| `webhooks` | Public HTTP or HTTPS URLs notified when the item is done; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the URL limit. See [Webhooks](#webhooks). |
+| `timeout` | Seconds allowed for each execution attempt; see [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the accepted range and default. |
 
 `"async": true` is the same as `{ "enabled": true }`. Tags can also be sent as a top-level `async_tags` array.
 
@@ -8115,13 +8122,7 @@ Other outcomes are final:
 
 ### Retention
 
-Items are deleted automatically:
-
-| Item | Deleted |
-| --- | --- |
-| `pending` or `retrying` | 15 days after creation. |
-| `cancelled` | 1 hour after cancellation. |
-| `done` | 90 days after completion. |
+Items are deleted automatically after the retention periods in [Batch and Agentic Tests limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#batch-and-agentic-tests).
 
 Fetch and store the results you need before they expire.
 
@@ -8248,7 +8249,7 @@ Web pages are processed to remove markup and non-content elements. Document extr
 
 | Content | Supported formats | Extracted content |
 | --- | --- | --- |
-| Web pages | HTML, XHTML | Readable page content, such as articles, documentation, and product information, with markup and non-content elements removed. JavaScript and CSS are rendered before extraction. |
+| Web pages | HTML, XHTML | Readable page content, such as articles, documentation, and product information, with markup and non-content elements removed. Pages that load their main content with JavaScript may extract incompletely, so check the extracted text against the original page when the result looks empty or thin. |
 | Plain text and Markdown | TXT, Markdown | The document's text, including existing Markdown formatting. |
 | PDFs | PDF | Text from digital documents and OCR text from scanned pages. Mixed PDFs can combine direct text extraction with OCR where needed. |
 | Images containing text | PNG, JPEG, WebP, TIFF, BMP | Recognized text from screenshots, scanned documents, receipts, and other images with legible writing. |
@@ -8369,7 +8370,7 @@ Select an image-generation model available to the authenticated account. Model a
 When several models are available, compare them by capability:
 
 - **Reference images:** only some models accept `referenceImages`.
-- **Variations:** decide how many images you need per prompt; `count` accepts 1 to 4.
+- **Variations:** decide how many images you need per prompt; see [Image generation limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#image-generation) for the accepted `count` range.
 - **Wait time:** image requests on some models take a while. For those, send the request to `https://direct.inference.aivax.net` and raise your client timeout, as described in [long-running inference](https://docs.aivax.net/docs/overview.md#long-running-inference).
 
 ## Generate an image
@@ -9818,8 +9819,8 @@ Only memories belonging to the current user can be replaced or deleted. The form
 
 | Argument | Behavior |
 | --- | --- |
-| `query` | A text query for semantic search over the current user's memories. Returns up to 10 results. |
-| `filter` | A string using [AIVAX document filter syntax](https://docs.aivax.net/docs/rag/document-filters.md). Returns up to 10 matching memories, newest first. |
+| `query` | A text query for semantic search over the current user's memories. See [Memory limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#memory) for the result limit. |
+| `filter` | A string using [AIVAX document filter syntax](https://docs.aivax.net/docs/rag/document-filters.md). Returns matching memories, newest first; see [Memory limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#memory) for the result limit. |
 
 Each result contains `id`, `content`, `createdAt`, `updatedAt`, and `expiresAt` (`null` when the memory never expires). Expired memories are never returned. Use `query` to find meaning; use `filter` for exact text, metadata, or creation and update dates:
 
@@ -10343,7 +10344,7 @@ Protocol function sources let a gateway load its protocol functions from one or 
 
 You can use both in the same gateway. Function names must remain unique after inline functions, sourced functions, MCP tools, built-in tools, and raw tools are combined.
 
-Each source URL is an HTTP endpoint that returns a JSON object with a `functions` array. AIVAX fetches the source before each inference and converts each returned definition into a server-side tool. Definitions are reused for up to 10 minutes, so catalog changes can take that long to appear.
+Each source URL is an HTTP endpoint that returns a JSON object with a `functions` array. AIVAX fetches the source before each inference and converts each returned definition into a server-side tool. Definitions are reused for the period in [Remote definition caching limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#remote-definition-caching), so catalog changes can take that long to appear.
 
 <img src="/assets/diagrams/protocol-functions-2.drawio.svg">
 
@@ -11216,7 +11217,7 @@ AIVAX hosts this MCP server and performs the generations for the authenticated a
 With the tools enabled, a client can:
 
 - list available image or speech models;
-- generate one to four images from a prompt;
+- generate images from a prompt;
 - synthesize speech and receive an MP3 URL.
 
 ## Endpoint
@@ -11284,7 +11285,7 @@ These are the operations the server can expose. Call one when the client needs a
 
 `list_models` lists the models available for image generation or speech generation. Use it before a generation call when the agent needs a valid model name, a description, or pricing.
 
-Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts at most four references, but the provider may reject requests that exceed the model's limit.
+Each result includes the model's description and pricing. Image models also report an informational reference image limit; zero means references are not supported. The `generate_image` tool accepts a limited number of references (see [Pricing and limits](#pricing-and-limits)); the provider may reject requests that exceed the model's limit.
 
 Input:
 
@@ -11304,7 +11305,7 @@ The tool returns the model list as MCP text. Use the returned model name as the 
 
 ### `generate_image`
 
-`generate_image` creates one to four images from a prompt and returns their URLs. Use it when the client needs images and already has an image model name from `list_models`.
+`generate_image` creates images from a prompt and returns their URLs. See [Pricing and limits](#pricing-and-limits) for the per-call count. Use it when the client needs images and already has an image model name from `list_models`.
 
 Input:
 
@@ -12361,8 +12362,20 @@ Announced changes that take effect on a future date and may require action.
 Changes:
 
 - **Account — Security alerts do not suspend accounts.** AIVAX continues to send e-mail alerts and console notifications for unusual logins, API key use, and consumption spikes. These alerts no longer suspend your account; [review any activity you do not recognize](https://docs.aivax.net/docs/authentication.md#security-alerts).
-
 - **OAuth — Secure code exchange for verified providers.** Registered providers can exchange a single-use code on their server within 60 seconds instead of receiving an access token in the redirect. With permission and user consent, they can request additional protected account information through `AccountRole`, which reports `isAdmin` without granting administrative access; see [OAuth](https://docs.aivax.net/docs/oauth.md#verified-providers-exchange-a-code-for-the-token).
+
+## Monday, December 28th, 2026
+
+Breaking changes:
+
+- **Chat clients — Prompt context in conversation logs.** When conversation logging is enabled, [Send Prompt `context`](https://docs.aivax.net/docs/inference/chat-clients/web-client.md#add-disposable-context-to-the-last-user-message) now appears in Conversations and exports, even with `commit: false`. Omit or redact data that must stay out of logs; session history still excludes `context`.
+
+Fixes:
+
+- **Batch — Saved results.** Completed items keep their output and confidence score if a [batch workflow](https://docs.aivax.net/docs/inference/batch/workflows.md) takes longer to finish because of a temporary service error.
+- **RAG — Search terms.** For v1 [semantic searches](https://docs.aivax.net/docs/rag/semantic-search.md) and answer generation, an invalid `terms` field type returns `400 Bad Request`. Send a string or an array of strings.
+- **Account — CAPTCHA verification.** During registration and [OAuth authorization](https://docs.aivax.net/docs/oauth.md), a temporary verification outage returns `503 Service Unavailable`. Try again later.
+- **Inference — Response errors.** If the model service sends malformed JSON, [chat completions](https://docs.aivax.net/docs/inference/chat-completions/streaming.md) report a service error in an open stream or return `503 Service Unavailable` before the response starts.
 
 ## Sunday, December 27th, 2026
 

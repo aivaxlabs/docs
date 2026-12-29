@@ -46,13 +46,7 @@ This matters when you resend the full history: an image attached in the first tu
 
 ## Remote definitions
 
-AIVAX caches resources that a gateway fetches from your servers:
-
-| Resource | Default cache | Configurable |
-| --- | --- | --- |
-| [Remote instruction sources](https://docs.aivax.net/docs/inference/chat-completions/processing-pipeline.md#instructions) | 600 seconds | 0 to 86,400 seconds per source |
-| [MCP](https://docs.aivax.net/docs/tools/mcp.md) tool lists, server instructions, and remote skills | 600 seconds | `cacheDuration`, 0 to 86,400 seconds |
-| [Protocol function sources](https://docs.aivax.net/docs/tools/protocol-functions.md) | 10 minutes | No |
+AIVAX caches resources that a gateway fetches from your servers. Default durations, configurable ranges, and the protocol source reuse period are listed in [Remote definition caching limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#remote-definition-caching).
 
 Tool calls are never cached: every MCP tool or protocol function call reaches your server.
 

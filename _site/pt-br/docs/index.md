@@ -8,8 +8,6 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 - [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md)
 - [OAuth](https://docs.aivax.net/pt-br/docs/oauth.md)
 - [Ferramenta de linha de comando](https://docs.aivax.net/pt-br/docs/cli.md)
-- [Planos e Limites](https://docs.aivax.net/pt-br/docs/limits.md)
-- [Compartilhamento de Dados](https://docs.aivax.net/pt-br/docs/data-sharing.md)
 
 ## Preços
 
@@ -84,7 +82,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 ## Fundação Web
 
 - [Pesquisa na Web](https://docs.aivax.net/pt-br/docs/web-foundation/web-search.md)
-- [Buscar e fazer OCR](https://docs.aivax.net/pt-br/docs/web-foundation/fetch-and-ocr.md)
+- [Buscar e OCR](https://docs.aivax.net/pt-br/docs/web-foundation/fetch-and-ocr.md)
 
 ## Geração de mídia
 
@@ -105,7 +103,7 @@ Source: https://docs.aivax.net/pt-br/docs/index.html
 
 ## Ferramentas
 
-- [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md)
+- [Ferramentas Integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md)
 - [Suporte ao Protocolo de Contexto do Modelo (MCP)](https://docs.aivax.net/pt-br/docs/tools/mcp.md)
 - [Funções de Protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md)
 - [Sandboxing de Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md)

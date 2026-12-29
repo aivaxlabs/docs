@@ -10,7 +10,7 @@ Web pages are processed to remove markup and non-content elements. Document extr
 
 | Content | Supported formats | Extracted content |
 | --- | --- | --- |
-| Web pages | HTML, XHTML | Readable page content, such as articles, documentation, and product information, with markup and non-content elements removed. JavaScript and CSS are rendered before extraction. |
+| Web pages | HTML, XHTML | Readable page content, such as articles, documentation, and product information, with markup and non-content elements removed. Pages that load their main content with JavaScript may extract incompletely, so check the extracted text against the original page when the result looks empty or thin. |
 | Plain text and Markdown | TXT, Markdown | The document's text, including existing Markdown formatting. |
 | PDFs | PDF | Text from digital documents and OCR text from scanned pages. Mixed PDFs can combine direct text extraction with OCR where needed. |
 | Images containing text | PNG, JPEG, WebP, TIFF, BMP | Recognized text from screenshots, scanned documents, receipts, and other images with legible writing. |

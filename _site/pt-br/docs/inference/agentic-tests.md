@@ -2,7 +2,7 @@ Source: https://docs.aivax.net/pt-br/docs/inference/agentic-tests.html
 
 # Testes Agênticos
 
-Testes Agênticos avaliam como um AI Gateway se comporta ao longo de uma conversa completa e orientada a objetivos, em vez de classificar uma única resposta isolada. Em cada turno, o AIVAX:
+Testes Agênticos avaliam como um AI Gateway se comporta ao longo de uma conversa completa e orientada a objetivos, em vez de avaliar uma única resposta isolada. Em cada turno, a AIVAX:
 
 1. simula a próxima mensagem do usuário;
 2. a envia para o gateway selecionado;
@@ -10,11 +10,11 @@ Testes Agênticos avaliam como um AI Gateway se comporta ao longo de uma convers
 
 Você pode executar testes de duas maneiras: como [testes persistentes no painel](#persistent-tests-in-the-dashboard), com histórico, agendamentos e notificações, ou como avaliações efêmeras por meio de [execução direta via API](#direct-api-execution).
 
-Use Testes Agênticos para criar verificações de regressão repetíveis para suporte, vendas, integração, uso de ferramentas, RAG e outros fluxos de agentes com múltiplos turnos. Como um teste é executado por meio do AI Gateway configurado, ele exercita juntos o modelo, as instruções, as ferramentas, as habilidades, o conhecimento e as configurações de inferência do gateway.
+Use Testes Agênticos para criar verificações de regressão repetíveis para suporte, vendas, integração (onboarding), uso de ferramentas, RAG e outros fluxos de agentes com múltiplos turnos. Como um teste é executado por meio do AI Gateway configurado, ele exercita juntos o modelo, as instruções, as ferramentas, as habilidades, o conhecimento e as configurações de inferência do gateway.
 
 ## Testes persistentes no painel
 
-Abra **Testes Agênticos** no painel do AIVAX para criar e gerenciar casos de teste reutilizáveis. Um teste armazena:
+Abra **Testes Agênticos** no painel da AIVAX para criar e gerenciar casos de teste reutilizáveis. Um teste armazena:
 
 - o AI Gateway em teste;
 - um objetivo que descreve o resultado conversacional esperado e é compartilhado com o usuário simulado e o juiz;
@@ -68,7 +68,7 @@ O conteúdo remoto pode mudar entre execuções de teste e contribui para o uso.
 
 Um teste focado geralmente fornece resultados mais acionáveis do que um cenário amplo. Separe objetivos não relacionados em testes diferentes para que uma falha identifique o comportamento que regrediu.
 
-Siga [avaliação em múltiplos turnos para agentes de LLM com usuário simulado e juiz](https://aivax.net/blog/introducing-agentic-tests/) para definir objetivos observáveis, executar uma conversa simulada e inspecionar a recuperação, incluindo como um objetivo que vaza a resposta pode terminar em perda. Migrando testes do OpenAI Evals antes que ele seja encerrado? Consulte [alternativas ao OpenAI Evals e para onde vão os testes em múltiplos turnos](https://aivax.net/blog/openai-evals-shutdown-multi-turn-agent-tests/).
+Siga [avaliação em múltiplos turnos para agentes de LLM com usuário simulado e juiz](https://aivax.net/blog/introducing-agentic-tests/) para definir objetivos observáveis, executar uma conversa simulada e inspecionar a recuperação, incluindo como um objetivo que vaza a resposta pode terminar em perda. Migrando testes do OpenAI Evals antes que ele seja encerrado? Consulte [alternativas ao OpenAI Evals e para onde vão os testes de agentes em múltiplos turnos](https://aivax.net/blog/openai-evals-shutdown-multi-turn-agent-tests/).
 
 ### Hooks de validação
 
@@ -131,9 +131,9 @@ Cada hook recebe um envelope JSON compatível com worker:
 }
 ```
 
-A URL do hook deve ser uma URL pública HTTP ou HTTPS sem credenciais embutidas. Quando a conta possui uma chave de hook, o AIVAX também envia `X-Request-Nonce`; valide-o antes de confiar no payload. Solicitações de hook usam `POST` com `Content-Type: application/json`.
+A URL do hook deve ser uma URL pública HTTP ou HTTPS sem credenciais embutidas. Quando a conta possui uma chave de hook, a AIVAX também envia `X-Request-Nonce`; valide-a antes de confiar no payload. As solicitações de hook usam `POST` com `Content-Type: application/json`.
 
-As respostas do hook seguem a convenção de [worker](https://docs.aivax.net/pt-br/docs/inference/workers.md):
+As respostas de hook seguem a convenção de [worker](https://docs.aivax.net/pt-br/docs/inference/workers.md):
 
 - Qualquer resposta `2xx` continua a execução.
 - Uma resposta não-`2xx` ou uma falha na solicitação HTTP interrompe a execução imediatamente.
@@ -155,9 +155,9 @@ O inspetor de execução retém:
 - um timestamp para cada mensagem;
 - uso de tokens de prompt, prompt em cache e conclusão por mensagem;
 - cada opinião do juiz, incluindo seu raciocínio, pontuação, estado e valores de trajetória;
-- o resultado final da avaliação, informações de falha e o custo total cobrado da execução.
+- o resultado final da avaliação, informações de falha e o custo total cobrado pela execução.
 
-Use as opiniões do juiz para identificar o turno em que a conversa melhorou, ficou em risco, teve sucesso ou entrou em uma perda persistente. O detalhe da execução também pode ser exportado como JSON para revisão offline.
+Use as opiniões do juiz para identificar o turno em que a conversa melhorou, ficou em risco, teve sucesso ou entrou em perda persistente. O detalhe da execução também pode ser exportado como JSON para revisão offline.
 
 ### Agende testes recorrentes
 
@@ -165,15 +165,17 @@ Um teste pode ser executado automaticamente a partir de uma expressão cron padr
 
 Execuções agendadas usam a mesma cota de novas execuções que execuções manuais e avaliações diretas. Se a cota estiver esgotada quando um teste estiver programado, nenhuma execução é criada.
 
+Enquanto a conta estiver suspensa, a AIVAX não cria uma execução agendada quando um teste se torna devido, e uma execução que já está pendente não inicia. Após o término da suspensão, uma execução agendada em atraso pode ser criada e execuções pendentes podem iniciar.
+
 Desative o agendamento quando quiser preservar a definição do teste sem criar novas execuções agendadas. Execuções manuais permanecem disponíveis a partir da página do teste.
 
 ### Notificações de falha e recuperação
 
-Ative notificações de falha quando falhas repetidas de execução devem alertar o proprietário da conta. **Limiar de notificação** controla quantas execuções consecutivas no estado `failed` são necessárias antes que o AIVAX envie um alerta. O padrão é `1`.
+Ative notificações de falha quando falhas repetidas de execução devem alertar o proprietário da conta. **Limiar de notificação** controla quantas execuções consecutivas no estado `failed` são necessárias antes que a AIVAX envie um alerta. O padrão é `1`.
 
 Essas notificações acompanham erros de execução, não falhas comportamentais de teste. Uma execução no estado `succeeded` foi concluída sem erro de execução, mas seu resultado comportamental ainda pode ser `loss` ou `incomplete`. Esses resultados não contam para o limiar de notificação de falha.
 
-Quando a **Notificação de recuperação** está ativada, o AIVAX também notifica a conta após uma execução ser concluída com sucesso após falhas de execução consecutivas suficientes para atingir o limiar configurado. Uma execução concluída com sucesso redefine o contador de falhas consecutivas, mesmo que seu resultado comportamental seja `loss` ou `incomplete`. Portanto, recuperação significa que a execução se recuperou, não que o assistente passou nas verificações comportamentais.
+Quando a **notificação de recuperação** está ativada, a AIVAX também notifica a conta após uma execução ser concluída com sucesso após falhas de execução consecutivas suficientes para atingir o limiar configurado. Uma execução concluída com sucesso redefine o contador de falhas consecutivas, mesmo que seu resultado comportamental seja `loss` ou `incomplete`. Portanto, recuperação significa que a execução se recuperou, não que o assistente passou nas verificações comportamentais.
 
 ### Retenção
 
@@ -188,17 +190,17 @@ Essas configurações controlam a conversa simulada e o juiz. Testes persistente
 | `validation_criteria` | `null` | String, parte de mensagem ou lista de partes de mensagem | Requisitos opcionais fornecidos apenas ao juiz. Eles não orientam o usuário simulado nem o gateway em teste. |
 | `resources` | `[]` | Objetos `{ "type", "data", "visibility" }` | Contexto adicional. `visibility` seleciona os destinatários: `Internal` (padrão) para o usuário simulado e o juiz, `Gateway` apenas para o gateway em teste ou `Both`. Use `Text` para `data` literal ou `RemoteResource` para conteúdo recuperado da URL em `data`. |
 | `hooks` | `[]` | Objetos `{ "event", "url" }` | Callbacks externos para execuções persistidas. Eventos suportados são `before-test`, `after-test`, `before-inference`, `after-inference` e `context-changed`; `before-inference` e `after-inference` exigem um AI Gateway. |
-| `profile` | `medium` | `low`, `medium`, `high`, `fast` | Seleciona a camada de capacidade e preço usada pelo usuário simulado e pelo juiz. `fast` é um perfil opcional, apenas texto: o usuário simulado corresponde a `low`, enquanto o juiz usa `@langchain/raven-1` e retorna um resumo numérico conciso de `goal_reached`, `trajectory` e `irrecoverable` em `reasoning`, não uma explicação em texto livre. Ele preserva o mesmo contrato de pontuação e resultado. Use outro perfil quando o juiz precisar interpretar conteúdo não textual. Esta configuração não substitui o modelo configurado no gateway em teste. |
+| `profile` | `medium` | `low`, `medium`, `high`, `fast` | Seleciona o nível de capacidade e preço usado pelo usuário simulado e pelo juiz. `fast` é um perfil opcional, apenas texto: o usuário simulado corresponde a `low`, enquanto o juiz usa `@langchain/raven-1` e retorna um resumo numérico conciso de `goal_reached`, `trajectory` e `irrecoverable` em `reasoning`, não uma explicação em texto livre. Ele preserva o mesmo contrato de pontuação e resultado. Use outro perfil quando o juiz precisar interpretar conteúdo não textual. Esta configuração não substitui o modelo configurado no gateway em teste. |
 | `max_turns` | `10` | `2`–`64` | Número máximo de turnos do usuário simulado antes do término da execução. |
 | `minimum_turns` | `1` | `1`–`63`, menor que `max_turns` | Primeiro turno em que o usuário simulado pode receber a opção de encerrar a conversa. |
-| `allow_user_exit` | `true` | Booleano | Quando ativado, o prompt do usuário simulado expõe o token de saída da conversa a partir de `minimum_turns`. Quando desativado, essa opção é omitida de cada prompt do usuário simulado. |
+| `allow_user_exit` | `true` | Booleano | Quando ativado, o prompt do usuário simulado expõe o token de saída da conversa a partir de `minimum_turns`. Quando desativado, essa opção é omitida de todos os prompts do usuário simulado. |
 | `judge_start_turn` | `1` | `1`–`63`, menor que `max_turns` | Primeiro turno avaliado pelo juiz. O turno final é sempre avaliado. |
 | `loss_threshold` | `0.2` | `0.01`–`0.99` | Limite usado para identificar uma trajetória persistentemente sem sucesso. |
 | `base_threshold` | `0.9` | `0.01`–`0.99` | Pontuação a partir da qual o objetivo é considerado alcançado. Deve ser maior que `loss_threshold`, com mais de `0.1` entre eles. |
 | `user_sampling.top_k` | `0.4` | `0`–`2` | Controla quantas características de comunicação amostradas orientam o usuário simulado. Valores maiores aumentam a variação. |
-| `user_sampling.max_decay` | `0.02` | `0`–`1` | Controla como as características de usuário amostradas podem mudar entre turnos. |
+| `user_sampling.max_decay` | `0.02` | `0`–`1` | Controla como as características amostradas do usuário podem mudar entre turnos. |
 
-Orientações de ajuste:
+Orientação de ajuste:
 
 - **`max_turns`**: reduza-o para verificações de regressão rápidas e limitadas; aumente-o para fluxos que naturalmente exigem descoberta ou várias chamadas de ferramenta.
 - **`minimum_turns` e `judge_start_turn`**: cada um deve ser menor que `max_turns`; caso contrário, são independentes. `minimum_turns` controla apenas quando o usuário simulado vê sua opção de saída e não atrasa as decisões do juiz.
@@ -216,7 +218,7 @@ Novas execuções por minuto e execuções simultâneas por conta dependem do pl
 
 Use o endpoint de avaliação direta quando uma aplicação precisar executar um teste efêmero e consumir seus eventos imediatamente como um fluxo Server-Sent Events (SSE). Uma execução direta **não** cria um caso de teste persistente nem uma execução no painel.
 
-Autentique com uma chave de API privada do AIVAX, envie `Accept: text/event-stream` e mantenha a chave em um backend confiável. Não exponha uma chave privada em código de navegador ou em um pacote de aplicação distribuído.
+Autentique-se com uma chave de API privada da AIVAX, envie `Accept: text/event-stream` e mantenha a chave em um backend confiável. Não exponha uma chave privada em código de navegador ou em um pacote de aplicação distribuído.
 
 Cada avaliação direta consome uma unidade da mesma cota de novas execuções que execuções persistidas. Se a cota for excedida, a solicitação retorna HTTP 429 antes da abertura do fluxo SSE, portanto verifique o status HTTP antes de processar eventos. Consulte [Preços e limites](#pricing-and-limits).
 
@@ -300,7 +302,7 @@ Roteie mensagens por `event.type` e concatene os trechos de conteúdo transmitid
 
 - **`chat.assistant_message.tool_call`** — Informa uma chamada de ferramenta do assistente, incluindo seu ID, nome e argumentos.
 
-- **`chat.assistant_message.tool_result`** — Informa um resultado de ferramenta, incluindo o ID da chamada associada, nome e conteúdo.
+- **`chat.assistant_message.tool_result`** — Informa um resultado de ferramenta, incluindo o ID da chamada associado, nome e conteúdo.
 
 - **`chat.assistant_message.content`** — Transmite um trecho de conteúdo da resposta do assistente. Concatene trechos consecutivos na ordem de chegada.
 
@@ -317,7 +319,7 @@ Roteie mensagens por `event.type` e concatene os trechos de conteúdo transmitid
 
 - **`chat.judge.turn_analysis_start`** — Marca o início de uma avaliação contra o objetivo e quaisquer critérios de validação apenas para o juiz (`data: {}`).
 
-- **`chat.judge.turn_analysis_result_ready`** — Retorna o raciocínio do juiz, a pontuação normalizada, o estado atual, as medições de trajetória e a decisão de continuação. `score` varia de `0.001` a `0.999`; `pass` é falso apenas após uma perda persistente ser estabelecida.
+- **`chat.judge.turn_analysis_result_ready`** — Retorna o raciocínio do juiz, a pontuação normalizada, o estado atual, as medidas de trajetória e a decisão de continuação. `score` varia de `0.001` a `0.999`; `pass` é falso apenas após o estabelecimento de uma perda persistente.
 
   ```json
   {
@@ -388,14 +390,14 @@ Roteie mensagens por `event.type` e concatene os trechos de conteúdo transmitid
 
 ### Estados e resultados do juiz
 
-O estado do juiz pode ser `active`, `at_risk`, `success` ou `loss`. Um turno fraco não reprova imediatamente uma conversa recuperável: a pontuação baixa e a trajetória cumulativa devem permanecer em ou abaixo do limiar de perda configurado durante as avaliações consecutivas exigidas.
+O estado do juiz pode ser `active`, `at_risk`, `success` ou `loss`. Um turno fraco não reprova imediatamente uma conversa recuperável: a pontuação baixa e a trajetória cumulativa devem permanecer em ou abaixo do limiar de perda configurado pelas avaliações consecutivas exigidas.
 
 Os resultados finais são:
 
 | Resultado | Significado |
 | --- | --- |
 | `success` | O juiz alcançou `base_threshold`. Uma saída permitida do usuário simulado aciona o julgamento, mas não aprova o teste por si só; sem o limiar, o resultado é `incomplete`. |
-| `loss` | A pontuação e a trajetória cumulativa permaneceram em ou abaixo de `loss_threshold` durante os turnos julgados consecutivos exigidos. |
+| `loss` | A pontuação e a trajetória cumulativa permaneceram em ou abaixo de `loss_threshold` pelos turnos julgados consecutivos exigidos. |
 | `incomplete` | A conversa esgotou `max_turns` sem alcançar sucesso ou uma perda persistente. |
 | `interrupted` | Uma regra de validação interrompeu a avaliação antes de sua conclusão. |
 

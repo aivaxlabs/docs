@@ -2,40 +2,40 @@ Source: https://docs.aivax.net/pt-br/docs/tools/builtin-tools.html
 
 # Ferramentas Integradas
 
-As ferramentas integradas são recursos mantidos pela AIVAX, como busca na web, leitura de URLs, execução de código, memória e geração de arquivos, que você pode habilitar para um modelo sem precisar escrever seu próprio callback. Você pode combiná-las com suas próprias [funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) e ferramentas [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md).
+Ferramentas integradas são recursos mantidos pela AIVAX, como busca na web, leitura de URL, execução de código, memória e geração de arquivos, que você pode habilitar para um modelo sem escrever seu próprio callback. Você pode combiná-las com suas próprias ferramentas de [funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) e ferramentas [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md).
 
-Algumas ferramentas possuem cobranças de uso. Consulte [Preços e limites](#precos-e-limites) antes de habilitá-las em um fluxo de produção.
+Algumas ferramentas têm custos de uso. Consulte [Preços e limites](#pricing-and-limits) antes de habilitar em um fluxo de trabalho de produção.
 
 O modelo decide qual ferramenta chamar e quais argumentos enviar.
 
 ## Como Escolher e Combinar Ferramentas
 
-Habilite apenas as ferramentas necessárias para o seu caso de uso. Cada ferramenta adiciona uma decisão para o modelo, e ferramentas semelhantes habilitadas juntas podem levar a escolhas redundantes ou ruins. Comece com o menor conjunto possível que resolva o caso de uso e escreva instruções claras sobre quando usar cada uma.
+Habilite apenas as ferramentas de que seu caso de uso precisa. Cada ferramenta adiciona uma decisão para o modelo, e ferramentas semelhantes habilitadas juntas podem levar a escolhas redundantes ou ruins. Comece com o menor conjunto que resolve o caso de uso e escreva instruções claras sobre quando usar cada uma.
 
-Escolha cada ferramenta com base no tipo de necessidade que ela cobre:
+Escolha cada ferramenta pelo tipo de necessidade que ela cobre:
 
-- `WebSearch`: a resposta depende de informações públicas, recentes ou mutáveis.
-- `OpenUrl`: o usuário já forneceu uma URL e deseja que o assistente analise esse conteúdo específico.
+- `WebSearch`: a resposta depende de informações públicas, recentes ou em mudança.
+- `OpenUrl`: o usuário já forneceu uma URL e quer que o assistente analise esse conteúdo específico.
 - `Code`: cálculos, transformações de dados e pequenas tarefas algorítmicas.
-- `Request`: o modelo deve chamar uma API HTTP com um método, cabeçalhos ou corpo específicos.
-- `Remember`: apenas em clientes de chat ou chamadas com um usuário identificável, pois as ferramentas de memória armazenam e recuperam informações persistentes para esse usuário.
+- `Request`: o modelo deve chamar uma API HTTP com um método, cabeçalho ou corpo específico.
+- `Remember`: apenas em clientes de chat ou chamadas com um usuário identificável, porque as ferramentas de memória armazenam e recuperam informações persistentes para esse usuário.
 
-Trate as ferramentas de geração (imagem, documento e página da web) como ações de saída. Elas fazem mais do que melhorar uma resposta: elas criam artefatos que são hospedados ou anexados à conversa. Diga ao modelo quando gerar um artefato e quando responder em texto. No suporte, por exemplo, um documento se adequa a uma cotação, proposta ou resumo formal; uma página da web se adequa a um relatório visual; uma imagem se adequa à ideação criativa. Quando o usuário pede apenas uma explicação, o texto simples geralmente é suficiente.
+Trate ferramentas de geração (imagem, documento e página web) como ações de saída. Elas fazem mais do que melhorar uma resposta: criam artefatos hospedados ou anexados à conversa. Informe ao modelo quando gerar um artefato e quando responder em texto. No suporte, por exemplo, um documento se encaixa em uma cotação, proposta ou resumo formal; uma página web se encaixa em um relatório visual; uma imagem se encaixa em ideação criativa. Quando o usuário pede apenas uma explicação, texto simples geralmente é suficiente.
 
 Você pode habilitar ferramentas em dois lugares:
 
-- **Na solicitação**, através de `builtin_tools`. O aplicativo chamador escolhe a lista para cada inferência. Use isso para testes, rotinas internas e fluxos onde o aplicativo precisa realmente escolher ferramentas dinamicamente.
-- **No [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md)**. A lista é centralizada e pode ser combinada com habilidades, workers, MCP, funções de protocolo e shell. Prefira o gateway para políticas permanentes de produção, pois ele impede que diferentes clientes habilitem ferramentas diferentes sem controle.
+- **Na solicitação**, por meio de `builtin_tools`. A aplicação chamadora escolhe a lista para cada inferência. Use para testes, rotinas internas e fluxos em que a aplicação realmente precisa escolher ferramentas dinamicamente.
+- **No [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md)**. A lista é centralizada e pode ser combinada com skills, workers, MCP, funções de protocolo e shell. Prefira o gateway para políticas permanentes de produção, porque ele evita que diferentes clientes habilitem ferramentas diferentes sem controle.
 
-Os valores em `builtin_tools.tools` são sinalizadores de configuração, como `WebSearch`, `Code` e `OpenUrl`. O modelo vê nomes de função em tempo de execução, como `web_search`, `evaluate_code` e `open_url`. Use os nomes de função em tempo de execução ao configurar listas de permissão para ferramentas de habilidade ou ferramentas de shell.
+Os valores em `builtin_tools.tools` são flags de configuração como `WebSearch`, `Code` e `OpenUrl`. O modelo vê nomes de função em tempo de execução como `web_search`, `evaluate_code` e `open_url`. Use nomes de função em tempo de execução ao configurar listas de permissão de ferramentas de skill ou listas de permissão de ferramentas de shell.
 
 ## Data e Hora Atuais
 
-Habilite `DateTime` para expor `get_date_time`. Esta ferramenta não recebe argumentos e lê a hora atual quando é chamada. Ela retorna a data, hora, dia da semana, fuso horário, deslocamento UTC e um carimbo de data/hora ISO 8601.
+Habilite `DateTime` para expor `get_date_time`. Esta ferramenta não recebe argumentos e lê a hora atual quando é chamada. Ela retorna a data, a hora, o dia da semana, o fuso horário, o deslocamento UTC e um carimbo de data/hora ISO 8601.
 
-A ferramenta relata o fuso horário do gateway, definido no `parameters.timeZone` do gateway com um identificador IANA. O padrão é `America/Sao_Paulo`. No painel, edite **Fuso horário** em **Data e hora** na aba **Parâmetros + Ajuste** do gateway. Ferramentas de agendamento e a ferramenta Bash usam o mesmo fuso.
+A ferramenta relata o fuso horário do gateway, definido nos `parameters.timeZone` do gateway com um identificador IANA. O padrão é `America/Sao_Paulo`. No painel, edite **Fuso horário** em **Data e hora** na aba **Parâmetros + Ajuste** do gateway. As ferramentas de agendamento e a ferramenta Bash usam a mesma zona.
 
-Para usar outro fuso para uma única solicitação para `/v1/chat/completions`, envie `time_zone`, como `"time_zone": "Asia/Tokyo"`. Fluxos de trabalho em lote usam o fuso horário do AI Gateway em que são executados, ou `America/Sao_Paulo` quando nomeiam um modelo diretamente.
+Para usar outra zona em uma única solicitação para `/v1/chat/completions`, envie `time_zone`, como `"time_zone": "Asia/Tokyo"`. Fluxos de trabalho em lote usam o fuso horário do AI Gateway em que são executados, ou `America/Sao_Paulo` quando nomeiam um modelo diretamente.
 
 Ativação via `builtin_tools`:
 
@@ -45,7 +45,7 @@ Ativação via `builtin_tools`:
 }
 ```
 
-Para um gateway salvo, inclua `DateTime` em `parameters.sentinelOptions.enabledFunctions`. Para um fluxo de trabalho Batch, use `enabledTools.enabledFunctions`.
+Para um gateway salvo, inclua `DateTime` em `parameters.sentinelOptions.enabledFunctions`. Para um fluxo de trabalho em Batch, use `enabledTools.enabledFunctions`.
 
 Exemplo de resultado da ferramenta:
 
@@ -60,18 +60,18 @@ Exemplo de resultado da ferramenta:
 }
 ```
 
-A data usa `yyyy-MM-dd`, a hora usa 24 horas `HH:mm:ss` e os nomes dos dias da semana são retornados em inglês.
+A data usa `yyyy-MM-dd`, a hora usa o formato de 24 horas `HH:mm:ss`, e os nomes dos dias da semana são retornados em inglês.
 
 ## Busca na Internet
 
-Habilite `WebSearch` para permitir que o modelo pesquise na internet por informações específicas ou em tempo real, como clima, notícias ou resultados de jogos.
+Habilite `WebSearch` para permitir que o modelo pesquise na internet informações específicas ou em tempo real, como previsão do tempo, notícias ou resultados de jogos.
 
-Você pode escolher entre dois modos de pesquisa no painel:
+Você pode escolher entre dois modos de busca no painel:
 
-- **Completo**: insere resultados individuais no contexto da conversa. O conteúdo fornecido para cada resultado pode variar; use [OpenUrl](#contexto-de-url) para ler uma página quando necessário.
+- **Completo**: insere resultados individuais no contexto da conversa. O conteúdo fornecido para cada resultado pode variar; use [OpenUrl](#url-context) para ler uma página quando necessário.
 - **Resumido**: insere um resumo gerado por IA dos resultados.
 
-O modo `Completo` pode fornecer resultados mais precisos, mas pode consumir mais tokens de entrada. Consulte [Preços e limites](#precos-e-limites) antes de habilitar a busca na internet em produção.
+O modo `Completo` pode fornecer resultados mais precisos, mas pode consumir mais tokens de entrada. Consulte [Preços e limites](#pricing-and-limits) antes de habilitar a busca na internet em produção.
 
 > [!NOTE]
 >
@@ -93,9 +93,9 @@ Ativação via `builtin_tools`:
 
 ## Execução de Código
 
-Habilite `Code` para permitir que o modelo execute JavaScript e inspecione o resultado. Use-o para expressões matemáticas e outros problemas que são mais fáceis de resolver com código do que com texto.
+Habilite `Code` para permitir que o modelo execute JavaScript e inspecione o resultado. Use para expressões matemáticas e outros problemas que são mais fáceis de resolver com código do que com texto.
 
-O código é executado em um ambiente JavaScript protegido. Destina-se a cálculos e pequenas transformações, não para E/S de arquivos, acesso à rede ou importação de scripts externos.
+O código é executado em um ambiente JavaScript protegido. Ele se destina a cálculos e pequenas transformações, não a E/S de arquivos, acesso à rede ou importação de scripts externos.
 
 Ativação via `builtin_tools`:
 
@@ -113,9 +113,9 @@ Ativação via `builtin_tools`:
 
 Habilite `OpenUrl` para permitir que o modelo leia o conteúdo de URLs e links fornecidos pelo usuário.
 
-A ferramenta envia uma solicitação `GET` simples ao destino; ela não faz raspagem (crawling). Alguns sites bloqueiam o acesso automatizado.
+A ferramenta envia uma solicitação `GET` simples ao destino; não faz crawling. Alguns sites bloqueiam o acesso automatizado.
 
-Páginas HTML são reduzidas ao seu texto puro, outros textos são lidos conforme estão, e arquivos, como documentos, são convertidos para texto quando possível.
+Páginas HTML são reduzidas ao seu texto simples, outros textos são lidos como estão, e arquivos como documentos são convertidos em texto quando possível.
 
 Ativação via `builtin_tools`:
 
@@ -131,16 +131,16 @@ Ativação via `builtin_tools`:
 
 ## Memória
 
-Habilite `Remember` quando o assistente precisar salvar informações entre conversas e recuperá-las quando relevante. Ele expõe exatamente duas ferramentas: `memory_save` e `memory_search`.
+Habilite `Remember` quando o assistente precisar salvar informações entre conversas e recuperá-las quando relevante. Ela expõe exatamente duas ferramentas: `memory_save` e `memory_search`.
 
-Ambas as ferramentas exigem um usuário identificado: defina um `tag` estável em um [cliente de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md#identify-users-with-a-tag) ou `$.user` em uma solicitação de chat/completions. Sem esse identificador, as ferramentas retornam um erro. As buscas de memória são automaticamente restritas ao usuário atual. Cada memória registra o gateway que a salvou, e `parameters.builtinFunctionsOptions.allowSharedMemory` controla a visibilidade:
+Ambas as ferramentas exigem um usuário identificado: defina uma `tag` estável em um [cliente de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md#identify-users-with-a-tag), ou `$.user` em uma solicitação chat/completions. Sem esse identificador, as ferramentas retornam um erro. As buscas de memória são automaticamente restritas ao usuário atual. Cada memória registra o gateway que a salvou, e `parameters.builtinFunctionsOptions.allowSharedMemory` controla a visibilidade:
 
 | `allowSharedMemory` | Comportamento |
 | --- | --- |
-| `true` (padrão) | O gateway lê, substitui e exclui as memórias do usuário salvas por qualquer gateway na conta. |
-| `false` | O gateway apenas lê, substitui e exclui as memórias do usuário que ele mesmo salvou. |
+| `true` (padrão) | O gateway lê, substitui e exclui as memórias do usuário salvas por qualquer gateway da conta. |
+| `false` | O gateway só lê, substitui e exclui as memórias do usuário que ele mesmo salvou. |
 
-No painel, esta é a opção **Visibilidade da Memória** nas configurações de ferramentas do gateway. Memórias salvas fora de um gateway salvo são visíveis apenas para gateways com memória compartilhada.
+No painel, esta é a opção **Visibilidade da memória** nas configurações de ferramentas do gateway. Memórias salvas fora de um gateway salvo são visíveis apenas para gateways com memória compartilhada.
 
 Ativação via `builtin_tools`:
 
@@ -152,11 +152,11 @@ Ativação via `builtin_tools`:
 }
 ```
 
-As memórias **não são adicionadas automaticamente às instruções do sistema**. Diga ao modelo quando chamar `memory_search`, como antes de responder a uma pergunta sobre uma preferência salva.
+As memórias **não são adicionadas automaticamente às instruções do sistema**. Informe ao modelo quando chamar `memory_search`, como antes de responder a uma pergunta sobre uma preferência salva.
 
 ### Salvar, Substituir ou Excluir uma Memória
 
-`memory_save(id?, content?, expiresInDays?)` combina criação, substituição e exclusão. `id` é o ID da memória; `content` é o texto a ser salvo, dentro do limite de tamanho da memória em [Preços e limites](#precos-e-limites); `expiresInDays` é um número inteiro opcional de dias, de 1 a 365, após o qual a memória é excluída automaticamente.
+`memory_save(id?, content?, expiresInDays?)` combina criação, substituição e exclusão. `id` é o ID da memória; `content` é o texto a ser salvo, dentro do limite de tamanho da memória em [Preços e limites](#pricing-and-limits); `expiresInDays` é um número inteiro opcional de dias, de 1 a 365, após o qual a memória é excluída automaticamente.
 
 | Argumentos | Resultado |
 | --- | --- |
@@ -166,72 +166,72 @@ As memórias **não são adicionadas automaticamente às instruções do sistema
 | Apenas `id` | Exclui essa memória. |
 | `id` e `content` ambos omitidos ou `null` | Retorna um erro. |
 
-Apenas memórias pertencentes ao usuário atual podem ser substituídas ou excluídas. As antigas ferramentas `memory_update`, `memory_remove` e `memory_clear` não estão mais disponíveis; use `memory_save` em vez disso.
+Apenas memórias pertencentes ao usuário atual podem ser substituídas ou excluídas. As antigas ferramentas `memory_update`, `memory_remove` e `memory_clear` não estão mais disponíveis; use `memory_save`.
 
 ### Pesquisar Memórias
 
-`memory_search(query?, filter?)` requer **exatamente um** argumento: `query` ou `filter`. Enviar ambos, ou nenhum, retorna um erro.
+`memory_search(query?, filter?)` exige **exatamente um** argumento: `query` ou `filter`. Enviar ambos, ou nenhum, retorna um erro.
 
 | Argumento | Comportamento |
 | --- | --- |
-| `query` | Uma consulta de texto para busca semântica sobre as memórias do usuário atual. Retorna até 10 resultados. |
-| `filter` | Uma string usando a [sintaxe de filtro de documentos AIVAX](https://docs.aivax.net/pt-br/docs/rag/document-filters.md). Retorna até 10 memórias correspondentes, das mais recentes para as mais antigas. |
+| `query` | Uma consulta de texto para busca semântica nas memórias do usuário atual. Consulte [Limites de memória](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#memory) para o limite de resultados. |
+| `filter` | Uma string usando a [sintaxe de filtro de documentos AIVAX](https://docs.aivax.net/pt-br/docs/rag/document-filters.md). Retorna memórias correspondentes, da mais recente à mais antiga; consulte [Limites de memória](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#memory) para o limite de resultados. |
 
 Cada resultado contém `id`, `content`, `createdAt`, `updatedAt` e `expiresAt` (`null` quando a memória nunca expira). Memórias expiradas nunca são retornadas. Use `query` para encontrar significado; use `filter` para texto exato, metadados ou datas de criação e atualização:
 
 | Objetivo | `filter` |
 | --- | --- |
-| Criado nos últimos 7 dias | `createdAt >= now-7d` |
-| Alterado nas últimas 24 horas | `updatedAt >= now-24h` |
-| Criado em outubro de 2026 | `createdAt >= "2026-10-01" and createdAt < "2026-11-01"` |
-| Não atualizado há 90 dias, por exemplo, candidatos obsoletos para revisão | `updatedAt < now-90d` |
-| Menciona um aniversário e foi criado nos últimos 30 dias | `content contains "birthday" and createdAt >= now-30d` |
-| Salvo em uma conversa específica | `metadata.conversation_token = "<token da conversa>"` |
+| Criadas nos últimos 7 dias | `createdAt >= now-7d` |
+| Alteradas nas últimas 24 horas | `updatedAt >= now-24h` |
+| Criadas em outubro de 2026 | `createdAt >= "2026-10-01" and createdAt < "2026-11-01"` |
+| Não atualizadas há 90 dias, por exemplo, candidatas obsoletas para revisão | `updatedAt < now-90d` |
+| Mencionam um aniversário e foram criadas nos últimos 30 dias | `content contains "birthday" and createdAt >= now-30d` |
+| Salvas em uma conversa específica | `metadata.conversation_token = "<conversation token>"` |
 
-Para saber como as datas sem deslocamento são interpretadas, consulte [Filtros de Documentos — Datas](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#dates).
+Para saber como datas sem deslocamento são interpretadas, consulte [Filtros de documentos — Datas](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#dates).
 
 ### Armazenamento e Gerenciamento
 
-As memórias são documentos na coleção RAG `@memories` na sua conta AIVAX. A coleção é criada automaticamente no primeiro salvamento. O conteúdo de cada documento é o texto da memória, e seus metadados identificam o usuário e a conversa de origem:
+Memórias são documentos na coleção RAG `@memories` da sua conta AIVAX. A coleção é criada automaticamente no primeiro salvamento. O conteúdo de cada documento é o texto da memória, e seus metadados identificam o usuário e a conversa de origem:
 
 ```json
 {
-    "external_user_id": "<tag do usuário>",
-    "conversation_token": "<token da conversa>",
-    "gateway_id": "<ID do gateway>",
+    "external_user_id": "<user tag>",
+    "conversation_token": "<conversation token>",
+    "gateway_id": "<gateway ID>",
     "expires_at": 1791580376
 }
 ```
 
-`gateway_id` é `null` quando a memória não foi salva por um gateway salvo, e `expires_at` é um timestamp Unix em segundos, ou `null` quando a memória nunca expira. Memórias novas ou atualizadas tornam-se pesquisáveis em alguns segundos.
+`gateway_id` é `null` quando a memória não foi salva por um gateway salvo, e `expires_at` é um carimbo de data/hora Unix em segundos, ou `null` quando a memória nunca expira. Novas memórias ou memórias atualizadas se tornam pesquisáveis em poucos segundos.
 
-Memórias expiradas são ocultadas da `memory_search` e removidas automaticamente. Memórias sem expiração são mantidas até serem excluídas. Inspecione e gerencie memórias nas páginas Coleções e Documentos do painel ou através das [APIs de Coleções e Documentos](https://docs.aivax.net/pt-br/docs/rag/collections.md). **Excluir a coleção `@memories` apaga todas as memórias de todos os usuários na conta**; a coleção é recriada no próximo salvamento.
+Memórias expiradas são ocultadas de `memory_search` e removidas automaticamente. Memórias sem expiração são mantidas até serem excluídas. Inspecione e gerencie memórias nas páginas Coleções e Documentos do painel ou por meio das [APIs de Coleções e Documentos](https://docs.aivax.net/pt-br/docs/rag/collections.md). **Excluir a coleção `@memories` apaga as memórias de todos os usuários da conta**; a coleção é recriada no próximo salvamento.
 
-A restrição automática de usuário aplica-se apenas às ferramentas de memória. Ao gerenciar a coleção diretamente, use `metadata.external_user_id` para selecionar os registros do usuário pretendido e preservar os metadados do usuário.
+A restrição automática de usuário se aplica apenas às ferramentas de memória. Ao gerenciar a coleção diretamente, use `metadata.external_user_id` para selecionar os registros do usuário pretendido e preserve os metadados do usuário.
 
-### Faturamento, Limites e Erros
+### Cobrança, Limites e Erros
 
-A memória não possui cobrança separada de ferramenta; consulte [Preços e limites](#precos-e-limites). Ambas as ferramentas de memória usam os [limites de taxa RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md#precos-e-limites) da conta. Se a conta não tiver saldo ou atingir um limite de taxa, a ferramenta retorna um erro ao modelo. Instrua o modelo a relatar a falha em vez de afirmar que salvou ou recuperou informações.
+A memória não tem cobrança separada de ferramenta; consulte [Preços e limites](#pricing-and-limits). Ambas as ferramentas de memória usam os limites de taxa de RAG da conta](https://docs.aivax.net/pt-br/docs/rag/collections.md#pricing-and-limits). Se a conta não tiver saldo ou atingir um limite de taxa, a ferramenta retorna um erro ao modelo. Instrua o modelo a relatar a falha em vez de afirmar que salvou ou recuperou informações.
 
-### Migração de Antigas Ferramentas de Memória e Calendário
+### Migração das Antigas Ferramentas de Memória e Calendário
 
-As memórias não expiradas existentes foram movidas para a coleção `@memories` de cada conta, mantendo seus IDs, identificadores de usuário, datas de criação e datas de expiração. Gateways com memória privada não os veem, porque as memórias migradas não pertencem a nenhum gateway.
+Memórias não expiradas existentes foram movidas para a coleção `@memories` de cada conta, mantendo seus IDs, identificadores de usuário, datas de criação e datas de expiração. Gateways com memória privada não as veem, porque memórias migradas não pertencem a nenhum gateway.
 
-A ferramenta integrada `Calendar` foi removida. Solicitações que ainda incluem `Calendar` em `builtin_tools.tools` falham: remova-a de suas solicitações. Lembretes de calendário existentes foram migrados para memórias de texto.
+A ferramenta integrada `Calendar` foi removida. Solicitações que ainda incluem `Calendar` em `builtin_tools.tools` falham: remova-a das suas solicitações. Lembretes de calendário existentes foram migrados para memórias de texto.
 
-A antiga API de Memórias não está mais disponível. Mova o gerenciamento de memória em nível de aplicativo para as APIs de Coleções e Documentos e atualize as instruções do gateway para pesquisar explicitamente. O antigo argumento `retentionDays` agora é `expiresInDays`; omiti-lo cria uma memória que nunca expira, onde o antigo padrão era 30 dias.
+A antiga API de Memórias não está mais disponível. Mova o gerenciamento de memória em nível de aplicação para as APIs de Coleções e Documentos e atualize as instruções do gateway para pesquisar explicitamente. O antigo argumento `retentionDays` agora é `expiresInDays`; omiti-lo cria uma memória que nunca expira, onde o padrão antigo era de 30 dias.
 
-Para controles em nível de aplicativo em torno de gravações de memória, políticas de exclusão e revisão, consulte [Como proteger a memória de agentes LLM contra envenenamento](https://aivax.net/blog/persistent-memory-is-a-write-path/).
+Para controles em nível de aplicação em torno de gravações de memória, políticas de exclusão e revisão, consulte [Como proteger a memória de agentes LLM contra envenenamento](https://aivax.net/blog/persistent-memory-is-a-write-path/).
 
-## Geração de Imagens
+## Geração de Imagem
 
 Habilite `ImageGeneration` para permitir que o modelo crie imagens. Os modelos de geração de imagem disponíveis estão listados no console AIVAX.
 
-As imagens geradas são anexadas ao contexto da conversa, mas o assistente não pode vê-las diretamente. Elas são armazenadas nos servidores da AIVAX por alguns meses antes de serem removidas permanentemente.
+Imagens geradas são anexadas ao contexto da conversa, mas o assistente não pode vê-las diretamente. Elas são armazenadas nos servidores AIVAX por alguns meses antes de serem removidas permanentemente.
 
-A geração de imagens pode incorrer em cobranças de uso. Consulte [Preços e limites](#precos-e-limites) antes de habilitá-la em produção.
+A geração de imagem pode incorrer em custos de uso. Consulte [Preços e limites](#pricing-and-limits) antes de habilitar em produção.
 
-Você pode permitir imagens adultas com `image_generation_allow_mature_content`. O modelo selecionado também deve aceitar gerar esse tipo de conteúdo.
+Você pode permitir imagens adultas com `image_generation_allow_mature_content`. O modelo selecionado também deve aceitar gerar esse conteúdo.
 
 Você é sempre responsável pelo [material que gera](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md), e ele deve estar em conformidade com nossos termos de serviço.
 
@@ -252,13 +252,13 @@ Ativação via `builtin_tools`:
 }
 ```
 
-## Pesquisa de Posts do X
+## Busca de Posts no X
 
 Habilite `XPostsSearch` para permitir que o modelo pesquise posts no X (antigo Twitter) e leia um post específico quando tiver o ID do post.
 
-É uma alternativa direta à [busca na internet](#busca-na-internet) (`web_search`) para informações em tempo real, como notícias ou resultados de jogos, e retorna resultados muito mais recentes. Evite habilitar ambas as ferramentas juntas, pois elas atendem ao mesmo propósito.
+É uma alternativa direta à [busca na internet](#internet-search) (`web_search`) para informações em tempo real, como notícias ou resultados de jogos, e retorna resultados muito mais recentes. Evite habilitar ambas as ferramentas juntas, porque elas servem ao mesmo propósito.
 
-Esta função pode incorrer em cobranças de uso. Consulte [Preços e limites](#precos-e-limites) antes de habilitá-la em produção.
+Esta função pode incorrer em custos de uso. Consulte [Preços e limites](#pricing-and-limits) antes de habilitar em produção.
 
 Ativação via `builtin_tools`:
 
@@ -290,9 +290,9 @@ Ativação via `builtin_tools`:
 }
 ```
 
-## Geração de Páginas da Web
+## Geração de Página Web
 
-Habilite `GenerateWebPage` para permitir que o modelo hospede páginas HTML nos servidores da AIVAX, como relatórios, landing pages e infográficos.
+Habilite `GenerateWebPage` para permitir que o modelo hospede páginas HTML nos servidores AIVAX, como relatórios, páginas de destino e infográficos.
 
 As páginas são mantidas por alguns meses antes de serem excluídas permanentemente.
 
@@ -310,9 +310,9 @@ Ativação via `builtin_tools`:
 
 ## Solicitação Avançada
 
-Habilite `Request` para dar ao modelo uma ferramenta completa de solicitação HTTP. O modelo pode definir o método, cabeçalhos, campos de formulário e corpo de cada solicitação.
+Habilite `Request` para dar ao modelo uma ferramenta completa de solicitação HTTP. O modelo pode definir o método, os cabeçalho, os campos de formulário e o corpo de cada solicitação.
 
-Respostas de texto são retornadas ao modelo; respostas binárias não são, e a ferramenta relata apenas seu tipo de conteúdo e tamanho.
+Respostas de texto são retornadas ao modelo; respostas binárias não, e a ferramenta relata apenas seu tipo de conteúdo e tamanho.
 
 Ativação via `builtin_tools`:
 
@@ -330,23 +330,23 @@ Ativação via `builtin_tools`:
 
 Consulte [Preços de ferramentas integradas e memória](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#built-in-tools-and-memory) e [Limites de memória](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#memory).
 
-Busca na web, busca no X/Twitter, geração de documentos e páginas da web, geração e edição de imagens, ações gerais de serviço e [comandos Bash](https://docs.aivax.net/pt-br/docs/tools/shell.md#precos-e-limites) têm limites de plano; consulte [Limites de ferramentas integradas e busca na web](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search). A busca no X/Twitter não está disponível no plano Gratuito. Ações gerais de serviço compartilham uma cota diária de ações de serviço.
+Busca na web, busca no X/Twitter, geração de documentos e páginas web, geração e edição de imagens, ações gerais de serviço e [comandos Bash](https://docs.aivax.net/pt-br/docs/tools/shell.md#pricing-and-limits) têm limites de plano; consulte [Limites de ferramentas integradas e busca na web](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#built-in-tools-and-web-search). A busca no X/Twitter não está disponível no Free. Ações gerais de serviço compartilham uma cota diária única de ações de serviço.
 
 ## Diagnóstico de Ferramentas
 
-Use estas verificações quando uma ferramenta não for chamada, for chamada com muita frequência ou falhar.
+Use estas verificações quando uma ferramenta não é chamada, é chamada com muita frequência ou falha.
 
 ### A ferramenta não é chamada
 
 1. Confirme que a ferramenta está habilitada no gateway ou no campo `builtin_tools` da solicitação.
-2. Verifique se o modelo selecionado suporta chamadas de função ou se um manipulador de ferramentas está configurado para modelos sem suporte nativo.
-3. Revise as instruções. Se elas não disserem quando pesquisar, abrir uma URL, gerar uma imagem ou consultar a memória, o modelo pode responder apenas com base em seu próprio conhecimento.
-4. Teste uma pergunta direta que claramente exige a ferramenta, como pedir um artigo de notícias recente para `WebSearch` ou pedir para abrir uma URL específica para `OpenUrl`.
+2. Verifique se o modelo selecionado suporta chamadas de função, ou se um manipulador de ferramentas está configurado para modelos sem suporte nativo.
+3. Revise as instruções. Se elas não disserem quando pesquisar, abrir uma URL, gerar uma imagem ou consultar a memória, o modelo pode responder apenas a partir de seu próprio conhecimento.
+4. Teste uma pergunta direta que claramente requer a ferramenta, como pedir um artigo de notícia recente para `WebSearch` ou pedir para abrir uma URL específica para `OpenUrl`.
 
 ### A ferramenta é chamada com muita frequência
 
-Reduza a ambiguidade. Ferramentas como `WebSearch` e `XPostsSearch` competem por informações recentes; `OpenUrl` e `Request` podem parecer semelhantes quando o usuário envia um link. Para `Remember`, distinga um pedido para salvar informações de uma pergunta que requer recuperar uma memória existente. Remova ferramentas desnecessárias, torne as descrições das instruções do gateway mais restritivas e, quando possível, use [workers](https://docs.aivax.net/pt-br/docs/inference/workers.md) para bloquear ou substituir chamadas em cenários específicos.
+Reduza a ambiguidade. Ferramentas como `WebSearch` e `XPostsSearch` competem por informações recentes; `OpenUrl` e `Request` podem parecer semelhantes quando o usuário envia um link. Para `Remember`, distinga uma solicitação para salvar informações de uma pergunta que requer recuperar uma memória existente. Remova ferramentas desnecessárias, torne as descrições de instruções do gateway mais restritivas e, quando possível, use [workers](https://docs.aivax.net/pt-br/docs/inference/workers.md) para bloquear ou substituir chamadas em cenários específicos.
 
 ### A ferramenta falha
 
-Trate falhas de ferramentas como parte normal da experiência. Pesquisas podem retornar pouco conteúdo, URLs podem bloquear bots, APIs podem negar autorização, geração de imagens pode recusar conteúdo e execução de código pode receber entrada ambígua. Instrua o modelo a explicar a limitação objetivamente e oferecer o próximo passo, como solicitar outro link, tentar uma consulta mais específica, pedir autorização ou responder com base apenas no contexto disponível. Não dependa de uma ferramenta externa como a única maneira de concluir uma conversa crítica sem um fallback de experiência.
+Trate falhas de ferramentas como uma parte normal da experiência. Pesquisas podem retornar pouco conteúdo, URLs podem bloquear bots, APIs podem negar autorização, a geração de imagem pode recusar conteúdo e a execução de código pode receber entrada ambígua. Instrua o modelo a explicar a limitação objetivamente e oferecer o próximo passo, como solicitar outro link, tentar uma consulta mais específica, pedir autorização ou responder com base apenas no contexto disponível. Não dependa de uma ferramenta externa como única forma de concluir uma conversa crítica sem uma experiência de fallback.

@@ -103,7 +103,11 @@ Use `context` to give the model material that belongs to the current turn only, 
 
 The parts are inserted at the beginning of the last user message of the conversation, before the user's own content. When a tool returned media in a previous step, the context still goes into the message written by the user, not the tool output.
 
-The context is disposable: it is never saved to the session history or to the stored conversation, even when `commit` is `true`, and it is not returned in `createdMessages`. Send it again on each request that needs it. Media parts follow the same rules as attachments in `prompt`: they are forwarded as multimodal content or converted to text according to the model and the gateway's multimodal settings, and that processing is billed as usual.
+The session does not keep `context` in its history or return it in `createdMessages`, even with `commit: true`. Send it again on each request that needs it.
+
+**Conversation logs are separate from session history.** When conversation logging is enabled, Conversations records `context` at the beginning of the last user message, even with `commit: false`. Anyone with access to that log can view or export it. Omit or redact content you do not want to appear in logs.
+
+Media parts follow the same rules as attachments in `prompt`: they are forwarded as multimodal content or converted to text according to the model and the gateway's multimodal settings, and that processing is billed as usual.
 
 `context` is the cache-friendly way to send changing information. Unlike `extraContext` and `instructions`, it does not change the system instructions, so the cached part of the conversation is kept up to the last user message. Like every other context field, it is sent to the model: do not include secrets or data the model should not see.
 

@@ -139,7 +139,7 @@ The reranking request limit applies to the [reranking endpoint](https://docs.aiv
 
 Multipart imports count all lines, including blank lines, and must stay **below** the listed limit. For example, a Free plan file can contain at most 999 lines. WebSocket imports count nonblank lines, including invalid lines but excluding `END`, and accept **up to and including** the listed limit.
 
-If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan.
+If the account reaches the daily insertion limit, wait for the window to reset or upgrade the plan. Search cursors expire after 10 minutes without use.
 
 ### Data processing
 
@@ -180,7 +180,7 @@ The image generation limit is shared by the built-in tool, the [image generation
 
 ### Image generation
 
-Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
+Each data URI can contain up to 8 MB of image data. The REST API accepts up to 16 reference images per request. The image model catalog reports a model-specific `maxReferenceImages` limit; zero means the model does not accept references. Use the lower of the two limits to avoid a provider rejection. `count` generates 1 to 4 images per prompt. Output width and height must each be between 64 and 4096 pixels; `quality` must be an integer from 1 to 100. See [Image Generation](https://docs.aivax.net/docs/generations/images.md#pricing-and-limits).
 
 See [Built-in tools and web search](#built-in-tools-and-web-search) for the shared daily limit.
 
@@ -197,7 +197,7 @@ The `generate_image` tool accepts up to four public HTTP(S) reference image URLs
 | Concurrent Agentic Test runs | 1 | 4 | 6 | 8 |
 | Queued async generations | 1,000/hour | 50,000/hour | 250,000/hour | 750,000/hour |
 
-Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
+Batch processing paused by the daily quota resumes after the window resets. Async generations above the hourly limit are rejected when queued. A request body above 12 MB is rejected with `400`. A response larger than 12 MB is not stored, and the item finishes with status `507`. Async generations are deleted 15 days after creation while pending or retrying, 1 hour after cancellation, and 90 days after completion. Each queued item accepts up to 16 tags of 1–64 characters and up to 4 webhook URLs; `timeout` allows 10 to 3,600 seconds per execution attempt and defaults to 3,600. See [Batch](https://docs.aivax.net/docs/inference/batch/workflows.md#limits), [Async generations](https://docs.aivax.net/docs/inference/batch/async-generations.md), and [Agentic Tests](https://docs.aivax.net/docs/inference/agentic-tests.md#pricing-and-limits).
 
 ### Agentic Test configuration
 
@@ -217,7 +217,7 @@ Each item can be up to 50 MB.
 
 ### Memory
 
-Each memory's content is limited to 10 KB.
+Each memory's content is limited to 10 KB. Memory search returns up to 10 results.
 
 ### Batch imports
 
@@ -237,6 +237,8 @@ Two limits apply to every session of the chat client, on all channels:
 |---|---|---|
 | `messagesPerHour` | 20 | New messages from that session are rejected until the hour window allows them again. |
 | `maxMessages` | 500 | The session can't receive more messages, and the user must start a new conversation. |
+
+Session lifetime (`expires`) accepts 600 seconds (10 minutes) through 7,776,000 seconds (90 days) and defaults to 3,600 seconds (one hour). See [Managing Chat Client Sessions](https://docs.aivax.net/docs/inference/chat-clients/managing-sessions.md).
 
 ### Collections MCP
 
@@ -280,6 +282,10 @@ These limits apply to every plan. See [Built-in tools and web search](#built-in-
 ### Provider endpoints
 
 Your endpoint must answer within 20 seconds, and the whole snapshot must stay at or below 3 MiB. Each listed price must be at most 1,000 USD per million tokens. See [Providers](https://docs.aivax.net/docs/partners/providers.md#pricing-and-limits) for the pricing tier schema.
+
+### Remote definition caching
+
+Remote instruction sources and MCP tool lists, server instructions, and remote skills are cached for 600 seconds by default; `cacheDuration` accepts 0 to 86,400 seconds. Protocol function sources are reused for up to 10 minutes and cannot be configured. See [Caching](https://docs.aivax.net/docs/inference/chat-completions/caching.md#remote-definitions).
 
 ## Included daily subscription allowances
 
