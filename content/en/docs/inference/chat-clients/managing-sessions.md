@@ -22,7 +22,7 @@ The response contains:
 
 Anyone with the access key or the link can use the session. Give them only to the user who owns the conversation, and keep them out of logs.
 
-`expires` sets the session lifetime in seconds, counted from creation or refresh. It accepts 600 seconds (10 minutes) through 7,776,000 seconds (90 days) and defaults to 3,600 seconds (one hour).
+`expires` sets the session lifetime in seconds, counted from creation or refresh; see [Chat client sessions limits](/docs/pricing/plans-and-limits.md#chat-client-sessions) for the accepted range and default.
 
 ## Identify users with a tag
 

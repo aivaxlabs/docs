@@ -54,9 +54,9 @@ Use the object form to tag the item, register webhooks, or change the timeout:
 | Field | Description |
 | --- | --- |
 | `enabled` | Set to `true` to queue the request. |
-| `tags` | Up to 16 labels, each 1–64 characters. Use them to find items later. |
-| `webhooks` | Up to 4 public HTTP or HTTPS URLs notified when the item is done. See [Webhooks](#webhooks). |
-| `timeout` | Seconds allowed for each execution attempt, from 10 to 3,600. The default is 3,600. |
+| `tags` | Labels used to find items later; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the count and length limits. |
+| `webhooks` | Public HTTP or HTTPS URLs notified when the item is done; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the URL limit. See [Webhooks](#webhooks). |
+| `timeout` | Seconds allowed for each execution attempt; see [Batch and Agentic Tests limits](/docs/pricing/plans-and-limits.md#batch-and-agentic-tests) for the accepted range and default. |
 
 `"async": true` is the same as `{ "enabled": true }`. Tags can also be sent as a top-level `async_tags` array.
 
