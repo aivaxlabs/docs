@@ -140,11 +140,12 @@ The price is approximate and depends on the selected engine. `InferenceHigh` cos
 
 ### Summarization
 
-Summarization is billed for the input tokens of each document. Output tokens are not billed.
+Summarization is billed for the input tokens of each document. Output tokens are billed only when the model that generates the summary charges for output tokens.
 
 | Description | Pricing |
 | --- | ---: |
-| Summarization input | **$0.04/M tokens** |
+| Summarization input | Rate of the model used |
+| Summarization output | Rate of the model used, when billed |
 
 ### Text segmentation
 
