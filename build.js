@@ -23,6 +23,7 @@ Usage: bun build.js <command> [options]
 Commands:
   translate [lang] [--force]  Translate missing/outdated pages; --force includes current pages
   status [lang]              Report current, outdated, missing and orphan translations
+  prune-moved [lang]         Remove generated orphans covered by current page aliases
   build [pack options]       Clean _site, run Hugo, Pagefind and English JSONL export
   reindex                   Refresh Pagefind from the existing _site without rebuilding Hugo
   serve                     Run the Hugo development server (build first for search)
@@ -89,9 +90,33 @@ function jobs(languages) {
         return languages.map(lang => {
             const target = path.join(ROOT, 'content', lang, rel);
             const existing = fs.existsSync(target) ? parse(fs.readFileSync(target, 'utf8')).data : null;
-            return { rel, text, hash, lang, target, state: !existing ? 'missing' : existing.sourceHash === hash ? 'current' : 'outdated' };
+            return { rel, text, hash, lang, target, aliases: existing?.aliases ?? [], state: !existing ? 'missing' : existing.sourceHash === hash ? 'current' : 'outdated' };
         });
     });
+}
+
+function translationOrphans(lang, sources) {
+    const root = path.join(ROOT, 'content', lang);
+    return walk(root)
+        .filter(file => file.endsWith('.md'))
+        .map(file => path.relative(root, file).replace(/\\/g, '/'))
+        .filter(rel => !sources.has(rel));
+}
+
+function pruneMoved(lang, translations, orphans) {
+    const root = path.join(ROOT, 'content', lang);
+    for (const rel of orphans) {
+        const file = path.join(root, rel);
+        const { data } = parse(fs.readFileSync(file, 'utf8'));
+        if (!data.sourceHash || !data.aliases?.length || fs.existsSync(path.join(SOURCE, rel))) continue;
+
+        const replacements = translations.filter(job => job.state === 'current'
+            && data.aliases.every(alias => job.aliases.includes(alias)));
+        if (replacements.length !== 1) continue;
+
+        log(`Removing ${lang}/${rel}: redirects covered by ${replacements[0].rel}`);
+        fs.unlinkSync(file);
+    }
 }
 
 async function translate(language, force, debug) {
@@ -241,8 +266,23 @@ async function build(options) {
         if (['-u', '--base-url'].includes(option)) baseUrl = value.replace(/\/$/, '');
     }
     if (!fs.existsSync(input)) throw new Error(`Input directory not found: ${input}`);
+    const languages = Object.keys(LANGUAGES);
+    const translations = jobs(languages);
+    const sources = new Set(translations.map(job => job.rel));
+    if (!sources.size || translations.some(job => job.state !== 'current')
+        || languages.some(lang => translationOrphans(lang, sources).length)) {
+        throw new Error('Translations out of sync. Run bun build.js status, translate pending pages and review orphans before building.');
+    }
+
     fs.rmSync(SITE, { recursive: true, force: true });
     await run('hugo', ['--gc', '--minify'], output === '-');
+    // 2026-12-29: These former articles also served the language-first URL, unlike Hugo's legacy aliases.
+    for (const name of ['limits.html', 'data-sharing.html']) {
+        const previousUrl = path.join(SITE, 'pt-br/docs', name);
+        if (!fs.existsSync(previousUrl)) {
+            fs.copyFileSync(path.join(SITE, 'docs/pt-br', name), previousUrl);
+        }
+    }
     fs.mkdirSync(path.join(SITE, 'scripts'), { recursive: true });
     fs.copyFileSync(path.join(ROOT, 'node_modules/mermaid/dist/mermaid.min.js'), path.join(SITE, 'scripts/mermaid.min.js'));
     await writePagefind();
@@ -337,7 +377,7 @@ async function writePagefind() {
         return run('hugo', ['server', '--disableFastRender']);
     }
     if (command === 'all') { await translate(undefined, false, args.includes('--debug')); return build(args); }
-    if (!['status', 'translate'].includes(command)) throw new Error(`Unknown command: ${command}. Run bun build.js help`);
+    if (!['status', 'translate', 'prune-moved'].includes(command)) throw new Error(`Unknown command: ${command}. Run bun build.js help`);
     const language = args.find(arg => !arg.startsWith('-'));
     if (args.filter(arg => !arg.startsWith('-')).length > 1 || args.some(arg => arg.startsWith('-') && !['--force', '--debug'].includes(arg))) throw new Error('Invalid arguments');
     if (language && !LANGUAGES[language]) throw new Error(`Unknown language: ${language}`);
@@ -347,8 +387,11 @@ async function writePagefind() {
     const sources = new Set(allJobs.map(job => job.rel));
     for (const lang of languages) {
         const own = allJobs.filter(job => job.lang === lang);
-        const orphans = walk(path.join(ROOT, 'content', lang)).filter(file => file.endsWith('.md'))
-            .map(file => path.relative(path.join(ROOT, 'content', lang), file).replace(/\\/g, '/')).filter(rel => !sources.has(rel));
+        const orphans = translationOrphans(lang, sources);
+        if (command === 'prune-moved') {
+            pruneMoved(lang, own, orphans);
+            continue;
+        }
         log(`${lang}: ${['current', 'outdated', 'missing'].map(state => `${state}: ${own.filter(job => job.state === state).length}`).join(', ')}, orphan: ${orphans.length}`);
         own.filter(job => job.state !== 'current').forEach(job => log(`${job.state}|${lang}|${job.rel}`));
         orphans.forEach(rel => log(`orphan|${lang}|${rel}`));
