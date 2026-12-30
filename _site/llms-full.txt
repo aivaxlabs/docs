@@ -1486,6 +1486,12 @@ A missing header does not necessarily mean the request was free. Streamed respon
 
 Accounts that enable [Data Sharing](https://docs.aivax.net/docs/pricing/data-sharing.md) receive a 10% discount on RAG query embeddings and reranking while sharing is enabled.
 
+## Refunds in invoice history
+
+In **Analytics → Invoices**, compare the original invoice amount with the amount shown under **Refunded**. The refund date and amount in USD appear for both full and partial refunds.
+
+In the Partners API, the invoice keeps its `Paid` status after a refund. Check `refundDate` and `refundedAmount` to identify refunded payments.
+
 ## Pending subscription payments
 
 If a subscription checkout is pending, use the payment link shown in the account or Partners console to complete it. If the payment provider is already processing a subscription payment without a checkout link, check the account's invoices before starting another payment.
@@ -8653,7 +8659,7 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. For example, when you include a video, the router only considers models that accept video.
 
-With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. If all available models reject the input as unprocessable, the API returns `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback.
+With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. A model that rejects the input as too large or unprocessable does not end the request: the router tries the next compatible model, and a later model can still succeed after an earlier temporary failure. If every model the router tries rejects the input that way and the routing deadline has not expired, the API returns `400` with the last provider's message. If no tried model succeeds and at least one failed temporarily or routing ran out of time, the API returns `503` even when other models rejected the input, so automatic routing does not always end in `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback.
 
 The response's `model` field identifies the router you requested. Pricing follows the model that answers.
 
@@ -11967,10 +11973,10 @@ Source: https://docs.aivax.net/docs/legal/terms-of-service.html
 
 # Terms of Use
 
-Revision: 1.6
-Effective date: December 8, 2026
-Previous update: November 27, 2026
-Last updated: December 8, 2026
+Revision: 1.7
+Effective date: Upon publication of revision 1.7
+Previous update: December 8, 2026
+Last updated: December 30, 2026
 
 ---
 
@@ -12003,6 +12009,10 @@ You agree to use AIVAX Services ethically and responsibly. It is prohibited to:
 - Probe, exploit, or disclose vulnerabilities without authorization.
 - Use the Services to harass, threaten, defame, deceive, or violate the rights and dignity of third parties.
 - Store, generate, or distribute illegal content, malware, or rights-infringing material.
+
+**Good faith and acceptable use.** You must use the Services fairly and in good faith. You may use your full allowance, including on the Free plan. You must not bypass limits or avoid charges by creating, switching between, or coordinating multiple accounts. For example, you may not open a new account to reset a free allowance or use false identities to claim extra trials or promotional credits.
+
+Deliberately exploiting the withdrawal period to obtain paid computing resources for free may constitute an abuse of rights and a breach of the duty of good faith under applicable law. One example is repeatedly subscribing, running paid workloads, and requesting refunds to avoid paying for those workloads. Neither high usage nor a refund request alone establishes bad faith. Section 5 applies to violations of these rules.
 
 #### 2.2. Legal Compliance
 
@@ -12038,12 +12048,17 @@ Payment providers may collect and process billing and payment information requir
 
 Before paying for credits, you can view applicable fees and refuse the payment before balance addition. Credits added expire one year after addition. Expired credit no longer counts toward your account balance.
 
-**Refund Policy:** In accordance with Art. 49 of the Consumer Defense Code (Law No. 8.078/1990), you may exercise the right of withdrawal within 7 (seven) calendar days from the date of balance addition by requesting a refund via legal@aivax.net. From the refundable amount, the following may be deducted:
+**Refund requests.** You can request a subscription refund within **7 (seven) calendar days from the date you subscribe**. For credit top-ups, the 7-day period starts on the date the credits are added. To request a refund, email [legal@aivax.net](mailto:legal@aivax.net) and identify the purchase. When AIVAX refunds a top-up, it removes the corresponding credits from your balance.
 
-- costs corresponding to computing services, inference, processing, RAG data, vectors, memories, storage, or other resources actually consumed up to the request moment;
-- non-refundable payment provider service fees.
+**Statutory right of withdrawal.** Under Article 49 of the Brazilian Consumer Defense Code (Law No. 8.078/1990), consumers may withdraw from an online purchase without giving a reason within 7 calendar days of signing the contract or receiving the service, as applicable. You may also exercise this right through the same channel you used to make the purchase. AIVAX must immediately confirm receipt of your withdrawal and refund all amounts paid for that purchase, with any legally required monetary adjustment and **no deductions for usage or fees**.
 
-The refund will be processed using the same payment method within up to 15 (fifteen) business days after approval. The remaining account balance may be deducted or zeroed.
+**Voluntary refunds.** The following rules apply to requests made within the 7-day period **only when a refund is not required by law**. They do not limit your right of withdrawal or any other statutory right:
+
+- **Subscriptions.** You must use the Services fairly and in good faith under Section 2.1. A subscription is not eligible for a voluntary refund if you made substantial use of its inference quota or other included products or services before requesting the refund.
+- **Substantial use.** Use is substantial when it goes beyond what is reasonably necessary to test and evaluate the Services. AIVAX assesses each case based on the resources used, the volume of data processed, the intensity and frequency of requests, and the computing costs incurred. Even a small fraction of your allowance may represent substantial use, particularly when running inference at scale, processing batches of documents, or automating repeated requests through scripts or AI agents.
+- **Credit top-ups.** AIVAX may deduct the value of credits from that top-up that you spent before requesting the refund.
+- **Third-party fees.** AIVAX does not reimburse payment processing fees or cryptocurrency network fees charged and retained by third parties.
+- **Processing.** AIVAX processes approved voluntary refunds through the original payment method within 15 (fifteen) business days of approval.
 
 **Service interruption for insufficient balance or storage:** The platform may deny new cost-incurring requests when the account has insufficient balance or exceeds storage quota. You are responsible for exporting or deleting stored data as needed and for maintaining enough balance and quota for continued service operation.
 
@@ -12353,6 +12368,8 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
+- **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
+
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
@@ -12361,13 +12378,25 @@ Announced changes that take effect on a future date and may require action.
 
 ## Wednesday, December 30th, 2026
 
+Breaking changes:
+
+- **Subscription models — Qwen 3.8 Max announced for removal on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` is deprecated and will be removed after that date; switch to `@aivax-subscription/qwen4-max` or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) before then.
+
 Fixes:
+
+- **Chat completions — Prompt caching.** Usage reports include cached input tokens reported by the provider. Models with a [prompt cache rate](https://docs.aivax.net/docs/inference/chat-completions/caching.md#prompt-caching) bill those tokens at that rate.
 
 - **Decisions — Automatic routing.** With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. See [Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 
 - **Usage and limits — Cached input totals.** The [monthly subscription breakdown](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) sums reported cached input tokens for each model, even when some requests lack cache counts. A dash means no requests for that model reported a count.
 
 - **Subscription models — Temporary unavailability.** Requests to [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
+
+Changes:
+
+- **Billing — Refunds in invoice history.** In Analytics → Invoices, [refunded payments](https://docs.aivax.net/docs/pricing/product-pricing.md#refunds-in-invoice-history) show the **Refunded** status, the amount returned and the refund date alongside the original amount.
+
+- **Subscription models — Kimi K3.2 Flash.** Use `@aivax-subscription/kimi-k3.2-flash` with your [subscription quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md). It shares the quota with the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
 
 ## Tuesday, December 29th, 2026
 

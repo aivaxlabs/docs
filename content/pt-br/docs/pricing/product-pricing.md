@@ -1,12 +1,12 @@
 ---
-{title: Precificação de Produtos,linkTitle: Precificação do produto,weight: 30,group: Pricing,aliases: [/docs/pt-br/platform/account-balance.html,/docs/pt-br/pricing.html,/docs/pt-br/pricing/product-pricing.html],sourceHash: b3eb631359135f12}
+{title: Precificação de Produto,linkTitle: Preço do produto,weight: 30,group: Pricing,aliases: [/docs/pt-br/platform/account-balance.html,/docs/pt-br/pricing.html,/docs/pt-br/pricing/product-pricing.html],sourceHash: 7418998cf00866e9}
 ---
 
 # Preços dos produtos
 
 A AIVAX cobra o uso do saldo da conta em USD. Encontre as tarifas dos produtos e as regras de cobrança nas referências abaixo. Esta página abrange as regras compartilhadas por todos os produtos.
 
-Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding](coding-plans.md) para os preços mensais dos planos e [Planos e limites](plans-and-limits.md) para as cotas no nível da conta. **M** significa um milhão de tokens; **1k** significa mil unidades. Preços aproximados (`~`) variam conforme o modelo utilizado e o trabalho realizado.
+Consulte [preços de assinatura](https://aivax.net/pricing) e [Planos de Coding](coding-plans.md) para os preços mensais dos planos e [Planos e limites](plans-and-limits.md) para as cotas em nível de conta. **M** significa um milhão de tokens; **1k** significa mil unidades. Preços aproximados (`~`) variam conforme o modelo utilizado e o trabalho realizado.
 
 ## Preços dos produtos
 
@@ -37,7 +37,7 @@ As tarifas de inferência dependem do modelo selecionado, do provedor, do tamanh
 
 | Descrição | Preço |
 | --- | ---: |
-| Inferência do modelo de IA e do AI Gateway | Tarifas do modelo e do provedor selecionados |
+| Inferência de modelo de IA e AI Gateway | Tarifas do modelo e do provedor selecionados |
 | Moderação de entrada | Preço variável por PU; separado da cobrança principal de inferência |
 
 ### Testes Agênticos
@@ -56,14 +56,14 @@ Cada teste inclui as cobranças de inferência do modelo selecionado ou do AI Ga
 
 ### Coleções RAG
 
-A indexação e a busca são cobradas pelo uso de tokens. As respostas RAG geradas são cobradas separadamente do embedding da consulta, e seu preço varia conforme o modelo de sumarização.
+Indexação e busca são cobradas pelo uso de tokens. Respostas RAG geradas são cobradas separadamente do embedding da consulta, e seu preço varia conforme o modelo de sumarização.
 
 | Descrição | Preço |
 | --- | ---: |
 | Embedding de texto da coleção | **$0,015/M tokens** |
-| Busca - cache miss da consulta | **$0,015/M tokens** |
-| Busca - cache hit da consulta | Zero |
-| Geração de resposta RAG | **~$0,50/M tokens**, excluindo as tarifas da consulta |
+| Busca - cache miss de consulta | **$0,015/M tokens** |
+| Busca - cache hit de consulta | Zero |
+| Geração de resposta RAG | **~$0,50/M tokens**, excluindo as tarifas de consulta |
 | Deduplicação de coleção | **$0,05/1k PUs** |
 
 ### Media Injector
@@ -89,7 +89,7 @@ O Reflex é cobrado por tokens de entrada, com uma tarifa menor para entrada em 
 
 ### Busca na Web e no X
 
-A Busca na Web é cobrada por busca. Chamadas através do [MCP de Utilitários da Web](/docs/pt-br/mcp-utilities/web-utilities-mcp) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas da conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
+A Busca na Web é cobrada por busca. Chamadas através do [MCP de utilitários da Web](/docs/pt-br/mcp-utilities/web-utilities-mcp) utilizam o mesmo preço da ferramenta integrada correspondente e são cobradas da conta autenticada. A inferência do modelo, quando utilizada, é cobrada separadamente.
 
 | Descrição | Preço |
 | --- | ---: |
@@ -98,19 +98,19 @@ A Busca na Web é cobrada por busca. Chamadas através do [MCP de Utilitários d
 
 ### Fetch e OCR
 
-A extração via Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela franquia diária incluída ou cobrada nas tarifas mostradas aqui. Consulte [Franquias diárias incluídas na assinatura](plans-and-limits.md#included-daily-subscription-allowances) para as regras da franquia.
+A extração via Fetch e OCR é medida em `processingUnits`. Cada extração é coberta pela cota diária incluída ou cobrada nas tarifas mostradas aqui. Consulte [Cotas diárias incluídas na assinatura](plans-and-limits.md#included-daily-subscription-allowances) para as regras da cota.
 
 | Descrição | Preço |
 | --- | ---: |
-| Extração via Fetch e OCR - Free | Franquia diária base; itens não cobertos **$0,15/1k PUs** |
-| Extração via Fetch e OCR - Pro | Franquia diária **8× Free**; itens não cobertos **$0,05/1k PUs** |
-| Extração via Fetch e OCR - Max | Franquia diária **25× Free**; itens não cobertos **$0,03/1k PUs** |
-| Extração via Fetch e OCR - Ultimate | Franquia diária **50× Free**; itens não cobertos **$0,02/1k PUs** |
-| Conversão JSON do Fetch (`responseSchema`) | Preço variável por PU baseado em inferência; cobrado separadamente, sem franquia diária de extração |
+| Extração Fetch e OCR - Free | Cota diária base; itens não cobertos **$0,15/1k PUs** |
+| Extração Fetch e OCR - Pro | **8× Free** de cota diária; itens não cobertos **$0,05/1k PUs** |
+| Extração Fetch e OCR - Max | **25× Free** de cota diária; itens não cobertos **$0,03/1k PUs** |
+| Extração Fetch e OCR - Ultimate | **50× Free** de cota diária; itens não cobertos **$0,02/1k PUs** |
+| Conversão JSON do Fetch (`responseSchema`) | Preço variável por PU baseado em inferência; cobrado separadamente, sem cota diária de extração |
 
-A conversão JSON opcional é medida separadamente em `jsonProcessingUnits` e não tem preço na tarifa de OCR. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some as duas contagens e aplique a tarifa de OCR ao total.
+A conversão JSON opcional é medida separadamente em `jsonProcessingUnits` e não tem o preço da tarifa de OCR. Omitir `responseSchema` ou defini-lo como `null` desativa a conversão e não gera cobrança de conversão JSON. Não some as duas contagens e aplique a tarifa de OCR ao total.
 
-Exemplos, assumindo itens não cobertos pela franquia diária:
+Exemplos, assumindo itens não cobertos pela cota diária:
 
 - Texto simples e Markdown não consomem PUs.
 - Uma página HTML informando `processingUnits: 23` custa $0,00115 no Pro.
@@ -163,11 +163,11 @@ Consulte [Busca na Web e no X](#web-and-x-search) para as cobranças de busca. A
 | [Memória](../tools/builtin-tools.md#memory) | Salvar ou substituir conteúdo: embedding de documento; busca semântica por `query`: embedding de consulta RAG; busca por `filter`: sem custo |
 | Solicitações avançadas | Sem cobrança separada |
 | Geração de documentos | Sem cobrança separada |
-| Geração de páginas web | Sem cobrança separada |
+| Geração de páginas da Web | Sem cobrança separada |
 
-## Franquias diárias incluídas
+## Cotas diárias incluídas
 
-Todos os planos incluem franquias diárias para embeddings RAG, reranking do Reflex e extração via Fetch/OCR. O uso além da franquia é cobrado nas tarifas dos produtos. Compare as franquias em [Planos e limites](plans-and-limits.md#included-daily-subscription-allowances). Essas franquias não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
+Todos os planos incluem cotas diárias para embeddings RAG, reranking Reflex e extração Fetch/OCR. O uso além da cota é cobrado nas tarifas dos produtos. Compare as cotas em [Planos e limites](plans-and-limits.md#included-daily-subscription-allowances). Essas cotas não cobrem inferência de modelos de texto; consulte [Modelos de assinatura](#subscription-models).
 
 ## Modelos de assinatura
 
@@ -190,11 +190,17 @@ Cada plano inclui armazenamento. No Pro, Max e Ultimate, o armazenamento além d
 
 Quando disponível, o cabeçalho de resposta `Consumed-Credits` informa o total cobrado pela solicitação em USD, por exemplo `Consumed-Credits: 0.000184`. O valor inclui todos os itens cobrados durante a solicitação.
 
-A ausência do cabeçalho não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](../inference/batch/workflows.md), não incluem esse cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
+Um cabeçalho ausente não significa necessariamente que a solicitação foi gratuita. Respostas em streaming e trabalhos assíncronos, como [Batch](../inference/batch/workflows.md), não incluem este cabeçalho. Use os registros de uso da sua conta como fonte confiável para cobrança.
 
 ## Desconto de Compartilhamento de Dados
 
 Contas que ativam o [Compartilhamento de Dados](data-sharing.md) recebem um desconto de 10% em embeddings de consulta RAG e reranking enquanto o compartilhamento estiver ativado.
+
+## Reembolsos no histórico de faturas
+
+Em **Analytics → Invoices**, compare o valor original da fatura com o valor exibido em **Refunded**. A data e o valor do reembolso em USD aparecem tanto para reembolsos totais quanto parciais.
+
+Na API de Parceiros, a fatura mantém seu status `Paid` após um reembolso. Verifique `refundDate` e `refundedAmount` para identificar pagamentos reembolsados.
 
 ## Pagamentos de assinatura pendentes
 
@@ -206,15 +212,15 @@ Planos pagos são cobrados por um mês completo e renovam um mês após a confir
 
 A `availability` de um plano em `GET /api/v1/subscriptions` e `GET /api/v1/information/plans.json` mostra se ele aceita novas assinaturas e renovações. `AllowPurchases` aceita ambos, `AllowRenewals` continua renovando assinaturas existentes sem aceitar novas, e `NotRenewable` não renova e retorna a conta ao Free ao final do ciclo pago. Novas assinaturas e mudanças para outro plano exigem `AllowPurchases`.
 
-Se o pagamento da renovação falhar, todas as cotas incluídas são pausadas imediatamente, mesmo durante o período de graça. Modelos de assinatura param de aceitar solicitações sem cobrar seu saldo. OCR, embeddings RAG e reranking do Reflex são cobrados do seu saldo nas tarifas normais.
+Se o pagamento da renovação falhar, todas as cotas incluídas são pausadas imediatamente, mesmo durante o período de graça. Modelos de assinatura param de aceitar solicitações sem cobrar seu saldo. OCR, embeddings RAG e reranking Reflex são cobrados do seu saldo em tarifas normais.
 
-Pague a fatura de renovação na sua conta para voltar a usar suas cotas restantes. Se mudar de plano, as franquias do novo plano se aplicam quando a mudança entrar em vigor.
+Pague a fatura de renovação na sua conta para voltar a usar suas cotas restantes. Se mudar de plano, as cotas do novo plano se aplicam quando a mudança entrar em vigor.
 
 Assinaturas em contas suspensas pela AIVAX não renovam automaticamente enquanto a conta estiver suspensa. Verifique sua assinatura após o acesso à conta ser restaurado.
 
 ## Crédito de boas-vindas da assinatura
 
-Quando a AIVAX confirma seu primeiro pagamento de assinatura, você recebe um crédito único no saldo regular da sua conta. O valor depende desse primeiro plano:
+Quando a AIVAX confirma seu primeiro pagamento de assinatura, você recebe um crédito único no saldo regular da sua conta. O valor depende daquele primeiro plano:
 
 - **Coder Lite:** US$0,05
 - **Coder Plus:** US$0,50
@@ -224,7 +230,7 @@ Você pode usar o crédito por 365 dias para qualquer uso normalmente cobrado do
 
 ## Comissões de parceiros
 
-Quando um cliente paga por uma assinatura ou renovação, sua taxa de comissão se aplica ao valor pago antes dos impostos, sujeito ao limite do plano abaixo. A AIVAX usa as regras em vigor quando confirma o pagamento, mesmo que a fatura tenha sido emitida anteriormente. Mudanças nesses limites não afetam comissões já registradas.
+Quando um cliente paga por uma assinatura ou renovação, sua taxa de comissão se aplica ao valor pago antes de impostos, sujeito ao limite do plano abaixo. A AIVAX usa as regras em vigor quando confirma o pagamento, mesmo que a fatura tenha sido emitida anteriormente. Alterações nesses limites não afetam comissões já registradas.
 
 | Plano do cliente | Valor máximo elegível por fatura (USD) |
 | --- | --- |
@@ -234,7 +240,7 @@ Quando um cliente paga por uma assinatura ou renovação, sua taxa de comissão 
 | Max | $40 |
 | Ultimate | $100 |
 
-Por exemplo, com uma taxa de comissão de 50%, uma assinatura Max de $99 rende **$20** ($40 × 50%) para você. Se um desconto reduzir o valor antes dos impostos para $30, você ganha **$15** ($30 × 50%).
+Por exemplo, com uma taxa de comissão de 50%, uma assinatura Max de $99 rende **$20** para você ($40 × 50%). Se um desconto reduzir o valor antes de impostos para $30, você ganha **$15** ($30 × 50%).
 
 Consulte [Parceiros](/docs/pt-br/partners/partners.md#subscription-commissions) para o console e os campos da API que informam o valor elegível.
 
@@ -242,9 +248,9 @@ Consulte [Parceiros](/docs/pt-br/partners/partners.md#subscription-commissions) 
 
 Adicionar créditos cobra o valor escolhido mais a taxa do processador de pagamento e os [impostos sobre pagamentos](#taxes-on-payments). Apenas o valor escolhido é adicionado ao seu saldo. No Free, também é adicionada uma taxa de serviço de 5% do valor, com mínimo de $0,20; planos pagos não pagam taxa de serviço. Para cartões e Pix, a recarga mínima antes de taxas e impostos é o equivalente em USD a R$5,00. O painel mostra o mínimo atual e o total antes de você confirmar o pagamento. Cada conta pode criar até 3 links de recarga de crédito por hora, compartilhados entre todos os métodos de pagamento; solicitações acima desse limite retornam `429 Too Many Requests`, portanto aguarde antes de tentar novamente.
 
-Quando disponível, selecione **Crypto** em **Add credits** para uma recarga única de pelo menos $10,00. O **Subtotal** exclui impostos. A **fatura da AIVAX** já inclui os créditos, qualquer taxa de serviço da AIVAX e impostos. Você paga as taxas de processamento e de rede da NOWPayments além dessa fatura. Por exemplo, uma recarga de $10,00 no Free dá a você $10,00 em créditos e uma fatura da AIVAX de $12,11 antes das taxas de cripto.
+Quando disponível, selecione **Crypto** em **Add credits** para uma recarga única de pelo menos $10,00. O **Subtotal** exclui impostos. A **fatura AIVAX** já inclui os créditos, qualquer taxa de serviço AIVAX e impostos. Você paga as taxas de processamento e de rede da NOWPayments além dessa fatura. Por exemplo, uma recarga de $10,00 no Free dá a você $10,00 em créditos e uma fatura AIVAX de $12,11 antes das taxas de cripto.
 
-Escolha sua moeda e rede no checkout para ver o valor final. Algumas redes exigem um mínimo maior. Verifique se sua carteira entregará o valor total antes que a cotação expire, mesmo que cobre uma taxa de transferência separada. A AIVAX adiciona créditos somente após verificar o pagamento integral. Esta opção não cobra um cartão salvo nem altera a cobrança da assinatura.
+Escolha sua moeda e rede no checkout para ver o valor final. Algumas redes exigem um mínimo maior. Verifique se sua carteira entregará o valor total antes que a cotação expire, mesmo que cobre uma taxa de transferência separada. A AIVAX adiciona créditos somente após verificar o pagamento completo. Esta opção não cobra um cartão salvo nem altera a cobrança da assinatura.
 
 ## Impostos sobre pagamentos
 

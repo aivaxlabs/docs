@@ -39,7 +39,7 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. For example, when you include a video, the router only considers models that accept video.
 
-With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. If all available models reject the input as unprocessable, the API returns `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback.
+With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. A model that rejects the input as too large or unprocessable does not end the request: the router tries the next compatible model, and a later model can still succeed after an earlier temporary failure. If every model the router tries rejects the input that way and the routing deadline has not expired, the API returns `400` with the last provider's message. If no tried model succeeds and at least one failed temporarily or routing ran out of time, the API returns `503` even when other models rejected the input, so automatic routing does not always end in `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback.
 
 The response's `model` field identifies the router you requested. Pricing follows the model that answers.
 

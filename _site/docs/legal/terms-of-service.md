@@ -2,10 +2,10 @@ Source: https://docs.aivax.net/docs/legal/terms-of-service.html
 
 # Terms of Use
 
-Revision: 1.6
-Effective date: December 8, 2026
-Previous update: November 27, 2026
-Last updated: December 8, 2026
+Revision: 1.7
+Effective date: Upon publication of revision 1.7
+Previous update: December 8, 2026
+Last updated: December 30, 2026
 
 ---
 
@@ -38,6 +38,10 @@ You agree to use AIVAX Services ethically and responsibly. It is prohibited to:
 - Probe, exploit, or disclose vulnerabilities without authorization.
 - Use the Services to harass, threaten, defame, deceive, or violate the rights and dignity of third parties.
 - Store, generate, or distribute illegal content, malware, or rights-infringing material.
+
+**Good faith and acceptable use.** You must use the Services fairly and in good faith. You may use your full allowance, including on the Free plan. You must not bypass limits or avoid charges by creating, switching between, or coordinating multiple accounts. For example, you may not open a new account to reset a free allowance or use false identities to claim extra trials or promotional credits.
+
+Deliberately exploiting the withdrawal period to obtain paid computing resources for free may constitute an abuse of rights and a breach of the duty of good faith under applicable law. One example is repeatedly subscribing, running paid workloads, and requesting refunds to avoid paying for those workloads. Neither high usage nor a refund request alone establishes bad faith. Section 5 applies to violations of these rules.
 
 #### 2.2. Legal Compliance
 
@@ -73,12 +77,17 @@ Payment providers may collect and process billing and payment information requir
 
 Before paying for credits, you can view applicable fees and refuse the payment before balance addition. Credits added expire one year after addition. Expired credit no longer counts toward your account balance.
 
-**Refund Policy:** In accordance with Art. 49 of the Consumer Defense Code (Law No. 8.078/1990), you may exercise the right of withdrawal within 7 (seven) calendar days from the date of balance addition by requesting a refund via legal@aivax.net. From the refundable amount, the following may be deducted:
+**Refund requests.** You can request a subscription refund within **7 (seven) calendar days from the date you subscribe**. For credit top-ups, the 7-day period starts on the date the credits are added. To request a refund, email [legal@aivax.net](mailto:legal@aivax.net) and identify the purchase. When AIVAX refunds a top-up, it removes the corresponding credits from your balance.
 
-- costs corresponding to computing services, inference, processing, RAG data, vectors, memories, storage, or other resources actually consumed up to the request moment;
-- non-refundable payment provider service fees.
+**Statutory right of withdrawal.** Under Article 49 of the Brazilian Consumer Defense Code (Law No. 8.078/1990), consumers may withdraw from an online purchase without giving a reason within 7 calendar days of signing the contract or receiving the service, as applicable. You may also exercise this right through the same channel you used to make the purchase. AIVAX must immediately confirm receipt of your withdrawal and refund all amounts paid for that purchase, with any legally required monetary adjustment and **no deductions for usage or fees**.
 
-The refund will be processed using the same payment method within up to 15 (fifteen) business days after approval. The remaining account balance may be deducted or zeroed.
+**Voluntary refunds.** The following rules apply to requests made within the 7-day period **only when a refund is not required by law**. They do not limit your right of withdrawal or any other statutory right:
+
+- **Subscriptions.** You must use the Services fairly and in good faith under Section 2.1. A subscription is not eligible for a voluntary refund if you made substantial use of its inference quota or other included products or services before requesting the refund.
+- **Substantial use.** Use is substantial when it goes beyond what is reasonably necessary to test and evaluate the Services. AIVAX assesses each case based on the resources used, the volume of data processed, the intensity and frequency of requests, and the computing costs incurred. Even a small fraction of your allowance may represent substantial use, particularly when running inference at scale, processing batches of documents, or automating repeated requests through scripts or AI agents.
+- **Credit top-ups.** AIVAX may deduct the value of credits from that top-up that you spent before requesting the refund.
+- **Third-party fees.** AIVAX does not reimburse payment processing fees or cryptocurrency network fees charged and retained by third parties.
+- **Processing.** AIVAX processes approved voluntary refunds through the original payment method within 15 (fifteen) business days of approval.
 
 **Service interruption for insufficient balance or storage:** The platform may deny new cost-incurring requests when the account has insufficient balance or exceeds storage quota. You are responsible for exporting or deleting stored data as needed and for maintaining enough balance and quota for continued service operation.
 
