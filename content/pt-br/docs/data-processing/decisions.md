@@ -1,12 +1,12 @@
 ---
-{title: Decisões Semânticas,linkTitle: Decisões Semânticas,weight: 20,group: Data processing,aliases: [/docs/pt-br/generations/decisions.html,/docs/pt-br/data-processing/decisions.html],sourceHash: 34d579c47f9d74c9}
+{title: Decisões Semânticas,linkTitle: Decisões Semânticas,weight: 20,group: Data processing,aliases: [/docs/pt-br/generations/decisions.html,/docs/pt-br/data-processing/decisions.html],sourceHash: 4f0c4b013cc65363}
 ---
 
-# Decisões semânticas
+# Decisões Semânticas
 
-Decisões semânticas avaliam perguntas nomeadas em relação a um estado compartilhado e retornam respostas estruturadas em vez de uma explicação gerada. Use-as para rotear solicitações de suporte, selecionar uma categoria, verificar uma condição ou atribuir uma pontuação ordenada.
+Decisões semânticas avaliam perguntas nomeadas em relação a um estado compartilhado e retornam respostas estruturadas em vez de uma explicação gerada. Use-as para direcionar solicitações de suporte, selecionar uma categoria, verificar uma condição ou atribuir uma pontuação ordenada.
 
-Uma solicitação fornece o modelo, as evidências em `state` e um objeto `questions`. Cada pergunta tem um ID que você escolhe; a resposta usa o mesmo ID em `answers`. Você pode fazer diferentes tipos de perguntas em uma única solicitação sem fazer chamadas de API separadas.
+Uma solicitação fornece o modelo, as evidências em `state` e um objeto `questions`. Cada pergunta tem um ID escolhido por você; a resposta usa o mesmo ID em `answers`. Você pode fazer diferentes tipos de perguntas em uma única solicitação sem fazer chamadas de API separadas.
 
 Para avaliar uma conversa de chat, envie-a em `input` como um array de mensagens no estilo OpenAI em vez de `state`. Use um dos dois campos, nunca ambos. Consulte [Avaliar uma conversa](#evaluate-a-conversation).
 
@@ -14,17 +14,17 @@ Use [respostas estruturadas](/docs/pt-br/inference/structured-responses/concepts
 
 ## Escolha um modelo
 
-Os modelos de decisão disponíveis, com seus aliases, tipos de perguntas suportados, contexto e preços, estão listados no [Catálogo de modelos](https://aivax.net/models#decisions).
+Os modelos de decisão disponíveis, com seus aliases, tipos de perguntas suportados, contexto e preços, estão listados no [Catálogo de Modelos](https://aivax.net/models#decisions).
 
-Para uma solicitação que nomeia um modelo específico, a resposta retorna seu nome canônico em `model`. Você também pode enviar um alias de modelo, como `@typesafe/jev:latest`. Um alias pode migrar para uma versão mais nova quando uma é lançada, portanto fixe o nome canônico quando precisar de uma versão estável.
+Para uma solicitação que nomeia um modelo específico, a resposta retorna seu nome canônico em `model`. Você também pode enviar um alias de modelo, como `@typesafe/jev:latest`. Um alias pode mudar para uma versão mais recente quando uma nova é lançada, portanto fixe o nome canônico quando precisar de uma versão estável.
 
-Limites e interpretação de pontuação diferem entre modelos, portanto valide um modelo em exemplos representativos antes de trocar o tráfego de produção. Para uma comparação rotulada de 40 tickets de quatro modelos de decisão, incluindo como a ordem das opções alterou algumas respostas, consulte [Gemini Decision 1 vs Jev vs OpenAI Decisions](https://aivax.net/blog/gemini-decision-1-vs-jev-vs-openai-decisions/).
+Limites e interpretação de pontuação diferem entre modelos, portanto valide um modelo em exemplos representativos antes de mudar o tráfego de produção. Para uma comparação rotulada de 40 tickets de quatro modelos de decisão, incluindo como a ordem das opções alterou algumas respostas, consulte [Gemini Decision 1 vs Jev vs OpenAI Decisions](https://aivax.net/blog/gemini-decision-1-vs-jev-vs-openai-decisions/).
 
 Uma chave de API autenticada e um saldo positivo na conta são necessários, inclusive ao selecionar um modelo com preço base de token zero. Consulte [Autenticação](../authentication.md), [Preços](../pricing/product-pricing.md) e [Planos e limites](../pricing/plans-and-limits.md).
 
 ### Descubra modelos programaticamente
 
-`GET /api/v1/information/decisions-models.json` lista modelos de decisão sem autenticação, incluindo `@aivax/auto` e `@aivax/auto-lite` por padrão. Adicione `?includeRouters=false` para listar apenas modelos com preços base de token fixos. A resposta contém um array `data` com:
+`GET /api/v1/information/decisions-models.json` lista modelos de decisão sem autenticação, incluindo `@aivax/auto` e `@aivax/auto-lite` por padrão. Adicione `?includeRouters=false` para listar apenas modelos com preços base de token fixos. O array `data` da resposta contém:
 
 - `name`: o identificador canônico a ser usado em uma solicitação de decisão.
 - `aliases`: outros identificadores aceitos para esse modelo.
@@ -32,7 +32,7 @@ Uma chave de API autenticada e um saldo positivo na conta são necessários, inc
 - `maxImages`: o número de imagens aceitas por solicitação, ou `0` para modelos somente de texto.
 - `releaseDate`: a data de lançamento no catálogo no formato `yyyy-MM-dd`.
 - `capabilities`: tipos de perguntas que o modelo responde (`noul`, `choice`, `score`, `box`, `extraction`) e mídias que aceita (`imageinput`, `audioinput`, `videoinput`, `fileinput`).
-- `extractionTypes`: os tipos de extração exatos suportados pelo modelo, quando aplicável: `extract_text`, `multi_extract_text`, `extract_number`, `extract_date` ou `extract_estimate`.
+- `extractionTypes`: os tipos exatos de extração suportados pelo modelo, quando aplicável: `extract_text`, `multi_extract_text`, `extract_number`, `extract_date` ou `extract_estimate`.
 - `inputPricePerMillionTokens` e `outputPricePerMillionTokens`: preços base de token antes dos ajustes de conta e plano, ou `null` para roteamento automático. Consulte [Uso e custo](#usage-and-cost).
 
 Use esta listagem para popular seletores de modelo em vez de manter um catálogo separado codificado manualmente. Limites específicos de opções e perguntas por modelo são descritos em [Limites específicos do modelo](#model-specific-limits).
@@ -41,7 +41,9 @@ Use esta listagem para popular seletores de modelo em vez de manter um catálogo
 
 Envie `@aivax/auto-lite` para preferir o menor preço de entrada, ou `@aivax/auto` para roteamento automático padrão. Ambos consideram apenas modelos disponíveis compatíveis com sua entrada. Por exemplo, quando você inclui um vídeo, o roteador considera apenas modelos que aceitam vídeo.
 
-O campo `model` da resposta identifica o roteador que você solicitou. O preço segue o modelo que responde.
+Com `@aivax/auto` ou `@aivax/auto-lite`, outro modelo compatível pode processar uma entrada que um modelo rejeita. Se todos os modelos disponíveis rejeitarem a entrada como não processável, a API retorna `400`. Verifique os [limites específicos do modelo](#model-specific-limits) antes de enviar novamente. Nomear um modelo específico desativa o fallback automático.
+
+O campo `model` da resposta identifica o roteador solicitado. O preço segue o modelo que responde.
 
 ## Escreva as perguntas
 
@@ -55,7 +57,7 @@ O campo `model` da resposta identifica o roteador que você solicitou. O preço 
 
 Toda pergunta `choice`, `noul` e `score` requer `instructions` não vazias. Perguntas `box` também requerem `instructions` não vazias, mas não usam `criteria`. Perguntas de extração podem omitir `instructions` e `criteria`; quando fornecidos, `criteria` deve ser um objeto. Use `min` e `max` no objeto `criteria` para limitar um resultado `extract_estimate`.
 
-Use descrições que diferenciem as opções, não apenas IDs opacos. Por exemplo, `"billing": "Charges, payments, and refunds"` fornece mais evidências do que `"billing": "B"`. Para `noul`, ambos os critérios são obrigatórios. Descreva o que conta como falso com o mesmo cuidado que o que conta como verdadeiro, especialmente quando o estado pode omitir as informações relevantes. Para `score`, mantenha a ordem dos níveis consistente entre solicitações.
+Use descrições que distingam as opções, não apenas IDs opacos. Por exemplo, `"billing": "Charges, payments, and refunds"` fornece mais evidência do que `"billing": "B"`. Para `noul`, ambos os critérios são obrigatórios. Descreva o que conta como falso com tanto cuidado quanto o que conta como verdadeiro, especialmente quando o estado pode omitir a informação relevante. Para `score`, mantenha a ordem dos níveis consistente entre solicitações.
 
 ## Avalie uma solicitação de suporte
 
@@ -132,8 +134,8 @@ Use `input` quando a evidência for um chat entre um cliente e um agente, uma tr
 ```
 
 - `input` deve ser um array não vazio. Cada mensagem tem um `role` (`system`, `user`, `assistant` ou `tool`; `user` quando omitido) e um `content` que é uma string ou um array de partes de conteúdo.
-- Partes de mídia dentro das mensagens seguem os mesmos formatos, verificações de capacidade e limites de imagem que [mídias enviadas em `state`](#send-media). Uma conversa com uma imagem enviada a um modelo somente de texto retorna `400`.
-- Conversas longas consomem mais tokens de entrada e contam para o limite de contexto do modelo. Apare mensagens que não afetam a decisão.
+- Partes de mídia dentro de mensagens seguem os mesmos formatos, verificações de capacidade e limites de imagem que [mídias enviadas em `state`](#send-media). Uma conversa com uma imagem enviada para um modelo somente de texto retorna `400`.
+- Conversas longas consomem mais tokens de entrada e contam para o limite de contexto do modelo. Corte mensagens que não afetam a decisão.
 
 ### Envie mídia
 
@@ -170,7 +172,7 @@ Imagens usam uma parte `image_url`:
 
 #### Áudio, vídeo e documentos
 
-Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemini-decision-1`, aceitam essas partes no mesmo array `state` de nível superior. Cada parte pode ser combinada com texto e outras mídias em uma única solicitação:
+Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemini-decision-1`, aceitam essas partes no mesmo array `state` de nível superior. Cada parte pode ser combinada com texto e outras mídias em uma solicitação:
 
 ```json
 {
@@ -196,9 +198,9 @@ Modelos que listam `audioinput`, `videoinput` ou `fileinput`, como `@google/gemi
 - **Documentos:** `file_data` é uma URL de dados base64, como `data:application/pdf;base64,...`, ou uma URL pública `https://`. `filename` é opcional.
 - Enviar uma parte para um modelo que não lista a capacidade correspondente retorna `400`.
 
-### Perguntas box e de extração
+### Perguntas de caixa e extração
 
-Perguntas box localizam um objeto em uma imagem. Elas requerem uma imagem PNG ou JPEG inline em `state` e `instructions` não vazias; não envie `criteria`. O Jev 1.14 (`@typesafe/jev-1.14`) suporta perguntas box diretamente e aceita uma imagem por solicitação. Tanto `@aivax/auto` quanto `@aivax/auto-lite` podem rotear perguntas box. O campo `box` da resposta fornece coordenadas `top`, `bottom`, `left` e `right` como frações a partir do canto superior esquerdo da imagem (de 0 a 1).
+Perguntas de caixa localizam um objeto em uma imagem. Elas requerem uma imagem PNG ou JPEG inline em `state` e `instructions` não vazias; não envie `criteria`. O Jev 1.14 (`@typesafe/jev-1.14`) suporta perguntas de caixa diretamente e aceita uma imagem por solicitação. Tanto `@aivax/auto` quanto `@aivax/auto-lite` podem rotear perguntas de caixa. O campo `box` da resposta fornece coordenadas `top`, `bottom`, `left` e `right` como frações a partir do canto superior esquerdo da imagem (de 0 a 1).
 
 ```json
 {
@@ -215,7 +217,7 @@ Perguntas box localizam um objeto em uma imagem. Elas requerem uma imagem PNG ou
 }
 ```
 
-Use um tipo de extração suportado diretamente como `type` da pergunta; não há campo separado `extractionType`. Nenhuma mídia inline ou ativos são aceitos em uma solicitação contendo perguntas de extração; forneça a fonte como texto ou outro conteúdo de estado não-mídia suportado. Os tipos de extração disponíveis dependem do modelo:
+Use um tipo de extração suportado diretamente como `type` da pergunta; não há campo separado `extractionType`. Nenhuma mídia inline ou recurso é aceito em uma solicitação contendo perguntas de extração; forneça a fonte como texto ou outro conteúdo de estado não-mídia suportado. Os tipos de extração disponíveis dependem do modelo:
 
 | Modelo | `extractionTypes` |
 | --- | --- |
@@ -240,11 +242,11 @@ Por exemplo, uma pergunta `extract_estimate` usa o tipo de extração como `type
 
 Apenas esses modelos e os dois roteadores automáticos suportam extração. `instructions` e `criteria` são opcionais para todos os tipos de extração, exceto `extract_estimate`, que requer um objeto `criteria` com `min` e `max` numéricos. `extract_estimate` requer critérios numéricos `min` e `max`. Uma resposta de extração inclui um `value` (que pode ser `null`) e pode incluir campos de metadados fornecidos pelo modelo, como `source`, `span`, `spans` ou estatísticas de estimativa. Verifique os campos retornados em vez de presumir que um valor foi encontrado quando `value` é `null`.
 
-Você pode combinar perguntas box com outros tipos de perguntas em uma única solicitação apenas quando o modelo selecionado suportar todos os tipos solicitados e a entrada. Perguntas de extração podem ser combinadas com outros tipos de perguntas de texto, mas não com mídia inline. Verifique `capabilities` e, para extração, `extractionTypes` na listagem de modelos antes de enviar a solicitação. Os roteadores automáticos consideram apenas modelos compatíveis com todas as perguntas e o conteúdo fornecido.
+Você pode combinar perguntas de caixa com outros tipos de perguntas em uma solicitação apenas quando o modelo selecionado suportar todos os tipos solicitados e a entrada. Perguntas de extração podem ser combinadas com outros tipos de perguntas de texto, mas não com mídia inline. Verifique `capabilities` e, para extração, `extractionTypes` na listagem de modelos antes de enviar a solicitação. Os roteadores automáticos consideram apenas modelos compatíveis com todas as perguntas e o conteúdo fornecido.
 
 ### Leia a resposta
 
-A resposta de sucesso é um objeto JSON direto, **sem um envelope `data`**. Ela contém:
+A resposta de sucesso é um objeto JSON diretamente, **sem um envelope `data`**. Ela contém:
 
 - `id`: o identificador da decisão.
 - `model`: o identificador canônico do modelo usado para a solicitação.
@@ -301,7 +303,7 @@ Outros modelos podem omitir campos opcionais como `probabilities`, `legend` ou `
 
 ## Geração assíncrona
 
-Adicione `"async": true` para enfileirar a avaliação. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para enfileirar a avaliação. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
@@ -333,29 +335,29 @@ Limites de solicitação e preços dependem do modelo selecionado e do plano da 
 
 ### Limites específicos do modelo
 
-Esses limites se aplicam além da cota de solicitações em nível de conta acima. O contexto de cada modelo está listado no [Catálogo de modelos](https://aivax.net/models#decisions).
+Esses limites se aplicam além da cota de solicitações em nível de conta acima. O contexto de cada modelo está listado no [Catálogo de Modelos](https://aivax.net/models#decisions).
 
 A maioria dos modelos de decisão é somente de texto. O campo `maxImages` da [listagem de modelos](#discover-models-programmatically) é o número de imagens que um modelo aceita por solicitação.
 
 Para `@cloudflare/clef` e `@cloudflare/clef-flash`, mantenha cada imagem e o texto em `state` dentro da orientação de tamanho em [Limites de processamento de dados](../pricing/plans-and-limits.md#data-processing) antes de enviar uma solicitação.
 
-Verifique os limites de cada modelo no [Catálogo de modelos](https://aivax.net/models#decisions) antes de enviar uma solicitação.
+Verifique os limites de cada modelo no [Catálogo de Modelos](https://aivax.net/models#decisions) antes de enviar uma solicitação.
 
 ### Uso e custo
 
-Modelos de decisão são cobrados por token de entrada às taxas base em USD listadas no [Catálogo de modelos](https://aivax.net/models#decisions).
+Modelos de decisão são cobrados por token de entrada às taxas base em USD listadas no [Catálogo de Modelos](https://aivax.net/models#decisions).
 
 Use o `usage.cost` retornado para o valor cobrado.
 
 ## Erros e uso confiável
 
-- **Modelo ou pergunta inválida:** verifique o identificador do modelo, o tipo de pergunta, as instruções e o formato dos critérios. IDs de pergunta e IDs de escolha devem ser não vazios.
+- **Modelo ou pergunta inválidos:** verifique o identificador do modelo, o tipo de pergunta, as instruções e o formato dos critérios. IDs de perguntas e IDs de escolha devem ser não vazios.
 - **Limite de contexto ou de opções excedido:** encurte o estado ou as descrições, reduza o número de opções ou selecione um modelo com limites adequados.
 - **Erro de autenticação ou saldo:** verifique a chave de API e o saldo da conta. Um modelo com preço zero ainda requer saldo positivo.
 - **Limite de taxa (429):** reduza a taxa de solicitações da conta e tente novamente com backoff.
 - **Indisponibilidade temporária:** tente novamente com backoff e concorrência reduzida.
 
-Avalie `choice`, `noul` e `score` separadamente ao validar um modelo, inclua estados ambíguos e incompletos no seu conjunto de testes e use revisão humana quando uma decisão errada tiver consequências materiais.
+Avalie `choice`, `noul` e `score` separadamente ao validar um modelo, inclua estados ambíguos e incompletos no seu conjunto de testes e use revisão humana onde uma decisão errada tenha consequências materiais.
 
 ## Referência da API
 

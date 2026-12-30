@@ -18,10 +18,21 @@ Announced changes that take effect on a future date and may require action.
 
 - **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
+## Wednesday, December 30th, 2026
+
+Fixes:
+
+- **Decisions — Automatic routing.** With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. See [Decisions](/docs/data-processing/decisions.md).
+
+- **Usage and limits — Cached input totals.** The [monthly subscription breakdown](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) sums reported cached input tokens for each model, even when some requests lack cache counts. A dash means no requests for that model reported a count.
+
+- **Subscription models — Temporary unavailability.** Requests to [subscription models](/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
+
 ## Tuesday, December 29th, 2026
 
 Changes:
 
+- **AIVAX Coder — Balanced route metrics.** The [model table](https://coder.aivax.net/#models) uses each model’s current Balanced route for throughput, latency, uptime, estimated monthly tokens and catalog equivalence. The charts still show historical observations across routes.
 - **Account — Security alerts do not suspend accounts.** AIVAX continues to send e-mail alerts and console notifications for unusual logins, API key use, and consumption spikes. These alerts no longer suspend your account; [review any activity you do not recognize](/docs/authentication.md#security-alerts).
 - **OAuth — Secure code exchange for verified providers.** Registered providers can exchange a single-use code on their server within 60 seconds instead of receiving an access token in the redirect. With permission and user consent, they can request additional protected account information through `AccountRole`, which reports `isAdmin` without granting administrative access; see [OAuth](/docs/oauth.md#verified-providers-exchange-a-code-for-the-token).
 
@@ -124,7 +135,6 @@ Breaking changes:
 
 Fixes:
 
-- **Subscription models — Temporary unavailability.** AIVAX can retry [subscription model](/docs/inference/subscription-models/overview.md) requests automatically when a route is temporarily unavailable or a stream fails before any output is sent.
 - **Console — Notification formatting.** Administrative notifications written in Markdown now keep their formatting in the dashboard and in the e-mail: paragraphs separated by a blank line, emphasis, lists and links.
 
 Changes:
