@@ -50,7 +50,7 @@ Use these options to narrow the corpus, size the pool, and page the results.
 | Option | Default | Description |
 | --- | --- | --- |
 | `collections` | Required | Collection IDs owned by the account. An item can also be `{ "id": "<collection-id>", "filter": "..." }` to filter only that collection. |
-| `terms` | Required | One search text or a list of alternative texts. |
+| `terms` | Required | One search text or a list of alternative texts. At least one non-empty text is required; an absent, empty, or whitespace-only value returns `400 Bad Request`. To list documents without search terms, use [Browse documents](#browse-documents). |
 | `filter` | — | An [advanced filter](document-filters.md) expression, or a list of expressions that must all match. |
 | `minScore` | 0.2 | Minimum vector similarity, from 0 to 0.99, for a document to enter the candidate pool. Raise it to drop weak matches; lower it when relevant documents are missing. |
 | `candidates` | `limit` × 3 | Size of the candidate pool, from `limit` to 1000. A larger pool gives the reranker and later pages more documents to work with. |
