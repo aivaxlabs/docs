@@ -30,6 +30,12 @@ Use **Get Model Profiles** to look up descriptions and links without signing in.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Get%20Model%20Profiles&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>
 
+## Benchmark quality metrics
+
+`GET /api/v1/information/models.json` returns a `qualityMetrics` object for each text model with complete LiveBench 2.0 results, or `null` when a variant was not measured. When present, `qualityMetricsReleaseDate` gives the release date (`yyyy-MM-dd`) of the benchmark edition those scores come from.
+
+The `qualityMetrics` fields are `intelligenceIndex` (overall score), `timePerTaskSeconds` (mean inference time per task), `costPerTaskUsd` (average benchmark cost per task, not an AIVAX billing rate), `outputTokensPerTask` (mean output tokens per task), and `outputTokensPerSecond` (median output speed, or `null` when not reported). LiveBench results are licensed under CC BY 4.0.
+
 ## Choose a model for a gateway
 
 Validate three points before putting a model into production:

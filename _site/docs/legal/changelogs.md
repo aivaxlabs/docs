@@ -30,6 +30,8 @@ Fixes:
 
 - **Decisions — Automatic routing.** With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. See [Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 
+- **Models — Benchmark rankings.** Model benchmarks in Discover now include every catalog model measured in the LiveBench edition shown by AIVAX, including newly released variants such as Kimi K3.2 Flash. See [Benchmark quality metrics](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
+
 - **Usage and limits — Cached input totals.** The [monthly subscription breakdown](https://docs.aivax.net/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) sums reported cached input tokens for each model, even when some requests lack cache counts. A dash means no requests for that model reported a count.
 
 - **Subscription models — Temporary unavailability.** Requests to [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
@@ -39,6 +41,8 @@ Changes:
 - **Billing — Refunds in invoice history.** In Analytics → Invoices, [refunded payments](https://docs.aivax.net/docs/pricing/product-pricing.md#refunds-in-invoice-history) show the **Refunded** status, the amount returned and the refund date alongside the original amount.
 
 - **Subscription models — Kimi K3.2 Flash.** Use `@aivax-subscription/kimi-k3.2-flash` with your [subscription quota](https://docs.aivax.net/docs/inference/subscription-models/overview.md). It shares the quota with the other subscription models; see [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+
+- **Models — Benchmark metrics in the model catalog.** `GET /api/v1/information/models.json` now includes `qualityMetrics` (LiveBench intelligence, time, cost, and output-token measurements) and `qualityMetricsReleaseDate` for models with complete benchmark results, so applications can read the same scores shown in console Model benchmarks. See [Benchmark quality metrics](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
 
 ## Tuesday, December 29th, 2026
 
