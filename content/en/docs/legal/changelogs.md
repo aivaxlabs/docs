@@ -12,6 +12,8 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 
 Announced changes that take effect on a future date and may require action.
 
+- **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
+
 - **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
@@ -20,13 +22,25 @@ Announced changes that take effect on a future date and may require action.
 
 ## Wednesday, December 30th, 2026
 
+Breaking changes:
+
+- **Subscription models — Qwen 3.8 Max announced for removal on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` is deprecated and will be removed after that date; switch to `@aivax-subscription/qwen4-max` or another [subscription model](/docs/inference/subscription-models/overview.md) before then.
+
 Fixes:
+
+- **Chat completions — Prompt caching.** Usage reports include cached input tokens reported by the provider. Models with a [prompt cache rate](/docs/inference/chat-completions/caching.md#prompt-caching) bill those tokens at that rate.
 
 - **Decisions — Automatic routing.** With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. See [Decisions](/docs/data-processing/decisions.md).
 
 - **Usage and limits — Cached input totals.** The [monthly subscription breakdown](/docs/pricing/plans-and-limits.md#monthly-subscription-model-quota) sums reported cached input tokens for each model, even when some requests lack cache counts. A dash means no requests for that model reported a count.
 
 - **Subscription models — Temporary unavailability.** Requests to [subscription models](/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
+
+Changes:
+
+- **Billing — Refunds in invoice history.** In Analytics → Invoices, [refunded payments](/docs/pricing/product-pricing.md#refunds-in-invoice-history) show the **Refunded** status, the amount returned and the refund date alongside the original amount.
+
+- **Subscription models — Kimi K3.2 Flash.** Use `@aivax-subscription/kimi-k3.2-flash` with your [subscription quota](/docs/inference/subscription-models/overview.md). It shares the quota with the other subscription models; see [Subscription models](/docs/inference/subscription-models/overview.md).
 
 ## Tuesday, December 29th, 2026
 

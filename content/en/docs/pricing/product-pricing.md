@@ -196,6 +196,12 @@ A missing header does not necessarily mean the request was free. Streamed respon
 
 Accounts that enable [Data Sharing](data-sharing.md) receive a 10% discount on RAG query embeddings and reranking while sharing is enabled.
 
+## Refunds in invoice history
+
+In **Analytics → Invoices**, compare the original invoice amount with the amount shown under **Refunded**. The refund date and amount in USD appear for both full and partial refunds.
+
+In the Partners API, the invoice keeps its `Paid` status after a refund. Check `refundDate` and `refundedAmount` to identify refunded payments.
+
 ## Pending subscription payments
 
 If a subscription checkout is pending, use the payment link shown in the account or Partners console to complete it. If the payment provider is already processing a subscription payment without a checkout link, check the account's invoices before starting another payment.
