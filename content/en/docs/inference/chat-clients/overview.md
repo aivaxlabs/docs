@@ -37,6 +37,8 @@ Create the chat client, link it to an AI Gateway, then configure its limits, int
 
 To change an existing client, use **Edit Web Chat Client** in the API reference. Send only the fields you want to update; omitted fields keep their current values.
 
+Use [tags](/docs/overview.md#organize-resources-with-tags) to filter clients by project or team. You can [tag individual sessions](managing-sessions.md#organize-sessions-with-tags) separately.
+
 Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgnoredZone`, and the integrations' `sessionDuration`, are numbers of seconds.
 
 <span id="limits"></span>

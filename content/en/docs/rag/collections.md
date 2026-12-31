@@ -73,6 +73,8 @@ The de-duplicator is billed by processing time, in PUs.
 
 ## Manage collections through the API
 
+Set `organizationTags` on the collection and use `tags` to [filter the collection list](/docs/overview.md#organize-resources-with-tags). These labels are separate from contextual tags and [document tags](documents.md#manage-documents).
+
 Collections can be created, listed, inspected, edited, reset, exported, and deleted through the API. See the [API reference](https://inference.aivax.net/apidocs) for the Collections endpoints.
 
 <script src="https://inference.aivax.net/apidocs?embed-target=Create%20Collection&r=https%3A%2F%2Finference.aivax.net%2Fapidocs"></script>

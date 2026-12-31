@@ -8,6 +8,8 @@ Skills (also known as abilities) are instructions that your agent loads on deman
 
 The agent loads a skill only when it is relevant to the current task. It does this through the `read_skill` tool, which adds the skill's instructions to the conversation context.
 
+Use [tags](/docs/overview.md#organize-resources-with-tags) to find skills by team or task in the skill list.
+
 ## How do skills work?
 
 Each skill is identified by a slug and a brief description of what it does and when to use it. Your account can have many skills, and each [AI Gateway](/docs/inference/ai-gateways/concepts.md) enables only the subset it needs.

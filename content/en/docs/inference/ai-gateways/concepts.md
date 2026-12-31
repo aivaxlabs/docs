@@ -10,6 +10,8 @@ Use a gateway when the same behavior must be reused by multiple clients or chang
 
 Treat the gateway configuration as sensitive: `GET /api/v1/ai-gateways/<id>` returns the full parameters to the owning account, including `apiKey` in plain text when the gateway uses an external provider key.
 
+Use [tags](/docs/overview.md#organize-resources-with-tags) to filter the gateway list by project or environment.
+
 ## Responsibility boundary
 
 A gateway separates two roles:

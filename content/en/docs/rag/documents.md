@@ -178,7 +178,7 @@ Inspect documents generated from tables, scans, and repeated layouts before rely
 
 You can manage documents in the Console, on the collection's **Browse documents** tab, or through the API. Management capabilities include:
 
-- **Browse and filter** by tag, reference, content, name, or ID, by indexing state (queued or indexed), and sorted by creation, update, or indexing date.
+- **Browse and filter** by tag ([suggestions](/docs/overview.md#find-tags-in-use) come from this collection), reference, content, name, or ID, by indexing state (queued or indexed), and sorted by creation, update, or indexing date.
 - **Inspect** a document's contents, reference, tags, metadata, timestamps, and approximate token count. The Console editor also warns when a document has too many or too few words.
 - **Edit** contents, reference, tags, and metadata. Changing the contents reindexes the document.
 - **Delete** individual documents, or remove documents that were not sent in a synchronized batch import with `insert-mode=sync`.
