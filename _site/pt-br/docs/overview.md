@@ -6,11 +6,11 @@ AIVAX é uma plataforma de orquestração de IA para construir, operar e avaliar
 
 Ela combina:
 
-- Modelos hospedados e com chave própria (BYOK).
-- Configuração reutilizável de assistente.
+- Modelos hospedados e modelos com chave própria (BYOK).
+- Configuração reutilizável de assistentes.
 - Recuperação de conhecimento e ferramentas.
 - Processamento de texto e mídia.
-- Canais voltados para o usuário.
+- Canais voltados ao usuário.
 - Trabalhos em segundo plano.
 - Avaliação conversacional.
 
@@ -22,16 +22,16 @@ Você não precisa de todos os produtos para cada aplicação. Comece com infer�
 - Processar muitos registros.
 - Avaliar comportamento.
 
-## Escolha o ponto de partida correto
+## Escolha o ponto de partida certo
 
 Use esta tabela quando souber qual é o trabalho e precisar do primeiro produto a abrir. Cada linha é um ponto de partida, não uma arquitetura completa.
 
 | Objetivo | Comece com | Por quê |
 | --- | --- | --- |
-| Gerar ou analisar texto em uma solicitação | [Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) | Chame um modelo hospedado ou BYOK por meio da API compatível com OpenAI sem criar configuração reutilizável de assistente. |
+| Gerar ou analisar texto em uma única solicitação | [Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) | Chame um modelo hospedado ou BYOK por meio da API compatível com OpenAI sem criar configuração reutilizável de assistente. |
 | Reutilizar instruções, conhecimento, ferramentas e configurações de modelo | [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) | Dê à sua aplicação um runtime de assistente estável que pode evoluir sem reconstruir cada solicitação. |
 | Pesquisar seus próprios documentos ou gerar respostas fundamentadas | [Coleções RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md) | Armazene e indexe conhecimento para recuperação semântica, citações e contexto do gateway. |
-| Reordenar candidatos que sua aplicação já recuperou | [Reordenadores](https://docs.aivax.net/pt-br/docs/rag/reranking.md) | Melhore a relevância sem exigir uma coleção AIVAX gerenciada. |
+| Reordenar candidatos que sua aplicação já recuperou | [Reordenadores](https://docs.aivax.net/pt-br/docs/rag/reranking.md) | Melhore a relevância sem exigir uma coleção gerenciada da AIVAX. |
 | Publicar um assistente para usuários finais | [Clientes de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md) | Conecte um gateway a chat web ou integrações de mensagens suportadas com controles de sessão e canal. |
 | Processar muitos registros independentes | [Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) | Execute um fluxo de trabalho repetível de forma assíncrona com estado por item, validação, novas tentativas, custo e exportação. |
 | Testar uma conversa completa de assistente | [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md) | Simule um usuário orientado a objetivos e julgue o gateway ao longo de várias interações. |
@@ -46,9 +46,9 @@ Este é o caminho principal para um assistente que responde aos usuários. Comec
 Escolha a API que corresponde ao seu cliente: [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) para `chat.completions.create`, [OpenAI Responses](https://docs.aivax.net/pt-br/docs/inference/transports/responses.md) para `responses.create` ou Codex, e [Anthropic Messages](https://docs.aivax.net/pt-br/docs/inference/transports/messages.md) para `messages.create` ou Claude Code.
 
 - Use uma **chamada direta de modelo** para exploração, geração pontual ou configuração que não precisa ser reutilizada.
-- Use um **AI Gateway** quando o mesmo modelo, instruções, coleções RAG, habilidades, ferramentas, moderação ou comportamento de saída devem servir várias chamadas ou usuários.
+- Use um **AI Gateway** quando o mesmo modelo, instruções, coleções RAG, habilidades, ferramentas, moderação ou comportamento de saída devem servir a várias chamadas ou usuários.
 
-A maioria dos assistentes em produção usa um gateway. A aplicação pode continuar chamando um identificador enquanto a configuração do assistente muda de forma independente. Gateways podem usar modelos AIVAX integrados ou provedores externos compatíveis com OpenAI.
+A maioria dos assistentes em produção usa um gateway. A aplicação pode continuar chamando um único identificador enquanto a configuração do assistente muda de forma independente. Os gateways podem usar modelos integrados da AIVAX ou provedores externos compatíveis com OpenAI.
 
 URL base da API de produção:
 
@@ -71,10 +71,10 @@ Referência de Chat Completions:
 Uma [coleção RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md) é uma biblioteca semântica de conhecimento. Use-a quando as respostas devem vir dos seus próprios documentos.
 
 1. Adicione documentos.
-2. Teste-os com [Pesquisa Semântica](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md).
+2. Teste-os com [Busca Semântica](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md).
 3. Anexe a coleção a um AI Gateway quando o assistente deve responder a partir desse conhecimento.
 
-A AIVAX também pode gerar respostas fundamentadas diretamente a partir de coleções e expor a pesquisa de coleções por meio do [Collections MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md).
+A AIVAX também pode gerar respostas fundamentadas diretamente a partir de coleções e expor a busca de coleções por meio do [Collections MCP](https://docs.aivax.net/pt-br/docs/mcp-utilities/collections-mcp.md).
 
 A reordenação é uma etapa separada. Ela recebe uma consulta e documentos candidatos e, em seguida, retorna os candidatos em uma ordem mais relevante.
 
@@ -96,14 +96,14 @@ Escolha entre:
 - [Funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) para funções HTTP definidas pela sua aplicação.
 - [Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md) para execução controlada de comandos quando o caso de uso exigir.
 
-Mantenha a superfície de ferramentas o menor possível para o trabalho do assistente. Cada ferramenta adicional expande custo, latência, permissões e caminhos de falha.
+Mantenha a superfície de ferramentas o menor possível para o trabalho do assistente. Cada ferramenta adicional amplia custo, latência, permissões e caminhos de falha.
 
 ## Processe texto, documentos e mídia
 
 Use estes produtos quando o trabalho é uma transformação focada e não precisa de uma conversa completa de chat:
 
 - [Classificação de texto](https://docs.aivax.net/pt-br/docs/data-processing/classification.md) atribui rótulos a um ou mais documentos.
-- [Segmentação de texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md) divide conteúdo longo em partes úteis para indexação ou processamento subsequente.
+- [Segmentação de texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md) divide conteúdo longo em partes úteis para indexação ou processamento posterior.
 - [Descrições de mídia](https://docs.aivax.net/pt-br/docs/data-processing/media-descriptions.md) convertem imagens, áudio, vídeo e arquivos em texto que outro modelo ou fluxo de trabalho pode usar.
 - [Geração de imagens](https://docs.aivax.net/pt-br/docs/generations/images.md) cria ou edita imagens.
 - [Geração de fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) transforma texto em áudio.
@@ -125,7 +125,7 @@ Use estes produtos depois que o runtime do assistente estiver funcionando. Eles 
 
 Um [cliente de chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md) conecta um AI Gateway a um canal de usuário final. Use-o para um widget de navegador ou uma integração de mensagens suportada. Use a API de inferência diretamente quando seu próprio backend ou interface já gerencia usuários, estado da conversa e entrega.
 
-Um cliente de chat é responsável pela apresentação, comportamento da sessão, origens permitidas, uploads, respostas de áudio, integrações de canal e limites voltados para o usuário. O gateway continua sendo responsável pelo comportamento do assistente, como modelo, instruções, RAG e ferramentas.
+Um cliente de chat é responsável pela apresentação, comportamento da sessão, origens permitidas, uploads, respostas de áudio, integrações de canal e limites voltados ao usuário. O gateway continua sendo responsável pelo comportamento do assistente, como modelo, instruções, RAG e ferramentas.
 
 ### Lote
 
@@ -159,7 +159,7 @@ Uma execução de teste concluída não é automaticamente um resultado de compo
 
 Use esta seção para rastrear custos, conectar um agente compatível ou operar a conta a partir de scripts.
 
-A AIVAX registra o uso e, quando o registro está ativado, as conversas, para que você possa rastrear comportamento, atribuir custos e diagnosticar falhas. O painel e as APIs da conta expõem:
+A AIVAX registra o uso e, quando o registro está ativado, as conversas, para que você possa rastrear o comportamento, atribuir custos e diagnosticar falhas. O painel e as APIs da conta expõem:
 
 - Saldo da conta.
 - Uso.
@@ -169,7 +169,7 @@ A AIVAX registra o uso e, quando o registro está ativado, as conversas, para qu
 - Itens de lote.
 - Execuções de Teste Agêntico.
 
-Comece com [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) antes de ativar um fluxo de trabalho de alto volume ou com uso intensivo de mídia.
+Comece com [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) antes de ativar um fluxo de trabalho de alto volume ou com muita mídia.
 
 A AIVAX também fornece utilitários MCP para agentes compatíveis:
 
@@ -219,9 +219,31 @@ Uma solicitação bem-sucedida imprime uma frase gerada. Se falhar, consulte [So
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Model%20listing)
 
+## Organize recursos com tags
+
+Adicione tags a AI Gateways, coleções RAG, clientes de chat, sessões de chat e habilidades. No Console, filtre uma lista por `support` e `production` para ver apenas recursos com **ambas** as tags. Selecione **Carregar mais itens** para ver até 150 correspondências adicionais.
+
+### Editar tags
+
+Envie `tags` como um array de strings, como `["support", "production"]`. Para coleções, use `organizationTags`. Cada recurso aceita até 128 tags de até 128 caracteres cada. A AIVAX remove espaços ao redor e ignora maiúsculas e minúsculas ao remover duplicatas. As [tags de documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md#manage-documents) têm regras separadas.
+
+### Filtrar e paginar listas
+
+Nas cinco listas de recursos acima, adicionar qualquer um dos parâmetros `page`, `per-page` ou `tags` a uma solicitação v1 muda para uma resposta paginada. Omita os três para manter o array `data` existente e os limites da lista.
+
+- `tags` é um array JSON codificado em URL. Por exemplo, `?tags=%5B%22support%22%2C%22production%22%5D` exige ambas as tags, mesmo na lista de coleções.
+- `page` começa em 1. `per-page` tem padrão 150 e aceita de 1 a 1.000.
+- Leia os resultados em `data.items`. Em `data.pagination`, `currentPage` é o número da página e `items` conta os resultados apenas desta página. Enquanto `hasMore` for verdadeiro, incremente `page` e mantenha os mesmos filtros e tamanho de página.
+
+### Encontrar tags em uso
+
+O editor e o filtro sugerem até 20 tags, as mais usadas primeiro. A API retorna esses nomes como um array de strings em `data`. Defina `type` como `ai-gateway`, `collection`, `chat-client`, `chat-client-session`, `skill` ou `document`. Para documentos, inclua `collection-id`. Para sessões, opcionalmente especifique `chat-client-id` para limitar as sugestões a um cliente.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=List%20Resource%20Tags)
+
 ## Inferência de longa duração
 
-Use o host de inferência direta quando uma solicitação termina com HTTP `524` ou um tempo limite de proxy enquanto a AIVAX ainda está processando:
+Use o host de inferência direta quando uma solicitação termina com HTTP `524` ou um timeout de proxy enquanto a AIVAX ainda está processando-a:
 
 ```text
 https://direct.inference.aivax.net/v1
@@ -230,9 +252,9 @@ https://direct.inference.aivax.net/v1
 A solicitação permanece síncrona, não um trabalho em segundo plano.
 
 1. Mantenha a conexão do cliente aberta até a conclusão terminar.
-2. Configure um tempo limite do cliente que cubra o tempo de processamento esperado.
+2. Configure um timeout do cliente que cubra o tempo de processamento esperado.
 3. Use a mesma chave de API privada, identificador de modelo ou AI Gateway, mensagens e parâmetros de solicitação.
-4. Altere a URL base do SDK e o tempo limite:
+4. Altere a URL base do SDK e o timeout:
 
 ```python
 import os
@@ -281,7 +303,7 @@ Use esta lista para confirmar que o host direto atende à chamada de que você p
 | `POST` | `/api/v1/generations/teach-skill` | Ensinar habilidade a partir de um vídeo tutorial |
 | `POST` | `/api/v1/web/fetch` | [Busca web e OCR](https://docs.aivax.net/pt-br/docs/web-foundation/fetch-and-ocr.md) |
 
-Qualquer outro caminho retorna `404 Not Found` no host direto. APIs de gerenciamento de conta, AI Gateway, coleção, documento, lote e outras APIs administrativas, incluindo pesquisa web, estão disponíveis apenas em `https://inference.aivax.net`.
+Qualquer outro caminho retorna `404 Not Found` no host direto. APIs de gerenciamento de conta, AI Gateway, coleção, documento, lote e outras APIs administrativas, incluindo busca web, estão disponíveis apenas em `https://inference.aivax.net`.
 
 Os endpoints com maior probabilidade de precisar do host direto são:
 
@@ -299,5 +321,5 @@ Depois que a primeira solicitação for bem-sucedida, continue nesta ordem:
 
 1. Faça sua primeira solicitação com o exemplo acima e, em seguida, leia [Inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) para o contrato completo da solicitação.
 2. Leia [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md) antes de escolher chaves privadas, chaves públicas ou sessões de chat para um limite de aplicação.
-3. Analise [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) antes de aumentar o tráfego ou processar coleções grandes, mídia, testes ou trabalhos de Lote.
+3. Revise [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md) e [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md) antes de aumentar o tráfego ou processar coleções grandes, mídia, testes ou trabalhos de Lote.
 4. Mova o comportamento reutilizável do assistente para um [AI Gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md) e, em seguida, adicione RAG, habilidades, ferramentas e um cliente de chat apenas quando o caso de uso exigir.

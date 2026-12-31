@@ -264,6 +264,28 @@ A successful request prints one generated sentence. If it fails, see [Troublesho
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Model%20listing)
 
+## Organize resources with tags
+
+Add tags to AI Gateways, RAG collections, chat clients, chat sessions, and skills. In the Console, filter a list by `support` and `production` to see only resources with **both** tags. Select **Load more items** to see up to 150 more matches.
+
+### Edit tags
+
+Send `tags` as an array of strings, such as `["support", "production"]`. For collections, use `organizationTags` instead. Each resource accepts up to 128 tags of up to 128 characters each. AIVAX trims surrounding spaces and ignores case when removing duplicates. [Document tags](https://docs.aivax.net/docs/rag/documents.md#manage-documents) have separate rules.
+
+### Filter and page through lists
+
+On the five resource lists above, adding any of `page`, `per-page`, or `tags` to a v1 request switches to a paginated response. Omit all three to keep the existing `data` array and list limits.
+
+- `tags` is a URL-encoded JSON array. For example, `?tags=%5B%22support%22%2C%22production%22%5D` requires both tags, even on the collection list.
+- `page` starts at 1. `per-page` defaults to 150 and accepts 1 to 1,000.
+- Read results from `data.items`. In `data.pagination`, `currentPage` is the page number and `items` counts results on this page only. While `hasMore` is true, increment `page` and keep the same filters and page size.
+
+### Find tags in use
+
+The editor and filter suggest up to 20 tags, most used first. The API returns these names as an array of strings in `data`. Set `type` to `ai-gateway`, `collection`, `chat-client`, `chat-client-session`, `skill`, or `document`. For documents, include `collection-id`. For sessions, optionally specify `chat-client-id` to limit suggestions to one client.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=List%20Resource%20Tags)
+
 ## Long-running inference
 
 Use the direct inference host when a request ends with HTTP `524` or a proxy timeout while AIVAX is still processing it:
@@ -1684,6 +1706,8 @@ The de-duplicator is billed by processing time, in PUs.
 
 ## Manage collections through the API
 
+Set `organizationTags` on the collection and use `tags` to [filter the collection list](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags). These labels are separate from contextual tags and [document tags](https://docs.aivax.net/docs/rag/documents.md#manage-documents).
+
 Collections can be created, listed, inspected, edited, reset, exported, and deleted through the API. See the [API reference](https://inference.aivax.net/apidocs) for the Collections endpoints.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Create%20Collection)
@@ -1876,7 +1900,7 @@ Inspect documents generated from tables, scans, and repeated layouts before rely
 
 You can manage documents in the Console, on the collection's **Browse documents** tab, or through the API. Management capabilities include:
 
-- **Browse and filter** by tag, reference, content, name, or ID, by indexing state (queued or indexed), and sorted by creation, update, or indexing date.
+- **Browse and filter** by tag ([suggestions](https://docs.aivax.net/docs/overview.md#find-tags-in-use) come from this collection), reference, content, name, or ID, by indexing state (queued or indexed), and sorted by creation, update, or indexing date.
 - **Inspect** a document's contents, reference, tags, metadata, timestamps, and approximate token count. The Console editor also warns when a document has too many or too few words.
 - **Edit** contents, reference, tags, and metadata. Changing the contents reindexes the document.
 - **Delete** individual documents, or remove documents that were not sent in a synchronized batch import with `insert-mode=sync`.
@@ -2655,6 +2679,8 @@ An AI Gateway stores a reusable inference configuration. Pass the gateway's ID o
 Use a gateway when the same behavior must be reused by multiple clients or changed without redeploying the calling application. Use a [direct inference call](https://docs.aivax.net/docs/inference/chat-completions/concepts.md) when the application controls the model, prompt, tools, and context of every request.
 
 Treat the gateway configuration as sensitive: `GET /api/v1/ai-gateways/<id>` returns the full parameters to the owning account, including `apiKey` in plain text when the gateway uses an external provider key.
+
+Use [tags](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags) to filter the gateway list by project or environment.
 
 ## Responsibility boundary
 
@@ -5551,6 +5577,8 @@ Create the chat client, link it to an AI Gateway, then configure its limits, int
 
 To change an existing client, use **Edit Web Chat Client** in the API reference. Send only the fields you want to update; omitted fields keep their current values.
 
+Use [tags](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags) to filter clients by project or team. You can [tag individual sessions](https://docs.aivax.net/docs/inference/chat-clients/managing-sessions.md#organize-sessions-with-tags) separately.
+
 Options that are durations, such as `messageDebounceInterval`, `maxScheduledIgnoredZone`, and the integrations' `sessionDuration`, are numbers of seconds.
 
 <span id="limits"></span>
@@ -5615,6 +5643,12 @@ The `tag` also connects the session to other features:
 - Integrations use the chat ID or phone number as the tag, to find the right session for each conversation.
 
 Choose a tag that is stable, unique per user or conversation, and not sensitive, such as an internal user ID instead of an email address.
+
+## Organize sessions with tags
+
+Use `tags` to group sessions for [filtering](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags), for example by topic or team. Editing these labels does not change the `tag` that identifies the conversation.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Edit%20Web%20Chat%20Session%20Tags)
 
 ## Conversation token
 
@@ -7535,6 +7569,8 @@ Source: https://docs.aivax.net/docs/inference/skills.html
 Skills (also known as abilities) are instructions that your agent loads on demand to perform specific tasks better. Use them for specialized behavior that only some conversations need, instead of keeping every rule in the system instructions.
 
 The agent loads a skill only when it is relevant to the current task. It does this through the `read_skill` tool, which adds the skill's instructions to the conversation context.
+
+Use [tags](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags) to find skills by team or task in the skill list.
 
 ## How do skills work?
 
@@ -12376,15 +12412,11 @@ Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
 
-- **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-- **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-- **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
-
 ## Wednesday, December 30th, 2026
 
 Breaking changes:
+
+- **Models — Legacy names retired early.** Requests, gateways and workflows using retired model names or routing aliases no longer redirect to replacements, ahead of the previously announced January 15th, 2027 deadline. Replace `@upstage/solar-mini4.5-preview` with `@upstage/solar-mini4.5`, `@qwen/qwen3.8-27b-abliterated` with `@huihui/qwen3.8-27b-abliterated`, and other retired names with a current [catalog model](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Subscription models — Qwen 3.8 Max announced for removal on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` is deprecated and will be removed after that date; switch to `@aivax-subscription/qwen4-max` or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md) before then.
 
@@ -12401,6 +12433,10 @@ Fixes:
 - **Subscription models — Temporary unavailability.** Requests to [subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
 
 Changes:
+
+- **Models — Gemini Helium renamed.** Use `@google/gemini-4-helium` in requests and saved [gateway configurations](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md). The previous name `@google/gemini-helium` still resolves to the same model.
+
+- **Console and API — Resource tags.** [Tag and filter](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags) AI Gateways, RAG collections, chat clients, sessions, and skills. Their API lists support optional pagination and keep the existing response format when you omit `page`, `per-page`, and `tags`.
 
 - **Billing — Refunds in invoice history.** In Analytics → Invoices, [refunded payments](https://docs.aivax.net/docs/pricing/product-pricing.md#refunds-in-invoice-history) show the **Refunded** status, the amount returned and the refund date alongside the original amount.
 

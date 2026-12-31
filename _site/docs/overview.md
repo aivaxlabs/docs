@@ -219,6 +219,28 @@ A successful request prints one generated sentence. If it fails, see [Troublesho
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Model%20listing)
 
+## Organize resources with tags
+
+Add tags to AI Gateways, RAG collections, chat clients, chat sessions, and skills. In the Console, filter a list by `support` and `production` to see only resources with **both** tags. Select **Load more items** to see up to 150 more matches.
+
+### Edit tags
+
+Send `tags` as an array of strings, such as `["support", "production"]`. For collections, use `organizationTags` instead. Each resource accepts up to 128 tags of up to 128 characters each. AIVAX trims surrounding spaces and ignores case when removing duplicates. [Document tags](https://docs.aivax.net/docs/rag/documents.md#manage-documents) have separate rules.
+
+### Filter and page through lists
+
+On the five resource lists above, adding any of `page`, `per-page`, or `tags` to a v1 request switches to a paginated response. Omit all three to keep the existing `data` array and list limits.
+
+- `tags` is a URL-encoded JSON array. For example, `?tags=%5B%22support%22%2C%22production%22%5D` requires both tags, even on the collection list.
+- `page` starts at 1. `per-page` defaults to 150 and accepts 1 to 1,000.
+- Read results from `data.items`. In `data.pagination`, `currentPage` is the page number and `items` counts results on this page only. While `hasMore` is true, increment `page` and keep the same filters and page size.
+
+### Find tags in use
+
+The editor and filter suggest up to 20 tags, most used first. The API returns these names as an array of strings in `data`. Set `type` to `ai-gateway`, `collection`, `chat-client`, `chat-client-session`, `skill`, or `document`. For documents, include `collection-id`. For sessions, optionally specify `chat-client-id` to limit suggestions to one client.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=List%20Resource%20Tags)
+
 ## Long-running inference
 
 Use the direct inference host when a request ends with HTTP `524` or a proxy timeout while AIVAX is still processing it:

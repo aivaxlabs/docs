@@ -8,9 +8,9 @@ Um documento é a unidade que o AIVAX indexa e recupera dentro de uma [coleção
 
 | Campo | Descrição |
 | --- | --- |
-| Nome | Identificador estável obrigatório, com até 256 caracteres. Documentos existentes são correspondidos pelo nome, portanto reutilize o mesmo nome para atualizar um documento. |
+| Nome | Identificador estável obrigatório, de até 256 caracteres. Documentos existentes são correspondidos pelo nome, portanto reutilize o mesmo nome para atualizar um documento. |
 | Conteúdo | Texto obrigatório que é incorporado e pesquisado semanticamente. |
-| Referência | ID opcional, com até 64 caracteres, que agrupa trechos pertencentes à mesma fonte lógica. |
+| Referência | ID opcional, de até 64 caracteres, que agrupa trechos pertencentes à mesma fonte lógica. |
 | Tags | Rótulos opcionais para filtragem, navegação e manutenção, até 128 por documento. |
 | Metadados | Objeto opcional retornado com os resultados, como URL da fonte, versão, autor ou data de publicação. |
 
@@ -20,7 +20,7 @@ Use referências quando vários documentos representarem partes da mesma fonte, 
 
 ## Escreva bons documentos
 
-Um documento deve representar uma única parte limitada de conhecimento. Como meta prática, mantenha a maioria dos documentos entre 20 e 700 palavras. Esta não é uma regra da API, mas geralmente dá ao modelo de incorporação contexto suficiente sem misturar tópicos não relacionados. Divida conteúdos mais longos em limites lógicos, como seções, cláusulas, entradas de FAQ ou descrições de produtos.
+Um documento deve representar uma única peça limitada de conhecimento. Como meta prática, mantenha a maioria dos documentos entre 20 e 700 palavras. Esta não é uma regra da API, mas geralmente dá ao modelo de incorporação contexto suficiente sem misturar tópicos não relacionados. Divida conteúdos mais longos em limites lógicos, como seções, cláusulas, entradas de FAQ ou descrições de produtos.
 
 Faça:
 
@@ -36,7 +36,7 @@ Evite:
 - PDFs inteiros, capítulos, registros ou manuais inteiros como um único documento.
 - Vários assuntos não relacionados em um único documento.
 - Texto que depende de páginas ao redor para fazer sentido.
-- Idiomas misturados dentro do mesmo documento, a menos que os usuários devam pesquisar dessa forma.
+- Idiomas misturados dentro do mesmo documento, a menos que se espere que os usuários pesquisem dessa forma.
 - JSON bruto, código, tabelas ou registros sem uma breve explicação em linguagem natural.
 - Pronomes como "ele" ou "o produto" quando o documento não identifica o assunto.
 
@@ -56,7 +56,7 @@ A primeira versão pode ser recuperada e compreendida sem contexto externo.
 
 ### Fragmentação de fontes maiores
 
-Ao importar PDFs, planilhas, páginas web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos repetidos, rodapés, menus de navegação, tabelas quebradas, texto padrão e avisos irrelevantes quando possível.
+Ao importar PDFs, planilhas, páginas da web ou manuais, inspecione os trechos resultantes antes de confiar na coleção. Remova cabeçalhos, rodapés, menus de navegação, tabelas quebradas, textos padrão e avisos legais irrelevantes quando possível.
 
 Um bom trecho inclui um título ou cabeçalho da fonte, o contexto imediato da seção e a regra, resposta ou explicação completa. Um trecho ruim contém metade de uma linha de tabela, uma frase que depende da página anterior ou várias políticas misturadas.
 
@@ -68,17 +68,17 @@ Documentos muito pequenos, abaixo de cerca de 32 tokens, podem não ser recupera
 
 ## Importar documentos
 
-O AIVAX suporta várias maneiras de adicionar documentos. Todas elas enfileiram novos documentos ou documentos alterados para indexação; um documento se torna pesquisável após seu estado mudar de **Na fila** para **Indexado**.
+O AIVAX suporta várias maneiras de adicionar documentos. Todas elas colocam novos documentos ou documentos alterados na fila para indexação; um documento se torna pesquisável depois que seu estado muda de **Na fila** para **Indexado**.
 
 | Método | Use quando |
 | --- | --- |
 | Criar ou atualizar um documento | Sua aplicação gerencia documentos um de cada vez, como uma tela de administração que salva uma entrada de FAQ. |
-| Importação em lote via WebSocket | Você tem muitos documentos preparados, como trechos gerados de PDFs, catálogos, políticas ou artigos da central de ajuda. |
+| Importação em lote via WebSocket | Você tem muitos documentos preparados, como trechos gerados a partir de PDFs, catálogos, políticas ou artigos da central de ajuda. |
 | Importar de arquivos com Media Injector | Você tem arquivos de origem cujo conhecimento ainda não foi dividido em texto pronto para recuperação. |
 
 ### Atualizações e reindexação
 
-Documentos são correspondidos pelo nome. Um novo documento é enfileirado para indexação; quando seu conteúdo muda, ele é enfileirado novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
+Documentos são correspondidos pelo nome. Um novo documento é colocado na fila para indexação; quando seu conteúdo muda, ele é colocado na fila novamente e seus vetores são regenerados. Documentos inalterados são ignorados.
 
 - **Atualização de documento único:** altera a referência, as tags ou os metadados sem reindexar. Campos omitidos mantêm seus valores atuais.
 - **Importação em lote:** atualiza apenas os metadados sem reindexar. A referência e as tags são atualizadas junto com o conteúdo alterado, substituídas pelos valores enviados.
@@ -104,18 +104,18 @@ WebSocket (v2) e o upload multipart descontinuado (v1) aceitam JSONL com um docu
 | `docId` | Sim | Nome do documento. Documentos existentes são correspondidos por este valor. |
 | `text` | Sim | Conteúdo a ser indexado. |
 | `__ref` | Não | ID de referência. |
-| `__tags` | Não | Tags. Consulte [filtragem de metadados de RAG](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para saber como tags, metadados e datas pré-filtram resultados de busca. |
+| `__tags` | Não | Tags. Consulte [filtragem de metadados de RAG](https://aivax.net/blog/filter-rag-results-by-metadata-tags-date/) para saber como tags, metadados e datas pré-filtram os resultados da busca. |
 | `__meta` | Não | Objeto de metadados. Omita-o ou envie `null` para manter os metadados existentes. |
 
 > [!WARNING]
 > Por padrão, ambos os métodos mantêm documentos ausentes da importação. Use `insert-mode=sync` apenas ao enviar a **coleção inteira**. Uma sincronização pode excluir documentos ausentes dessa solicitação. Nunca divida uma sincronização entre solicitações nem a repita apenas com as linhas restantes.
 
-#### Enviar JSONL via WebSocket (v2)
+#### Transmitir JSONL via WebSocket (v2)
 
 1. Abra um WebSocket autenticado. Para uma sincronização completa, adicione `insert-mode=sync` à string de consulta. Se outra importação WebSocket estiver em execução para esta coleção, a conexão aguarda até 30 segundos antes de retornar `409 Conflict`.
 2. Envie mensagens de texto UTF-8 com no máximo 30 segundos de intervalo. Cada mensagem deve conter linhas JSONL completas separadas por `\n`. Linhas em branco não contam.
 3. Salve a contagem `committed` de cada mensagem `progress`. Continue enviando linhas sem aguardar uma resposta para cada mensagem.
-4. Envie `END` em uma linha sozinha. O AIVAX salva o bloco final e, em seguida, aplica qualquer sincronização solicitada. Documentos criados ou atualizados desde o início da importação estão protegidos contra exclusão por sincronização.
+4. Envie `END` em uma linha sozinha. O AIVAX salva o bloco final e, em seguida, aplica qualquer sincronização solicitada. Documentos criados ou atualizados desde o início da importação são protegidos contra exclusão por sincronização.
 5. Aguarde `completed` e verifique `received`, `updated`, `skipped` e `removed`. Isso confirma a importação, não a conclusão da indexação.
 
 Se a conexão fechar antes de `END`, os blocos confirmados permanecem salvos, mas o AIVAX descarta linhas não salvas e ignora a exclusão. Uma mensagem `error` inclui `message`, `line` e `committed`. Corrija o erro antes de reconectar. Para uma **importação padrão**, retome após a última contagem `committed` confirmada (por exemplo, comece na linha não em branco 301 após 300). Para **sincronização**, reenvie a coleção inteira.
@@ -130,7 +130,7 @@ Para integrações existentes, envie um POST `multipart/form-data` com o arquivo
 
 ### Importar de arquivos com Media Injector
 
-O Media Injector transforma um arquivo de origem em documentos focados e autossuficientes. Ele examina a fonte, identifica conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os enfileira para indexação. Use a importação direta quando precisar da redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou metadados controlados pela aplicação.
+O Media Injector transforma um arquivo de origem em documentos focados e autossuficientes. Ele examina a fonte, identifica conhecimento materialmente útil, escreve documentos factuais concisos no idioma predominante da fonte e os coloca na fila para indexação. Use a importação direta quando precisar da redação exata da fonte, limites determinísticos, nomes de documentos estáveis ou metadados controlados pela aplicação.
 
 O Media Injector é útil para PDFs que contêm vários tópicos independentes, imagens ou páginas digitalizadas cujo conteúdo visível deve se tornar pesquisável, e áudio ou vídeo cujos fatos devem estar disponíveis via RAG. Ele não preserva a fonte como um único documento pesquisável. Revise os documentos gerados quando redação, cobertura, fidelidade legal ou tratamento de dados sensíveis forem importantes.
 
@@ -154,7 +154,7 @@ Um trabalho pode estar `queued`, `processing`, `completed`, `failed` ou `cancell
 
 Use a extensão de arquivo original e precisa, pois ela identifica o tipo de mídia. Se um arquivo de áudio ou vídeo falhar, converta-o para um formato comum e tente novamente.
 
-**Contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Ele não é tratado como fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público, os tópicos que importam, a terminologia ambígua e o conteúdo a ser despriorizado:
+**Contexto de processamento** é uma instrução opcional que ajuda o Media Injector a decidir quais fatos são mais valiosos. Ele não é tratado como fonte factual e não pode adicionar fatos ausentes do arquivo. Descreva a identidade e o propósito da fonte, o público, os tópicos que importam, terminologia ambígua e conteúdo a ser despriorizado:
 
 ```text
 Esta é a política de suporte de 2026 para clientes Acme Cloud no Brasil. Priorize regras de elegibilidade, prazos, diferenças de planos, exceções e as etapas que um agente de suporte deve comunicar. Ignore cabeçalhos de página repetidos e blocos de assinatura.
@@ -164,19 +164,19 @@ Não peça para inferir conclusões, fornecer informações ausentes ou calcular
 
 Documentos gerados:
 
-- Priorize identidade da fonte, escopo, fatos principais, relações e exceções.
-- Combine fatos intimamente relacionados.
-- Ignore texto decorativo e paginação.
-- Preserve o idioma, a terminologia, as datas e os formatos de número da fonte.
+- Priorizam identidade da fonte, escopo, fatos principais, relações e exceções.
+- Combinam fatos intimamente relacionados.
+- Ignoram texto decorativo e paginação.
+- Preservam o idioma, a terminologia, as datas e os formatos de número da fonte.
 - São marcados como conteúdo produzido automaticamente e indexados como outros documentos.
 
-Inspecione documentos gerados de tabelas, digitalizações e layouts repetidos antes de confiar neles em produção. Para um procedimento de amostragem que avalia cada documento gerado em relação a fatos que você anotou previamente, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
+Inspecione documentos gerados a partir de tabelas, digitalizações e layouts repetidos antes de confiar neles em produção. Para um procedimento de amostragem que avalia cada documento gerado em relação a fatos que você anotou de antemão, consulte [como verificar a qualidade da ingestão de PDF e digitalização antes de incorporar para RAG](https://aivax.net/blog/check-pdf-ingestion-quality-before-embedding-for-rag/).
 
 ## Gerenciar documentos
 
 Você pode gerenciar documentos no Console, na aba **Navegar documentos** da coleção ou pela API. Os recursos de gerenciamento incluem:
 
-- **Navegar e filtrar** por tag, referência, conteúdo, nome ou ID, por estado de indexação (na fila ou indexado) e ordenado por data de criação, atualização ou indexação.
+- **Navegar e filtrar** por tag ([sugestões](https://docs.aivax.net/pt-br/docs/overview.md#find-tags-in-use) vêm desta coleção), referência, conteúdo, nome ou ID, por estado de indexação (na fila ou indexado) e ordenados por data de criação, atualização ou indexação.
 - **Inspecionar** o conteúdo, a referência, as tags, os metadados, os carimbos de data/hora e a contagem aproximada de tokens de um documento. O editor do Console também avisa quando um documento tem palavras demais ou de menos.
 - **Editar** conteúdo, referência, tags e metadados. Alterar o conteúdo reindexa o documento.
 - **Excluir** documentos individuais ou remover documentos que não foram enviados em uma importação em lote sincronizada com `insert-mode=sync`.
@@ -187,7 +187,7 @@ Consulte os grupos Documentos e Coleções da [referência da API](https://infer
 
 ## Solucionar problemas de recuperação
 
-Escolha uma pergunta e identifique a passagem que deve respondê-la. Assim que o documento estiver **Indexado**, execute a pergunta original na coleção com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) ou o [playground do Console](https://docs.aivax.net/pt-br/docs/rag/observability.md#test-searches-in-the-playground). Leia o texto retornado antes de alterar os documentos.
+Escolha uma pergunta e identifique a passagem que deve respondê-la. Depois que o documento estiver **Indexado**, execute a pergunta original na coleção com [Busca](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) ou o [playground do Console](https://docs.aivax.net/pt-br/docs/rag/observability.md#test-searches-in-the-playground). Leia o texto retornado antes de alterar os documentos.
 
 - **O documento esperado está ausente.** Verifique se um filtro o exclui. Em seguida, tente uma pergunta completa no idioma do documento e compare os resultados.
 - **O texto retornado contém apenas parte da resposta.** Verifique os [limites dos trechos](#chunking-larger-sources). Por exemplo, mantenha um prazo de reembolso e suas exceções juntos para que o leitor obtenha a regra completa.

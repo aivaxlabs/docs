@@ -36,6 +36,12 @@ The `tag` also connects the session to other features:
 
 Choose a tag that is stable, unique per user or conversation, and not sensitive, such as an internal user ID instead of an email address.
 
+## Organize sessions with tags
+
+Use `tags` to group sessions for [filtering](https://docs.aivax.net/docs/overview.md#organize-resources-with-tags), for example by topic or team. Editing these labels does not change the `tag` that identifies the conversation.
+
+[API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Edit%20Web%20Chat%20Session%20Tags)
+
 ## Conversation token
 
 Each session has a conversation token that groups its exchanges into one stored [conversation](https://docs.aivax.net/docs/inference/chat-completions/concepts.md). AIVAX creates and manages it, so you do not need to send it when using a chat client. This differs from `conversation_token` in [session reuse](https://docs.aivax.net/docs/inference/chat-completions/session-reuse.md).
