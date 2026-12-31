@@ -14,15 +14,11 @@ Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
 
-- **Models — Solar Mini 4.5 preview name compatibility ends on January 15th, 2027.** `@upstage/solar-mini4.5-preview` will no longer resolve after that date. Use `@upstage/solar-mini4.5` instead; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-- **Models — Qwen 3.8 27B abliterated previous name compatibility ends on January 15th, 2027.** Requests and gateways that name `@qwen/qwen3.8-27b-abliterated` will stop resolving after that date. Replace it with `@huihui/qwen3.8-27b-abliterated`; see [Models and gateway names](/docs/inference/ai-gateways/models-and-gateway-names.md).
-
-- **Models — Removed-model name compatibility ends on January 15th, 2027.** Gateways and workflows that still name a model or routing alias removed on December 26th, 2026 keep resolving to a current successor until that date. After it, they stop resolving; point them at a current model from the [model catalog](/docs/inference/ai-gateways/models-and-gateway-names.md).
-
 ## Wednesday, December 30th, 2026
 
 Breaking changes:
+
+- **Models — Legacy names retired early.** Requests, gateways and workflows using retired model names or routing aliases no longer redirect to replacements, ahead of the previously announced January 15th, 2027 deadline. Replace `@upstage/solar-mini4.5-preview` with `@upstage/solar-mini4.5`, `@qwen/qwen3.8-27b-abliterated` with `@huihui/qwen3.8-27b-abliterated`, and other retired names with a current [catalog model](/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Subscription models — Qwen 3.8 Max announced for removal on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` is deprecated and will be removed after that date; switch to `@aivax-subscription/qwen4-max` or another [subscription model](/docs/inference/subscription-models/overview.md) before then.
 
@@ -39,6 +35,10 @@ Fixes:
 - **Subscription models — Temporary unavailability.** Requests to [subscription models](/docs/inference/subscription-models/overview.md) can still succeed during temporary availability issues. AIVAX does not restart a partially generated stream.
 
 Changes:
+
+- **Models — Gemini Helium renamed.** Use `@google/gemini-4-helium` in requests and saved [gateway configurations](/docs/inference/ai-gateways/models-and-gateway-names.md). The previous name `@google/gemini-helium` still resolves to the same model.
+
+- **Console and API — Resource tags.** [Tag and filter](/docs/overview.md#organize-resources-with-tags) AI Gateways, RAG collections, chat clients, sessions, and skills. Their API lists support optional pagination and keep the existing response format when you omit `page`, `per-page`, and `tags`.
 
 - **Billing — Refunds in invoice history.** In Analytics → Invoices, [refunded payments](/docs/pricing/product-pricing.md#refunds-in-invoice-history) show the **Refunded** status, the amount returned and the refund date alongside the original amount.
 
