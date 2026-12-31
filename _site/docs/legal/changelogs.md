@@ -12,6 +12,20 @@ Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
 
+## Thursday, December 31st, 2026
+
+Fixes:
+
+- **AIVAX Coder — Missing readings.** The [model table](https://coder.aivax.net/#models) marks the last available reading with an asterisk when a new one is missing. In the 48-hour charts, **≈** marks a previous reading held until the next measurement.
+
+Changes:
+
+- **AIVAX Coder — Intelligence scores.** Sort the [model table](https://coder.aivax.net/#models) by Intelligence to compare overall [LiveBench 2.0 scores](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics) where available.
+
+- **AIVAX Coder — Monthly estimates.** The [model table](https://coder.aivax.net/#models) shows context windows and estimates monthly requests, tokens and equivalent catalog credits.
+
+- **AIVAX Coder — 30-day peaks.** The [Lite and Plus cards](https://coder.aivax.net/#plans) each show the three highest estimated catalog values for the monthly quota over the past 30 days, and the Lite receipt shows five. The cards also list concurrent request limits and clarify that context windows vary by model.
+
 ## Wednesday, December 30th, 2026
 
 Breaking changes:
