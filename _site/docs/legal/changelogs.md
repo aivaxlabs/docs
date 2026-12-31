@@ -26,7 +26,7 @@ Breaking changes:
 
 Fixes:
 
-- **Chat completions — Prompt caching.** Usage reports include cached input tokens reported by the provider. Models with a [prompt cache rate](https://docs.aivax.net/docs/inference/chat-completions/caching.md#prompt-caching) bill those tokens at that rate.
+- **Chat completions — Prompt caching.** Usage reports include cached input tokens reported by the provider, including those from streamed DeepSeek responses. Models with a [prompt cache rate](https://docs.aivax.net/docs/inference/chat-completions/caching.md#prompt-caching) bill those tokens at that rate.
 
 - **Decisions — Automatic routing.** With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. See [Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
 
