@@ -14,6 +14,24 @@ Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
 
+## Friday, January 1st, 2027
+
+Breaking changes:
+
+- **Shell — Unified `tool` command.** Tools moved into the virtual shell no longer become individual commands; invoke them through `tool <name>`, such as `tool my_tool -d '{"query": "..."}'`, pipe JSON to `tool <name>`, or call `tool <name>` directly when it takes no arguments. Update saved prompts and shell scripts to the new syntax; run `tool --help` to list the available tools and `tool <name> --help` to see a tool's argument schema. See [Shell sandboxing](/docs/tools/shell.md#adapting-tools-for-shell).
+
+Fixes:
+
+- **Chat clients — Unsupported files on Telegram and Evolution API.** When `uploadUnsupportedFiles` is enabled on the chat client, unsupported non-PDF documents sent through Telegram or Evolution API are passed to the model as a downloadable link. Without it, the assistant replies that the format is not supported and asks for text, an image, audio, or a PDF.
+
+Changes:
+
+- **Subscription models — Volume router.** `@aivax-subscription/volume` automatically selects the subscription model that currently delivers the highest monthly token volume for your plan’s quota, and uses the same monthly quota as other subscription models. See [Subscription models](/docs/inference/subscription-models/overview.md).
+- **Decisions — Raven 1 pricing.** `@langchain/raven-1` now bills input tokens at US$0.001875 per million; output tokens remain free. See [Semantic Decisions](/docs/data-processing/decisions.md).
+- **Decisions — Model fallback for missing endpoints.** When the provider reports that a decision model endpoint is unavailable (HTTP 404), the request is served by another compatible model, and billing follows the model that answers. Naming a specific model otherwise keeps automatic fallback disabled. See [Semantic Decisions](/docs/data-processing/decisions.md).
+- **Account — Notification preferences.** Use the unsubscribe link in an optional notification e-mail to turn off all optional alerts in the console and by e-mail without signing in. Security, billing and essential account messages stay enabled; you can turn individual alerts back on under **Account → Notifications**.
+- **Console — Announcements.** Announcements can include one image and action buttons in the console and by e-mail.
+
 ## Thursday, December 31st, 2026
 
 Fixes:
