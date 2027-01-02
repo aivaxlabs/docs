@@ -42,7 +42,7 @@ After setup, send a message to the connected bot or number and check for a reply
 | `botToken` | Yes | The token returned by BotFather. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types get a reply saying the format is not supported; stickers and other message types are ignored.
+The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the bot replies that the format is not supported. Stickers and other message types are ignored.
 
 Replies use Telegram's rich formatting, so Markdown, tables, and formulas render in the app. In private chats, the reply appears while it is being written. Each user has their own session, including in group chats. In groups, Telegram's privacy mode decides which messages the bot receives; see `/setprivacy` in BotFather.
 
@@ -75,7 +75,7 @@ The assistant receives text, images with their captions, and audio. Other messag
 | `apiKey` | Yes | The API key that AIVAX uses to call your server, sent in the `apikey` header. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types get a reply asking the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
+Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
 
 ### Kapso
 

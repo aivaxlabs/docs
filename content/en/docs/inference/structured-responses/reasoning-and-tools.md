@@ -31,7 +31,7 @@ With `json_only`, the stream carries only the final JSON. See [JSON-only](json-o
 
 ```json
 {
-    "model": "@google/gemini-2.5-flash",
+    "model": "@google/gemini-3.5-flash-lite",
     "messages": [
         {
             "role": "user",
