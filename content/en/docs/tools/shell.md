@@ -64,7 +64,7 @@ Use the runtime function name when listing tools, such as `web_search`, `open_ur
 tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
 echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
 cat arguments.json | tool <tool_name>            # read arguments from a file
-tool <tool_name>                                 # invoke a tool that takes no arguments
+tool <tool_name>                                 # invoke a tool with no arguments, or read piped JSON
 ```
 
 Run `tool` or `tool --help` to list the available tools and their descriptions. Run `tool <tool_name> --help` to see a tool's argument schema, notes, and example.
