@@ -1,5 +1,5 @@
 ---
-{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: 53c55a5cee56c5bb}
+{title: Visão Geral dos Modelos de Assinatura,linkTitle: Visão geral,weight: 10,group: Inference,aliases: [/docs/pt-br/inference/subscription-models.html,/docs/pt-br/inference/subscription-models/overview.html],sourceHash: 8375ec8ec96224c6}
 ---
 
 # Modelos de assinatura
@@ -8,11 +8,11 @@ Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ult
 
 Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
 
-Escolha Pareto High para priorizar a pontuação LiveBench do modelo, Pareto Low para priorizar o custo-benefício pela mesma cota, ou `@aivax-subscription/volume` (Volume) para selecionar o modelo de assinatura que atualmente oferece o maior volume de tokens para sua cota mensal. Apenas variantes com medições completas na edição selecionada do LiveBench são elegíveis para os roteadores Pareto. O Pareto Low seleciona primeiro, depois o Pareto High escolhe entre os modelos restantes. Se apenas um modelo for elegível, apenas o Pareto Low estará disponível.
+Escolha `@aivax-subscription/pareto-high` (Pareto High) para priorizar a pontuação LiveBench do modelo, `@aivax-subscription/pareto-low` (Pareto Low) para priorizar o custo-benefício pela mesma cota, ou `@aivax-subscription/volume` (Volume) para selecionar o modelo de assinatura que atualmente oferece o maior volume de tokens para sua cota mensal. Apenas variantes com medições completas na edição selecionada do LiveBench se qualificam para os roteadores Pareto. O Pareto Low seleciona primeiro, depois o Pareto High escolhe entre os modelos restantes. Se apenas um modelo se qualificar, apenas o Pareto Low estará disponível.
 
-Nenhum dos roteadores Pareto seleciona modelos sem censura.
+Nenhum dos três roteadores seleciona modelos sem censura.
 
-O modelo por trás de qualquer um dos aliases pode mudar ao longo do tempo, e suas entradas suportadas, configurações, janela de contexto e limite de saída podem mudar junto com ele. Ambos os roteadores compartilham a cota mensal com os outros modelos de assinatura.
+O modelo por trás de qualquer um desses aliases pode mudar ao longo do tempo, e seus inputs suportados, configurações, janela de contexto e limite de saída podem mudar junto com ele. Todos os três roteadores compartilham a cota mensal com os outros modelos de assinatura.
 
 ## Modelos disponíveis
 
@@ -21,7 +21,7 @@ Consulte o [catálogo de modelos](https://console.aivax.net/dashboard/models) pa
 
 Como nos outros planos, o uso incluído nos [planos Coding](/docs/pt-br/pricing/coding-plans.md) é dinâmico, e uma cota completa sempre vale mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net/#models) mostra o valor atual de cada plano em cada modelo.
 
-Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a vazão mediana, a latência mediana, verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
+Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a vazão mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
 
 A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Veja [Cota mensal de modelos de assinatura](/docs/pt-br/pricing/plans-and-limits.md#monthly-subscription-model-quota).
 

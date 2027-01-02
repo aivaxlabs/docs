@@ -6,5 +6,5 @@ Source: https://docs.aivax.net/pt-br/docs/generations/index.html
 
 - [Texto para Fala (TTS)](https://docs.aivax.net/pt-br/docs/generations/speech.md)
 
-- [Conversão de fala para texto (STT)](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md)
+- [Fala para Texto (STT)](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md)
 

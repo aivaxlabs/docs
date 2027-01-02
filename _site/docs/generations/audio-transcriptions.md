@@ -49,4 +49,4 @@ Add `"async": true` to queue the transcription, which is useful for long recordi
 
 Transcription price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#speech-to-text).
 
-Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation, with the same values. Correct invalid or inaccessible audio before retrying a failed request.
+Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation. Correct invalid or inaccessible audio before retrying a failed request.

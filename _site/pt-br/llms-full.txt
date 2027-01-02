@@ -910,36 +910,36 @@ Source: https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.html
 
 # Planos e Limites
 
-A AIVAX possui um plano **Free** e três planos Enterprise: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso a modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as permissões diárias de serviço incluídas. Cada limite de plano está listado nesta página; as páginas de produto vinculam para cá em vez de repetir os valores.
+A AIVAX tem um plano **Free** e três planos Enterprise: **Pro**, **Max** e **Ultimate**. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) são uma linha separada focada no uso do modelo de assinatura. O plano atual controla o acesso a modelos, os limites de taxa da conta e do produto, a cota de armazenamento, os períodos de retenção e as permissões diárias de serviço incluídas. Todos os limites de plano estão listados nesta página; as páginas de produto linkam para cá em vez de repetir os valores.
 
-Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing). Os preços e limites dos planos de codificação estão listados em [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+Para preços de assinatura, consulte a [página de preços da AIVAX](https://aivax.net/pricing). Preços e limites dos planos de codificação estão listados em [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
 
-Um traço longo (`—`) significa que o plano não impõe um limite, e `Not available` significa que o recurso está indisponível no plano. Limites específicos de modelo, gateway, provedor ou produto ainda podem se aplicar. Limites que são iguais em todos os planos, como tamanhos de arquivo ou resultados por solicitação, estão listados abaixo.
+Um travessão (`—`) significa que o plano não impõe um limite, e `Not available` significa que o recurso está indisponível no plano. Limites específicos de modelo, gateway, provedor ou produto ainda podem se aplicar. Limites iguais em todos os planos, como tamanhos de arquivo ou resultados por requisição, estão listados abaixo.
 
 ## Como funcionam esses limites?
 
 ### Qual limite você atinge primeiro?
 
-Uma solicitação deve se enquadrar em todos os limites aplicáveis. Para modelos de texto integrados, o plano pode limitar tanto as solicitações por minuto (RPM) quanto os tokens de entrada por minuto (TPM). O Free também limita os tokens de entrada por hora e as solicitações por dia. Se você atingir o limite de tokens por hora, esperar a janela de minuto ser liberada pode não ser suficiente. Uma solicitação pode exceder o limite de tokens enquanto ainda restam solicitações no minuto, ou exceder o limite diário mesmo após a janela de minuto ser liberada.
+Uma requisição precisa se encaixar em todos os limites aplicáveis. Para modelos de texto integrados, o plano pode limitar tanto as requisições por minuto (RPM) quanto os tokens de entrada por minuto (TPM). O Free também limita os tokens de entrada por hora e as requisições por dia. Se você atingir o limite de tokens por hora, esperar a janela de minuto limpar pode não ser suficiente. Uma requisição pode exceder o limite de tokens enquanto ainda restam requisições no minuto, ou exceder o limite diário mesmo depois que a janela de minuto limpar.
 
-Pegue uma conta Pro usando um modelo integrado no [grupo de limite de taxa](#account-limits) `Common`: **150 solicitações e 20 milhões de tokens de entrada por minuto**. Em cada exemplo, presuma que todas as solicitações caem na mesma janela de minuto, nenhum outro tráfego usa a conta e cada prompt se encaixa na janela de contexto do modelo:
+Considere uma conta Pro usando um modelo integrado no grupo de [limite de taxa]( #account-limits) `Common`: **150 requisições e 20 milhões de tokens de entrada por minuto**. Em cada exemplo, assuma que todas as requisições caem na mesma janela de minuto, nenhum outro tráfego usa a conta e cada prompt cabe na janela de contexto do modelo:
 
-- **Muitos prompts curtos.** Com 1.000 tokens de entrada cada, 150 solicitações usam apenas 150.000 tokens. A 151ª solicitação atingiria o limite de solicitações, não o limite de tokens.
-- **Menos prompts longos.** Com 200.000 tokens de entrada cada, 100 solicitações usam todos os 20 milhões de tokens. Outra solicitação desse tamanho atingiria o limite de tokens mesmo que a conta esteja abaixo de 150 solicitações.
+- **Muitos prompts curtos.** Com 1.000 tokens de entrada cada, 150 requisições usam apenas 150.000 tokens. A 151ª requisição atingiria o limite de requisições, não o limite de tokens.
+- **Menos prompts longos.** Com 200.000 tokens de entrada cada, 100 requisições usam todos os 20 milhões de tokens. Outra requisição desse tamanho atingiria o limite de tokens mesmo que a conta esteja abaixo de 150 requisições.
 
-A unidade depende da operação. Enviar dez documentos em uma solicitação de [classificação](#data-processing) conta como dez documentos, não um. E se dois workers usarem chaves de API diferentes na mesma conta, eles ainda compartilham os limites da conta. [Chaves de API públicas](#public-api-keys) também têm limites por chave e por endereço remoto.
+A unidade depende da operação. Enviar dez documentos em uma requisição de [classificação](#data-processing) conta como dez documentos, não um. E se dois trabalhadores usarem chaves de API diferentes na mesma conta, eles ainda compartilham os limites da conta. [Chaves de API públicas](#public-api-keys) também têm limites por chave e por endereço remoto.
 
-### Nem todo limite controla a taxa de solicitações
+### Nem todo limite controla a taxa de requisições
 
-Uma [janela de contexto](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#context-window) limita o que cabe em uma solicitação de modelo, não quantos tokens de entrada você pode enviar por minuto. Esperar não fará um prompt grande demais caber. [Trabalho em segundo plano](#batch-and-agentic-tests) tem limites separados: um fluxo de trabalho em lote pausado pela sua cota diária de processamento é retomado após a janela ser reiniciada; uma geração assíncrona acima do limite de enfileiramento por hora é rejeitada no envio.
+Uma [janela de contexto](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md#context-window) limita o que cabe em uma requisição de modelo, não quantos tokens de entrada você pode enviar em um minuto. Esperar não fará um prompt grande demais caber. [Trabalho em segundo plano](#batch-and-agentic-tests) tem limites separados: um fluxo de trabalho em lote pausado pela sua cota diária de processamento retoma após a janela ser resetada; uma geração assíncrona acima do limite de enfileiramento por hora é rejeitada no envio.
 
-[As cotas de armazenamento](#account-limits) medem quantos dados a conta mantém, enquanto os períodos de retenção determinam por quanto tempo registros como logs de conversa permanecem disponíveis. Nenhum deles aumenta a taxa na qual você pode enviar solicitações.
+[Cotas de armazenamento](#account-limits) medem quantos dados a conta mantém, enquanto períodos de retenção determinam por quanto tempo registros como logs de conversa permanecem disponíveis. Nenhum dos dois aumenta a taxa na qual você pode enviar requisições.
 
-[As permissões diárias de serviço](#included-daily-subscription-allowances) determinam o que está incluído no seu plano, não a velocidade com que você pode usá-lo. Quando a permissão diária de um serviço acaba, o uso adicional é cobrado às tarifas normais. A [cota mensal de modelo de assinatura](#monthly-subscription-model-quota) funciona de forma diferente: quando ela acaba, as solicitações para modelos de assinatura retornam `429` em vez de cobrar seu saldo de crédito.
+[Permissões diárias de serviço](#included-daily-subscription-allowances) determinam o que está incluído no seu plano, não a velocidade com que você pode usá-las. Quando a permissão diária de um serviço acaba, o uso adicional é cobrado nas taxas normais. A [cota mensal de modelo de assinatura](#monthly-subscription-model-quota) funciona de forma diferente: quando ela acaba, requisições para modelos de assinatura retornam `429` em vez de debitar seu saldo de crédito.
 
 ### Limites de geração simultânea
 
-Solicitações por minuto medem com que frequência você envia solicitações. A simultaneidade limita quantas gerações podem ser executadas ao mesmo tempo. Cada linha abaixo é um limite separado, e cada chave de API na mesma conta o compartilha.
+Requisições por minuto medem com que frequência você envia requisições. Concorrência limita quantas gerações podem rodar ao mesmo tempo. Cada linha abaixo é um limite separado, e cada chave de API na mesma conta o compartilha.
 
 | Grupo de modelo | Free | Pro | Max | Ultimate | Coder Lite | Coder Plus |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -947,49 +947,49 @@ Solicitações por minuto medem com que frequência você envia solicitações. 
 | BYOK | 4 | 50 | 150 | 1,000 | 10 | 10 |
 | Subscription | Not available | 6 | 8 | 12 | 4 | 8 |
 
-- **Global:** modelos fornecidos pela AIVAX e cobrados do seu saldo de crédito.
-- **BYOK:** solicitações que usam sua própria chave de API de provedor configurada no gateway.
+- **Global:** modelos fornecidos pela AIVAX e cobrados no seu saldo de crédito.
+- **BYOK:** requisições que usam sua própria chave de API do provedor configurada no gateway.
 - **Subscription:** [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md), incluídos nos planos que vêm com uma cota mensal de modelo de assinatura. O Free não tem cota, então esses modelos não estão disponíveis nele.
 
-Contas [Free verificadas](#verified-accounts) usam 5 gerações simultâneas Global e 10 BYOK; os modelos de assinatura permanecem indisponíveis no Free.
+Contas [Verified Free](#verified-accounts) usam 5 gerações simultâneas Global e 10 BYOK; modelos de assinatura continuam indisponíveis no Free.
 
-Por exemplo, se quatro gerações de assinatura estiverem em execução no Coder Lite, uma quinta solicitação para um modelo de assinatura aguarda uma delas terminar, mesmo que você esteja abaixo do limite por minuto. Essa espera se soma ao tempo antes de você ver o primeiro token. Cada grupo de modelo tem seu próprio limite: uma solicitação para um modelo Global na mesma conta não é bloqueada pelo limite de assinatura.
+Por exemplo, se quatro gerações de assinatura estiverem rodando no Coder Lite, uma quinta requisição para um modelo de assinatura espera uma terminar, mesmo que você esteja abaixo do limite por minuto. Essa espera aumenta o tempo até você ver o primeiro token. Cada grupo de modelo tem seu próprio limite: uma requisição para um modelo Global na mesma conta não é bloqueada pelo limite de assinatura.
 
-Se a espera expirar, a solicitação falha com `429 Too Many Requests`. Para evitar que solicitações interativas aguardem atrás de trabalho em segundo plano, defina o paralelismo combinado dos seus agentes abaixo do limite da conta.
+Se a espera expirar, a requisição falha com `429 Too Many Requests`. Para evitar que requisições interativas esperem atrás de trabalho em segundo plano, defina o paralelismo combinado dos seus agentes abaixo do limite da conta.
 
 ### O que fazer quando você recebe um 429
 
-Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, muitas gerações simultâneas e uma cota de modelo de assinatura esgotada podem retornar `429 Too Many Requests`, mas exigem respostas diferentes:
+Leia a mensagem de erro antes de tentar novamente. Um limite de taxa, muitas gerações simultâneas e uma cota de modelo de assinatura esgotada podem todos retornar `429 Too Many Requests`, mas exigem respostas diferentes:
 
-- **Limite de taxa:** Distribua as solicitações ao longo do tempo. Se você estiver atingindo o limite de tokens, encurte os prompts ou envie menos solicitações longas por minuto. Para um limite diário, aguarde até que a janela diária permita mais solicitações. Para novas tentativas automáticas, respeite `Retry-After` se presente; caso contrário, use atrasos crescentes com um pequeno deslocamento aleatório (jitter) e limite o número de novas tentativas.
-- **Gerações simultâneas:** Deixe algumas gerações terminarem e reduza quantas você executa em paralelo. Verifique os [limites de geração simultânea](#concurrent-generation-limits) para o grupo de modelo que você está usando.
-- **Cotas de assinatura pausadas:** Verifique seu [pagamento de renovação](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura). Pague a fatura ou aguarde a alteração de plano entrar em vigor antes de tentar novamente.
-- **Cota mensal esgotada:** Aguarde a renovação da cota ou escolha explicitamente outro modelo. Modelos regulares são cobrados do seu saldo de crédito; tentar novamente o mesmo modelo de assinatura não restaurará sua cota.
+- **Limite de taxa:** Distribua as requisições ao longo do tempo. Se você está atingindo o limite de tokens, encurte os prompts ou envie menos requisições longas por minuto. Para um limite diário, espere até a janela diária permitir mais requisições. Para tentativas automáticas, respeite `Retry-After` se presente; caso contrário, use atrasos crescentes com um pequeno deslocamento aleatório (jitter) e limite o número de tentativas.
+- **Gerações simultâneas:** Deixe algumas gerações terminarem e reduza quantas você roda em paralelo. Verifique os [limites de geração simultânea](#concurrent-generation-limits) para o grupo de modelo que você está usando.
+- **Cotas de assinatura pausadas:** Verifique seu [pagamento de renovação](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura). Pague a fatura ou espere uma mudança de plano entrar em vigor antes de tentar novamente.
+- **Cota mensal esgotada:** Espere a cota renovar ou escolha explicitamente outro modelo. Modelos regulares são cobrados no seu saldo de crédito; tentar o mesmo modelo de assinatura novamente não restaurará sua cota.
 
 ## Limites da conta
 
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | **Inferência** |  |  |  |  |
-| Acesso a modelos | Modelos de baixo custo | Todos os modelos | Todos os modelos | Todos os modelos |
-| Solicitações de modelo integrado | 20/min e 500/dia | 150/min | 1,000/min | — |
+| Acesso a modelos | Modelos de baixo preço | Todos os modelos | Todos os modelos | Todos os modelos |
+| Requisições de modelo integrado | 20/min e 500/dia | 150/min | 1,000/min | — |
 | Tokens de entrada de modelo integrado | 1,000,000/min e 40,000,000/hora | 20,000,000/min | 150,000,000/min | — |
-| Solicitações BYOK | 30/min | 150/min | 1,000/min | — |
+| Requisições BYOK | 30/min | 150/min | 1,000/min | — |
 | Contexto máximo | 64,000 tokens de entrada | — | — | — |
 | Cota mensal de modelo de assinatura | Not available | Incluída | Incluída | Incluída |
 | **Conta e suporte** |  |  |  |  |
 | Cota de armazenamento | 30 MB | 2 GB | 10 GB | 20 GB |
 | Custo por GB excedente | Not available | $0.50/GB/mês | $0.30/GB/mês | $0.20/GB/mês |
-| Retenção de conversas | 2 horas | 2 dias | 14 dias | 30 dias |
+| Retenção de conversa | 2 horas | 2 dias | 14 dias | 30 dias |
 | Retenção do histórico de busca RAG | 2 horas | 3 dias | 14 dias | 30 dias |
 | Taxa de serviço em recargas de crédito | 5% (mínimo $0.20) | Nenhuma | Nenhuma | Nenhuma |
 | Nível de suporte | E-mail | Prioritário | Prioritário | Dedicado |
 
-Os valores do Free nesta tabela se aplicam a contas não verificadas; [contas verificadas](#verified-accounts) obtêm limites de inferência maiores.
+Os valores do Free nesta tabela se aplicam a contas não verificadas; [contas verificadas](#verified-accounts) recebem limites de inferência maiores.
 
-O histórico de busca RAG é a lista de buscas exibidas em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md#search-history).
+O histórico de busca RAG é a lista de buscas mostrada em [Observabilidade RAG](https://docs.aivax.net/pt-br/docs/rag/observability.md#search-history).
 
-Solicitações de modelo integrado são limitadas tanto pela contagem de solicitações quanto pelos tokens de entrada. Os grupos de limite de taxa de modelo ajustam os limites de contagem de solicitações:
+Requisições de modelo integrado são limitadas tanto pela contagem de requisições quanto pelos tokens de entrada. Grupos de limite de taxa de modelo ajustam os limites de contagem de requisições:
 
 | Grupo de limite de taxa | Multiplicador de limite |
 | --- | --- |
@@ -998,32 +998,32 @@ Solicitações de modelo integrado são limitadas tanto pela contagem de solicit
 | Low | 0.3x |
 | Free | 0.1x |
 
-Por exemplo, uma conta Pro normalmente tem 150 solicitações de modelo integrado por minuto. Com um grupo de modelo `Discounted`, o limite ajustado é de 75 solicitações por minuto.
+Por exemplo, uma conta Pro normalmente tem 150 requisições de modelo integrado por minuto. Com um grupo de modelo `Discounted`, o limite ajustado é de 75 requisições por minuto.
 
-Solicitações BYOK usam uma chave de provedor configurada no gateway e contam para o limite BYOK do plano.
+Requisições BYOK usam uma chave de provedor configurada no gateway e contam para o limite BYOK do plano.
 
-Os limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma solicitação que excederia uma janela ativa retorna `429 Too Many Requests`; ajuste o ritmo das solicitações e use novas tentativas limitadas com backoff.
+Limites de taxa são compartilhados entre todas as chaves de API da mesma conta. Uma requisição que excederia uma janela ativa retorna `429 Too Many Requests`; ritme as requisições e use tentativas limitadas com backoff.
 
 Contas personalizadas têm limites acordados com a equipe da AIVAX.
 
 ## Contas verificadas
 
-Uma conta se torna verificada quando ela tem ou teve um plano pago, ou quando tem pelo menos 30 dias e adicionou pelo menos $10 em créditos pagos. A verificação é aplicada automaticamente e mantida posteriormente. `GET /api/v1/accounts` a relata em `isVerified`.
+Uma conta se torna verificada quando tem ou teve um plano pago, ou quando tem pelo menos 30 dias e adicionou pelo menos $10 em créditos pagos. A verificação é aplicada automaticamente e mantida depois. `GET /api/v1/accounts` a reporta em `isVerified`.
 
-Contas verificadas no Free obtêm limites de inferência maiores. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) se baseiam nesses limites:
+Contas verificadas no Free recebem limites de inferência maiores. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) se baseiam nesses limites:
 
-| Limite | Free | Free verificado |
+| Limite | Free | Verified Free |
 | --- | --- | --- |
-| Solicitações de modelo integrado | 20/min e 500/dia | 30/min e 3,000/dia |
+| Requisições de modelo integrado | 20/min e 500/dia | 30/min e 3,000/dia |
 | Tokens de entrada de modelo integrado | 1,000,000/min e 40,000,000/hora | 3,000,000/min e 100,000,000/hora |
-| Solicitações BYOK | 30/min | 50/min |
+| Requisições BYOK | 30/min | 50/min |
 | Contexto máximo | 64,000 tokens de entrada | — |
 
 Todos os outros limites do Free permanecem os mesmos.
 
 ## Limites de produto
 
-Os limites de taxa em toda a conta são compartilhados entre as chaves de API da conta. Uma solicitação de API rejeitada por exceder um desses limites de taxa retorna `429 Too Many Requests`. A validação de solicitação e os limites de sessão são separados e se aplicam conforme descrito abaixo.
+Limites de taxa em toda a conta são compartilhados entre as chaves de API da conta. Uma requisição de API rejeitada por exceder um desses limites de taxa retorna `429 Too Many Requests`. Validação de requisição e limites de sessão são separados e se aplicam conforme descrito abaixo.
 
 ### RAG e coleções
 
@@ -1033,45 +1033,45 @@ Os limites de taxa em toda a conta são compartilhados entre as chaves de API da
 | Documentos por conta | 2,000 | 200,000 | — | — |
 | Documentos por coleção | 1,000 | 50,000 | 250,000 | 500,000 |
 | Buscas | 20/min | 300/min | 1,500/min | 3,000/min |
-| Solicitações de reranking | 30/min | 500/min | 3,000/min | — |
+| Requisições de reranking | 30/min | 500/min | 3,000/min | — |
 | Tempo de processamento Reflex | 30 minutos/dia | 3 horas/dia | 12 horas/dia | — |
 | Inserções de documentos | 500/dia | 5,000/dia | 50,000/dia | — |
 | Arquivos do Media Injector | 2/dia | 20/dia | 250/dia | 1,000/dia |
 
-O limite de solicitações de reranking se aplica ao [endpoint de reranking](https://docs.aivax.net/pt-br/docs/rag/reflex.md) e às buscas RAG que usam um reranker. Os limites de documentos contam documentos armazenados; atualizar um documento existente não é afetado. Quando um limite é atingido, criar um documento retorna `400 Bad Request`. Consulte [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md), [Documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md).
+O limite de requisições de reranking se aplica ao [endpoint de reranking](https://docs.aivax.net/pt-br/docs/rag/reflex.md) e a buscas RAG que usam um reranker. Limites de documentos contam documentos armazenados; atualizar um documento existente não é afetado. Quando um limite é atingido, criar um documento retorna `400 Bad Request`. Consulte [Coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md), [Documentos](https://docs.aivax.net/pt-br/docs/rag/documents.md) e [Reflex](https://docs.aivax.net/pt-br/docs/rag/reflex.md).
 
 | Importação JSONL | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Linhas Multipart (menos de) | 1,000 | 5,000 | 100,000 | 1,000,000 |
 | Linhas WebSocket (até) | 10,000 | 50,000 | 1,000,000 | 10,000,000 |
 
-Importações Multipart contam todas as linhas, incluindo linhas em branco, e devem permanecer **abaixo** do limite listado. Por exemplo, um arquivo do plano Free pode conter no máximo 999 linhas. Importações WebSocket contam linhas não em branco, incluindo linhas inválidas, mas excluindo `END`, e aceitam **até e incluindo** o limite listado.
+Importações Multipart contam todas as linhas, incluindo linhas em branco, e devem ficar **abaixo** do limite listado. Por exemplo, um arquivo do plano Free pode conter no máximo 999 linhas. Importações WebSocket contam linhas não em branco, incluindo linhas inválidas mas excluindo `END`, e aceitam **até e incluindo** o limite listado.
 
-Se a conta atingir o limite diário de inserção, aguarde a janela ser reiniciada ou faça upgrade do plano. Cursores de busca expiram após 10 minutos sem uso.
+Se a conta atingir o limite diário de inserção, espere a janela resetar ou faça upgrade do plano. Cursores de busca expiram após 10 minutos sem uso.
 
 ### Processamento de dados
 
-Downloads de arquivos remotos são limitados a **5 MB por arquivo** em todos os planos. Para `@cloudflare/clef` e `@cloudflare/clef-flash`, mantenha cada imagem abaixo de cerca de 300 KB antes da codificação e o texto em `state` abaixo de aproximadamente 2.000 tokens.
+Downloads remotos de arquivos são limitados a **5 MB por arquivo** em todos os planos. Para `@cloudflare/clef` e `@cloudflare/clef-flash`, mantenha cada imagem abaixo de cerca de 300 KB antes da codificação e o texto em `state` abaixo de aproximadamente 2,000 tokens.
 
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Documentos de classificação de texto | 30/min e 300/dia | 500/min | 2,500/min | 10,000/min |
 | Documentos de extração, sumarização e refinamento de instruções | 10/min e 300/dia | 100/min | 1,000/min | 2,500/min |
 | Documentos de segmentação de texto | 10/min e 100/dia | 300/min | 1,000/min | 2,500/min |
-| Solicitações de tradução | 30/min e 300/dia | 100/min | 1,000/min | 2,500/min |
-| Solicitações de descrição de mídia | 10/min e 30/hora | 40/min | 100/min | 200/min |
-| Solicitações de decisão semântica | 10/min | 30/min | 200/min | — |
+| Requisições de tradução | 30/min e 300/dia | 100/min | 1,000/min | 2,500/min |
+| Requisições de descrição de mídia | 10/min e 30/hora | 40/min | 100/min | 200/min |
+| Requisições de decisão semântica | 10/min | 30/min | 200/min | — |
 
-Os limites de classificação, extração, sumarização e segmentação contam cada item no array `documents` da solicitação; extração, sumarização e refinamento de instruções compartilham uma cota. Os limites de tradução, descrição de mídia e decisão semântica contam solicitações HTTP. Consulte [Classificação](https://docs.aivax.net/pt-br/docs/data-processing/classification.md), [Extração](https://docs.aivax.net/pt-br/docs/data-processing/extraction.md), [Sumarização](https://docs.aivax.net/pt-br/docs/data-processing/summarization.md), [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md), [Segmentação de texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md), [Traduções](https://docs.aivax.net/pt-br/docs/data-processing/translations.md), [Descrições de mídia](https://docs.aivax.net/pt-br/docs/data-processing/media-descriptions.md) e [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+Limites de classificação, extração, sumarização e segmentação contam cada item no array `documents` da requisição; extração, sumarização e refinamento de instruções compartilham uma cota. Limites de tradução, descrição de mídia e decisão semântica contam requisições HTTP. Consulte [Classificação](https://docs.aivax.net/pt-br/docs/data-processing/classification.md), [Extração](https://docs.aivax.net/pt-br/docs/data-processing/extraction.md), [Sumarização](https://docs.aivax.net/pt-br/docs/data-processing/summarization.md), [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md), [Segmentação de texto](https://docs.aivax.net/pt-br/docs/data-processing/text-segmentation.md), [Traduções](https://docs.aivax.net/pt-br/docs/data-processing/translations.md), [Descrições de mídia](https://docs.aivax.net/pt-br/docs/data-processing/media-descriptions.md) e [Decisões Semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 
 ### Fala
 
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
-| Solicitações independentes de texto para fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
-| Solicitações independentes de transcrição de áudio | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Requisições avulsas de texto para fala | 3/min e 40/hora | 20/min | 100/min | 300/min |
+| Requisições avulsas de transcrição de áudio | 10/min e 30/hora | 40/min | 100/min | 200/min |
 
-Texto para fala e transcrição têm cotas separadas com os mesmos valores. O áudio decodificado é limitado a 75 MB por solicitação. [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md) não estão sujeitas a essas cotas independentes. Consulte [Texto para fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) e [Fala para texto](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
+Texto para fala e transcrição têm cotas separadas. Áudio decodificado é limitado a 75 MB por requisição. [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md) não estão sujeitas a essas cotas avulsas. Consulte [Texto para fala](https://docs.aivax.net/pt-br/docs/generations/speech.md) e [Fala para texto](https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.md).
 
 ### Ferramentas integradas e busca na web
 
@@ -1084,40 +1084,40 @@ Texto para fala e transcrição têm cotas separadas com os mesmos valores. O á
 | Ações gerais de serviço | 30/dia | 2,500/dia | 30,000/dia | 100,000/dia |
 | Comandos Bash | 300/hora | 30,000/hora | 100,000/hora | — |
 
-O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](https://docs.aivax.net/pt-br/docs/generations/images.md) e pelo [MCP de Geração de Mídia](https://docs.aivax.net/pt-br/docs/mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md), [Busca na Web](https://docs.aivax.net/pt-br/docs/web-foundation/web-search.md) e [Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md).
+O limite de geração de imagens é compartilhado pela ferramenta integrada, pela [API de geração de imagens](https://docs.aivax.net/pt-br/docs/generations/images.md) e pelo [MCP de geração de mídia](https://docs.aivax.net/pt-br/docs/mcp-utilities/media-generation-mcp.md). Consulte [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md), [Busca na Web](https://docs.aivax.net/pt-br/docs/web-foundation/web-search.md) e [Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md).
 
 ### Geração de imagens
 
-Cada data URI pode conter até 8 MB de dados de imagem. A API REST aceita até 16 imagens de referência por solicitação. O catálogo de modelos de imagem relata um limite específico de modelo `maxReferenceImages`; zero significa que o modelo não aceita referências. Use o menor dos dois limites para evitar uma rejeição do provedor. `count` gera de 1 a 4 imagens por prompt. A largura e a altura de saída devem estar cada uma entre 64 e 4096 pixels; `quality` deve ser um número inteiro de 1 a 100. Consulte [Geração de Imagens](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-and-limits).
+Cada data URI pode conter até 8 MB de dados de imagem. A API REST aceita até 16 imagens de referência por requisição. O catálogo de modelos de imagem reporta um limite `maxReferenceImages` específico do modelo; zero significa que o modelo não aceita referências. Use o menor dos dois limites para evitar uma rejeição do provedor. `count` gera de 1 a 4 imagens por prompt. Largura e altura de saída devem estar cada uma entre 64 e 4096 pixels; `quality` deve ser um inteiro de 1 a 100. Consulte [Geração de Imagens](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-and-limits).
 
 Consulte [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
 
 ### MCP de geração de mídia
 
-A ferramenta `generate_image` aceita até quatro URLs públicas de imagem de referência HTTP(S) por chamada. Data URIs não são aceitas. Use o menor entre quatro e o limite do modelo relatado por `list_models`; zero significa que o modelo não aceita referências. Consulte [MCP de Geração de Mídia](https://docs.aivax.net/pt-br/docs/mcp-utilities/media-generation-mcp.md) e [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
+A ferramenta `generate_image` aceita até quatro URLs públicas HTTP(S) de imagens de referência por chamada. Data URIs não são aceitas. Use o menor entre quatro e o limite do modelo reportado por `list_models`; zero significa que o modelo não aceita referências. Consulte [MCP de Geração de Mídia](https://docs.aivax.net/pt-br/docs/mcp-utilities/media-generation-mcp.md) e [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite diário compartilhado.
 
-### Testes em lote e agênticos
+### Batch e Testes Agentic
 
 | Limite | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Itens de fluxo de trabalho em lote processados | 500/dia | 25,000/dia | 250,000/dia | — |
-| Novas execuções de Teste Agêntico | 5/min | 20/min | 100/min | — |
-| Execuções simultâneas de Teste Agêntico | 1 | 4 | 6 | 8 |
+| Novas execuções de Teste Agentic | 5/min | 20/min | 100/min | — |
+| Execuções simultâneas de Teste Agentic | 1 | 4 | 6 | 8 |
 | Gerações assíncronas enfileiradas | 1,000/hora | 50,000/hora | 250,000/hora | 750,000/hora |
 
-O processamento em lote pausado pela cota diária é retomado após a janela ser reiniciada. Gerações assíncronas acima do limite por hora são rejeitadas quando enfileiradas. Um corpo de solicitação acima de 12 MB é rejeitado com `400`. Uma resposta maior que 12 MB não é armazenada, e o item termina com status `507`. Gerações assíncronas são excluídas 15 dias após a criação enquanto pendentes ou em nova tentativa, 1 hora após o cancelamento e 90 dias após a conclusão. Cada item enfileirado aceita até 16 tags de 1–64 caracteres e até 4 URLs de webhook; `timeout` permite de 10 a 3.600 segundos por tentativa de execução e o padrão é 3.600. Consulte [Lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md#limits), [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md) e [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#pricing-and-limits).
+O processamento em lote pausado pela cota diária retoma após a janela resetar. Gerações assíncronas acima do limite por hora são rejeitadas quando enfileiradas. Um corpo de requisição acima de 12 MB é rejeitado com `400`. Uma resposta maior que 12 MB não é armazenada, e o item termina com status `507`. Gerações assíncronas são excluídas 15 dias após a criação enquanto pendentes ou tentando novamente, 1 hora após o cancelamento e 90 dias após a conclusão. Cada item enfileirado aceita até 16 tags de 1–64 caracteres e até 4 URLs de webhook; `timeout` permite de 10 a 3,600 segundos por tentativa de execução e o padrão é 3,600. Consulte [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md#limits), [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md) e [Testes Agentic](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#pricing-and-limits).
 
-### Configuração de Teste Agêntico
+### Configuração de Teste Agentic
 
-Cada teste aceita até 16 `resources` e 16 `hooks`. Execuções agendadas devem usar uma expressão cron com um intervalo de pelo menos cinco minutos.
+Cada teste aceita até 16 `resources` e 16 `hooks`. Execuções agendadas devem usar uma expressão cron com intervalo de pelo menos cinco minutos.
 
-### Solicitações Reflex
+### Requisições Reflex
 
-Cada solicitação aceita até 15.000 documentos candidatos e retorna até 50 resultados classificados em todos os planos.
+Cada requisição aceita até 15,000 documentos candidatos e retorna até 50 resultados ranqueados em todos os planos.
 
 ### Busca na web
 
-Solicitações diretas de API aceitam `topn` de 1 a 25. Consulte [Preços e limites de Busca na Web](https://docs.aivax.net/pt-br/docs/web-foundation/web-search.md#pricing-and-limits).
+Requisições diretas de API aceitam `topn` de 1 a 25. Consulte [Preços e limites de Busca na Web](https://docs.aivax.net/pt-br/docs/web-foundation/web-search.md#pricing-and-limits).
 
 ### Fetch e OCR
 
@@ -1133,9 +1133,9 @@ Estes limites de importação se aplicam a todos os planos:
 
 | Limite | Valor |
 | --- | --- |
-| Arquivos por solicitação de importação | 1,000 |
-| Tamanho total de importação | 100 MiB/solicitação |
-| Tamanho de um único arquivo importado | 10 MiB |
+| Arquivos por requisição de importação | 1,000 |
+| Tamanho total de importação | 100 MiB/requisição |
+| Tamanho de arquivo único importado | 10 MiB |
 
 ### Sessões do cliente de chat
 
@@ -1143,10 +1143,10 @@ Dois limites se aplicam a cada sessão do cliente de chat, em todos os canais:
 
 | Limite | Padrão | O que acontece quando é atingido |
 |---|---|---|
-| `messagesPerHour` | 20 | Novas mensagens daquela sessão são rejeitadas até que a janela de hora permita novamente. |
-| `maxMessages` | 500 | A sessão não pode receber mais mensagens, e o usuário deve iniciar uma nova conversa. |
+| `messagesPerHour` | 20 | Novas mensagens dessa sessão são rejeitadas até a janela de hora permitir novamente. |
+| `maxMessages` | 500 | A sessão não pode receber mais mensagens, e o usuário precisa iniciar uma nova conversa. |
 
-A vida útil da sessão (`expires`) aceita de 600 segundos (10 minutos) a 7.776.000 segundos (90 dias) e o padrão é 3.600 segundos (uma hora). Consulte [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md).
+A vida útil da sessão (`expires`) aceita 600 segundos (10 minutos) a 7,776,000 segundos (90 dias) e o padrão é 3,600 segundos (uma hora). Consulte [Gerenciando Sessões do Cliente de Chat](https://docs.aivax.net/pt-br/docs/inference/chat-clients/managing-sessions.md).
 
 ### MCP de Coleções
 
@@ -1160,13 +1160,13 @@ A vida útil da sessão (`expires`) aceita de 600 segundos (10 minutos) a 7.776.
 
 `aivax_search_documentation` aceita no máximo 10 termos de busca e 500 caracteres no total por chamada. Consulte [MCP de Documentação](https://docs.aivax.net/pt-br/docs/mcp-utilities/documentation-mcp.md#pricing-and-limits).
 
-### Filtros de documento
+### Filtros de documentos
 
 Estes limites se aplicam a cada filtro, incluindo filtros usados pela busca de memória e pelo MCP de Coleções.
 
 | Limite | Valor |
 | --- | --- |
-| Comprimento do filtro | 2.048 caracteres por string |
+| Comprimento do filtro | 2,048 caracteres por string |
 | Condições | 32 por string |
 | Aninhamento de parênteses e `not` | 8 níveis |
 | Valores em uma lista `in` | 100 |
@@ -1175,29 +1175,29 @@ Estes limites se aplicam a cada filtro, incluindo filtros usados pela busca de m
 | Comprimento mínimo de `contains` | 3 caracteres |
 | Tempo de execução | 10 segundos |
 
-Consulte [Preços e limites de Filtros de documento](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#pricing-and-limits).
+Consulte [Preços e limites de filtros de documentos](https://docs.aivax.net/pt-br/docs/rag/document-filters.md#pricing-and-limits).
 
 ### Shell
 
-Estes limites se aplicam a todos os planos. Consulte [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite de plano por hora.
+Estes limites se aplicam a todos os planos. Consulte [Ferramentas integradas e busca na web](#built-in-tools-and-web-search) para o limite por hora do plano.
 
 | Limite | Valor |
 | --- | --- |
 | Tempo por comando | 60 segundos |
-| Saída retornada ao modelo | 4.096 caracteres |
-| Upload de arquivo da API Shell | Corpo de solicitação máximo de 100 MB |
+| Saída retornada ao modelo | 4,096 caracteres |
+| Upload via API de arquivos do Shell | 100 MB de corpo de requisição máximo |
 
 ### Endpoints de provedor
 
-Seu endpoint deve responder em até 20 segundos, e todo o snapshot deve permanecer em ou abaixo de 3 MiB. Cada preço listado deve ser de no máximo 1.000 USD por milhão de tokens. Consulte [Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md#pricing-and-limits) para o esquema de nível de preço.
+Seu endpoint deve responder em até 20 segundos, e todo o snapshot deve ficar em no máximo 3 MiB. Cada preço listado deve ser de no máximo 1,000 USD por milhão de tokens. Consulte [Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md#pricing-and-limits) para o esquema de nível de preços.
 
 ### Cache de definições remotas
 
-Fontes de instruções remotas e listas de ferramentas MCP, instruções de servidor e habilidades remotas são armazenadas em cache por 600 segundos por padrão; `cacheDuration` aceita de 0 a 86.400 segundos. Fontes de função de protocolo são reutilizadas por até 10 minutos e não podem ser configuradas. Consulte [Cache](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md#remote-definitions).
+Fontes de instruções remotas e listas de ferramentas MCP, instruções de servidor e skills remotas são cacheadas por 600 segundos por padrão; `cacheDuration` aceita de 0 a 86,400 segundos. Fontes de funções de protocolo são reutilizadas por até 10 minutos e não podem ser configuradas. Consulte [Cache](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md#remote-definitions).
 
 ## Permissões diárias de assinatura incluídas
 
-Cada plano inclui permissões diárias separadas para os serviços abaixo. Cada comparação se refere ao mesmo serviço no plano Free. A permissão não utilizada de um serviço não pode cobrir outro.
+Cada plano inclui permissões diárias separadas para os serviços abaixo. Cada comparação se refere ao mesmo serviço no plano Free. Permissão não usada de um serviço não pode cobrir outro.
 
 | Serviço incluído | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
@@ -1207,23 +1207,23 @@ Cada plano inclui permissões diárias separadas para os serviços abaixo. Cada 
 
 Buscas RAG e inserções de documentos compartilham a permissão de embedding. Ela não cobre geração de respostas, processamento de mídia, extração, sumarização, classificação ou segmentação.
 
-O uso além de uma permissão é cobrado às tarifas normais; consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md). As permissões são reiniciadas diariamente, e o painel mostra o consumo atual. Elas não cobrem inferência de modelo de texto; os modelos de assinatura usam uma [cota mensal](#monthly-subscription-model-quota) separada. Para um passo a passo, consulte [API RAG gratuita na AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
+O uso além de uma permissão é cobrado nas taxas normais; consulte [Preços](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md). As permissões resetam diariamente, e o painel mostra o consumo atual. Elas não cobrem inferência de modelo de texto; modelos de assinatura usam uma [cota mensal](#monthly-subscription-model-quota) separada. Para um passo a passo, consulte [API RAG Gratuita na AIVAX Free](https://aivax.net/blog/free-tier-for-rag-reflex-decisions-and-ocr/).
 
 ## Cota mensal de modelo de assinatura
 
-Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota é renovada um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. O Max inclui 5× a cota do Pro, e o Ultimate inclui 10× a cota do Pro. Os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis, consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+Pro, Max e Ultimate incluem uma cota mensal para modelos de assinatura. A cota renova um mês após seu primeiro uso em cada ciclo, e todos os modelos de assinatura a compartilham. Max inclui 5× a cota do Pro, e Ultimate inclui 10× a cota do Pro. [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) têm suas próprias cotas. Para os modelos disponíveis, consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
-Os modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados do saldo normalmente. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
+Modelos de assinatura são os modelos do catálogo cujos nomes começam com `@aivax-subscription/`. Usá-los nunca debita o saldo da conta; todos os outros modelos são cobrados no saldo como de costume. Para identificá-los, verifique `flags.isSubscription` em `GET /api/v1/information/models.json` ou `_details.provider_model.subscription` em `GET /v1/models`.
 
-Quando a cota está esgotada, ou o plano não tem nenhuma, uma solicitação para um modelo de assinatura retorna `429 Too Many Requests`. Até a cota ser renovada, selecione outro modelo ou faça upgrade do plano.
+Quando a cota está esgotada, ou o plano não tem nenhuma, uma requisição para um modelo de assinatura retorna `429 Too Many Requests`. Até a cota renovar, selecione outro modelo ou faça upgrade do plano.
 
-Em **Uso e limites**, o gráfico de área mostra tokens de entrada e saída diários por modelo de assinatura. A entrada em cache conta uma vez. As barras mostram a porcentagem da cota compartilhada usada desde o início do ciclo. Um dia sem solicitações não adiciona tokens e deixa a porcentagem inalterada. Solicitações sem contagens de tokens ainda contam para a cota.
+Em **Uso e limites**, o gráfico de área mostra tokens diários de entrada e saída por modelo de assinatura. Entrada em cache conta uma vez. As barras mostram a porcentagem da cota compartilhada usada desde o início do ciclo. Um dia sem requisições não adiciona tokens e deixa a porcentagem inalterada. Requisições sem contagem de tokens ainda contam para a cota.
 
-A resposta de saldo da conta relata a cota como uma porcentagem usada, em um consumo de assinatura do tipo `InferenceMonthly`. Defina `includeDailyUsage=true` para solicitar `subscriptionModelUsage.dailyUsage`. O array `tokens` de cada modelo segue as datas em `days`, onde `usedPercent` é cumulativo. Se `isPartial` for verdadeiro, algumas contagens de tokens estão faltando. Consulte [Obter Saldo da Conta](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
+A resposta do saldo da conta reporta a cota como uma porcentagem usada, em um consumo de assinatura do tipo `InferenceMonthly`. Defina `includeDailyUsage=true` para solicitar `subscriptionModelUsage.dailyUsage`. O array `tokens` de cada modelo segue as datas em `days`, onde `usedPercent` é cumulativo. Se `isPartial` for verdadeiro, algumas contagens de tokens estão faltando. Consulte [Obter Saldo da Conta](https://inference.aivax.net/apidocs/llms.txt?endpoint=GET%20%2Fapi%2Fv1%2Finformation%2Fbalance).
 
 ## Estimando PUs e tokens
 
-O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. São aproximações (`≈`), não valores garantidos: a quantidade exata é relatada nos campos de uso de cada resposta.
+O uso é medido em unidades de processamento (PUs) ou tokens, dependendo do serviço. Os exemplos abaixo ajudam você a estimar o tamanho de uma carga de trabalho. São aproximações (`≈`), não valores garantidos: o valor exato é reportado nos campos de uso de cada resposta.
 
 **Unidades de processamento de Fetch e OCR**
 
@@ -1241,29 +1241,29 @@ Páginas com camada de texto custam quase nada; páginas escaneadas e imagens pa
 
 | Conteúdo | Tokens aproximados |
 | --- | --- |
-| Consulta de busca RAG, como "como redefino minha senha se perdi o acesso ao meu e-mail?" | ≈ 10–30 |
+| Consulta de busca RAG, como "como faço para redefinir minha senha se perdi o acesso ao meu e-mail?" | ≈ 10–30 |
 | Uma página de texto em inglês, cerca de 500 palavras | ≈ 650–750 |
-| Fragmento de documento RAG de 1.500 caracteres | ≈ 350–400 |
-| Reranking Reflex de 50 candidatos com cerca de 300 tokens cada | ≈ 15.000–16.000, já que a consulta é pontuada com cada candidato |
-| Um livro de 300 páginas, cerca de 300 palavras por página | ≈ 110.000–130.000 |
+| Chunk de documento RAG de 1,500 caracteres | ≈ 350–400 |
+| Reranking Reflex de 50 candidatos com cerca de 300 tokens cada | ≈ 15,000–16,000, já que a consulta é pontuada com cada candidato |
+| Um livro de 300 páginas, cerca de 300 palavras por página | ≈ 110,000–130,000 |
 
-As estimativas de tokens assumem texto em inglês, onde um token tem cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico da conversa e as instruções do sistema são enviados novamente a cada turno.
+Estimativas de tokens assumem texto em inglês, onde um token tem cerca de quatro caracteres. Outros idiomas, código e JSON geralmente precisam de mais tokens para o mesmo conteúdo. Em conclusões de chat, o histórico da conversa e as instruções do sistema são enviados novamente a cada turno.
 
 ## Chaves de API públicas
 
 Chaves públicas têm limites adicionais independentes do plano da conta.
 
-| Escopo | Limites de solicitação |
+| Escopo | Limites de requisição |
 | --- | --- |
 | Por endereço remoto | 3/5s, 20/min, 300/hora, 1,000/dia |
 | Global por chave | 10/5s, 60/min, 1,500/hora, 10,000/dia |
 
-| Escopo | Limites de token |
+| Escopo | Limites de tokens |
 | --- | --- |
 | Por endereço remoto | 100,000/5min, 500,000/30min, 2,000,000/6h, 5,000,000/dia |
 | Global por chave | 500,000/5min, 2,000,000/30min, 10,000,000/6h, 25,000,000/dia |
 
-Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, busca semântica RAG e geração de respostas RAG. Para conclusões de chat, as chaves públicas também exigem um UUID completo de AI Gateway, restringem parâmetros de solicitação e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md).
+Chaves públicas podem ser usadas para conclusões de chat, os endpoints `/api/v1/generations/*`, busca semântica RAG e geração de respostas RAG. Para conclusões de chat, chaves públicas também exigem um UUID completo do AI Gateway, restringem parâmetros de requisição e omitem superfícies de ferramentas do lado do servidor. Consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md).
 
 ---
 
@@ -2674,11 +2674,11 @@ Source: https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.html
 
 # Conceitos do AI Gateway
 
-Um AI Gateway armazena uma configuração de inferência reutilizável. Passe o ID ou slug do gateway no campo `model` da solicitação, e o AIVAX aplica as configurações de modelo, instruções, coleções RAG, ferramentas, skills, workers, moderação e controles de contexto do gateway antes de chamar o modelo.
+Um AI Gateway armazena uma configuração de inferência reutilizável. Passe o ID ou slug do gateway no campo `model` da requisição, e a AIVAX aplica suas configurações de modelo, instruções, coleções RAG, ferramentas, skills, workers, moderação e controles de contexto antes de chamar o modelo.
 
-Use um gateway quando o mesmo comportamento precisa ser reutilizado por vários clientes ou alterado sem fazer novo deploy da aplicação chamadora. Use uma [chamada de inferência direta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) quando a aplicação controla o modelo, o prompt, as ferramentas e o contexto de cada solicitação.
+Use um gateway quando o mesmo comportamento precisa ser reutilizado por vários clientes ou alterado sem reimplantar a aplicação chamadora. Use uma [chamada de inferência direta](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md) quando a aplicação controla o modelo, o prompt, as ferramentas e o contexto de cada requisição.
 
-Trate a configuração do gateway como sensível: `GET /api/v1/ai-gateways/<id>` retorna os parâmetros completos para a conta proprietária, incluindo `apiKey` em texto simples quando o gateway usa uma chave de provedor externo.
+Trate a configuração do gateway como sensível: `GET /api/v1/ai-gateways/<id>` retorna os parâmetros completos para a conta proprietária, incluindo `apiKey` em texto puro quando o gateway usa uma chave de provedor externo.
 
 Use [tags](https://docs.aivax.net/pt-br/docs/overview.md#organize-resources-with-tags) para filtrar a lista de gateways por projeto ou ambiente.
 
@@ -2686,27 +2686,27 @@ Use [tags](https://docs.aivax.net/pt-br/docs/overview.md#organize-resources-with
 
 Um gateway separa dois papéis:
 
-- **A aplicação cliente** envia mensagens e, com uma chave privada, substituições opcionais da solicitação.
-- **O administrador do gateway** controla a política operacional: qual modelo é executado, o que lhe é dito, o que ele pode ler, quais ferramentas ele pode chamar e quais limites se aplicam.
+- **A aplicação cliente** envia mensagens e, com uma chave privada, overrides opcionais da requisição.
+- **O administrador do gateway** controla a política operacional: qual modelo executa, o que é dito a ele, o que ele pode ler, quais ferramentas pode chamar e quais limites se aplicam.
 
-Esse limite permite alterar um modelo, um prompt ou uma lista de ferramentas em um só lugar enquanto cada cliente continua chamando o mesmo identificador. Cada recurso abaixo é opcional. Comece com um modelo e instruções do sistema, e adicione outros recursos apenas quando o caso de uso exigir: cada ferramenta, skill ou coleção adiciona tokens de entrada e custo.
+Esse limite permite alterar um modelo, um prompt ou uma lista de ferramentas em um só lugar, enquanto todos os clientes continuam chamando o mesmo identificador. Cada recurso abaixo é opcional. Comece com um modelo e instruções do sistema, e adicione outros recursos apenas quando o caso de uso exigir: cada ferramenta, skill ou coleção adiciona tokens de entrada e custo.
 
 As seções abaixo descrevem o que cada recurso faz e quando usá-lo. [Pipeline de processamento](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md) documenta o comportamento detalhado de cada etapa.
 
 ## Modelo e provedor
 
-O modelo do gateway é um modelo AIVAX integrado ou um modelo servido pela sua própria chave de provedor (BYOK).
+O modelo do gateway é um modelo integrado da AIVAX ou um modelo servido pela sua própria chave de provedor (BYOK).
 
-- **Modelos integrados** usam `baseAddress: "@integrated"` e um nome de modelo como `@openai/gpt-5-mini`. O AIVAX seleciona o provedor, cobra da conta e aplica o [roteamento de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
-- **Modelos BYOK** usam o endereço base de um endpoint de provedor compatível com OpenAI, sua `apiKey` do provedor e o nome do modelo do provedor. O AIVAX ainda executa o pipeline do gateway, mas o provedor pode vincular as solicitações à conta que possui a chave e cobrar diretamente de você. O roteamento de provedor não se aplica. Solicitações BYOK usam o limite de taxa BYOK do plano; consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
+- **Modelos integrados** usam `baseAddress: "@integrated"` e um nome de modelo como `@openai/gpt-5-mini`. A AIVAX seleciona o provedor, cobra a conta e aplica o [roteamento de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+- **Modelos BYOK** usam o endereço base de um endpoint de provedor compatível com OpenAI, sua `apiKey` do provedor e o nome do modelo do provedor. A AIVAX ainda executa o pipeline do gateway, mas o provedor pode vincular as requisições à conta proprietária da chave e cobrar você diretamente. O roteamento de provedor não se aplica. Requisições BYOK usam o limite de taxa BYOK do plano; consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
 
-Use um modelo integrado, a menos que você precise de um modelo, contrato ou região que apenas a sua conta de provedor oferece. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) para saber como o modelo é identificado.
+Use um modelo integrado, a menos que você precise de um modelo, contrato ou região que apenas a conta do seu provedor oferece. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) para saber como o modelo é identificado.
 
 ## Roteamento de modelo
 
-O roteamento de modelo seleciona um modelo diferente para cada solicitação. O roteador de complexidade classifica a solicitação mais recente do usuário como de complexidade baixa, média ou alta e executa o modelo configurado para esse nível, com um esforço de raciocínio opcional por nível. A resposta inclui o cabeçalho `X-Model-Routed-Complexity` quando um nível foi selecionado.
+O roteamento de modelo seleciona um modelo diferente para cada requisição. O roteador de complexidade classifica a requisição mais recente do usuário como de complexidade baixa, média ou alta e executa o modelo configurado para esse nível, com um esforço de raciocínio opcional por nível. A resposta carrega o cabeçalho `X-Model-Routed-Complexity` quando um nível foi selecionado.
 
-Use-o quando a maioria das solicitações é simples, mas algumas precisam de um modelo mais forte, para você não pagar o preço do modelo mais forte em cada solicitação. Não o use quando cada resposta deve vir do mesmo modelo por consistência ou conformidade. Para medir o que o classificador adiciona a cada solicitação antes de adotá-lo, consulte [quanto custa um roteador de complexidade](https://aivax.net/blog/route-by-complexity-price-by-task/).
+Use-o quando a maioria das requisições é simples, mas algumas precisam de um modelo mais forte, para que você não pague o preço do modelo mais forte em todas as requisições. Não o use quando toda resposta precisa vir do mesmo modelo por consistência ou conformidade. Para medir o que o classificador adiciona a cada requisição antes de adotá-lo, consulte [quanto custa um roteador de complexidade](https://aivax.net/blog/route-by-complexity-price-by-task/).
 
 O roteamento de modelo difere do [roteamento de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md), que mantém o modelo e escolhe qual provedor o serve.
 
@@ -2716,28 +2716,28 @@ As configurações de instrução moldam o prompt que o modelo recebe:
 
 | Recurso | O que faz | Quando usar |
 | --- | --- | --- |
-| Instruções do sistema | Texto adicionado às instruções do sistema de cada solicitação. | Sempre. Descreva o papel, o público, as fontes de verdade e os limites. |
-| Fontes remotas de instrução | URLs buscadas como texto e anexadas às instruções do sistema, com cache configurável. | Instruções mantidas em outro sistema, como um CMS ou um repositório, que precisam mudar sem editar o gateway. |
-| Modelo de prompt do usuário | Substitui `{prompt}` pelo texto de cada mensagem do usuário. | Cada mensagem do usuário deve ser envolvida no mesmo formato, como uma descrição fixa da tarefa. |
-| Preenchimento do assistente | Texto inicial do assistente colocado antes da geração. | A resposta deve começar com um formato fixo. Alguns modelos não suportam preenchimento. |
+| Instruções do sistema | Texto adicionado às instruções do sistema de cada requisição. | Sempre. Descreva o papel, o público, as fontes de verdade e os limites. |
+| Fontes de instrução remotas | URLs buscadas como texto e anexadas às instruções do sistema, com cache configurável. | Instruções mantidas em outro sistema, como um CMS ou um repositório, que precisam mudar sem editar o gateway. |
+| Modelo de prompt do usuário | Substitui `{prompt}` pelo texto de cada mensagem do usuário. | Cada mensagem do usuário precisa ser envolvida na mesma estrutura, como uma descrição de tarefa fixa. |
+| Prefill do assistente | Texto inicial do assistente colocado antes da geração. | A resposta precisa começar com um formato fixo. Alguns modelos não suportam prefill. |
 
 Escreva instruções sobre comportamento, não sobre configurações que o gateway já controla, como limites de truncamento ou a lista de ferramentas. Consulte [Instruções](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#instructions) para o limite de tamanho da fonte remota e as regras de falha.
 
 ## Parâmetros do modelo
 
-O gateway pode definir valores padrão para `temperature`, `top_p`, `presence_penalty`, `frequency_penalty`, `stop`, `max_completion_tokens`, `reasoning_effort` e `verbosity`. `seed` é aceito apenas por solicitação. Solicitações enviadas com uma chave privada podem substituir a maioria deles; consulte [Substituir valores do gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/using-an-ai-gateway.md#override-gateway-values).
+O gateway pode definir valores padrão para `temperature`, `top_p`, `presence_penalty`, `frequency_penalty`, `stop`, `max_completion_tokens`, `reasoning_effort` e `verbosity`. `seed` é aceito apenas por requisição. Requisições enviadas com uma chave privada podem sobrescrever a maioria deles; consulte [Sobrescrever valores do gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/using-an-ai-gateway.md#override-gateway-values).
 
-Defina parâmetros no gateway quando o comportamento deve ser o mesmo para cada cliente, por exemplo, uma temperatura baixa para um assistente de extração. Alguns modelos integrados rejeitam parâmetros como temperatura, sequências de parada ou esforço de raciocínio; o AIVAX rejeita a configuração do gateway quando a limitação é conhecida.
+Defina parâmetros no gateway quando o comportamento precisa ser o mesmo para todos os clientes, por exemplo uma temperatura baixa para um assistente de extração. Alguns modelos integrados rejeitam parâmetros como temperatura, sequências de parada ou esforço de raciocínio; a AIVAX rejeita a configuração do gateway quando a limitação é conhecida.
 
 ## Janela de contexto e truncamento
 
 `contextMaximumSize` limita o número aproximado de tokens de entrada enviados ao modelo, e `contextOverflowAction` decide o que acontece quando uma conversa excede esse limite:
 
 - `Throw` retorna um erro em vez de chamar o modelo. Este é o padrão.
-- `Truncate` remove as mensagens não-sistema mais antigas até que a conversa caiba, e então continua.
-- `TruncateHard` trunca como `Truncate`, mas falha na solicitação se o prompt ainda não couber.
+- `Truncate` remove as mensagens não-sistema mais antigas até a conversa caber, e então continua.
+- `TruncateHard` trunca como `Truncate`, mas falha a requisição se o prompt ainda não couber.
 
-Use o truncamento para chats de longa duração em que turnos antigos perdem relevância, como conversas de suporte. Mantenha `Throw` quando cada mensagem importa, como em uma revisão de documento, para que a aplicação decida o que remover. No plano Free, o contexto de entrada é limitado independentemente desta configuração; consulte [Limites](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md).
+Use o truncamento para chats de longa duração em que turnos antigos perdem relevância, como conversas de suporte. Mantenha `Throw` quando cada mensagem importa, como uma revisão de documento, para que a aplicação decida o que remover. No plano Free, o contexto de entrada é limitado independentemente dessa configuração; consulte [Limites](https://docs.aivax.net/pt-br/docs/inference/chat-completions/limits.md).
 
 Consulte [Truncamento de contexto](https://docs.aivax.net/pt-br/docs/inference/chat-completions/context-truncation.md) para saber como as mensagens são removidas e quando a verificação é executada.
 
@@ -2745,84 +2745,93 @@ Consulte [Truncamento de contexto](https://docs.aivax.net/pt-br/docs/inference/c
 
 `toolContextCount` mantém intactos apenas os resultados de ferramenta mais recentes. Mensagens de ferramenta mais antigas permanecem na conversa, mas seu conteúdo é substituído por uma nota curta pedindo ao modelo para chamar a ferramenta novamente.
 
-Use-o em conversas agênticas longas cujas ferramentas retornam payloads grandes que são relevantes apenas uma vez, como resultados de pesquisa. Evite-o quando um resultado de ferramenta antigo permanece importante depois. Reescrever mensagens antigas também altera o prefixo da solicitação, o que pode reduzir o [cache de prompt](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md).
+Use-o em conversas agênticas longas cujas ferramentas retornam payloads grandes que são relevantes apenas uma vez, como resultados de busca. Evite-o quando um resultado de ferramenta inicial permanece importante depois. Reescrever mensagens antigas também altera o prefixo da requisição, o que pode reduzir o [cache de prompt](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md).
 
 ## Flags
 
-Flags alteram como o AIVAX prepara a solicitação do provedor para modelos com comportamento específico. Configure-as em **Flags and normalization switches** no editor do gateway ou em `parameters.flags`.
+Flags alteram como a AIVAX prepara a requisição ao provedor para modelos com comportamento específico. Configure-as em **Flags and normalization switches** no editor do gateway ou em `parameters.flags`.
 
 | Flag | Efeito | Quando usar |
 | --- | --- | --- |
-| `DisableMultiModalInput` | Imagens, áudio, vídeo e arquivos não são enviados ao modelo, mesmo quando ele os suporta. | O gateway deve permanecer apenas texto, por motivos de custo ou política. |
+| `DisableMultiModalInput` | Imagens, áudio, vídeo e arquivos não são enviados ao modelo, mesmo quando ele os suporta. | O gateway precisa permanecer apenas texto, por custo ou política. |
 | `ThinkingProcess` | Declara que o modelo raciocina internamente sem retornar seus tokens de raciocínio. | Um modelo que raciocina, mas oculta seu raciocínio. |
-| `DiffusingStream` | Declara que o modelo é um modelo de difusão cuja saída é refinada como um todo em vez de produzida token por token. | Apenas modelos de difusão. |
-| `PreserveThinkingTokens` | Mantém os blocos `<think>` de mensagens anteriores do assistente na conversa enviada ao modelo. | Modelos que precisam de seu raciocínio anterior para continuar uma tarefa em várias etapas. |
-| `RewriteToolCallsAsUserMessages` | Reescreve chamadas de ferramenta e resultados de ferramenta como mensagens de conversa simples. | Modelos ou provedores que rejeitam o formato nativo de mensagem de ferramenta. |
-| `StrictUserAssistantTurns` | Impõe alternância estrita entre mensagens do usuário e do assistente. Isso desabilita mensagens de ferramenta. | Modelos que falham quando duas mensagens com o mesmo papel são adjacentes. |
-| `DisableReasoningSummary` | Interrompe o streaming do conteúdo de raciocínio para o cliente. | Clientes que nunca devem receber raciocínio. |
+| `DiffusingStream` | Declara que o modelo é um modelo de difusão cuja saída é refinada como um todo em vez de produzida token a token. | Apenas modelos de difusão. |
+| `PreserveThinkingTokens` | Mantém os blocos `<think>` de mensagens anteriores do assistente na conversa enviada ao modelo. | Modelos que precisam do raciocínio anterior para continuar uma tarefa em várias etapas. |
+| `RewriteToolCallsAsUserMessages` | Reescreve chamadas de ferramenta e resultados de ferramenta como mensagens simples da conversa. | Modelos ou provedores que rejeitam o formato nativo de mensagens de ferramenta. |
+| `StrictUserAssistantTurns` | Impõe alternância estrita entre mensagens do usuário e do assistente. Isso desabilita mensagens de ferramenta. | Modelos que falham quando duas mensagens com a mesma função são adjacentes. |
+| `DisableReasoningSummary` | Para de transmitir o conteúdo de raciocínio ao cliente. | Clientes que nunca devem receber raciocínio. |
 
 Deixe as flags não definidas, a menos que um modelo precise delas.
 
 ## Pré-processamento multimodal
 
-O pré-processamento multimodal converte imagens, áudio, vídeo e arquivos em texto antes do modelo principal ser executado. Cada tipo de mídia usa seu próprio mecanismo: um modelo multimodal menor ou maior, OCR ou conversão de fala em texto.
+O pré-processamento multimodal converte imagens, áudio, vídeo e arquivos em texto antes da execução do modelo principal. Cada tipo de mídia usa seu próprio mecanismo: um modelo multimodal menor ou maior, OCR ou fala para texto.
 
-Use-o quando o modelo principal é apenas texto, ou quando um modelo mais barato pode descrever a mídia uma vez e um modelo de texto mais forte pode raciocinar sobre a descrição. Não o use quando o modelo principal deve ver a mídia original, como ao comparar detalhes visuais. Consulte [Pré-processamento multimodal](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) para os mecanismos e sua cobrança.
+Use-o quando o modelo principal é apenas texto, ou quando um modelo mais barato pode descrever a mídia uma vez e um modelo de texto mais forte pode raciocinar sobre a descrição. Não o use quando o modelo principal precisa ver a mídia original, como ao comparar detalhes visuais. Consulte [Pré-processamento multimodal](https://docs.aivax.net/pt-br/docs/inference/chat-completions/multimodal-pre-processing.md) para os mecanismos e sua cobrança.
 
 ## Conhecimento (RAG)
 
-Um gateway pode vincular [coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md) para que o modelo responda a partir dos seus documentos. O gateway controla o limite de resultados, a pontuação mínima, o reranker, o comportamento de referência e a estratégia de consulta. Escolha a estratégia por tipo de conversa:
+Um gateway pode vincular [coleções](https://docs.aivax.net/pt-br/docs/rag/collections.md) para que o modelo responda a partir dos seus documentos. O gateway controla o limite de resultados, a pontuação mínima, o reranker, o comportamento de referências e a estratégia de consulta. Escolha a estratégia por tipo de conversa:
 
-- `Plain` pesquisa com a última mensagem do usuário. Use-o para perguntas independentes.
-- `Concatenate` junta mensagens recentes do usuário. Use-o quando os usuários dividem uma pergunta em várias mensagens.
-- `UserRewrite` e `FullRewrite` reescrevem mensagens recentes em consultas de pesquisa com um modelo resolvedor. Use-os quando perguntas de acompanhamento dependem de turnos anteriores, ao custo de uma inferência extra.
-- `QueryFunction` dá ao modelo uma ferramenta de pesquisa para que ele decida quando pesquisar. Use-o quando muitas mensagens não precisam de recuperação. Ele requer um modelo com chamada de ferramentas.
+- `Plain` busca com a última mensagem do usuário. Use-a para perguntas isoladas.
+- `Concatenate` junta mensagens recentes do usuário. Use-a quando os usuários dividem uma pergunta em várias mensagens.
+- `UserRewrite` e `FullRewrite` reescrevem mensagens recentes em consultas de busca com um modelo resolvedor. Use-as quando perguntas de acompanhamento dependem de turnos anteriores, ao custo de uma inferência extra.
+- `QueryFunction` dá ao modelo uma ferramenta de busca para que ele decida quando buscar. Use-a quando muitas mensagens não precisam de recuperação. Ela requer um modelo com chamada de ferramentas.
 
 Consulte [RAG](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#rag) para o comportamento completo.
 
 ## Ferramentas
 
-Ferramentas permitem que o modelo aja e leia dados em tempo real. Um gateway pode expor vários tipos:
+Ferramentas permitem que o modelo aja e leia dados ao vivo. Um gateway pode expor vários tipos:
 
 | Tipo | Executado por | Quando usar |
 | --- | --- | --- |
-| [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md) | AIVAX | Capacidades comuns: data e hora, pesquisa na web, abertura de URLs, código, memória e geração de imagens, documentos ou páginas. |
-| [Fontes MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md) | Seu servidor MCP, chamado pelo AIVAX | Você já tem um servidor MCP ou um catálogo de ferramentas de negócio compartilhado por vários agentes. |
-| [Funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) | Seu callback HTTP, chamado pelo AIVAX | Uma ou algumas ações específicas, sem executar um servidor MCP completo. |
-| [Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md) | Um sandbox AIVAX | Tarefas mais fáceis de expressar como comandos, ou muitas ferramentas movidas para trás de uma linha de comando. |
-| `tools` brutas | Sua aplicação cliente | O cliente deve executar a ação por conta própria; consulte [Ferramentas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/tools.md). |
+| [Ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md) | AIVAX | Capacidades comuns: data e hora, busca na web, abertura de URLs, código, memória e geração de imagens, documentos ou páginas. |
+| [Fontes MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md) | Seu servidor MCP, chamado pela AIVAX | Você já tem um servidor MCP ou um catálogo de ferramentas de negócio compartilhado por vários agentes. |
+| [Funções de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md) | Seu callback HTTP, chamado pela AIVAX | Uma ou poucas ações específicas, sem executar um servidor MCP completo. |
+| [Shell](https://docs.aivax.net/pt-br/docs/tools/shell.md) | Um sandbox da AIVAX | Tarefas mais fáceis de expressar como comandos, ou muitas ferramentas movidas para trás de uma linha de comando. |
+| `tools` brutas | Sua aplicação cliente | O cliente precisa executar a ação por si só; consulte [Ferramentas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/tools.md). |
 
-Ferramentas integradas, ferramentas MCP, funções de protocolo e o shell são ferramentas do lado do servidor: o AIVAX as executa durante a solicitação e retorna apenas a resposta final. Habilite apenas ferramentas com um papel claro e dê a elas nomes específicos e esquemas restritivos.
+Ferramentas integradas, ferramentas MCP, funções de protocolo e o shell são ferramentas do lado do servidor: a AIVAX as executa durante a requisição e retorna apenas a resposta final. Habilite apenas ferramentas com um papel claro e dê a elas nomes específicos e esquemas restritivos.
 
 ## Skills
 
-[Skills](https://docs.aivax.net/pt-br/docs/inference/skills.md) são pacotes de instruções que o modelo carrega sob demanda. Use-as para procedimentos especializados de que apenas algumas solicitações precisam, para que seu texto não ocupe as instruções do sistema de cada solicitação.
+[Skills](https://docs.aivax.net/pt-br/docs/inference/skills.md) são pacotes de instruções que o modelo carrega sob demanda. Use-as para procedimentos especializados de que apenas algumas requisições precisam, para que seu texto não ocupe as instruções do sistema de cada requisição.
 
 ## Manipulador de ferramentas
 
-O manipulador de ferramentas, ou interpretador de funções, está obsoleto. Ele adiciona chamada de ferramentas para modelos que não produzem chamadas de ferramenta nativas confiáveis: `native` ou nenhum valor usa a chamada de ferramentas nativa do modelo; `react.v1.selfcall` usa um manipulador estilo ReAct.
+O manipulador de ferramentas, ou interpretador de funções, está obsoleto. Ele adiciona chamada de ferramentas para modelos que não produzem chamadas de ferramenta nativas confiáveis: `native` ou nenhum valor usa a chamada de ferramentas nativa do modelo; `react.v1.selfcall` usa um manipulador no estilo ReAct.
 
 Não o use em novos gateways; escolha um modelo com chamada de ferramentas nativa. Consulte [Interpretador de funções (obsoleto)](https://docs.aivax.net/pt-br/docs/inference/chat-completions/function-interpreter.md).
 
 ## Explicações de ferramentas
 
-`toolInvocationExplanations` pede ao modelo para explicar cada chamada de ferramenta do lado do servidor com um motivo e objetivo curtos, que o AIVAX retorna com o evento da ferramenta. Use-o quando o cliente mostra a atividade de ferramentas aos usuários finais. Consulte [Explicações de ferramentas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/tool-explanations.md).
+`toolInvocationExplanations` pede ao modelo para explicar cada chamada de ferramenta do lado do servidor com um motivo e objetivo curtos, que a AIVAX retorna com o evento da ferramenta. Use-o quando o cliente mostra a atividade de ferramentas aos usuários finais. Consulte [Explicações de ferramentas](https://docs.aivax.net/pt-br/docs/inference/response-rendering/tool-explanations.md).
+
+## Validação de JSON de chamada de ferramenta
+
+A validação de JSON de chamada de ferramenta é uma preferência da conta, **desabilitada por padrão** (`validateToolCalls` nos parâmetros da sua conta, ou em **Account → Preferences**). Ela pode ser sobrescrita por requisição com `validate_tool_calls` nas APIs chat-completions, Responses e Anthropic Messages ou `inferenceOptions.validateToolCalls` ao enviar um prompt de cliente de chat.
+
+Quando habilitada:
+
+- **Ferramentas com um esquema JSON declarado** (ferramentas do lado do servidor e ferramentas de função declaradas pelo cliente): se o modelo produzir argumentos que não são um objeto JSON válido, a AIVAX os repara com JSON Healing, como faz para respostas com esquema JSON. Argumentos que permanecem inválidos são retornados ao modelo como um resultado de ferramenta de erro para que ele possa tentar novamente em vez de executar ou entregar uma chamada quebrada.
+- **Ferramentas sem um esquema declarado:** a chamada é encaminhada inalterada, mesmo quando a validação está habilitada.
 
 ## Moderação
 
-A moderação de entrada avalia a conversa textual antes do modelo principal ser executado e faz o modelo recusar solicitações que atingem a sensibilidade configurada em uma categoria. Use-a para política ampla de segurança em assistentes voltados ao usuário. Ela não modera saída ou mídia, e não é um mecanismo de autorização. Consulte [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md).
+A moderação de entrada avalia a conversa textual antes da execução do modelo principal e faz o modelo recusar requisições que atingem a sensibilidade configurada em uma categoria. Use-a para política ampla de segurança em assistentes voltados ao usuário. Ela não modera saída ou mídia, e não é um mecanismo de autorização. Consulte [Moderação](https://docs.aivax.net/pt-br/docs/inference/chat-completions/moderation.md).
 
 ## Workers
 
-[Workers](https://docs.aivax.net/pt-br/docs/inference/workers.md) chamam seu endpoint durante eventos do gateway, para que seu código possa bloquear uma mensagem, reescrever o contexto, adicionar ferramentas ou substituir um resultado de ferramenta. Use-os quando uma decisão depende de dados que apenas o seu sistema possui, como o estado da conta do usuário. O worker é executado no caminho crítico, então mantenha-o rápido e determinístico.
+[Workers](https://docs.aivax.net/pt-br/docs/inference/workers.md) chamam seu endpoint durante eventos do gateway, para que seu código possa bloquear uma mensagem, reescrever o contexto, adicionar ferramentas ou substituir um resultado de ferramenta. Use-os quando uma decisão depende de dados que apenas seu sistema possui, como o estado da conta do usuário. O worker executa no caminho crítico, então mantenha-o rápido e determinístico.
 
 ## Fuso horário
 
-`timeZone` define o fuso horário IANA que o modelo usa para ler e escrever datas. Ele se aplica a `get_date_time`, ferramentas de agendamento e ao shell, e o padrão é `America/Sao_Paulo`. Defina-o para o fuso horário dos seus usuários; uma solicitação pode substituí-lo com `time_zone`.
+`timeZone` define o fuso horário IANA que o modelo usa para ler e escrever datas. Ele se aplica a `get_date_time`, ferramentas de agendamento e ao shell, e o padrão é `America/Sao_Paulo`. Defina-o para o fuso horário dos seus usuários; uma requisição pode sobrescrevê-lo com `time_zone`.
 
 ## Preços e limites
 
-Um gateway não tem taxa separada. As solicitações são cobradas pelo modelo e pelos recursos que o gateway usa: tokens de inferência, inferências de reescrita ou pré-processamento, moderação, ferramentas e RAG. Consulte [Preços de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#pricing).
+Um gateway não tem taxa separada. As requisições são cobradas pelo modelo e pelos recursos que o gateway usa: tokens de inferência, inferências de reescrita ou pré-processamento, moderação, ferramentas e RAG. Consulte [Preços de inferência](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#pricing).
 
 ---
 
@@ -5890,14 +5899,14 @@ Com a chave de acesso da sessão, seu aplicativo também pode usar estas rotas, 
 
 Source: https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.html
 
-# Integrações do Cliente de Chat
+# Integrações com Cliente de Chat
 
 As integrações conectam um cliente de chat a aplicativos de mensagens, para que os usuários possam conversar com o assistente onde eles já estão. A AIVAX suporta:
 
 - **Telegram**, por meio de um bot criado com o BotFather.
 - **WhatsApp**, por meio de [Z-API](https://www.z-api.io/), [Evolution API](https://doc.evolution-api.com/) ou [Kapso](https://kapso.ai/).
 
-O canal apenas transporta as mensagens. A inferência continua sendo realizada pelo AI Gateway vinculado ao cliente de chat, sob os mesmos [limites](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md#limits) de qualquer outra sessão.
+O canal apenas transporta as mensagens. A inferência ainda é realizada pelo AI Gateway vinculado ao cliente de chat, sob os mesmos [limites](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md#limits) de qualquer outra sessão.
 
 ## Como as mensagens fluem
 
@@ -5915,13 +5924,13 @@ As integrações respondem com texto e imagens. Respostas em áudio estão dispo
 
 Primeiro, [crie um cliente de chat vinculado a um AI Gateway](https://docs.aivax.net/pt-br/docs/inference/chat-clients/overview.md#create-a-chat-client) e prepare a conta ou o bot para o provedor de mensagens que você deseja usar. Em seguida, abra a integração nas configurações do cliente de chat no painel, ou use **Edit Web Chat Client Integrations** na referência da API.
 
-Salve a integração antes de concluir as etapas específicas do provedor abaixo: sua URL de webhook aparece após o primeiro salvamento. Cada atualização via API altera uma integração, e apenas os campos que você enviar são substituídos. Para desconectar um canal, remova sua integração com **Delete Web Chat Client Integration**.
+Salve a integração antes de concluir as etapas específicas do provedor abaixo: sua URL de webhook aparece após o primeiro salvamento. Cada atualização da API altera uma integração, e apenas os campos que você enviar são substituídos. Para desconectar um canal, remova sua integração com **Delete Web Chat Client Integration**.
 
-Após a configuração, envie uma mensagem para o bot ou número conectado e verifique se há uma resposta. Se nenhuma resposta chegar, verifique a configuração de webhook do provedor e os tipos de mensagem suportados para a sua integração abaixo.
+Após a configuração, envie uma mensagem para o bot ou número conectado e verifique se há uma resposta. Se nenhuma resposta chegar, verifique a configuração do webhook do provedor e os tipos de mensagem suportados para sua integração abaixo.
 
 ### Telegram
 
-1. No Telegram, abra [@BotFather](https://t.me/BotFather) e envie `/newbot` para criar o bot. O BotFather responde com o token do bot. Para obter um novo token posteriormente, use `/token`.
+1. No Telegram, abra [@BotFather](https://t.me/BotFather) e envie `/newbot` para criar o bot. O BotFather responde com o token do bot. Para obter um novo token depois, use `/token`.
 2. No cliente de chat, abra a integração do Telegram e cole o token em **Bot token**.
 3. Salve e, em seguida, selecione **Update hooks**. A AIVAX registra o webhook no Telegram para você, incluindo um token secreto que prova que cada solicitação veio do Telegram. Mensagens que estavam aguardando antes do registro são descartadas.
 
@@ -5930,16 +5939,16 @@ Após a configuração, envie uma mensagem para o bot ou número conectado e ver
 | `botToken` | Sim | O token retornado pelo BotFather. |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-O bot recebe texto, fotos, mensagens de voz e áudio, vídeos e documentos PDF, incluindo legendas. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o bot responde que o formato não é suportado. Stickers e outros tipos de mensagem são ignorados.
+O bot recebe texto, fotos, mensagens de voz e áudio, vídeos e documentos PDF, incluindo legendas. Outros tipos de documento são enviados e encaminhados ao modelo como um link, com sua legenda, quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o assistente responde que o formato não é suportado e pede texto, uma imagem, áudio, um vídeo ou um PDF. Stickers e outros tipos de mensagem são ignorados.
 
-As respostas usam a formatação rica do Telegram, para que Markdown, tabelas e fórmulas sejam renderizados no aplicativo. Em chats privados, a resposta aparece enquanto está sendo escrita. Cada usuário tem sua própria sessão, inclusive em chats em grupo. Em grupos, o modo de privacidade do Telegram decide quais mensagens o bot recebe; veja `/setprivacy` no BotFather.
+As respostas usam a formatação rica do Telegram, para que Markdown, tabelas e fórmulas sejam renderizados no aplicativo. Em chats privados, a resposta aparece enquanto está sendo escrita. Cada usuário tem sua própria sessão, incluindo em chats em grupo. Em grupos, o modo de privacidade do Telegram decide quais mensagens o bot recebe; veja `/setprivacy` no BotFather.
 
 ### Z-API
 
 1. No painel da [Z-API](https://www.z-api.io/), abra **Instances**, conecte seu número de WhatsApp a uma instância e copie seu **Instance ID** e **Instance token**.
 2. Se você ativou o token de segurança da conta na aba **Security** da Z-API, copie-o também.
 3. No cliente de chat, abra a integração da Z-API, preencha os campos e salve.
-4. Nos webhooks da instância, cole a URL de webhook da AIVAX em **On receive**. Deixe **Notify those sent by me too** desmarcado.
+4. Nos webhooks da instância, cole a URL do webhook da AIVAX em **On receive**. Deixe **Notify those sent by me too** desmarcado.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -5954,7 +5963,7 @@ O assistente recebe texto, imagens com suas legendas e áudio. Outros tipos de m
 
 1. No seu servidor da [Evolution API](https://doc.evolution-api.com/), crie uma instância e conecte seu número de WhatsApp a ela.
 2. No cliente de chat, abra a integração da Evolution API e preencha a URL do servidor, o nome da instância e a chave de API. Salve.
-3. Nas configurações de webhook da instância, defina a URL de webhook da AIVAX, ative o evento `MESSAGES_UPSERT` e deixe **Webhook by Events** e **Webhook Base64** desativados.
+3. Nas configurações de webhook da instância, defina a URL do webhook da AIVAX, ative o evento `MESSAGES_UPSERT` e deixe **Webhook by Events** e **Webhook Base64** desativados.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -5963,13 +5972,13 @@ O assistente recebe texto, imagens com suas legendas e áudio. Outros tipos de m
 | `apiKey` | Sim | A chave de API que a AIVAX usa para chamar seu servidor, enviada no cabeçalho `apikey`. |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagens, áudio, vídeos, documentos PDF e stickers. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o assistente pede ao usuário para reenviar o conteúdo como texto, imagem, áudio ou PDF. Mensagens enviadas pelo próprio número conectado são ignoradas.
+A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagens, áudio, vídeos, documentos PDF e stickers. Outros tipos de documento são enviados e encaminhados ao modelo como um link, com sua legenda, quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o assistente pede ao usuário para reenviar o conteúdo como texto, uma imagem, áudio ou um PDF. Mensagens enviadas pelo próprio número conectado são ignoradas.
 
 ### Kapso
 
 1. No [Kapso](https://kapso.ai/), conecte seu número do WhatsApp Business e copie seu **phone number ID**, o ID do número na WhatsApp Cloud API, não o número de telefone em si. Crie uma chave de API de projeto.
 2. No cliente de chat, abra a integração do Kapso, preencha os campos e salve.
-3. No Kapso, crie um webhook para o número de telefone com a URL de webhook da AIVAX e inscreva-o em `whatsapp.message.received`. Defina uma chave secreta no webhook e insira o mesmo valor em **Webhook secret key**.
+3. No Kapso, crie um webhook para o número de telefone com a URL do webhook da AIVAX e inscreva-o em `whatsapp.message.received`. Defina uma chave secreta no webhook e insira o mesmo valor em **Webhook secret key**.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -5979,7 +5988,7 @@ A Evolution API tem o suporte mais amplo para mensagens recebidas: texto, imagen
 | `continuedMessagesTemplateId` | Não | O nome do modelo do WhatsApp usado para [mensagens agendadas](#scheduled-messages-on-whatsapp-business). |
 | `sessionDuration` | Não | Duração da sessão, em segundos. Três horas por padrão. |
 
-O assistente recebe texto, imagens e stickers, áudio, vídeos, documentos PDF e respostas a botões e listas interativos. Outros tipos de documento são enviados ao modelo como um link quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado. Localizações, reações e contatos são ignorados.
+O assistente recebe texto, imagens e stickers, áudio, vídeos, documentos PDF e respostas a botões e listas interativos. Outros tipos de documento são enviados e encaminhados ao modelo como um link, com sua legenda, quando `uploadUnsupportedFiles` está ativado no cliente de chat; caso contrário, o assistente informa ao usuário que o formato não é suportado e pede para reenviar como texto, uma imagem, áudio, um vídeo ou um PDF. Localizações, reações e contatos são ignorados.
 
 ## URLs de webhook
 
@@ -6012,11 +6021,11 @@ Estas opções do cliente de chat ajustam como o assistente se comporta em aplic
 | `splitAnswerIntoMessageChunks` | Desativado | Envia uma resposta como várias mensagens mais curtas, divididas por tópico, com uma breve pausa entre elas, em vez de um único bloco de texto. As respostas não são transmitidas enquanto isso está ativado. |
 | `showToolCalls` | Ativado | Envia uma breve mensagem de progresso enquanto o assistente usa ferramentas. |
 
-Quando um usuário envia uma mensagem enquanto uma resposta ainda está sendo gerada, a AIVAX a passa para a inferência em execução, para que o assistente possa levá-la em conta sem esperar por um novo turno. `/reset` e `/usage` são sempre tratados separadamente.
+Quando um usuário envia uma mensagem enquanto uma resposta ainda está sendo gerada, a AIVAX a passa para a inferência em execução, para que o assistente possa levá-la em consideração sem esperar por um novo turno. `/reset` e `/usage` são sempre tratados separadamente.
 
 ## Mensagens agendadas
 
-As mensagens agendadas permitem que o assistente escreva para o usuário primeiro, em um horário definido: um lembrete que o usuário pediu, um acompanhamento de um pedido em aberto ou um check-in diário. Elas estão disponíveis apenas em integrações, não no cliente web.
+Mensagens agendadas permitem que o assistente escreva primeiro para o usuário, em um horário definido: um lembrete que o usuário pediu, um acompanhamento sobre um pedido em aberto ou um check-in diário. Elas estão disponíveis apenas em integrações, não no cliente web.
 
 Ative `allowScheduledContinuations` no cliente de chat. O assistente então recebe ferramentas para:
 
@@ -6031,7 +6040,7 @@ Os horários são interpretados no fuso horário do gateway, definido em `parame
 
 ### O que acontece no horário agendado
 
-Quando uma mensagem vence, a AIVAX executa uma nova inferência com o mesmo AI Gateway e o histórico de sessão disponível, juntamente com o motivo e o contexto que o assistente salvou ao agendar. O assistente então escreve a mensagem e a envia pelo mesmo canal.
+Quando uma mensagem está programada, a AIVAX executa uma nova inferência com o mesmo AI Gateway e o histórico de sessão disponível, juntamente com o motivo e o contexto que o assistente salvou ao agendar. O assistente então escreve a mensagem e a envia pelo mesmo canal.
 
 - **O assistente pode decidir não enviá-la.** Se, dada a conversa, a mensagem não for mais necessária, o assistente pode ignorá-la e nada chega ao usuário.
 - **O horário é aproximado.** As mensagens são enviadas dentro de alguns minutos do horário agendado.
@@ -6041,13 +6050,13 @@ Quando uma mensagem vence, a AIVAX executa uma nova inferência com o mesmo AI G
 
 ### Usuários inativos
 
-`maxScheduledIgnoredZone` impede que o assistente escreva para usuários que pararam de conversar com ele. Quando uma mensagem agendada vence, a AIVAX verifica quando o usuário enviou uma mensagem pela última vez. Se foi há mais tempo que esse intervalo, a mensagem é ignorada. O padrão é 3 dias; `0` desativa a verificação.
+`maxScheduledIgnoredZone` impede que o assistente escreva para usuários que pararam de falar com ele. Quando uma mensagem agendada está programada, a AIVAX verifica quando o usuário enviou uma mensagem pela última vez. Se foi há mais tempo que esse intervalo, a mensagem é ignorada. O padrão é 3 dias; `0` desativa a verificação.
 
 Por exemplo, com o padrão, se o usuário escreveu pela última vez na segunda-feira às 10:00, uma mensagem agendada para quinta-feira às 09:00 é enviada, mas uma agendada para quinta-feira às 11:00 é ignorada. Uma tarefa recorrente mantém seu cronograma, e suas mensagens são enviadas novamente assim que o usuário responder.
 
 ### Mensagens agendadas no WhatsApp Business
 
-O WhatsApp só aceita mensagens de texto livre de uma empresa dentro de 24 horas da última mensagem do usuário. Depois disso, a empresa deve usar um modelo de mensagem aprovado. Z-API e Evolution API não usam modelos, então uma mensagem agendada enviada fora dessa janela pode não ser entregue, dependendo do número e do provedor.
+O WhatsApp só aceita mensagens de formato livre de uma empresa dentro de 24 horas após a última mensagem do usuário. Depois disso, a empresa deve usar um modelo de mensagem aprovado. Z-API e Evolution API não usam modelos, então uma mensagem agendada enviada fora dessa janela pode não ser entregue, dependendo do número e do provedor.
 
 Com o Kapso, defina `continuedMessagesTemplateId` como o nome de um modelo aprovado. Quando definido, as mensagens agendadas são enviadas por meio desse modelo:
 
@@ -6077,11 +6086,11 @@ Modelos de assinatura são modelos de texto incluídos nos planos Pro, Max e Ult
 
 Use-os como qualquer outro modelo integrado: em solicitações de API, em AI Gateways, em agentes de codificação e outras ferramentas compatíveis com OpenAI, ou para tarefas do dia a dia. Os planos Free e Custom não incluem a cota.
 
-Escolha Pareto High para priorizar a pontuação LiveBench do modelo, Pareto Low para priorizar o custo-benefício pela mesma cota, ou `@aivax-subscription/volume` (Volume) para selecionar o modelo de assinatura que atualmente oferece o maior volume de tokens para sua cota mensal. Apenas variantes com medições completas na edição selecionada do LiveBench são elegíveis para os roteadores Pareto. O Pareto Low seleciona primeiro, depois o Pareto High escolhe entre os modelos restantes. Se apenas um modelo for elegível, apenas o Pareto Low estará disponível.
+Escolha `@aivax-subscription/pareto-high` (Pareto High) para priorizar a pontuação LiveBench do modelo, `@aivax-subscription/pareto-low` (Pareto Low) para priorizar o custo-benefício pela mesma cota, ou `@aivax-subscription/volume` (Volume) para selecionar o modelo de assinatura que atualmente oferece o maior volume de tokens para sua cota mensal. Apenas variantes com medições completas na edição selecionada do LiveBench se qualificam para os roteadores Pareto. O Pareto Low seleciona primeiro, depois o Pareto High escolhe entre os modelos restantes. Se apenas um modelo se qualificar, apenas o Pareto Low estará disponível.
 
-Nenhum dos roteadores Pareto seleciona modelos sem censura.
+Nenhum dos três roteadores seleciona modelos sem censura.
 
-O modelo por trás de qualquer um dos aliases pode mudar ao longo do tempo, e suas entradas suportadas, configurações, janela de contexto e limite de saída podem mudar junto com ele. Ambos os roteadores compartilham a cota mensal com os outros modelos de assinatura.
+O modelo por trás de qualquer um desses aliases pode mudar ao longo do tempo, e seus inputs suportados, configurações, janela de contexto e limite de saída podem mudar junto com ele. Todos os três roteadores compartilham a cota mensal com os outros modelos de assinatura.
 
 ## Modelos disponíveis
 
@@ -6090,7 +6099,7 @@ Consulte o [catálogo de modelos](https://console.aivax.net/dashboard/models) pa
 
 Como nos outros planos, o uso incluído nos [planos Coding](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) é dinâmico, e uma cota completa sempre vale mais do que o preço do plano. O [AIVAX Coder](https://coder.aivax.net/#models) mostra o valor atual de cada plano em cada modelo.
 
-Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a vazão mediana, a latência mediana, verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
+Expanda um modelo para ver as últimas 48 horas em intervalos de duas horas. Os gráficos mostram a vazão mediana, a latência mediana, as verificações de disponibilidade com falha e **Mais barato por** (o valor estimado do catálogo de uma cota completa dividido pelo preço do plano selecionado). Valores estimados são marcados com **≈**.
 
 A janela da cota começa com a primeira solicitação que a utiliza e dura um mês: usá-la pela primeira vez em 15 de outubro renova a cota em 15 de novembro. Veja [Cota mensal de modelos de assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura).
 
@@ -8530,35 +8539,35 @@ Source: https://docs.aivax.net/pt-br/docs/generations/audio-transcriptions.html
 
 # Speech-to-Text (STT)
 
-Use Transcrições de Áudio para converter fala gravada em texto para busca, revisão, legendas ou automação subsequente. Usos típicos incluem transcrever reuniões e entrevistas, legendar vídeos gravados, tornar notas de voz pesquisáveis e alimentar entrada falada em pipelines de classificação ou RAG.
+Use Transcrições de Áudio para converter fala gravada em texto para busca, revisão, legendas ou automação subsequente. Os usos típicos incluem transcrever reuniões e entrevistas, legendar vídeos gravados, tornar notas de voz pesquisáveis e alimentar a entrada falada em pipelines de classificação ou RAG.
 
 Autentique as solicitações com uma chave de API AIVAX. Consulte [Autenticação](https://docs.aivax.net/pt-br/docs/authentication.md) para orientações sobre autorização.
 
 ## Escolha um modelo de transcrição
 
-Consulte os modelos de transcrição disponíveis para a conta autenticada antes de selecionar um. A disponibilidade pode variar conforme a configuração da conta, portanto não codifique um catálogo fixo em sua aplicação.
+Consulte os modelos de transcrição disponíveis para a conta autenticada antes de selecionar um. A disponibilidade pode variar conforme a configuração da conta, portanto não fixe um catálogo no seu aplicativo.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Get%20Audio%20Transcription%20Models)
 
-## Transcreva o áudio
+## Transcreva áudio
 
 Envie o áudio como base64 com seu formato (`wav`, `mp3`, `m4a`, `flac`, `ogg`, `webm` ou `aac`). O áudio decodificado está sujeito ao limite de tamanho em [Preços, limites e erros](#pricing-limits-and-errors). A cobrança segue a duração da mídia.
 
-Forneça a dica opcional `language` quando o idioma falado for conhecido. Ela orienta o reconhecimento para esse idioma e ajuda com fala com sotaque e vocabulário de domínio; omita-a quando o idioma realmente variar dentro de um único arquivo e deixe a detecção lidar com isso.
+Forneça a dica opcional `language` quando o idioma falado for conhecido. Ela direciona o reconhecimento para esse idioma e ajuda com fala com sotaque e vocabulário de domínio; omita-a quando o idioma realmente variar dentro de um único arquivo e deixe a detecção cuidar disso.
 
-Revise o texto retornado antes de usá-lo em ações visíveis ao usuário ou irreversíveis. O endpoint retorna o texto da transcrição sem rótulos de falantes.
+Revise o texto retornado antes de usá-lo em ações visíveis ao usuário ou irreversíveis. O endpoint retorna o texto da transcrição sem rótulos de falante.
 
-A referência incorporada é a fonte da verdade para os formatos de solicitação aceitos, opções e campos de resposta.
+A referência incorporada é a fonte de verdade para as formas de solicitação aceitas, opções e campos de resposta.
 
 [API endpoint reference](https://inference.aivax.net/apidocs?embed=iframe&embed-endpoint=Transcribe%20audio)
 
-## Após a transcrição
+## Depois da transcrição
 
-Uma transcrição geralmente é o início de um pipeline, não o fim. Indexe-a em uma [coleção RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md) para tornar as gravações pesquisáveis, execute-a por meio de [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) quando houver muitos arquivos, ou envie-a para [Classificação de texto](https://docs.aivax.net/pt-br/docs/data-processing/classification.md) para rotular conversas em escala. Para conversa ao vivo em vez de áudio gravado, use [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md).
+Uma transcrição geralmente é o início de um pipeline, não o fim. Indexe-a em uma [coleção RAG](https://docs.aivax.net/pt-br/docs/rag/collections.md) para tornar as gravações pesquisáveis, execute-a por meio de [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) quando houver muitos arquivos, ou alimente-a em [Classificação de texto](https://docs.aivax.net/pt-br/docs/data-processing/classification.md) para rotular conversas em escala. Para conversa ao vivo em vez de áudio gravado, use [Sessões de Voz](https://docs.aivax.net/pt-br/docs/inference/voice-session.md).
 
 ## Geração assíncrona
 
-Adicione `"async": true` para enfileirar a transcrição, o que é útil para gravações longas. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando estiver concluído. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
+Adicione `"async": true` para colocar a transcrição na fila, o que é útil para gravações longas. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado depois ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](https://docs.aivax.net/pt-br/docs/inference/batch/async-generations.md).
 
 ```json
 {
@@ -8577,7 +8586,7 @@ Adicione `"async": true` para enfileirar a transcrição, o que é útil para gr
 
 O preço da transcrição varia por modelo; as tarifas atuais estão listadas no [Catálogo de Modelos](https://aivax.net/models#speech-to-text).
 
-Solicitações independentes de transcrição de áudio são limitadas por minuto e, por hora, no plano Free; consulte [Limites de fala](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#speech). Solicitações de transcrição têm uma cota separada da geração de fala, com os mesmos valores. Corrija áudios inválidos ou inacessíveis antes de tentar novamente uma solicitação com falha.
+Solicitações independentes de transcrição de áudio são limitadas por minuto e, no plano Free, por hora; consulte [Limites de fala](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#speech). As solicitações de transcrição têm uma cota separada da geração de fala. Corrija áudio inválido ou inacessível antes de tentar novamente uma solicitação com falha.
 
 ---
 
@@ -10611,13 +10620,13 @@ Source: https://docs.aivax.net/pt-br/docs/tools/shell.html
 
 A AIVAX oferece um ambiente de shell virtual que pode ser usado por assistentes de agentes para executar comandos de terminal durante a inferência. Esse recurso é especialmente útil para tarefas como manipulação de dados, chamadas de API, execução de scripts e fluxos de trabalho que são mais fáceis de expressar como operações de linha de comando.
 
-O ambiente de shell permite mover ferramentas selecionadas do modelo para o lado do shell, transformando-as em comandos invocados por meio do comando unificado `tool` do shell. Isso é útil quando você tem muitas ferramentas e não quer expor todas elas diretamente ao modelo, ou quando uma ferramenta é mais fácil de usar com argumentos JSON e pipes.
+O ambiente de shell permite mover ferramentas selecionadas do modelo para o lado do shell, transformando-as em comandos invocados por meio do comando unificado `tool` do shell. Isso é útil quando você tem muitas ferramentas e não quer expô-las todas diretamente ao modelo, ou quando uma ferramenta é mais fácil de usar com argumentos JSON e pipes.
 
-Quando você habilita o Bash virtual em um AI Gateway ou em uma solicitação de Chat Completions, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell em sandbox com um workspace montado em `/home/workspace`. Cada comando tem um limite de tempo e um limite para a saída retornada ao modelo; consulte [Preços e limites](#pricing-and-limits).
+Quando você habilita o Bash virtual em um AI Gateway ou em uma solicitação Chat Completions, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell em sandbox com um workspace montado em `/home/workspace`. Cada comando tem um limite de tempo e um limite para a saída retornada ao modelo; consulte [Preços e limites](#pricing-and-limits).
 
 ## Habilitar o Bash virtual para uma solicitação
 
-Com uma chave de API privada, adicione `sandboxing` a uma [solicitação de Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#endpoint). O `mode` obrigatório aceita apenas `virtualbash`. Este exemplo fornece ao modelo um workspace temporário sem comandos de rede:
+Com uma chave de API privada, adicione `sandboxing` a uma [solicitação Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#endpoint). O `mode` obrigatório aceita apenas `virtualbash`. Este exemplo fornece ao modelo um workspace temporário sem comandos de rede:
 
 ```json
 {
@@ -10639,16 +10648,16 @@ Se `model` nomear um AI Gateway, omita `options` para manter suas configuraçõe
 | `allowInternetAccess` | `true` | Habilita [comandos de rede](#internet-access). |
 | `allowDataPersistence` | `false` | Defina como `true` e envie um `user` de nível superior não vazio para [manter arquivos](#data-persistence) entre solicitações para esse usuário. |
 | `toolList` | `[]` | Corresponde a nomes de ferramentas do lado do servidor, ignorando maiúsculas e minúsculas. Use `*` para qualquer sequência de caracteres e `?` para um caractere. |
-| `toolExclusionMode` | `WhiteList` | Move as ferramentas correspondentes para o comando `tool` do shell. Use `BlackList` para mover, em vez disso, as ferramentas elegíveis que não correspondem. Consulte [Adaptar ferramentas para o shell](#adapting-tools-for-shell). |
+| `toolExclusionMode` | `WhiteList` | Move as ferramentas correspondentes para o comando `tool` do shell. Use `BlackList` para mover, em vez disso, as ferramentas elegíveis que não correspondem. Consulte [Adaptando ferramentas para o shell](#adapting-tools-for-shell). |
 | `culture` | `""` (invariante) | Define o idioma para nomes de dias e meses, por exemplo `pt-BR`. |
 
 ## Projetar para os limites
 
-O timeout do comando e o limite de saída moldam como as ferramentas de shell devem se comportar. Mantenha os comandos rápidos e sua saída enxuta: filtre no lado do servidor com `grep`, `awk` ou flags de consulta antes de imprimir, e prefira ferramentas que retornem CSV ou linhas delimitadas que o modelo possa fatiar com pipes. Quando um resultado legitimamente excede o limite, divida o trabalho — um comando para listar ou contar, comandos subsequentes para buscar fatias — ou escreva a saída completa em um arquivo do workspace e leia a parte relevante de volta por meio da API de arquivos do Shell abaixo.
+O timeout do comando e o limite de saída determinam como as ferramentas de shell devem se comportar. Mantenha os comandos rápidos e sua saída enxuta: filtre no lado do servidor com `grep`, `awk` ou flags de consulta antes de imprimir, e prefira ferramentas que retornem CSV ou linhas delimitadas que o modelo possa fatiar com pipes. Quando um resultado legitimamente excede o limite, divida o trabalho — um comando para listar ou contar, comandos subsequentes para buscar fatias — ou grave a saída completa em um arquivo do workspace e leia a parte relevante de volta por meio da API de arquivos do Shell abaixo.
 
-Operações de longa duração não pertencem a um comando de inferência. Mova exportações, transformações em massa e loops de polling para [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) ou um job externo, e deixe o shell lidar com as fatias interativas.
+Operações de longa duração não pertencem a um comando de inferência. Mova exportações, transformações em massa e loops de polling para [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) ou para um job externo, e deixe o shell lidar com as fatias interativas.
 
-## Adaptar ferramentas para o shell
+## Adaptando ferramentas para o shell
 
 Na interface do shell virtual, utilitários padrão de linha de comando e módulos de shell registrados estão disponíveis, juntamente com um único comando `tool` que invoca as ferramentas movidas para o shell. O comando `tool` aceita argumentos JSON que correspondem ao JSON Schema da ferramenta, então você ainda pode combinar sua saída com as ferramentas de manipulação de texto do shell, por exemplo:
 
@@ -10669,7 +10678,7 @@ Use o nome da função em tempo de execução ao listar ferramentas, como `web_s
 tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
 echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
 cat arguments.json | tool <tool_name>            # read arguments from a file
-tool <tool_name>                                 # invoke a tool that takes no arguments
+tool <tool_name>                                 # invoke a tool with no arguments, or read piped JSON
 ```
 
 Execute `tool` ou `tool --help` para listar as ferramentas disponíveis e suas descrições. Execute `tool <tool_name> --help` para ver o schema de argumentos, notas e exemplo de uma ferramenta.
@@ -10682,7 +10691,7 @@ Prefira a whitelist quando o modelo precisar de um conjunto pequeno e previsíve
 
 Se a persistência estiver desabilitada, ou o contexto de inferência não tiver um ID externo de usuário, o shell usa um sistema de arquivos em memória e o workspace é descartado após a iteração de inferência.
 
-Habilite a persistência apenas para dados que o usuário espera que sobrevivam — documentos de trabalho, relatórios gerados, configurações que ele gerencia. Mantenha segredos, credenciais e dados de outros usuários fora do workspace persistente: qualquer coisa escrita ali dura além da sessão que a criou.
+Habilite a persistência apenas para dados que o usuário espera que sobrevivam — documentos de trabalho, relatórios gerados, configuração que ele gerencia. Mantenha segredos, credenciais e dados de outros usuários fora do workspace persistente: qualquer coisa gravada ali dura além da sessão que a criou.
 
 ## Acesso à internet
 
@@ -10694,7 +10703,7 @@ Consulte [Limites do Shell](https://docs.aivax.net/pt-br/docs/pricing/plans-and-
 
 ## API de arquivos do Shell
 
-A AIVAX também expõe endpoints de Shell I/O em `/api/v1/shell/io` para contas autenticadas. Toda solicitação exige o cabeçalho `X-Shell-User-Id`, que define o escopo do sandbox do sistema de arquivos em que o endpoint opera.
+A AIVAX também expõe endpoints de Shell I/O em `/api/v1/shell/io` para contas autenticadas. Toda solicitação exige o cabeçalho `X-Shell-User-Id`, que define o escopo do sandbox do sistema de arquivos no qual o endpoint opera.
 
 Com esses endpoints, você pode listar diretórios, baixar arquivos, inspecionar metadados de arquivos, criar endereços públicos temporários de arquivos, fazer upload de arquivos, criar diretórios e excluir arquivos ou diretórios. Os uploads têm um tamanho máximo de corpo de solicitação; consulte [Preços e limites](#pricing-and-limits).
 
@@ -12411,23 +12420,29 @@ Evite enviar informações sensíveis, confidenciais, regulamentadas ou pessoais
 
 Source: https://docs.aivax.net/pt-br/docs/legal/changelogs.html
 
-# Changelogs
+# Registros de alterações
 
 Alterações nos produtos, serviços e na API pública da AIVAX.
 
-Esta página lista as alterações dos últimos 14 dias. Entradas mais antigas são mantidas no [arquivo de changelogs](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md).
+Esta página lista as alterações dos últimos 14 dias. Entradas mais antigas são mantidas no [arquivo de registros de alterações](https://github.com/aivaxlabs/docs/blob/master/archive/changelogs.md).
 
-## Próximas alterações
+## Alterações futuras
 
-Alterações anunciadas que entram em vigor em uma data futura e podem exigir ação.
+Alterações anunciadas que entrarão em vigor em uma data futura e podem exigir ação.
 
-- **Modelos de assinatura — Qwen 3.8 Max removido em 4 de janeiro de 2027.** `@aivax-subscription/qwen3.8-max` será removido do catálogo de assinaturas após essa data, então mude para `@aivax-subscription/qwen4-max` (mesma cota mensal) ou outro [modelo de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). Solicitações e gateways salvos que nomeiam `@qwen/qwen3.8-max` não são afetados porque o modelo regular permanece disponível nas tarifas de saldo.
+- **Modelos de assinatura — Qwen 3.8 Max removido em 4 de janeiro de 2027.** `@aivax-subscription/qwen3.8-max` será removido do catálogo de assinaturas após essa data, então mude para `@aivax-subscription/qwen4-max` (mesma cota mensal) ou outro [modelo de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). Solicitações e gateways salvos que nomeiam `@qwen/qwen3.8-max` não são afetados porque o modelo regular permanece disponível nas taxas de saldo.
+
+## Sábado, 2 de janeiro de 2027
+
+Alterações:
+
+- **Gateways de IA — Validação opcional de JSON de chamadas de ferramentas.** A preferência da conta `validateToolCalls` (desativada por padrão) valida os argumentos JSON de ferramentas que declaram um esquema JSON, corrigindo primeiro os argumentos malformados. Argumentos que permanecem inválidos são retornados ao modelo como um resultado de ferramenta de erro para nova tentativa. Chamadas para ferramentas não declaradas, ou ferramentas sem um esquema JSON declarado, são sempre encaminhadas sem alterações mesmo quando ativado. Consulte [Validação de JSON de chamadas de ferramentas](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/concepts.md#tool-call-json-validation).
 
 ## Sexta-feira, 1º de janeiro de 2027
 
 Alterações incompatíveis:
 
-- **Shell — Comando `tool` unificado.** Ferramentas movidas para o shell virtual não se tornam mais comandos individuais; invoque-as por meio de `tool <name>`, como `tool my_tool -d '{"query": "..."}'`, envie JSON por pipe para `tool <name>`, ou chame `tool <name>` diretamente quando não tiver argumentos. Atualize prompts salvos e scripts de shell para a nova sintaxe; execute `tool --help` para listar as ferramentas disponíveis e `tool <name> --help` para ver o esquema de argumentos de uma ferramenta. Consulte [Sandboxing do shell](https://docs.aivax.net/pt-br/docs/tools/shell.md#adapting-tools-for-shell).
+- **Shell — Comando `tool` unificado.** Ferramentas movidas para o shell virtual não se tornam mais comandos individuais; invoque-as por meio de `tool <name>`, como `tool my_tool -d '{"query": "..."}'`, envie JSON por pipe para `tool <name>`, ou chame `tool <name>` diretamente quando ela não recebe argumentos. Atualize prompts salvos e scripts de shell para a nova sintaxe; execute `tool --help` para listar as ferramentas disponíveis e `tool <name> --help` para ver o esquema de argumentos de uma ferramenta. Consulte [Sandboxing do shell](https://docs.aivax.net/pt-br/docs/tools/shell.md#adapting-tools-for-shell).
 
 Correções:
 
@@ -12436,9 +12451,9 @@ Correções:
 Alterações:
 
 - **Modelos de assinatura — Roteador de volume.** `@aivax-subscription/volume` seleciona automaticamente o modelo de assinatura que atualmente entrega o maior volume mensal de tokens para a cota do seu plano, e usa a mesma cota mensal que outros modelos de assinatura. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
-- **Decisões — Preço do Raven 1.** `@langchain/raven-1` agora cobra tokens de entrada a US$0,001875 por milhão; tokens de saída continuam gratuitos. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Decisões — Fallback de modelo para endpoints ausentes.** Quando o provedor relata que um endpoint de modelo de decisão está indisponível (HTTP 404), a solicitação é atendida por outro modelo compatível, e a cobrança segue o modelo que responde. Nomear um modelo específico mantém o fallback automático desativado, caso contrário. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Conta — Preferências de notificação.** Use o link de cancelamento em um e-mail de notificação opcional para desativar todos os alertas opcionais no console e por e-mail sem fazer login. Mensagens de segurança, cobrança e essenciais da conta permanecem ativadas; você pode reativar alertas individuais em **Conta → Notificações**.
+- **Decisões — Preço do Raven 1.** `@langchain/raven-1` agora cobra tokens de entrada a US$0,001875 por milhão; tokens de saída permanecem gratuitos. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Fallback de modelo para endpoints ausentes.** Quando o provedor relata que um endpoint de modelo de decisão está indisponível (HTTP 404), a solicitação é atendida por outro modelo compatível, e a cobrança segue o modelo que responde. Nomear um modelo específico, caso contrário, mantém o fallback automático desativado. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Conta — Preferências de notificação.** Use o link de cancelamento de inscrição em um e-mail de notificação opcional para desativar todos os alertas opcionais no console e por e-mail sem fazer login. Mensagens essenciais de segurança, cobrança e conta permanecem ativadas; você pode reativar alertas individuais em **Conta → Notificações**.
 - **Console — Anúncios.** Anúncios podem incluir uma imagem e botões de ação no console e por e-mail.
 
 ## Quinta-feira, 31 de dezembro de 2026
@@ -12449,7 +12464,7 @@ Correções:
 
 Alterações:
 
-- **AIVAX Coder — Pontuações de inteligência.** Ordene a [tabela de modelos](https://coder.aivax.net/#models) por Inteligência para comparar as [pontuações gerais do LiveBench 2.0](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics) onde disponíveis.
+- **AIVAX Coder — Pontuações de inteligência.** Ordene a [tabela de modelos](https://coder.aivax.net/#models) por Inteligência para comparar as pontuações gerais do [LiveBench 2.0](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics) onde disponíveis.
 
 - **AIVAX Coder — Estimativas mensais.** A [tabela de modelos](https://coder.aivax.net/#models) mostra janelas de contexto e estima solicitações mensais, tokens e créditos equivalentes do catálogo.
 
@@ -12465,27 +12480,27 @@ Alterações incompatíveis:
 
 Correções:
 
-- **Chat completions — Cache de prompt.** Relatórios de uso incluem tokens de entrada em cache relatados pelo provedor, incluindo aqueles de respostas em streaming do DeepSeek. Modelos com uma [taxa de cache de prompt](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md#prompt-caching) cobram esses tokens a essa taxa.
+- **Conclusões de chat — Cache de prompt.** Relatórios de uso incluem tokens de entrada em cache relatados pelo provedor, incluindo aqueles de respostas em streaming do DeepSeek. Modelos com uma [taxa de cache de prompt](https://docs.aivax.net/pt-br/docs/inference/chat-completions/caching.md#prompt-caching) cobram esses tokens a essa taxa.
 
 - **Decisões — Roteamento automático.** Com `@aivax/auto` ou `@aivax/auto-lite`, outro modelo compatível pode processar entradas que um modelo rejeita. Consulte [Decisões](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 
-- **Modelos — Rankings de benchmark.** Benchmarks de modelos no Discover agora incluem todos os modelos do catálogo medidos na edição do LiveBench mostrada pela AIVAX, incluindo variantes recém-lançadas como o Kimi K3.2 Flash. Consulte [Métricas de qualidade de benchmark](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
+- **Modelos — Rankings de benchmark.** Benchmarks de modelos no Discover agora incluem todos os modelos do catálogo medidos na edição do LiveBench exibida pela AIVAX, incluindo variantes recém-lançadas como o Kimi K3.2 Flash. Consulte [Métricas de qualidade de benchmark](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
 
 - **Uso e limites — Totais de entrada em cache.** O [detalhamento mensal da assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) soma os tokens de entrada em cache relatados para cada modelo, mesmo quando algumas solicitações não têm contagens de cache. Um traço significa que nenhuma solicitação para aquele modelo relatou uma contagem.
 
-- **Modelos de assinatura — Indisponibilidade temporária.** Solicitações para [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) ainda podem ter sucesso durante problemas temporários de disponibilidade. A AIVAX não reinicia um stream parcialmente gerado.
+- **Modelos de assinatura — Indisponibilidade temporária.** Solicitações para [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) ainda podem ser concluídas durante problemas temporários de disponibilidade. A AIVAX não reinicia um stream parcialmente gerado.
 
 Alterações:
 
-- **Modelos — Gemini Helium renomeado.** Use `@google/gemini-4-helium` em solicitações e [configurações de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) salvas. O nome anterior `@google/gemini-helium` ainda resolve para o mesmo modelo.
+- **Modelos — Gemini Helium renomeado.** Use `@google/gemini-4-helium` em solicitações e em [configurações de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) salvas. O nome anterior `@google/gemini-helium` ainda resolve para o mesmo modelo.
 
-- **Console e API — Tags de recursos.** [Marque e filtre](https://docs.aivax.net/pt-br/docs/overview.md#organize-resources-with-tags) AI Gateways, coleções RAG, clientes de chat, sessões e skills. Suas listas de API suportam paginação opcional e mantêm o formato de resposta existente quando você omite `page`, `per-page` e `tags`.
+- **Console e API — Tags de recursos.** [Marque e filtre](https://docs.aivax.net/pt-br/docs/overview.md#organize-resources-with-tags) Gateways de IA, coleções RAG, clientes de chat, sessões e habilidades. Suas listas de API suportam paginação opcional e mantêm o formato de resposta existente quando você omite `page`, `per-page` e `tags`.
 
-- **Cobrança — Reembolsos no histórico de faturas.** Em Analytics → Invoices, [pagamentos reembolsados](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#refunds-in-invoice-history) mostram o status **Reembolsado**, o valor devolvido e a data do reembolso junto com o valor original.
+- **Cobrança — Reembolsos no histórico de faturas.** Em Analytics → Faturas, [pagamentos reembolsados](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#refunds-in-invoice-history) mostram o status **Reembolsado**, o valor devolvido e a data do reembolso ao lado do valor original.
 
 - **Modelos de assinatura — Kimi K3.2 Flash.** Use `@aivax-subscription/kimi-k3.2-flash` com sua [cota de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
-- **Modelos — Métricas de benchmark no catálogo de modelos.** `GET /api/v1/information/models.json` agora inclui `qualityMetrics` (medições de inteligência, tempo, custo e tokens de saída do LiveBench) e `qualityMetricsReleaseDate` para modelos com resultados completos de benchmark, para que os aplicativos possam ler as mesmas pontuações mostradas nos benchmarks de modelos do console. Consulte [Métricas de qualidade de benchmark](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
+- **Modelos — Métricas de benchmark no catálogo de modelos.** `GET /api/v1/information/models.json` agora inclui `qualityMetrics` (medições de inteligência, tempo, custo e tokens de saída do LiveBench) e `qualityMetricsReleaseDate` para modelos com resultados completos de benchmark, para que os aplicativos possam ler as mesmas pontuações exibidas nos benchmarks de modelos do console. Consulte [Métricas de qualidade de benchmark](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics).
 
 ## Terça-feira, 29 de dezembro de 2026
 
@@ -12499,20 +12514,20 @@ Alterações:
 
 Alterações incompatíveis:
 
-- **Clientes de chat — Contexto do prompt nos logs de conversa.** Quando o registro de conversas está ativado, [Enviar `context` do prompt](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md#add-disposable-context-to-the-last-user-message) agora aparece em Conversas e exportações, mesmo com `commit: false`. Omita ou redija dados que devem ficar fora dos logs; o histórico da sessão ainda exclui `context`.
+- **Clientes de chat — Contexto de prompt nos logs de conversa.** Quando o registro de conversas está ativado, [Enviar Prompt `context`](https://docs.aivax.net/pt-br/docs/inference/chat-clients/web-client.md#add-disposable-context-to-the-last-user-message) agora aparece em Conversas e exportações, mesmo com `commit: false`. Omita ou redija dados que devem ficar fora dos logs; o histórico da sessão ainda exclui `context`.
 
 Correções:
 
-- **Batch — Resultados salvos.** Itens concluídos mantêm sua saída e pontuação de confiança se um [fluxo de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) demorar mais para terminar devido a um erro temporário de serviço.
+- **Batch — Resultados salvos.** Itens concluídos mantêm sua saída e pontuação de confiança se um [fluxo de trabalho em lote](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) levar mais tempo para terminar devido a um erro temporário de serviço.
 - **RAG — Termos de busca.** Para [buscas semânticas](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) v1 e geração de respostas, um tipo de campo `terms` inválido retorna `400 Bad Request`. Envie uma string ou um array de strings.
 - **Conta — Verificação CAPTCHA.** Durante o registro e a [autorização OAuth](https://docs.aivax.net/pt-br/docs/oauth.md), uma interrupção temporária de verificação retorna `503 Service Unavailable`. Tente novamente mais tarde.
-- **Inferência — Erros de resposta.** Se o serviço do modelo enviar JSON malformado, [chat completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md) relatam um erro de serviço em um stream aberto ou retornam `503 Service Unavailable` antes do início da resposta.
+- **Inferência — Erros de resposta.** Se o serviço do modelo enviar JSON malformado, as [conclusões de chat](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md) relatam um erro de serviço em um stream aberto ou retornam `503 Service Unavailable` antes do início da resposta.
 
 ## Domingo, 27 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Cobrança — Limite de links de recarga de créditos.** Cada conta agora pode criar até 3 links de recarga de créditos por hora, compartilhados entre métodos de pagamento, em vez de 3 por minuto e 10 a cada 2 horas. Solicitações acima do limite retornam `429 Too Many Requests`; aguarde antes de criar outro link, em vez de tentar em loop. Consulte [Recargas de créditos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
+- **Cobrança — Limite de links de recarga de créditos.** Cada conta agora pode criar até 3 links de recarga de créditos por hora, compartilhados entre métodos de pagamento, em vez de 3 por minuto e 10 a cada 2 horas. Solicitações acima do limite retornam `429 Too Many Requests`; aguarde antes de criar outro link em vez de tentar em loop. Consulte [Recargas de créditos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
 
 Correções:
 
@@ -12521,7 +12536,7 @@ Correções:
 Alterações:
 
 - **Conta — Alertas de segurança.** A AIVAX envia um alerta por e-mail e uma notificação no console quando detecta um login ou uso de chave de API de um país incomum, ou um pico incomum de consumo. Se você não reconhecer a atividade, revogue as chaves de API afetadas, redefina a chave de login e entre em contato com o suporte; consulte [Alertas de segurança](https://docs.aivax.net/pt-br/docs/authentication.md#security-alerts).
-- **Modelos de assinatura — Roteamento Pareto.** [Pareto High e Low](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) agora classificam apenas variantes com resultados completos na edição selecionada do LiveBench. Isso pode mudar qual modelo trata uma solicitação sem alterar suas configurações de gateway.
+- **Modelos de assinatura — Roteamento Pareto.** [Pareto High e Low](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) agora classificam apenas variantes com resultados completos na edição selecionada do LiveBench. Isso pode mudar qual modelo trata uma solicitação sem alterar as configurações do seu gateway.
 - **Modelos — Discover.** Compare modelos por inteligência, tempo, custo e tokens de saída por tarefa no [Discover](https://console.aivax.net/dashboard/models). Você também pode navegar pelos modelos mais recentes de texto, áudio, imagem e decisão e verificar descontos disponíveis.
 
 ## Sábado, 26 de dezembro de 2026
@@ -12539,7 +12554,7 @@ Correções:
 Alterações:
 
 - **Modelos — Novos modelos de texto.** Você pode selecionar `@moonshotai/kimi-k3.2-flash`, `@meta/muse-ember-1.1`, `@thinkingmachines/inkling-2-small`, `@inclusionai/ling-3.2-flash` e `@inclusionai/ling-3.2-air` por [nome do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-- **Modelos — Opções de esforço de raciocínio.** Claude Sonnet 5.5 e Fable 5.1 não oferecem mais o nível de esforço `none`, GLM 5.2 agora oferece a lista completa de esforços, incluindo `minimal` e `none`, Beam 1.0 não oferece mais `minimal`, e Ember-1 agora oferece `none`.
+- **Modelos — Opções de esforço de raciocínio.** Claude Sonnet 5.5 e Fable 5.1 não oferecem mais o nível de esforço `none`, o GLM 5.2 agora oferece a lista completa de esforços, incluindo `minimal` e `none`, o Beam 1.0 não oferece mais `minimal`, e o Ember-1 agora oferece `none`.
 - **Modelos de imagem — Novos modelos e preços corrigidos.** `@sourceful/riverflow-v2.7-pro`, `@meta/muse-image-2` e `@openmoss/moss-image` estão disponíveis, e os preços de vários modelos de imagem existentes foram corrigidos. Consulte [Preços de geração de imagens](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
 - **Transcrição — Novos modelos.** Inworld STT 1.5, Voxtral Small e Mini Transcribe 3.1, Azure LLM Speech, Parakeet Ultra e Muse Voice Transcribe 1.0 estão disponíveis.
 - **Texto para fala — Novos modelos.** Inworld TTS 2, Inworld TTS 2 Flash, Chatterbox Multilingual e Chatterbox Turbo estão disponíveis como fontes de áudio de gateway.
@@ -12550,13 +12565,13 @@ Alterações:
 
 Alterações:
 
-- **Assinaturas — Disponibilidade de planos.** Planos de assinatura agora relatam um valor `availability` em `GET /api/v1/subscriptions` e `GET /api/v1/information/plans.json`: `AllowPurchases` aceita novas assinaturas e renovações, `AllowRenewals` renova apenas assinaturas existentes, e `NotRenewable` encerra a assinatura no final do ciclo pago e retorna a conta ao Free. Consulte [Renovação de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura).
+- **Assinaturas — Disponibilidade de planos.** Planos de assinatura agora relatam um valor `availability` em `GET /api/v1/subscriptions` e `GET /api/v1/information/plans.json`: `AllowPurchases` aceita novas assinaturas e renovações, `AllowRenewals` renova apenas assinaturas existentes, e `NotRenewable` encerra a assinatura no final do ciclo pago e retorna a conta para o Free. Consulte [Renovação de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura).
 
 ## Quinta-feira, 24 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Modelos de assinatura — Limites de contexto e saída.** Os limites agora variam por modelo, e algumas solicitações podem ser rejeitadas ou produzir saída mais curta. Verifique o [catálogo de modelos](https://console.aivax.net/dashboard/models) e ajuste os tamanhos das solicitações; os limites Pareto podem mudar com o modelo selecionado. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#context-and-output-limits).
+- **Modelos de assinatura — Limites de contexto e saída.** Os limites agora variam por modelo, e algumas solicitações podem ser rejeitadas ou produzir saída mais curta. Verifique o [catálogo de modelos](https://console.aivax.net/dashboard/models) e ajuste os tamanhos das solicitações; os limites do Pareto podem mudar com o modelo selecionado. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#context-and-output-limits).
 
 Correções:
 
@@ -12564,8 +12579,8 @@ Correções:
 
 Alterações:
 
-- **Modelos — HY4.1 Flash.** Use `@tencent/hy4.1-flash` para um modelo de raciocínio multimodal de pesos abertos com janela de contexto de 1M de tokens, entrada de imagem e raciocínio que pode ser ativado ou desativado. O roteamento usa os provedores disponíveis para o modelo; consulte [Provedores](https://docs.aivax.net/pt-br/docs/inference/providers.md).
-- **Modelos — GLM 5.4 Abliterated.** Use `@z-ai/glm-5.4-abliterated` para uma variante irrestrita do GLM 5.4 com a capacidade `Uncensored`. Verifique os provedores disponíveis do modelo antes de usar, e leia [Modelos abliterados](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models) antes de enviar dados.
+- **Modelos — HY4.1 Flash.** Use `@tencent/hy4.1-flash` para um modelo multimodal de raciocínio de pesos abertos com uma janela de contexto de 1M de tokens, entrada de imagem e raciocínio que pode ser ativado ou desativado. O roteamento usa os provedores disponíveis para o modelo; consulte [Provedores](https://docs.aivax.net/pt-br/docs/inference/providers.md).
+- **Modelos — GLM 5.4 Abliterated.** Use `@z-ai/glm-5.4-abliterated` para uma variante sem restrições do GLM 5.4 com a capacidade `Uncensored`. Verifique os provedores disponíveis do modelo antes de usar, e leia [Modelos abliterados](https://docs.aivax.net/pt-br/docs/inference/providers.md#abliterated-models) antes de enviar dados.
 
 ## Quarta-feira, 23 de dezembro de 2026
 
@@ -12582,15 +12597,15 @@ Correções:
 Alterações:
 
 - **Inferência — Seleção de endpoint GPT-OSS.** Em `@openai/gpt-oss-120b` e `@openai/gpt-oss-20b`, `groq` ainda corresponde a ambos os endpoints. Use `groq-alt` para [selecionar apenas o endpoint alternativo](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md#override-routing-per-request).
-- **Inferência — Preferências de roteamento de provedores.** Alterações em latência, vazão e disponibilidade podem afetar qual provedor trata sua solicitação. Consulte [roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+- **Inferência — Preferências de roteamento de provedores.** Mudanças em latência, vazão e disponibilidade podem afetar qual provedor trata sua solicitação. Consulte [roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
 ## Terça-feira, 22 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Inferência — Limites menores de geração simultânea.** Cada conta agora tem um limite separado de geração simultânea para Global, BYOK e [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md): o limite de assinatura cai de 12, 64 e 256 para 6, 8 e 12 no Pro, Max e Ultimate, e contas Free não verificadas caem de 5 e 10 para 3 Global e 4 BYOK. Reduza o paralelismo dos seus agentes e workers para os novos limites, porque solicitações acima deles aguardam e depois falham com `429 Too Many Requests`. Consulte [Limites de geração simultânea](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
-- **Modelos — Aliases de roteamento Claude.** `@model-router/claude:frontier` agora seleciona Opus 5.6 e `@model-router/claude:mid` seleciona Sonnet 5.6. Para permanecer no 5.5, [especifique o nome do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` ou `@anthropic/claude-5.5-sonnet`, respectivamente.
-- **Modelos — Qwen 3.8 27B abliterated renomeado.** O modelo agora está listado como `@huihui/qwen3.8-27b-abliterated`. Solicitações e gateways que usam o nome anterior `@qwen/qwen3.8-27b-abliterated` continuam funcionando até 15 de janeiro de 2027; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Inferência — Limites de geração simultânea mais baixos.** Cada conta agora tem um limite separado de geração simultânea para Global, BYOK e [modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md): o limite de assinatura cai de 12, 64 e 256 para 6, 8 e 12 no Pro, Max e Ultimate, e contas Free não verificadas caem de 5 e 10 para 3 Global e 4 BYOK. Reduza o paralelismo dos seus agentes e trabalhadores para os novos limites, porque solicitações acima deles aguardam e depois falham com `429 Too Many Requests`. Consulte [Limites de geração simultânea](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
+- **Modelos — Aliases de roteamento Claude.** `@model-router/claude:frontier` agora seleciona o Opus 5.6 e `@model-router/claude:mid` seleciona o Sonnet 5.6. Para permanecer no 5.5, [especifique o nome do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) `@anthropic/claude-5.5-opus` ou `@anthropic/claude-5.5-sonnet`, respectivamente.
+- **Modelos — Qwen 3.8 27B abliterated renomeado.** O modelo agora é listado como `@huihui/qwen3.8-27b-abliterated`. Solicitações e gateways que usam o nome anterior `@qwen/qwen3.8-27b-abliterated` continuam funcionando até 15 de janeiro de 2027; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Correções:
 
@@ -12598,7 +12613,7 @@ Correções:
 
 Alterações:
 
-- **Inferência — Limites maiores de geração simultânea no Ultimate.** O Ultimate agora executa até 250 gerações Global e 1.000 BYOK ao mesmo tempo, acima de 80 e 250. Consulte [Limites de geração simultânea](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
+- **Inferência — Limites de geração simultânea mais altos no Ultimate.** O Ultimate agora executa até 250 gerações Global e 1.000 BYOK ao mesmo tempo, acima de 80 e 250. Consulte [Limites de geração simultânea](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#concurrent-generation-limits).
 - **Modelos — Novos modelos de texto.** Você pode selecionar `@anthropic/claude-5.6-opus`, `@anthropic/claude-5.6-sonnet`, `@subq/savant-1.5` e `@prime-intellect/intellect-4` por [nome do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Segunda-feira, 21 de dezembro de 2026
@@ -12616,90 +12631,90 @@ Alterações:
 
 Alterações incompatíveis:
 
-- **RAG — Nomes de documentos duplicados.** Uploads JSONL multipart (v1) retornam HTTP 400 se um arquivo repetir um `docId`. [Use uma linha por documento](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) e dê nomes distintos a documentos distintos.
+- **RAG — Nomes de documentos duplicados.** Uploads multipart JSONL (v1) retornam HTTP 400 se um arquivo repetir um `docId`. [Use uma linha por documento](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) e dê nomes distintos a documentos distintos.
 - **Chat Completions — Erros de contexto.** Para estouro de contexto, erros HTTP e em streaming preservam a mensagem de rejeição do provedor e quaisquer campos originais `type` e `code`; verifique ambos os campos para `context_too_large` ou `context_length_exceeded` antes de encurtar automaticamente uma conversa. Consulte [Solução de problemas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md).
 
 Alterações:
 
 - **Coder — Métricas de modelos.** A [tabela de modelos](https://coder.aivax.net/#models) usa os últimos sete dias para tempo mediano até o primeiro token, tokens medianos por segundo e equivalência de plano. O tempo de atividade ainda cobre as últimas 24 horas.
-- **Modelos de assinatura — Claude Haiku 5.5 Preview.** Claude Haiku 5.5 usa sua cota compartilhada de assinatura. A AIVAX pode remover modelos Preview sem aviso prévio. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#availability).
+- **Modelos de assinatura — Claude Haiku 5.5 Preview.** O Claude Haiku 5.5 usa sua cota compartilhada de assinatura. A AIVAX pode remover modelos Preview sem aviso prévio. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#availability).
 - **Inferência — Mais rotas Grand Anak.** Para modelos suportados, você pode selecionar rotas adicionais com preço por token usando `allowed_providers`. Consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
 ## Sábado, 19 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Modelos — Alias de orçamento do Google.** `@model-router/google:budget` agora seleciona Gemini Helium em vez de Gemini 4 Hydrogen. Especifique `@google/gemini-4-hydrogen` para manter o modelo anterior e seus preços. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Alias econômico do Google.** `@model-router/google:budget` agora seleciona o Gemini Helium em vez do Gemini 4 Hydrogen. Especifique `@google/gemini-4-hydrogen` para manter o modelo anterior e seus preços. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 - **Assinaturas — Datas de cobrança mensal.** Novas assinaturas pagas são cobradas por um mês completo e renovam um mês após a confirmação do pagamento. Se você já assina, verifique **Minha conta → Assinatura → Próxima renovação** em vez de presumir uma cobrança no primeiro dia do mês. Consulte [Renovação de assinatura](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura).
 
 Correções:
 
-- **Chat Completions — Motivos finais de término.** O `finish_reason` final reflete o motivo do provedor tanto em respostas em streaming quanto não em streaming, incluindo `length` e `content_filter` quando fornecidos; o fallback existente é usado quando nenhum motivo é fornecido. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
+- **Chat Completions — Motivos finais de conclusão.** O `finish_reason` final reflete o motivo do provedor tanto em respostas em streaming quanto não em streaming, incluindo `length` e `content_filter` quando fornecidos; o fallback existente é usado quando nenhum motivo é fornecido. Consulte [Streaming](https://docs.aivax.net/pt-br/docs/inference/chat-completions/streaming.md).
 
 Alterações:
 
 - **Roteamento de modelos — Modelos abliterados.** Algumas ofertas agora usam uma tag de roteamento prefixada com `openproviders.` no catálogo de modelos. [Listas de provedores permitidos](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md) existentes ainda aceitam a tag anterior.
-- **Modelos — Gemini Helium e Muse Glimmer 1.5.** Use `@google/gemini-helium` para entrada de texto, imagem, áudio, vídeo e arquivo com janela de contexto de 1M de tokens; use `@meta/muse-glimmer-1.5` para o modelo de pesos abertos de 30B com entrada de texto, imagem e vídeo e janela de contexto de 1M de tokens. Preços e disponibilidade atuais dos provedores são mostrados por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Gemini Helium e Muse Glimmer 1.5.** Use `@google/gemini-helium` para entrada de texto, imagem, áudio, vídeo e arquivo com uma janela de contexto de 1M de tokens; use `@meta/muse-glimmer-1.5` para o modelo de pesos abertos de 30B com entrada de texto, imagem e vídeo e uma janela de contexto de 1M de tokens. Preços e disponibilidade atuais dos provedores são mostrados por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Sexta-feira, 18 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **AIVAX Partners — Comissões de assinatura.** Para pagamentos recém-confirmados, incluindo faturas anteriormente pendentes, o valor elegível por fatura é limitado a $10 para Pro, $40 para Max e $100 para Ultimate. Coder Lite e Coder Plus permanecem sem limite. Use [o valor elegível](https://docs.aivax.net/pt-br/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) em vez do subtotal completo para calcular comissões.
+- **AIVAX Partners — Comissões de assinatura.** Para pagamentos recém-confirmados, incluindo faturas anteriormente pendentes, o valor elegível por fatura é limitado a $10 para o Pro, $40 para o Max e $100 para o Ultimate. Coder Lite e Coder Plus permanecem sem limite. Use [o valor elegível](https://docs.aivax.net/pt-br/docs/partners/partners.md#subscription-commissions) (`commissionBaseUsd`) em vez do subtotal completo para calcular comissões.
 
 Correções:
 
-- **RAG — Atrasos de busca.** [Buscas semânticas](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) podem se recuperar automaticamente quando gerar um embedding de consulta demora demais.
+- **RAG — Atrasos de busca.** [Buscas semânticas](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md) podem se recuperar automaticamente quando a geração de um embedding de consulta demora muito.
 - **Chat Completions — Respostas interrompidas.** Solicitações para modelos de assinatura podem se recuperar automaticamente de algumas interrupções antes que você receba qualquer saída. Consulte [Respostas interrompidas](https://docs.aivax.net/pt-br/docs/inference/chat-completions/troubleshooting.md#interrupted-responses).
 - **Modelos de assinatura — Cota mensal.** Quando uma solicitação usa um modelo mais de uma vez, sua [cota mensal](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md#pricing-and-limits) reflete o uso combinado. O saldo da sua conta não é afetado.
 
 Alterações:
 
-- **Cobrança — Preços de uso.** Nenhum acréscimo baseado em plano se aplica a cobranças de uso em nenhum plano. Taxas de processamento de pagamento, impostos, cobranças de assinatura e qualquer taxa de serviço de recarga aplicável continuam se aplicando; consulte [Preços de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Cobrança — Preços de uso.** Nenhum acréscimo baseado em plano se aplica às cobranças de uso em nenhum plano. Taxas de processamento de pagamento, impostos, cobranças de assinatura e qualquer taxa de serviço de recarga aplicável continuam se aplicando; consulte [Preços de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
 - **RAG — Resumos de resultados de busca.** Defina `includeSummary: true` em `POST /api/v2/query` para receber um [resumo da página](https://docs.aivax.net/pt-br/docs/rag/semantic-search.md#page-summaries) focado nos seus termos de busca em `data.summary`. Cada resumo gerado é cobrado separadamente.
-- **Privacidade — Medição opcional de anúncios.** Se você aceitou analytics anteriormente, pode revisar as [configurações de cookies](https://aivax.net/#cookie-settings) atualizadas antes que o OpenAI Pixel meça visitas, registros e novas assinaturas. Você pode recusar sem perder o acesso à AIVAX.
+- **Privacidade — Medição opcional de anúncios.** Se você aceitou anteriormente a análise, pode revisar as [configurações de cookies](https://aivax.net/#cookie-settings) atualizadas antes que o Pixel da OpenAI meça visitas, registros e novas assinaturas. Você pode recusar sem perder o acesso à AIVAX.
 - **Cobrança — Recargas com criptomoeda.** Quando disponível, escolha **Crypto** em **Adicionar créditos** para adicionar $10,00 ou mais sem cobrar um cartão salvo. Para novas [recargas com cripto](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups), você paga as taxas de processamento e de rede da NOWPayments além da fatura da AIVAX.
 
 ## Quinta-feira, 17 de dezembro de 2026
 
 Alterações incompatíveis:
 - **Free — Limite horário de tokens de entrada.** Modelos integrados agora permitem 40 milhões de tokens de entrada por hora no Free e 100 milhões por hora no [Free Verificado](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#verified-accounts). Se você atingir o limite horário, aguarde as solicitações anteriores saírem da janela horária antes de tentar novamente.
-- **Decisões — Alias Jev latest.** `@typesafe/jev:latest` agora seleciona Jev 1.16, que suporta entrada de imagem e perguntas de caixa delimitadora. Use `@typesafe/jev-1.14` para fixar a versão anterior. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Modelos de assinatura — Modelos Pareto distintos.** [Pareto Low](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) seleciona primeiro, e Pareto High deve usar um modelo diferente. Se apenas um modelo se qualificar, High fica indisponível; tente novamente mais tarde ou use um ID de modelo de assinatura que suporte sua solicitação.
-- **Decisões — Alias Gemini Decision.** `@google/gemini-decision:latest` agora seleciona Gemini Decision 2. Use `@google/gemini-decision-1` para manter a versão anterior; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Alias mais recente do Jev.** `@typesafe/jev:latest` agora seleciona o Jev 1.16, que suporta entrada de imagem e perguntas de caixa delimitadora. Use `@typesafe/jev-1.14` para fixar a versão anterior. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Modelos de assinatura — Modelos Pareto distintos.** [Pareto Low](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) seleciona primeiro, e o Pareto High deve usar um modelo diferente. Se apenas um modelo se qualificar, o High fica indisponível; tente novamente mais tarde ou use um ID de modelo de assinatura que suporte sua solicitação.
+- **Decisões — Alias Gemini Decision.** `@google/gemini-decision:latest` agora seleciona o Gemini Decision 2. Use `@google/gemini-decision-1` para manter a versão anterior; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 
 Alterações:
 
-- **Inferência — Limites maiores de tokens de entrada.** Pro, Max e ambos os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) suportam mais tokens de entrada por minuto em modelos integrados. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#account-limits).
-- **Model Gateway — Labs e Provedores.** Navegue por modelos de texto por criador ou provedor de inferência, compare preços de entrada e saída por milhão de tokens, e abra [detalhes do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) de qualquer lista. O endpoint público Get Model Profiles fornece descrições, países de sede e links para sites e políticas oficiais quando disponíveis.
-- **Modelos — Mistral 5 Nano e Flash.** O catálogo agora inclui ambos os modelos de raciocínio multimodais, ambos com entrada de imagem. Preços e disponibilidade atuais dos provedores são mostrados por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Inferência — Limites mais altos de tokens de entrada.** Pro, Max e ambos os [planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md) suportam mais tokens de entrada por minuto em modelos integrados. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#account-limits).
+- **Gateway de modelos — Labs e Provedores.** Navegue por modelos de texto por criador ou provedor de inferência, compare preços de entrada e saída por milhão de tokens, e abra [detalhes do modelo](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md) a partir de qualquer lista. O endpoint público Get Model Profiles fornece descrições, países de sede e links para sites e políticas oficiais quando disponíveis.
+- **Modelos — Mistral 5 Nano e Flash.** O catálogo agora inclui ambos os modelos multimodais de raciocínio, ambos com entrada de imagem. Preços e disponibilidade atuais dos provedores são mostrados por rota; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Quarta-feira, 16 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Assinaturas — Renovações com falha.** Se um pagamento de renovação falhar, os modelos de assinatura param de aceitar solicitações imediatamente e tarifas normais se aplicam a OCR, embeddings RAG e reordenação Reflex durante o período de graça. [Pague a fatura de renovação ou mude de plano](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura) para usar as cotas incluídas no seu plano.
-- **Decisões — Aliases latest selecionam modelos mais novos.** `@liquid/d:latest`, `@nace-ai/drex:latest`, `@perplexity/pplx-decider:latest` e `@perplexity/pplx-decider-flash:latest` agora selecionam seus respectivos modelos mais novos, com preços e capacidades diferentes. Fixe um nome de modelo canônico para manter uma versão específica; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Modelos — Nome estável Solar Mini 4.5.** Use `@upstage/solar-mini4.5` em vez de `@upstage/solar-mini4.5-preview`. O nome anterior permanece disponível até 15 de janeiro de 2027; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-- **Decisões — Preço e obsolescência do Drex Max.** O preço de entrada de `@nace-ai/drex-max` aumenta de US$0,06 para US$0,12 por milhão de tokens, e o modelo está obsoleto. Revise os preços e migre para um modelo adequado; Drex Max v2 suporta apenas texto e não é um substituto para entradas de imagem. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Modelos — Preço direto do GPT OSS.** Preços de rota direta por milhão de tokens de entrada/saída/entrada em cache aumentam de US$0,15/0,60/0,075 para US$0,33/0,71/0,17 para GPT OSS 120B, e de US$0,075/0,30/0,037 para US$0,17/0,36/0,09 para GPT OSS 20B. Revise sua rota e orçamento ou escolha outro modelo; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-- **Reordenação — Limites de contexto Voyage.** O limite de contexto para Voyage Rerank 3 e 3 Lite diminui de 32.768 para 32.000 tokens. Encurte entradas que excedam o novo limite; consulte [Reordenação](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
+- **Assinaturas — Renovações com falha.** Se um pagamento de renovação falhar, os modelos de assinatura param de aceitar solicitações imediatamente e as taxas normais se aplicam a OCR, embeddings RAG e reordenação Reflex durante o período de graça. [Pague a fatura de renovação ou mude de plano](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#renovação-de-assinatura) para usar as cotas incluídas no seu plano.
+- **Decisões — Aliases mais recentes selecionam modelos mais novos.** `@liquid/d:latest`, `@nace-ai/drex:latest`, `@perplexity/pplx-decider:latest` e `@perplexity/pplx-decider-flash:latest` agora selecionam seus respectivos modelos mais novos, com preços e capacidades diferentes. Fixe um nome de modelo canônico para manter uma versão específica; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Modelos — Nome estável do Solar Mini 4.5.** Use `@upstage/solar-mini4.5` em vez de `@upstage/solar-mini4.5-preview`. O nome anterior permanece disponível até 15 de janeiro de 2027; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Decisões — Preço e obsolescência do Drex Max.** O preço de entrada de `@nace-ai/drex-max` aumenta de US$0,06 para US$0,12 por milhão de tokens, e o modelo está obsoleto. Revise os preços e migre para um modelo adequado; o Drex Max v2 suporta apenas texto e não é um substituto para entradas de imagem. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Modelos — Preço direto do GPT OSS.** Os preços diretos de rota por milhão de tokens de entrada/saída/entrada em cache aumentam de US$0,15/0,60/0,075 para US$0,33/0,71/0,17 para o GPT OSS 120B, e de US$0,075/0,30/0,037 para US$0,17/0,36/0,09 para o GPT OSS 20B. Revise sua rota e orçamento ou escolha outro modelo; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Reordenação — Limites de contexto do Voyage.** O limite de contexto do Voyage Rerank 3 e 3 Lite diminui de 32.768 para 32.000 tokens. Encurte entradas que excedam o novo limite; consulte [Reordenação](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
 
 Correções:
 
 - **Conversas — Raciocínio separado.** A linha do tempo mostra o raciocínio armazenado em mensagens do assistente separadamente de respostas e chamadas de ferramentas. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
-- **Chat Completions — Contagens de tokens em streaming.** O chunk final inclui dados de uso disponíveis quando uma resposta termina com chamadas de ferramentas. Esses tokens contam para os limites aplicáveis de chave de API pública. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
+- **Chat Completions — Contagens de tokens em streaming.** O bloco final inclui dados de uso disponíveis quando uma resposta termina com chamadas de ferramentas. Esses tokens contam para os limites aplicáveis da chave de API pública. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 - **Modelos — Capacidades e metadados de ciclo de vida.** Capacidades de modelos, opções de esforço de raciocínio, datas de lançamento e rótulos de preview ou obsolescência corrigidos; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
-- **Reordenação — Informações do modelo.** Faixas de preço da rota Cohere e limites por documento da Jina agora são descritos corretamente; consulte [Reordenação](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
+- **Reordenação — Informações do modelo.** Faixas de preço da rota Cohere e limites por documento do Jina agora são descritos corretamente; consulte [Reordenação](https://docs.aivax.net/pt-br/docs/rag/reranking.md).
 
 Alterações:
 
-- **Testes Agênticos — Perfil rápido opcional.** Escolha o perfil `fast` opcional, somente texto, para avaliações; seu juiz retorna um resumo numérico conciso em `reasoning`, preservando o contrato existente de pontuação e resultado. Consulte [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#evaluation-settings).
-- **Cobrança — Crédito de boas-vindas por plano.** O [crédito único](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#crédito-de-boas-vindas-da-assinatura) para sua primeira assinatura paga agora é US$0,05 para Coder Lite e US$0,50 para Coder Plus. Permanece US$1,00 para Pro, Max e Ultimate.
-- **Assinaturas — Gráficos de uso diário.** Em **Uso e limites**, compare contagens diárias de tokens por modelo e acompanhe a porcentagem da sua [cota mensal](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) usada a cada dia do ciclo atual.
+- **Testes Agênticos — Perfil rápido opcional.** Escolha o perfil opcional `fast`, apenas texto, para avaliações; seu juiz retorna um resumo numérico conciso em `reasoning` enquanto preserva o contrato existente de pontuação e resultado. Consulte [Testes Agênticos](https://docs.aivax.net/pt-br/docs/inference/agentic-tests.md#evaluation-settings).
+- **Cobrança — Crédito de boas-vindas por plano.** O [crédito único](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#crédito-de-boas-vindas-da-assinatura) para sua primeira assinatura paga agora é de US$0,05 para o Coder Lite e US$0,50 para o Coder Plus. Ele permanece em US$1,00 para Pro, Max e Ultimate.
+- **Assinaturas — Gráficos de uso diário.** Em **Uso e limites**, compare contagens diárias de tokens por modelo e acompanhe a porcentagem da sua [cota mensal](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#cota-mensal-de-modelo-de-assinatura) usada em cada dia do ciclo atual.
 - **Conversas — Visualização em linha do tempo.** A linha do tempo substitui o modo Chat no inspetor de conversas e renderiza mensagens conforme você rola. Para buscar em todo o registro, use **Exportar como JSON**. Consulte [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
 - **Modelos — Qwen 3.8 Flash Next.** Use `@qwen/qwen3.8-flash-next` para entradas de texto, imagem e vídeo em [Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md).
-- **Decisões — Avaliação de agentes e entradas multimodais.** Use `@langchain/raven-1` para avaliar execuções de agentes ou `@google/gemini-decision-2` para texto, imagens, áudio, vídeo e documentos. Liquid d1.3 também aceita imagens; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
+- **Decisões — Avaliação de agentes e entradas multimodais.** Use `@langchain/raven-1` para avaliar execuções de agentes ou `@google/gemini-decision-2` para texto, imagens, áudio, vídeo e documentos. O Liquid d1.3 também aceita imagens; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Decisões — Novos modelos e opções gratuitas.** Adicionados Liquid d1.3 e d1.3 Ultra, Nace Drex Max v2, Cloudflare Clef 2, Ant Digital LingDT Decision Fast 1.0, Baseten Groundhog 1, Microsoft Decision 1.1, Perplexity Decider v1.3 e Flash v1.3, e Baseten Mammoth 1. As opções Ant Digital e Perplexity têm preços base de token zero; um saldo na conta ainda é necessário. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Decisões — Mais opções de mídia.** Adicionado suporte documentado a imagem, áudio, vídeo ou documento a modelos selecionados. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
 - **Decisões — Extração e caixas delimitadoras.** Use modelos suportados para extrair valores estruturados ou localizar objetos em imagens, incluindo coordenadas normalizadas de caixa. Consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
@@ -12719,33 +12734,33 @@ Correções:
 
 Alterações:
 
-- **Console — Uso e limites na Conta.** Veja seu plano atual, saldo, armazenamento e uso de assinatura na aba Uso e limites da sua conta. A página de Uso anterior agora abre essa aba. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
+- **Console — Uso e limites na Conta.** Veja seu plano atual, saldo, armazenamento e uso da assinatura na aba Uso e limites da sua conta. A página de Uso anterior agora abre essa aba. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md).
 - **AIVAX Coder — Histórico de modelos de 48 horas.** Expanda um modelo na [tabela de comparação](https://coder.aivax.net/#models) para comparar vazão, latência, verificações de disponibilidade com falha e economia para o plano selecionado nas últimas 48 horas. Os gráficos marcam [valores estimados](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md) com **≈**.
-- **Chat Completions — Busca em coleções e Bash virtual.** Com uma chave de API privada, você pode [buscar coleções com `knowledge`](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#rag) e [ativar o Bash virtual com `sandboxing`](https://docs.aivax.net/pt-br/docs/tools/shell.md#enable-virtual-bash-for-one-request) para uma única solicitação, com ou sem um AI Gateway. A busca em coleções requer permissão `RagRead`.
+- **Chat Completions — Busca em coleções e Bash virtual.** Com uma chave de API privada, você pode [buscar coleções com `knowledge`](https://docs.aivax.net/pt-br/docs/inference/chat-completions/processing-pipeline.md#rag) e [ativar o Bash virtual com `sandboxing`](https://docs.aivax.net/pt-br/docs/tools/shell.md#enable-virtual-bash-for-one-request) para uma única solicitação, com ou sem um Gateway de IA. A busca em coleções requer permissão `RagRead`.
 - **Modelos de assinatura — DeepSeek V4.1 Flash 1214.** Use `@aivax-subscription/deepseek-v4.1-flash-1214` com sua [cota de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md). A versão 1017 permanece disponível sob seu ID existente.
-- **Modelos — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` e `@model-router/deepseek:budget` agora selecionam `@deepseek/deepseek-v4.1-flash-1214` para [chat completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md). Para manter a versão anterior e seus preços, especifique `@deepseek/deepseek-v4.1-flash-1017`.
+- **Modelos — DeepSeek V4.1 Flash 1214.** `@model-router/deepseek:latest` e `@model-router/deepseek:budget` agora selecionam `@deepseek/deepseek-v4.1-flash-1214` para [conclusões de chat](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md). Para manter a versão anterior e seus preços, especifique `@deepseek/deepseek-v4.1-flash-1017`.
 - **Modelos — DeepSeek V4.1 Flash 1214 Abliterated.** O catálogo lista `@deepseek/deepseek-v4.1-flash-1214-abliterated` separadamente com a capacidade `Uncensored`. Verifique uma [rota de provedor](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) disponível antes de enviar solicitações.
-- **RAG — Validação de importação por WebSocket.** [Importações JSONL](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) podem relatar erros de criação de documentos quando um bloco atinge 300 linhas não em branco ou quando você envia `END`, em vez de após cada mensagem. Use `progress.committed` para acompanhar linhas salvas e aguarde `completed` antes de tratar a importação como bem-sucedida.
+- **RAG — Validação de importação por WebSocket.** [Importações JSONL](https://docs.aivax.net/pt-br/docs/rag/documents.md#batch-import) podem relatar erros de criação de documentos quando um bloco atinge 300 linhas não em branco ou quando você envia `END`, em vez de após cada mensagem. Use `progress.committed` para acompanhar as linhas salvas e aguarde `completed` antes de tratar a importação como bem-sucedida.
 
 ## Domingo, 13 de dezembro de 2026
 
 Correções:
 
 - **Contas — Confirmação de registro.** O console mostra as [instruções da chave de login](https://docs.aivax.net/pt-br/docs/authentication.md#console-sign-in) apenas após o serviço confirmar o registro.
-- **Modelos — Selos de desconto.** O [catálogo do console](https://console.aivax.net/dashboard/models) e o seletor de modelos mostram o menor desconto disponível. O selo Relay compara o menor preço de saída Relay com o preço base de saída do modelo.
+- **Modelos — Selos de desconto.** O [catálogo do console](https://console.aivax.net/dashboard/models) e o seletor de modelos mostram o menor desconto disponível. O selo Relay compara o menor preço de saída do Relay com o preço base de saída do modelo.
 
 Alterações:
 
-- **Privacidade — Entrega de e-mails da conta.** Além da Brevo, Despacho e Resend podem processar seu endereço de e-mail e o conteúdo da mensagem para entregar links de login, e-mails de recuperação de conta e notificações. Consulte [Processadores de dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md).
-- **Privacidade — Analytics opcional.** Você pode aceitar, rejeitar ou alterar analytics para o site, a documentação e o registro no console em [Configurações de cookies](https://aivax.net/#cookie-settings). Consulte a [política de privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
+- **Privacidade — Entrega de e-mails da conta.** Além da Brevo, a Despacho e a Resend podem processar seu endereço de e-mail e o conteúdo da mensagem para entregar links de login, e-mails de recuperação de conta e notificações. Consulte [Processadores de dados](https://docs.aivax.net/pt-br/docs/legal/third-party-processors.md).
+- **Privacidade — Análise opcional.** Você pode aceitar, rejeitar ou alterar a análise para o site, a documentação e o registro no console em [Configurações de cookies](https://aivax.net/#cookie-settings). Consulte a [política de privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
 
 ## Sábado, 12 de dezembro de 2026
 
 Correções:
 
 - **Assinaturas — Crédito de upgrade.** Seja você ou seu parceiro a mudar seu plano, o preço do upgrade credita a parte não utilizada de cada pagamento de assinatura no mês atual, incluindo upgrades anteriores. Consulte [Preços de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
-- **Cobrança — Confirmação de pagamento.** Recargas de créditos e faturas únicas pagas perto da expiração do checkout ainda podem ser confirmadas se a notificação de pagamento estiver atrasada. O prazo do checkout permanece o mesmo. Consulte [Preços de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
-- **Parceiros — Datas de relatórios.** Relatórios de portfólio e uso de clientes mostram o intervalo de datas selecionado desde o primeiro carregamento, com a semana passada selecionada por padrão. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
+- **Cobrança — Confirmação de pagamento.** Recargas de créditos e faturas únicas pagas perto do vencimento do checkout ainda podem ser confirmadas se a notificação de pagamento estiver atrasada. O prazo do checkout permanece o mesmo. Consulte [Preços de produtos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md).
+- **Parceiros — Datas de relatórios.** Relatórios de portfólio e uso do cliente mostram o intervalo de datas selecionado desde o primeiro carregamento, com a semana passada selecionada por padrão. Consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
 
 Alterações:
 
@@ -12759,23 +12774,23 @@ Alterações incompatíveis:
 
 Correções:
 
-- **Cobrança — Níveis de preço por token.** Para modelos com níveis de preço por tamanho de entrada, cada chamada ao modelo com uso de tokens relatado é precificada pelo seu próprio tamanho de entrada, incluindo quando ferramentas acionam múltiplas chamadas em uma geração.
+- **Cobrança — Níveis de preço de tokens.** Para modelos com níveis de preço por tamanho de entrada, cada chamada de modelo com uso de tokens relatado é precificada pelo seu próprio tamanho de entrada, incluindo quando ferramentas acionam múltiplas chamadas em uma geração.
 
 Alterações:
 
-- **Modelos — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` para entrada de texto, imagem e arquivo com janela de contexto de 1.050.000 tokens. O alias `@model-router/openai:frontier` agora seleciona GPT-6.3 Astra; use `@openai/gpt-6.2-astra` para permanecer na versão anterior. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — GPT-6.3 Astra.** Use `@openai/gpt-6.3-astra` para entrada de texto, imagem e arquivo com uma janela de contexto de 1.050.000 tokens. O alias `@model-router/openai:frontier` agora seleciona o GPT-6.3 Astra; use `@openai/gpt-6.2-astra` para permanecer na versão anterior. Consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 - **Cobrança — Detalhes de pagamento e taxa de câmbio.** Novos links de checkout identificam pelo que você está pagando e mostram a taxa de câmbio USD-para-BRL usada na cobrança. Consulte [Impostos sobre pagamentos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#taxes-on-payments).
 
 - **Modelos — Variantes abliteradas.** O catálogo lista as seguintes variantes com a capacidade `Uncensored`: `@z-ai/glm-5.3-abliterated`, `@z-ai/glm-5.3-flash-abliterated`, `@moonshotai/kimi-k3.1-pro-abliterated`, `@deepseek/deepseek-v4.1-flash-abliterated`, `@qwen/qwen4-45b-abliterated` e `@huihui/qwen3.8-27b-abliterated`. Verifique os provedores disponíveis de cada modelo antes de usar, e selecione [Roteamento especial](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) se ele listar apenas provedores especiais.
 
-- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, então a redação e as sugestões podem diferir. Os formatos da API permanecem os mesmos, e as cobranças ainda dependem do modelo e dos tokens usados.
+- **Processamento de dados — Modelos de tradução e refinamento de instruções.** [Tradução](https://docs.aivax.net/pt-br/docs/data-processing/translations.md) e [Refinamento de Instruções](https://docs.aivax.net/pt-br/docs/data-processing/instruction-refinement.md) usam um novo conjunto de modelos, então a redação e as sugestões podem diferir. Os formatos da API permanecem os mesmos, e as cobranças ainda dependem do modelo e dos tokens usados.
 
 ## Quinta-feira, 10 de dezembro de 2026
 
 Alterações incompatíveis:
 
-- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, então entradas e configurações suportadas podem mudar com ela; se sua integração requer uma capacidade específica, use um ID de modelo que a suporte em vez do alias. Ambos os aliases podem favorecer melhor custo-benefício para a mesma cota com base em tempos de resposta observados e qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Modelos — Roteamento de assinatura Pareto.** A oferta por trás de cada alias pode mudar, então entradas e configurações suportadas podem mudar com ela; se sua integração exige uma capacidade específica, use um ID de modelo que a suporte em vez do alias. Ambos os aliases podem favorecer melhor valor para a mesma cota com base em tempos de resposta observados e qualidade do modelo. Consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
 
 - **Catálogo de modelos — Flag legado de gratuito e grupo de limite de taxa removidos.** O catálogo de modelos não inclui mais `flags.isFree` ou `rateLimitGroup`. Para identificar uma oferta gratuita, verifique o nível de preço aplicável de um provedor disponível para preços explícitos de entrada e saída zero e nenhum preço não zero de entrada em cache ou áudio.
 
@@ -12787,7 +12802,7 @@ Alterações:
 
 - **Inferência — Ofertas gratuitas de modelos.** Rotas de provedores com preço zero permanecem listadas, e o console marca modelos com uma oferta gratuita. Solicitações roteadas para um nível com preço zero estão sujeitas a 10% do limite de taxa de solicitações usual.
 
-- **Parceiros — Ofertas de provedores.** Provedores de inferência interessados em oferecer modelos podem entrar em contato com a AIVAX para uma revisão de integração. O [Guia de provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md) descreve como se candidatar e o que o catálogo deve conter; candidatar-se não ativa o roteamento.
+- **Parceiros — Ofertas de provedores.** Provedores de inferência interessados em oferecer modelos podem entrar em contato com a AIVAX para uma revisão de integração. O [Guia de Provedores](https://docs.aivax.net/pt-br/docs/partners/providers.md) descreve como se candidatar e o que o catálogo deve conter; candidatar-se não ativa o roteamento.
 
 - **Geração de imagens — Limites de referência específicos por modelo.** O catálogo de modelos relata `maxReferenceImages` para ajudar os clientes a permanecerem dentro do limite de imagens de referência suportado por cada modelo. Consulte [Limites de geração de imagens](https://docs.aivax.net/pt-br/docs/generations/images.md#pricing-and-limits).
 - **Geração de imagens — Novos modelos.** Nano Banana 3, FLUX 3.1 Image, Stable Diffusion 3.5 Large, Stable Image Core e Lightning Image Turbo estão disponíveis para geração de imagens. Consulte [Geração de imagens](https://docs.aivax.net/pt-br/docs/generations/images.md).
@@ -12810,8 +12825,8 @@ Alterações:
 
 - **Parceiros — Contas de clientes gerenciadas.** Parceiros autorizados podem revisar o status da conta do cliente, gerenciar planos, revisar relatórios e faturas, e ganhar comissões em assinaturas pagas elegíveis enquanto os clientes mantêm a propriedade. Compras ou alterações de plano pago iniciadas pelo parceiro podem cobrar o método de pagamento salvo do cliente; consulte [Parceiros](https://docs.aivax.net/pt-br/docs/partners/partners.md).
 - **Legal — Termos de Uso e Política de Privacidade atualizados (Revisão 1.6).** Adicionadas cláusulas cobrindo AIVAX Partners, contas de clientes gerenciadas, gerenciamento de assinaturas e desvinculação. Consulte [Termos de Uso](https://docs.aivax.net/pt-br/docs/legal/terms-of-service.md) e [Política de Privacidade](https://docs.aivax.net/pt-br/docs/legal/privacy-policy.md).
-- **Modelos — Qwen 4 Max em modelos de assinatura.** Use `@aivax-subscription/qwen4-max` para executar o Qwen 4 Max na cota mensal de modelos de assinatura do plano, em vez do saldo da conta. Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
-- **Cobrança — Mínimo de recarga de créditos.** O mínimo agora é o equivalente em USD a R$5,00 antes de taxas e impostos, em vez de um US$3,00 fixo. O painel mostra o mínimo atual; consulte [Recargas de créditos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
+- **Modelos — Qwen 4 Max em modelos de assinatura.** Use `@aivax-subscription/qwen4-max` para executar o Qwen 4 Max na cota mensal de modelos de assinatura do plano em vez do saldo da conta. Ele compartilha a cota com os outros modelos de assinatura; consulte [Modelos de assinatura](https://docs.aivax.net/pt-br/docs/inference/subscription-models/overview.md).
+- **Cobrança — Mínimo de recarga de créditos.** O mínimo agora é o equivalente em USD a R$5,00 antes de taxas e impostos, em vez de um valor fixo de US$3,00. O painel mostra o mínimo atual; consulte [Recargas de créditos](https://docs.aivax.net/pt-br/docs/pricing/product-pricing.md#credit-top-ups).
 - **Inferência — Mais opções de roteamento.** A página de Modelos mostra rotas disponíveis e preços por token para modelos suportados. Algumas rotas Gemini cobram por tokens de entrada, incluindo entrada em cache, sem cobrança por tokens de saída; consulte [Provedores especiais](https://docs.aivax.net/pt-br/docs/inference/routing/special-providers.md) para saber como selecionar uma rota.
 
 ## Domingo, 6 de dezembro de 2026
@@ -12819,11 +12834,11 @@ Alterações:
 Alterações incompatíveis:
 
 - **Decisões — Julia-1 removido.** `@supersonic-labs/julia-1` e seu alias `@supersonic-labs/julia:latest` não estão mais no catálogo de decisões semânticas, e solicitações que os nomeiam são rejeitadas. Selecione outro modelo de `GET /api/v1/information/decisions-models.json`, ou envie `@aivax/auto-lite` para seleção automática; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md).
-- **Planos — Cota diária de decisões semânticas removida.** Decisões semânticas agora são cobradas nas tarifas normais por token de entrada em todos os planos, e nenhum modelo de decisão relata `subscriptionUsage: true`. As cotas diárias para embeddings RAG, reordenação Reflex e extração Fetch e OCR permanecem inalteradas; consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
+- **Planos — Cota diária de decisões semânticas removida.** Decisões semânticas agora são cobradas nas taxas normais por token de entrada em todos os planos, e nenhum modelo de decisão relata `subscriptionUsage: true`. As cotas diárias para embeddings RAG, reordenação Reflex e extração Fetch e OCR permanecem inalteradas; consulte [Cotas diárias incluídas na assinatura](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#included-daily-subscription-allowances).
 
 Alterações:
 
-- **Modelos — Qwen4 35B A3B.** Use `@qwen/qwen4-35b-a3b` para raciocínio multimodal com entrada de texto, imagem e vídeo e janela de contexto de 1M de tokens; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Qwen4 35B A3B.** Use `@qwen/qwen4-35b-a3b` para raciocínio multimodal com entrada de texto, imagem e vídeo e uma janela de contexto de 1M de tokens; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 ## Sábado, 5 de dezembro de 2026
 
@@ -12835,17 +12850,17 @@ Alterações:
 
 Alterações incompatíveis:
 
-- **Modelos — Roteador MiniMax latest atualizado.** `@model-router/minimax:latest` agora seleciona MiniMax M4 em vez de MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
+- **Modelos — Roteador mais recente do MiniMax atualizado.** `@model-router/minimax:latest` agora seleciona o MiniMax M4 em vez do MiniMax M3.1 Flash, com preços e comportamento de modelo diferentes. Use `@minimax/m3.1-flash` para manter o modelo anterior; consulte [Modelos e nomes de gateway](https://docs.aivax.net/pt-br/docs/inference/ai-gateways/models-and-gateway-names.md).
 
 Correções:
 
-- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não pode aceitar sua entrada de arquivo. Se nenhum puder aceitá-la, o erro identifica entrada não suportada quando esse motivo é conhecido; consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
+- **Inferência — Failover para entradas de arquivo.** A AIVAX pode rotear uma solicitação para outro provedor elegível quando o primeiro não pode aceitar sua entrada de arquivo. Se nenhum puder aceitá-la, o erro identifica a entrada não suportada quando esse motivo é conhecido; consulte [Roteamento de provedores](https://docs.aivax.net/pt-br/docs/inference/routing/setup-routing.md).
 
 Alterações:
 
 - **Conta — Uso por chave de API.** Em **Minha conta → Chaves de API**, copie o ID de cada chave e veja o uso cobrado atribuído a ela nas últimas 24 horas e no mês civil atual; cobranças não atribuídas à chave não são incluídas. Consulte [Gerenciar chaves](https://docs.aivax.net/pt-br/docs/authentication.md#manage-keys).
-- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas, em vez de usar a cota do plano Free; uploads além dessas cotas permanecem aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
-- **RAG — Limites de documentos por plano.** Pro permite 100× o limite de documentos por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após um limite ser atingido retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
+- **Planos — Armazenamento do plano Coder.** Coder Lite e Coder Plus têm cotas de armazenamento separadas em vez de usar a cota do plano Free; uploads além dessas cotas permanecem aceitos e não são cobrados separadamente. Consulte [Planos de codificação](https://docs.aivax.net/pt-br/docs/pricing/coding-plans.md).
+- **RAG — Limites de documentos por plano.** O Pro permite 100× o limite de documentos por conta do Free e 50× o limite por coleção do Free; Max e Ultimate não têm limite por conta e permitem 250× e 500× o limite por coleção do Free. Criar um documento após atingir um limite retorna `400 Bad Request`; exclua documentos ou faça upgrade para continuar. Consulte [Planos e limites](https://docs.aivax.net/pt-br/docs/pricing/plans-and-limits.md#rag-and-collections).
 
 ## Quinta-feira, 3 de dezembro de 2026
 
@@ -12857,7 +12872,7 @@ Alterações:
 Alterações incompatíveis:
 
 - **Clientes de chat — URLs anteriores de webhook de mensagens param de funcionar.** Desde 1º de dezembro, URLs de webhook sem a chave de integração são rejeitadas para Telegram, Z-API, Evolution API e Kapso. Copie a URL atual das configurações de integração e atualize-a no provedor, ou use **Atualizar hooks** para o Telegram; consulte [URLs de webhook](https://docs.aivax.net/pt-br/docs/inference/chat-clients/integrations.md#webhook-urls).
-- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de token `null` porque o modelo selecionado determina o preço. Se seu cliente requer preços numéricos, use `?includeRouters=false`; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
+- **Decisões — O catálogo de modelos inclui roteadores automáticos por padrão.** `@aivax/auto` e `@aivax/auto-lite` relatam preços de token `null` porque o modelo selecionado determina o preço. Se seu cliente exige preços numéricos, use `?includeRouters=false`; consulte [Decisões semânticas](https://docs.aivax.net/pt-br/docs/data-processing/decisions.md#discover-models-programmatically).
 
 Correções:
 

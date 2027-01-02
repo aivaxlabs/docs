@@ -1069,9 +1069,9 @@ Classification, extraction, summarization, and segmentation limits count every i
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Standalone text-to-speech requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
-| Standalone audio-transcription requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
+| Standalone audio-transcription requests | 10/min and 30/hour | 40/min | 100/min | 200/min |
 
-Text-to-speech and transcription have separate quotas with the same values. Decoded audio is limited to 75 MB per request. [Voice Sessions](https://docs.aivax.net/docs/inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](https://docs.aivax.net/docs/generations/speech.md) and [Speech-to-text](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
+Text-to-speech and transcription have separate quotas. Decoded audio is limited to 75 MB per request. [Voice Sessions](https://docs.aivax.net/docs/inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](https://docs.aivax.net/docs/generations/speech.md) and [Speech-to-text](https://docs.aivax.net/docs/generations/audio-transcriptions.md).
 
 ### Built-in tools and web search
 
@@ -2807,6 +2807,15 @@ Do not use it in new gateways; choose a model with native tool calling instead. 
 ## Tool explanations
 
 `toolInvocationExplanations` asks the model to explain each server-side tool call with a short reason and goal, which AIVAX returns with the tool event. Use it when the client shows tool activity to end users. See [Tool explanations](https://docs.aivax.net/docs/inference/response-rendering/tool-explanations.md).
+
+## Tool call JSON validation
+
+Tool call JSON validation is an account preference, **disabled by default** (`validateToolCalls` in your account parameters, or in **Account → Preferences**). It can be overridden per request with `validate_tool_calls` in the chat-completions, Responses and Anthropic Messages APIs or `inferenceOptions.validateToolCalls` when sending a chat client prompt.
+
+When enabled:
+
+- **Tools with a declared JSON schema** (server-side tools and client-declared function tools): if the model produces arguments that are not a valid JSON object, AIVAX repairs them with JSON Healing, as it does for JSON-schema responses. Arguments that remain invalid are returned to the model as an error tool result so it can retry instead of executing or delivering a broken call.
+- **Tools without a declared schema:** the call is forwarded unchanged, even when validation is enabled.
 
 ## Moderation
 
@@ -5930,7 +5939,7 @@ After setup, send a message to the connected bot or number and check for a reply
 | `botToken` | Yes | The token returned by BotFather. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the bot replies that the format is not supported. Stickers and other message types are ignored.
+The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant replies that the format is not supported and asks for text, an image, audio, a video, or a PDF. Stickers and other message types are ignored.
 
 Replies use Telegram's rich formatting, so Markdown, tables, and formulas render in the app. In private chats, the reply appears while it is being written. Each user has their own session, including in group chats. In groups, Telegram's privacy mode decides which messages the bot receives; see `/setprivacy` in BotFather.
 
@@ -5963,7 +5972,7 @@ The assistant receives text, images with their captions, and audio. Other messag
 | `apiKey` | Yes | The API key that AIVAX uses to call your server, sent in the `apikey` header. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
+Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
 
 ### Kapso
 
@@ -5979,7 +5988,7 @@ Evolution API has the widest support for incoming messages: text, images, audio,
 | `continuedMessagesTemplateId` | No | The name of the WhatsApp template used for [scheduled messages](#scheduled-messages-on-whatsapp-business). |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The assistant receives text, images and stickers, audio, videos, PDF documents, and replies to interactive buttons and lists. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant tells the user the format is not supported. Locations, reactions, and contacts are ignored.
+The assistant receives text, images and stickers, audio, videos, PDF documents, and replies to interactive buttons and lists. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant tells the user the format is not supported and asks them to resend as text, an image, audio, a video, or a PDF. Locations, reactions, and contacts are ignored.
 
 ## Webhook URLs
 
@@ -6077,11 +6086,11 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s LiveBench score, Pareto Low to prioritize value for the same quota, or `@aivax-subscription/volume` (Volume) to select the subscription model that currently offers the highest token volume for your monthly quota. Only variants with complete measurements in the selected LiveBench edition qualify for the Pareto routers. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
+Choose `@aivax-subscription/pareto-high` (Pareto High) to prioritize the model’s LiveBench score, `@aivax-subscription/pareto-low` (Pareto Low) to prioritize value for the same quota, or `@aivax-subscription/volume` (Volume) to select the subscription model that currently offers the highest token volume for your monthly quota. Only variants with complete measurements in the selected LiveBench edition qualify for the Pareto routers. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
-Neither Pareto router selects uncensored models.
+None of the three routers selects uncensored models.
 
-The model behind either alias can change over time, and its supported inputs, settings, context window, and output limit can change with it. Both routers share the monthly quota with the other subscription models.
+The model behind any of these aliases can change over time, and its supported inputs, settings, context window, and output limit can change with it. All three routers share the monthly quota with the other subscription models.
 
 ## Available models
 
@@ -8577,7 +8586,7 @@ Add `"async": true` to queue the transcription, which is useful for long recordi
 
 Transcription price varies by model; current tariffs are listed in the [Models catalog](https://aivax.net/models#speech-to-text).
 
-Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation, with the same values. Correct invalid or inaccessible audio before retrying a failed request.
+Standalone audio-transcription requests are limited per minute, and per hour on Free; see [Speech limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#speech). Transcription requests have a quota separate from speech generation. Correct invalid or inaccessible audio before retrying a failed request.
 
 ---
 
@@ -10669,7 +10678,7 @@ Use the runtime function name when listing tools, such as `web_search`, `open_ur
 tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
 echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
 cat arguments.json | tool <tool_name>            # read arguments from a file
-tool <tool_name>                                 # invoke a tool that takes no arguments
+tool <tool_name>                                 # invoke a tool with no arguments, or read piped JSON
 ```
 
 Run `tool` or `tool --help` to list the available tools and their descriptions. Run `tool <tool_name> --help` to see a tool's argument schema, notes, and example.
@@ -12422,6 +12431,12 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
+
+## Saturday, January 2nd, 2027
+
+Changes:
+
+- **AI gateways — Optional tool-call JSON validation.** The account preference `validateToolCalls` (disabled by default) validates JSON arguments of tools that declare a JSON schema, healing malformed arguments first. Arguments that remain invalid are returned to the model as an error tool result to retry. Calls to undeclared tools, or tools without a declared JSON schema, are always forwarded unchanged even when enabled. See [Tool call JSON validation](https://docs.aivax.net/docs/inference/ai-gateways/concepts.md#tool-call-json-validation).
 
 ## Friday, January 1st, 2027
 

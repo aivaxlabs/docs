@@ -40,7 +40,7 @@ After setup, send a message to the connected bot or number and check for a reply
 | `botToken` | Yes | The token returned by BotFather. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the bot replies that the format is not supported. Stickers and other message types are ignored.
+The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant replies that the format is not supported and asks for text, an image, audio, a video, or a PDF. Stickers and other message types are ignored.
 
 Replies use Telegram's rich formatting, so Markdown, tables, and formulas render in the app. In private chats, the reply appears while it is being written. Each user has their own session, including in group chats. In groups, Telegram's privacy mode decides which messages the bot receives; see `/setprivacy` in BotFather.
 
@@ -73,7 +73,7 @@ The assistant receives text, images with their captions, and audio. Other messag
 | `apiKey` | Yes | The API key that AIVAX uses to call your server, sent in the `apikey` header. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
+Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
 
 ### Kapso
 
@@ -89,7 +89,7 @@ Evolution API has the widest support for incoming messages: text, images, audio,
 | `continuedMessagesTemplateId` | No | The name of the WhatsApp template used for [scheduled messages](#scheduled-messages-on-whatsapp-business). |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The assistant receives text, images and stickers, audio, videos, PDF documents, and replies to interactive buttons and lists. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant tells the user the format is not supported. Locations, reactions, and contacts are ignored.
+The assistant receives text, images and stickers, audio, videos, PDF documents, and replies to interactive buttons and lists. Other document types are uploaded and sent to the model as a link, with their caption, when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant tells the user the format is not supported and asks them to resend as text, an image, audio, a video, or a PDF. Locations, reactions, and contacts are ignored.
 
 ## Webhook URLs
 
