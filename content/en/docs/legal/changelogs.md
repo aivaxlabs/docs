@@ -14,6 +14,12 @@ Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
 
+## Saturday, January 2nd, 2027
+
+Changes:
+
+- **AI gateways — Optional tool-call JSON validation.** The account preference `validateToolCalls` (disabled by default) validates JSON arguments of tools that declare a JSON schema, healing malformed arguments first. Arguments that remain invalid are returned to the model as an error tool result to retry. Calls to undeclared tools, or tools without a declared JSON schema, are always forwarded unchanged even when enabled. See [Tool call JSON validation](/docs/inference/ai-gateways/concepts.md#tool-call-json-validation).
+
 ## Friday, January 1st, 2027
 
 Breaking changes:

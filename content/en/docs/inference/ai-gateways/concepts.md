@@ -138,6 +138,15 @@ Do not use it in new gateways; choose a model with native tool calling instead. 
 
 `toolInvocationExplanations` asks the model to explain each server-side tool call with a short reason and goal, which AIVAX returns with the tool event. Use it when the client shows tool activity to end users. See [Tool explanations](/docs/inference/response-rendering/tool-explanations.md).
 
+## Tool call JSON validation
+
+Tool call JSON validation is an account preference, **disabled by default** (`validateToolCalls` in your account parameters, or in **Account → Preferences**). It can be overridden per request with `validate_tool_calls` in the chat-completions, Responses and Anthropic Messages APIs or `inferenceOptions.validateToolCalls` when sending a chat client prompt.
+
+When enabled:
+
+- **Tools with a declared JSON schema** (server-side tools and client-declared function tools): if the model produces arguments that are not a valid JSON object, AIVAX repairs them with JSON Healing, as it does for JSON-schema responses. Arguments that remain invalid are returned to the model as an error tool result so it can retry instead of executing or delivering a broken call.
+- **Tools without a declared schema:** the call is forwarded unchanged, even when validation is enabled.
+
 ## Moderation
 
 Input moderation evaluates the textual conversation before the main model runs and makes the model refuse requests that reach the configured sensitivity in a category. Use it for broad safety policy in user-facing assistants. It does not moderate output or media, and it is not an authorization mechanism. See [Moderation](/docs/inference/chat-completions/moderation.md).

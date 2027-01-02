@@ -138,6 +138,17 @@ Não o use em novos gateways; escolha um modelo com chamada de ferramentas nativ
 
 `toolInvocationExplanations` pede ao modelo para explicar cada chamada de ferramenta do lado do servidor com um motivo e objetivo curtos, que o AIVAX retorna com o evento da ferramenta. Use-o quando o cliente mostra a atividade de ferramentas aos usuários finais. Consulte [Explicações de ferramentas](/docs/pt-br/inference/response-rendering/tool-explanations.md).
 
+## Validação de JSON de chamadas de ferramenta
+
+A validação de JSON de chamadas de ferramenta é uma preferência da conta, **desabilitada por padrão** (`validateToolCalls` nos parâmetros da conta, ou em **Conta → Preferências**). Pode ser substituída por requisição com `validate_tool_calls` nas APIs de chat completions, Responses e Anthropic Messages, ou `inferenceOptions.validateToolCalls` ao enviar um prompt de chat client.
+
+Quando habilitada:
+
+- **Ferramentas com JSON schema declarado** (funções internas/de servidor e ferramentas declaradas pelo cliente): se o modelo produzir argumentos que não são um objeto JSON válido, o AIVAX tenta repará-los com o mesmo JSON healing usado em respostas com schema JSON. Argumentos que continuam inválidos são devolvidos ao modelo como resultado de ferramenta com erro para que ele tente novamente, em vez de executar ou entregar uma chamada quebrada.
+- **Ferramentas sem JSON schema declarado, ou ferramentas não declaradas no contexto atual**: a chamada é encaminhada sem alteração (passthrough), mesmo com a validação habilitada.
+
+Argumentos JSON inválidos (e argumentos fora do schema de ferramentas internas) **penalizam a pontuação de qualidade do provider** sem afetar sua disponibilidade. O healing de argumentos de ferramentas ocorre como parte desta validação mesmo quando `automaticJsonHealing` (de texto de resposta) está desabilitado. Independente desta preferência, chamadas de ferramenta sem resultado e resultados de ferramenta sem chamada correspondente que ficaram no histórico são removidos antes das requisições ao provider.
+
 ## Moderação
 
 A moderação de entrada avalia a conversa textual antes do modelo principal ser executado e faz o modelo recusar solicitações que atingem a sensibilidade configurada em uma categoria. Use-a para política ampla de segurança em assistentes voltados ao usuário. Ela não modera saída ou mídia, e não é um mecanismo de autorização. Consulte [Moderação](/docs/pt-br/inference/chat-completions/moderation.md).
