@@ -2,15 +2,15 @@ Source: https://docs.aivax.net/pt-br/docs/tools/shell.html
 
 # Shell Sandboxing
 
-AIVAX oferece um ambiente de shell virtual que pode ser usado por assistentes de agentes para executar comandos de terminal durante a inferência. Esse recurso é especialmente útil para tarefas como manipulação de dados, chamadas de API, execução de scripts e fluxos de trabalho que são mais fáceis de expressar como operações de linha de comando.
+A AIVAX oferece um ambiente de shell virtual que pode ser usado por assistentes de agentes para executar comandos de terminal durante a inferência. Esse recurso é especialmente útil para tarefas como manipulação de dados, chamadas de API, execução de scripts e fluxos de trabalho que são mais fáceis de expressar como operações de linha de comando.
 
-O ambiente de shell permite mover ferramentas de modelo selecionadas para o lado do shell, transformando-as em comandos CLI. Isso é útil quando você tem muitas ferramentas e não quer expor todas elas diretamente ao modelo, ou quando uma ferramenta é mais fácil de usar por meio de argumentos de linha de comando e pipes.
+O ambiente de shell permite mover ferramentas selecionadas do modelo para o lado do shell, transformando-as em comandos invocados por meio do comando unificado `tool` do shell. Isso é útil quando você tem muitas ferramentas e não quer expor todas elas diretamente ao modelo, ou quando uma ferramenta é mais fácil de usar com argumentos JSON e pipes.
 
-Quando você habilita o Bash virtual em um AI Gateway ou em uma solicitação de Chat Completions, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell em sandbox com um workspace montado em `/home/workspace`. Cada comando tem um limite de tempo e um limite no output retornado ao modelo; consulte [Preços e limites](#pricing-and-limits).
+Quando você habilita o Bash virtual em um AI Gateway ou em uma solicitação de Chat Completions, o modelo vê uma ferramenta `shell` com um argumento: `command`. Os comandos são executados em um shell em sandbox com um workspace montado em `/home/workspace`. Cada comando tem um limite de tempo e um limite para a saída retornada ao modelo; consulte [Preços e limites](#pricing-and-limits).
 
 ## Habilitar o Bash virtual para uma solicitação
 
-Com uma chave de API privada, adicione `sandboxing` a uma [solicitação de Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#endpoint). O `mode` necessário aceita apenas `virtualbash`. Este exemplo dá ao modelo um workspace temporário sem comandos de rede:
+Com uma chave de API privada, adicione `sandboxing` a uma [solicitação de Chat Completions](https://docs.aivax.net/pt-br/docs/inference/chat-completions/concepts.md#endpoint). O `mode` obrigatório aceita apenas `virtualbash`. Este exemplo fornece ao modelo um workspace temporário sem comandos de rede:
 
 ```json
 {
@@ -25,48 +25,57 @@ Com uma chave de API privada, adicione `sandboxing` a uma [solicitação de Chat
 }
 ```
 
-Se `model` nomear um AI Gateway, omita `options` para manter as configurações de shell dele. Fornecer `options` substitui essas configurações para esta solicitação. Por exemplo, se o gateway desabilita comandos de rede e você envia apenas `culture`, os comandos de rede são habilitados novamente por padrão. Inclua `allowInternetAccess: false` para mantê-los desabilitados.
+Se `model` nomear um AI Gateway, omita `options` para manter suas configurações de shell. Fornecer `options` substitui essas configurações para esta solicitação. Por exemplo, se o gateway desabilitar comandos de rede e você enviar apenas `culture`, os comandos de rede serão habilitados novamente por padrão. Inclua `allowInternetAccess: false` para mantê-los desabilitados.
 
 | Campo em `sandboxing.options` | Padrão | Efeito |
 | --- | --- | --- |
 | `allowInternetAccess` | `true` | Habilita [comandos de rede](#internet-access). |
 | `allowDataPersistence` | `false` | Defina como `true` e envie um `user` de nível superior não vazio para [manter arquivos](#data-persistence) entre solicitações para esse usuário. |
 | `toolList` | `[]` | Corresponde a nomes de ferramentas do lado do servidor, ignorando maiúsculas e minúsculas. Use `*` para qualquer sequência de caracteres e `?` para um caractere. |
-| `toolExclusionMode` | `WhiteList` | Move ferramentas correspondentes para o shell. Use `BlackList` para mover ferramentas elegíveis que não correspondem. Consulte [Adaptando ferramentas para o shell](#adapting-tools-for-shell). |
+| `toolExclusionMode` | `WhiteList` | Move as ferramentas correspondentes para o comando `tool` do shell. Use `BlackList` para mover, em vez disso, as ferramentas elegíveis que não correspondem. Consulte [Adaptar ferramentas para o shell](#adapting-tools-for-shell). |
 | `culture` | `""` (invariante) | Define o idioma para nomes de dias e meses, por exemplo `pt-BR`. |
 
 ## Projetar para os limites
 
-O timeout do comando e o limite de output moldam como as ferramentas de shell devem se comportar. Mantenha os comandos rápidos e o output estreito: filtre no lado do servidor com `grep`, `awk` ou flags de consulta antes de imprimir, e prefira ferramentas que retornam CSV ou linhas delimitadas que o modelo pode fatiar com pipes. Quando um resultado excede legitimamente o limite, divida o trabalho — um comando para listar ou contar, comandos seguintes para buscar fatias — ou grave o output completo em um arquivo do workspace e leia a parte relevante de volta por meio da API de arquivos do Shell abaixo.
+O timeout do comando e o limite de saída moldam como as ferramentas de shell devem se comportar. Mantenha os comandos rápidos e sua saída enxuta: filtre no lado do servidor com `grep`, `awk` ou flags de consulta antes de imprimir, e prefira ferramentas que retornem CSV ou linhas delimitadas que o modelo possa fatiar com pipes. Quando um resultado legitimamente excede o limite, divida o trabalho — um comando para listar ou contar, comandos subsequentes para buscar fatias — ou escreva a saída completa em um arquivo do workspace e leia a parte relevante de volta por meio da API de arquivos do Shell abaixo.
 
 Operações de longa duração não pertencem a um comando de inferência. Mova exportações, transformações em massa e loops de polling para [Batch](https://docs.aivax.net/pt-br/docs/inference/batch/workflows.md) ou um job externo, e deixe o shell lidar com as fatias interativas.
 
-## Adaptando ferramentas para o shell
+## Adaptar ferramentas para o shell
 
-Na interface de shell virtual, utilitários de linha de comando padrão e módulos de shell registrados estão disponíveis. Dessa forma, você pode adaptar suas ferramentas para retornar outputs brutos ou longos, e o modelo pode usar as ferramentas de manipulação de texto do shell para extrair as informações relevantes, por exemplo:
+Na interface do shell virtual, utilitários padrão de linha de comando e módulos de shell registrados estão disponíveis, juntamente com um único comando `tool` que invoca as ferramentas movidas para o shell. O comando `tool` aceita argumentos JSON que correspondem ao JSON Schema da ferramenta, então você ainda pode combinar sua saída com as ferramentas de manipulação de texto do shell, por exemplo:
 
 ```bash
-get-users --filter active --format csv | grep "John Doe" | awk -F, '{print $1, $2}'
+tool get_users -d '{"filter": "active", "format": "csv"}' | grep "John Doe" | awk -F, '{print $1, $2}'
 ```
 
-Na linha acima, `get-users` é uma ferramenta personalizada que retorna uma lista de usuários em formato CSV. O comando `grep` filtra os resultados para encontrar "John Doe", e o `awk` extrai e formata as colunas desejadas. Essa ferramenta pode ter sido definida por [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md), [ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md) ou uma [ferramenta de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md).
+Na linha acima, `get_users` é uma ferramenta personalizada que retorna uma lista de usuários em formato CSV. O comando `grep` filtra os resultados para encontrar "John Doe", e o `awk` extrai e formata as colunas desejadas. Essa ferramenta pode ter sido definida por [MCP](https://docs.aivax.net/pt-br/docs/tools/mcp.md), [ferramentas integradas](https://docs.aivax.net/pt-br/docs/tools/builtin-tools.md) ou ser uma [ferramenta de protocolo](https://docs.aivax.net/pt-br/docs/tools/protocol-functions.md).
 
-Ferramentas movidas para o shell não são mais expostas como funções diretas do modelo, exceto ferramentas reservadas como `shell` e `read_skill`. Configure a lista de ferramentas do shell como:
+As ferramentas movidas para o shell não são mais expostas como funções diretas do modelo, exceto ferramentas reservadas como `shell` e `read_skill`. Configure a lista de ferramentas do shell como:
 
-- `WhiteList`: apenas as ferramentas listadas são expostas como comandos de shell.
-- `BlackList`: as ferramentas listadas permanecem como ferramentas diretas do modelo, e as outras ferramentas não reservadas são expostas como comandos de shell.
+- `WhiteList`: apenas as ferramentas listadas estão disponíveis por meio do comando `tool`.
+- `BlackList`: as ferramentas listadas permanecem como ferramentas diretas do modelo, e as outras ferramentas não reservadas estão disponíveis por meio do comando `tool`.
 
-Use o nome da função de runtime ao listar ferramentas, como `web_search`, `open_url`, `request` ou um nome de função de protocolo/MCP. Cada comando de shell gerado a partir de uma ferramenta suporta `--help` e mapeia propriedades do JSON Schema para opções de linha de comando.
+Use o nome da função em tempo de execução ao listar ferramentas, como `web_search`, `open_url`, `request`, ou um nome de função de protocolo/MCP. O comando `tool` suporta:
 
-Prefira a whitelist quando o modelo precisa de um conjunto pequeno e previsível de comandos. Prefira a blacklist quando a maioria das ferramentas é compatível com shell e apenas algumas devem permanecer como funções diretas.
+```bash
+tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
+echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
+cat arguments.json | tool <tool_name>            # read arguments from a file
+tool <tool_name>                                 # invoke a tool that takes no arguments
+```
+
+Execute `tool` ou `tool --help` para listar as ferramentas disponíveis e suas descrições. Execute `tool <tool_name> --help` para ver o schema de argumentos, notas e exemplo de uma ferramenta.
+
+Prefira a whitelist quando o modelo precisar de um conjunto pequeno e previsível de comandos. Prefira a blacklist quando a maioria das ferramentas for amigável ao shell e apenas algumas precisarem permanecer como funções diretas.
 
 ## Persistência de dados
 
-É possível definir persistência de dados para o ambiente de shell. Quando `allowDataPersistence` está habilitado e o contexto de inferência tem um ID externo de usuário, a AIVAX monta um workspace persistente com escopo na conta e no usuário. Isso permite que o agente mantenha arquivos entre conversas e sessões para esse usuário identificado.
+É possível definir persistência de dados para o ambiente de shell. Quando `allowDataPersistence` está habilitado e o contexto de inferência tem um ID externo de usuário, a AIVAX monta um workspace persistente com escopo para a conta e o usuário. Isso permite que o agente mantenha arquivos entre conversas e sessões para esse usuário identificado.
 
-Se a persistência estiver desabilitada, ou se o contexto de inferência não tiver um ID externo de usuário, o shell usa um sistema de arquivos em memória e o workspace é descartado após a iteração de inferência.
+Se a persistência estiver desabilitada, ou o contexto de inferência não tiver um ID externo de usuário, o shell usa um sistema de arquivos em memória e o workspace é descartado após a iteração de inferência.
 
-Habilite a persistência apenas para dados que o usuário espera que sobrevivam — documentos de trabalho, relatórios gerados, configurações que ele gerencia. Mantenha segredos, credenciais e dados de outros usuários fora do workspace persistente: qualquer coisa gravada lá permanece além da sessão que a criou.
+Habilite a persistência apenas para dados que o usuário espera que sobrevivam — documentos de trabalho, relatórios gerados, configurações que ele gerencia. Mantenha segredos, credenciais e dados de outros usuários fora do workspace persistente: qualquer coisa escrita ali dura além da sessão que a criou.
 
 ## Acesso à internet
 
@@ -78,9 +87,9 @@ Consulte [Limites do Shell](https://docs.aivax.net/pt-br/docs/pricing/plans-and-
 
 ## API de arquivos do Shell
 
-A AIVAX também expõe endpoints de E/S do Shell em `/api/v1/shell/io` para contas autenticadas. Cada solicitação requer o cabeçalho `X-Shell-User-Id`, que define o escopo do sandbox do sistema de arquivos no qual o endpoint opera.
+A AIVAX também expõe endpoints de Shell I/O em `/api/v1/shell/io` para contas autenticadas. Toda solicitação exige o cabeçalho `X-Shell-User-Id`, que define o escopo do sandbox do sistema de arquivos em que o endpoint opera.
 
-Com esses endpoints, você pode listar diretórios, baixar arquivos, inspecionar metadados de arquivos, criar endereços públicos temporários de arquivos, fazer upload de arquivos, criar diretórios e excluir arquivos ou diretórios. Uploads têm um tamanho máximo de corpo de solicitação; consulte [Preços e limites](#pricing-and-limits).
+Com esses endpoints, você pode listar diretórios, baixar arquivos, inspecionar metadados de arquivos, criar endereços públicos temporários de arquivos, fazer upload de arquivos, criar diretórios e excluir arquivos ou diretórios. Os uploads têm um tamanho máximo de corpo de solicitação; consulte [Preços e limites](#pricing-and-limits).
 
 Referência:
 

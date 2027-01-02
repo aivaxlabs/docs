@@ -4,7 +4,7 @@ Source: https://docs.aivax.net/docs/tools/shell.html
 
 AIVAX offers a virtual shell environment that can be used by agent assistants to execute terminal commands during inference. This feature is especially useful for tasks such as data manipulation, API calls, script execution, and workflows that are easier to express as command-line operations.
 
-The shell environment allows moving selected model tools to the shell side, turning them into CLI commands. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use through command-line arguments and pipes.
+The shell environment allows moving selected model tools to the shell side, turning them into commands invoked through the shell's unified `tool` command. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use with JSON arguments and pipes.
 
 When you enable virtual Bash in an AI Gateway or a Chat Completions request, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
 
@@ -32,7 +32,7 @@ If `model` names an AI Gateway, omit `options` to keep its shell settings. Suppl
 | `allowInternetAccess` | `true` | Enables [network commands](#internet-access). |
 | `allowDataPersistence` | `false` | Set to `true` and send a nonempty top-level `user` to [keep files](#data-persistence) across requests for that user. |
 | `toolList` | `[]` | Matches server-side tool names, ignoring case. Use `*` for any sequence of characters and `?` for one character. |
-| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
+| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell's `tool` command. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
 | `culture` | `""` (invariant) | Sets the language for day and month names, for example `pt-BR`. |
 
 ## Design for the limits
@@ -43,20 +43,29 @@ Long-running operations do not belong in an inference command. Move exports, bul
 
 ## Adapting tools for shell
 
-In the virtual shell interface, standard command-line utilities and registered shell modules are available. This way, you can adapt your tools to return raw or long outputs, and the model can use the shell's text manipulation tools to extract the relevant information, for example:
+In the virtual shell interface, standard command-line utilities and registered shell modules are available, along with a single `tool` command that invokes the tools moved into the shell. The `tool` command accepts JSON arguments that match the tool's JSON Schema, so you can still combine its output with the shell's text manipulation tools, for example:
 
 ```bash
-get-users --filter active --format csv | grep "John Doe" | awk -F, '{print $1, $2}'
+tool get_users -d '{"filter": "active", "format": "csv"}' | grep "John Doe" | awk -F, '{print $1, $2}'
 ```
 
-In the line above, `get-users` is a custom tool that returns a list of users in CSV format. The `grep` command filters the results to find "John Doe", and `awk` extracts and formats the desired columns. This tool may have been defined by [MCP](https://docs.aivax.net/docs/tools/mcp.md), [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md) or be a [protocol tool](https://docs.aivax.net/docs/tools/protocol-functions.md).
+In the line above, `get_users` is a custom tool that returns a list of users in CSV format. The `grep` command filters the results to find "John Doe", and `awk` extracts and formats the desired columns. This tool may have been defined by [MCP](https://docs.aivax.net/docs/tools/mcp.md), [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md) or be a [protocol tool](https://docs.aivax.net/docs/tools/protocol-functions.md).
 
 Tools moved into the shell are no longer exposed as direct model functions, except reserved tools such as `shell` and `read_skill`. Configure the shell tool list as either:
 
-- `WhiteList`: only listed tools are exposed as shell commands.
-- `BlackList`: listed tools remain direct model tools, and the other non-reserved tools are exposed as shell commands.
+- `WhiteList`: only listed tools are available through the `tool` command.
+- `BlackList`: listed tools remain direct model tools, and the other non-reserved tools are available through the `tool` command.
 
-Use the runtime function name when listing tools, such as `web_search`, `open_url`, `request`, or a protocol/MCP function name. Each shell command generated from a tool supports `--help` and maps JSON Schema properties to command-line options.
+Use the runtime function name when listing tools, such as `web_search`, `open_url`, `request`, or a protocol/MCP function name. The `tool` command supports:
+
+```bash
+tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
+echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
+cat arguments.json | tool <tool_name>            # read arguments from a file
+tool <tool_name>                                 # invoke a tool that takes no arguments
+```
+
+Run `tool` or `tool --help` to list the available tools and their descriptions. Run `tool <tool_name> --help` to see a tool's argument schema, notes, and example.
 
 Prefer the whitelist when the model needs a small, predictable command set. Prefer the blacklist when most tools are shell-friendly and only a few must stay as direct functions.
 

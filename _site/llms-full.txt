@@ -3486,7 +3486,7 @@ Instruction settings shape the provider-facing prompt:
 - **User prompt template**: Replaces `{prompt}` with each user message's text before sending it to the model. The templated message is sent as text only, so media attached to user messages is not sent to the model when a template is set.
 - **Assistant prefill**: Adds initial assistant content before generation when the model supports prefill.
 
-Remote instruction sources are fetched as text, and each response has a size limit; see [Inference limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#remote-instruction-sources). Their cache duration is configurable from 0 (no caching) to 86,400 seconds; the default is 600 seconds. Headers configured on a source are sent with each fetch, so a source can require a token. To keep an editable prompt in git and serve it through a gateway, see [where prompt objects can live after OpenAI's shutdown](https://aivax.net/blog/openai-prompt-objects-agent-builder-shutdown-what-you-lose/).
+Remote instruction sources are fetched as text, and each response has a size limit; see [Inference limits](https://docs.aivax.net/docs/inference/chat-completions/limits.md#remote-instruction-sources). Their cache duration is configurable; see [Remote definition caching limits](https://docs.aivax.net/docs/pricing/plans-and-limits.md#remote-definition-caching). Headers configured on a source are sent with each fetch, so a source can require a token. To keep an editable prompt in git and serve it through a gateway, see [where prompt objects can live after OpenAI's shutdown](https://aivax.net/blog/openai-prompt-objects-agent-builder-shutdown-what-you-lose/).
 
 If a source cannot be read (response over the limit, failed request, or unsafe URL), it contributes no text and the request itself does not fail.
 
@@ -5259,7 +5259,7 @@ With `json_only`, the stream carries only the final JSON. See [JSON-only](https:
 
 ```json
 {
-    "model": "@google/gemini-2.5-flash",
+    "model": "@google/gemini-3.5-flash-lite",
     "messages": [
         {
             "role": "user",
@@ -5930,7 +5930,7 @@ After setup, send a message to the connected bot or number and check for a reply
 | `botToken` | Yes | The token returned by BotFather. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types get a reply saying the format is not supported; stickers and other message types are ignored.
+The bot receives text, photos, voice messages and audio, videos, and PDF documents, including captions. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the bot replies that the format is not supported. Stickers and other message types are ignored.
 
 Replies use Telegram's rich formatting, so Markdown, tables, and formulas render in the app. In private chats, the reply appears while it is being written. Each user has their own session, including in group chats. In groups, Telegram's privacy mode decides which messages the bot receives; see `/setprivacy` in BotFather.
 
@@ -5963,7 +5963,7 @@ The assistant receives text, images with their captions, and audio. Other messag
 | `apiKey` | Yes | The API key that AIVAX uses to call your server, sent in the `apikey` header. |
 | `sessionDuration` | No | Session lifetime, in seconds. Three hours by default. |
 
-Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types get a reply asking the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
+Evolution API has the widest support for incoming messages: text, images, audio, videos, PDF documents, and stickers. Other document types are sent to the model as a link when `uploadUnsupportedFiles` is enabled in the chat client; otherwise the assistant asks the user to resend the content as text, an image, audio, or a PDF. Messages sent by the connected number itself are ignored.
 
 ### Kapso
 
@@ -6077,7 +6077,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s LiveBench score, or Pareto Low to prioritize value for the same quota. Only variants with complete measurements in the selected LiveBench edition qualify. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
+Choose Pareto High to prioritize the model’s LiveBench score, Pareto Low to prioritize value for the same quota, or `@aivax-subscription/volume` (Volume) to select the subscription model that currently offers the highest token volume for your monthly quota. Only variants with complete measurements in the selected LiveBench edition qualify for the Pareto routers. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
 Neither Pareto router selects uncensored models.
 
@@ -8253,7 +8253,9 @@ Web Search retrieves current information from the internet for research, fact ch
 
 Write a focused query that includes the topic and any relevant date, product version, or location. For several independent questions, use separate searches rather than combining unrelated topics into one query.
 
-For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results when recall matters, such as when surveying competing sources; otherwise, keep the default small count. See [Pricing and limits](#pricing-and-limits) for the accepted range. For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
+For direct API requests, narrow results with `country` (a two-letter country code), `language` (a language code), and `includeDomains` (trusted domains). Use `country` and `language` to target results, and check returned sources when locale matters. Set `topn` to request more results when recall matters, such as when surveying competing sources; otherwise, keep the default small count. See [Pricing and limits](#pricing-and-limits) for the accepted range.
+
+For parameters of the built-in Web Search tool, see its [reference](https://docs.aivax.net/docs/tools/builtin-tools.md).
 
 Search results help locate evidence; they do not guarantee that a source is accurate or current. Check publication dates, prefer primary sources, and fetch the relevant pages before relying on details that a result summary may omit. Keep source links with the answer so readers can verify the claims. For a pipeline that chains search and fetch and keeps the evidence, see [web search API vs. page fetch for LLM research](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
 
@@ -8701,9 +8703,9 @@ Use this listing to populate model selectors rather than maintaining a separate 
 
 Send `@aivax/auto-lite` to prefer the lowest input price, or `@aivax/auto` for standard automatic routing. Both consider only available models compatible with your input. For example, when you include a video, the router only considers models that accept video.
 
-With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. A model that rejects the input as too large or unprocessable does not end the request: the router tries the next compatible model, and a later model can still succeed after an earlier temporary failure. If every model the router tries rejects the input that way and the routing deadline has not expired, the API returns `400` with the last provider's message. If no tried model succeeds and at least one failed temporarily or routing ran out of time, the API returns `503` even when other models rejected the input, so automatic routing does not always end in `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback.
+With `@aivax/auto` or `@aivax/auto-lite`, another compatible model can process input that one model rejects. A model that rejects the input as too large or unprocessable does not end the request: the router tries the next compatible model, and a later model can still succeed after an earlier temporary failure. If every model the router tries rejects the input that way and the routing deadline has not expired, the API returns `400` with the last provider's message. If no tried model succeeds and at least one failed temporarily or routing ran out of time, the API returns `503` even when other models rejected the input, so automatic routing does not always end in `400`. Check the [model-specific limits](#model-specific-limits) before resubmitting. Naming a specific model disables automatic fallback, except when its provider reports that the model endpoint is unavailable (HTTP 404): the request is then routed to another compatible model, and pricing follows the model that answers.
 
-The response's `model` field identifies the router you requested. Pricing follows the model that answers.
+The response's `model` field identifies the router or specific model you requested. Pricing follows the model that answers.
 
 ## Write the questions
 
@@ -10609,7 +10611,7 @@ Source: https://docs.aivax.net/docs/tools/shell.html
 
 AIVAX offers a virtual shell environment that can be used by agent assistants to execute terminal commands during inference. This feature is especially useful for tasks such as data manipulation, API calls, script execution, and workflows that are easier to express as command-line operations.
 
-The shell environment allows moving selected model tools to the shell side, turning them into CLI commands. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use through command-line arguments and pipes.
+The shell environment allows moving selected model tools to the shell side, turning them into commands invoked through the shell's unified `tool` command. This is useful when you have many tools and do not want to expose all of them directly to the model, or when a tool is easier to use with JSON arguments and pipes.
 
 When you enable virtual Bash in an AI Gateway or a Chat Completions request, the model sees a `shell` tool with one argument: `command`. Commands run in a sandboxed shell with a workspace mounted at `/home/workspace`. Each command has a time limit and a cap on the output returned to the model; see [Pricing and limits](#pricing-and-limits).
 
@@ -10637,7 +10639,7 @@ If `model` names an AI Gateway, omit `options` to keep its shell settings. Suppl
 | `allowInternetAccess` | `true` | Enables [network commands](#internet-access). |
 | `allowDataPersistence` | `false` | Set to `true` and send a nonempty top-level `user` to [keep files](#data-persistence) across requests for that user. |
 | `toolList` | `[]` | Matches server-side tool names, ignoring case. Use `*` for any sequence of characters and `?` for one character. |
-| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
+| `toolExclusionMode` | `WhiteList` | Moves matching tools into the shell's `tool` command. Use `BlackList` to move eligible tools that do not match instead. See [Adapting tools for shell](#adapting-tools-for-shell). |
 | `culture` | `""` (invariant) | Sets the language for day and month names, for example `pt-BR`. |
 
 ## Design for the limits
@@ -10648,20 +10650,29 @@ Long-running operations do not belong in an inference command. Move exports, bul
 
 ## Adapting tools for shell
 
-In the virtual shell interface, standard command-line utilities and registered shell modules are available. This way, you can adapt your tools to return raw or long outputs, and the model can use the shell's text manipulation tools to extract the relevant information, for example:
+In the virtual shell interface, standard command-line utilities and registered shell modules are available, along with a single `tool` command that invokes the tools moved into the shell. The `tool` command accepts JSON arguments that match the tool's JSON Schema, so you can still combine its output with the shell's text manipulation tools, for example:
 
 ```bash
-get-users --filter active --format csv | grep "John Doe" | awk -F, '{print $1, $2}'
+tool get_users -d '{"filter": "active", "format": "csv"}' | grep "John Doe" | awk -F, '{print $1, $2}'
 ```
 
-In the line above, `get-users` is a custom tool that returns a list of users in CSV format. The `grep` command filters the results to find "John Doe", and `awk` extracts and formats the desired columns. This tool may have been defined by [MCP](https://docs.aivax.net/docs/tools/mcp.md), [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md) or be a [protocol tool](https://docs.aivax.net/docs/tools/protocol-functions.md).
+In the line above, `get_users` is a custom tool that returns a list of users in CSV format. The `grep` command filters the results to find "John Doe", and `awk` extracts and formats the desired columns. This tool may have been defined by [MCP](https://docs.aivax.net/docs/tools/mcp.md), [built-in tools](https://docs.aivax.net/docs/tools/builtin-tools.md) or be a [protocol tool](https://docs.aivax.net/docs/tools/protocol-functions.md).
 
 Tools moved into the shell are no longer exposed as direct model functions, except reserved tools such as `shell` and `read_skill`. Configure the shell tool list as either:
 
-- `WhiteList`: only listed tools are exposed as shell commands.
-- `BlackList`: listed tools remain direct model tools, and the other non-reserved tools are exposed as shell commands.
+- `WhiteList`: only listed tools are available through the `tool` command.
+- `BlackList`: listed tools remain direct model tools, and the other non-reserved tools are available through the `tool` command.
 
-Use the runtime function name when listing tools, such as `web_search`, `open_url`, `request`, or a protocol/MCP function name. Each shell command generated from a tool supports `--help` and maps JSON Schema properties to command-line options.
+Use the runtime function name when listing tools, such as `web_search`, `open_url`, `request`, or a protocol/MCP function name. The `tool` command supports:
+
+```bash
+tool <tool_name> -d '{"argument": "value"}'      # pass arguments as JSON
+echo '{"argument": "value"}' | tool <tool_name>  # read arguments from standard input
+cat arguments.json | tool <tool_name>            # read arguments from a file
+tool <tool_name>                                 # invoke a tool that takes no arguments
+```
+
+Run `tool` or `tool --help` to list the available tools and their descriptions. Run `tool <tool_name> --help` to see a tool's argument schema, notes, and example.
 
 Prefer the whitelist when the model needs a small, predictable command set. Prefer the blacklist when most tools are shell-friendly and only a few must stay as direct functions.
 
@@ -12411,6 +12422,38 @@ This page lists the changes from the last 14 days. Older entries are kept in the
 Announced changes that take effect on a future date and may require action.
 
 - **Subscription models — Qwen 3.8 Max removed on January 4th, 2027.** `@aivax-subscription/qwen3.8-max` will be removed from the subscription catalog after that date, so switch to `@aivax-subscription/qwen4-max` (same monthly quota) or another [subscription model](https://docs.aivax.net/docs/inference/subscription-models/overview.md). Requests and saved gateways naming `@qwen/qwen3.8-max` are unaffected because the regular model remains available at balance rates.
+
+## Friday, January 1st, 2027
+
+Breaking changes:
+
+- **Shell — Unified `tool` command.** Tools moved into the virtual shell no longer become individual commands; invoke them through `tool <name>`, such as `tool my_tool -d '{"query": "..."}'`, pipe JSON to `tool <name>`, or call `tool <name>` directly when it takes no arguments. Update saved prompts and shell scripts to the new syntax; run `tool --help` to list the available tools and `tool <name> --help` to see a tool's argument schema. See [Shell sandboxing](https://docs.aivax.net/docs/tools/shell.md#adapting-tools-for-shell).
+
+Fixes:
+
+- **Chat clients — Unsupported files on Telegram and Evolution API.** When `uploadUnsupportedFiles` is enabled on the chat client, unsupported non-PDF documents sent through Telegram or Evolution API are passed to the model as a downloadable link. Without it, the assistant replies that the format is not supported and asks for text, an image, audio, or a PDF.
+
+Changes:
+
+- **Subscription models — Volume router.** `@aivax-subscription/volume` automatically selects the subscription model that currently delivers the highest monthly token volume for your plan’s quota, and uses the same monthly quota as other subscription models. See [Subscription models](https://docs.aivax.net/docs/inference/subscription-models/overview.md).
+- **Decisions — Raven 1 pricing.** `@langchain/raven-1` now bills input tokens at US$0.001875 per million; output tokens remain free. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Decisions — Model fallback for missing endpoints.** When the provider reports that a decision model endpoint is unavailable (HTTP 404), the request is served by another compatible model, and billing follows the model that answers. Naming a specific model otherwise keeps automatic fallback disabled. See [Semantic Decisions](https://docs.aivax.net/docs/data-processing/decisions.md).
+- **Account — Notification preferences.** Use the unsubscribe link in an optional notification e-mail to turn off all optional alerts in the console and by e-mail without signing in. Security, billing and essential account messages stay enabled; you can turn individual alerts back on under **Account → Notifications**.
+- **Console — Announcements.** Announcements can include one image and action buttons in the console and by e-mail.
+
+## Thursday, December 31st, 2026
+
+Fixes:
+
+- **AIVAX Coder — Missing readings.** The [model table](https://coder.aivax.net/#models) marks the last available reading with an asterisk when a new one is missing. In the 48-hour charts, **≈** marks a previous reading held until the next measurement.
+
+Changes:
+
+- **AIVAX Coder — Intelligence scores.** Sort the [model table](https://coder.aivax.net/#models) by Intelligence to compare overall [LiveBench 2.0 scores](https://docs.aivax.net/docs/inference/ai-gateways/models-and-gateway-names.md#benchmark-quality-metrics) where available.
+
+- **AIVAX Coder — Monthly estimates.** The [model table](https://coder.aivax.net/#models) shows context windows and estimates monthly requests, tokens and equivalent catalog credits.
+
+- **AIVAX Coder — 30-day peaks.** The [Lite and Plus cards](https://coder.aivax.net/#plans) each show the three highest estimated catalog values for the monthly quota over the past 30 days, and the Lite receipt shows five. The cards also list concurrent request limits and clarify that context windows vary by model.
 
 ## Wednesday, December 30th, 2026
 

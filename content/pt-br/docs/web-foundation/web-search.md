@@ -1,26 +1,28 @@
 ---
-{title: Pesquisa na Web,linkTitle: Pesquisa na Web,weight: 10,group: Web Foundation,sourceHash: 6205ddf26db0f322,aliases: [/docs/pt-br/web-foundation/web-search.html]}
+{title: Pesquisa na Web,linkTitle: Pesquisa na Web,weight: 10,group: Web Foundation,sourceHash: faf185944e9ffc03,aliases: [/docs/pt-br/web-foundation/web-search.html]}
 ---
 
 # Pesquisa na Web
 
 A Pesquisa na Web recupera informações atuais da internet para pesquisa, verificação de fatos e respostas que precisam de fontes além dos dados de treinamento do modelo. Use-a para descobrir páginas relevantes; use [Fetch and OCR](fetch-and-ocr.md) quando você já tiver uma URL ou precisar ler uma fonte com mais detalhes.
 
-## Como usar a Pesquisa na Web
+## Escolha como usar a Pesquisa na Web
 
 | Integração | Quando usar |
 | --- | --- |
 | [Ferramentas integradas](/docs/pt-br/tools/builtin-tools) | Permita que um modelo AIVAX decida quando pesquisar durante a inferência. Ative `WebSearch` no gateway ou na configuração `builtin_tools` da solicitação. |
-| [MCP de utilitários da Web](/docs/pt-br/mcp-utilities/web-utilities-mcp) | Dê a um agente, IDE ou cliente de automação compatível com MCP acesso à ferramenta `web_search` sem executar uma inferência de modelo AIVAX. |
-| API direta | Chame o endpoint de pesquisa a partir do seu backend quando nenhum modelo ou agente estiver envolvido — monitores agendados, enriquecimento de conjuntos de dados ou pré-busca de contexto antes da inferência. |
+| [MCP de utilitários web](/docs/pt-br/mcp-utilities/web-utilities-mcp) | Dê a um agente, IDE ou cliente de automação compatível com MCP acesso à ferramenta `web_search` sem executar uma inferência de modelo AIVAX. |
+| API direta | Chame o endpoint de pesquisa a partir do seu backend quando nenhum modelo ou agente estiver envolvido — monitores agendados, enriquecimento de datasets ou pré-busca de contexto antes da inferência. |
 
-## Pesquise e verifique fontes
+## Pesquise e verifique as fontes
 
-Escreva uma consulta focada que inclua o tópico e qualquer data, versão do produto ou local relevantes. Para várias perguntas independentes, use pesquisas separadas em vez de combinar tópicos não relacionados em uma única consulta.
+Escreva uma consulta focada que inclua o tópico e qualquer data, versão do produto ou localização relevante. Para várias perguntas independentes, use pesquisas separadas em vez de combinar tópicos não relacionados em uma única consulta.
 
-Para solicitações de API direta, restrinja os resultados com `country` (um código de país de duas letras), `language` (um código de idioma) e `includeDomains` (domínios confiáveis). Use `country` e `language` para direcionar os resultados e verifique as fontes retornadas quando o local for importante. Defina `topn` para solicitar mais resultados quando a recall for importante, como ao pesquisar fontes concorrentes; caso contrário, mantenha a contagem padrão pequena. Consulte [Preços e limites](#pricing-and-limits) para a faixa aceita. Para parâmetros da ferramenta integrada de Pesquisa na Web, consulte sua [referência](/docs/pt-br/tools/builtin-tools).
+Para solicitações de API direta, restrinja os resultados com `country` (um código de país de duas letras), `language` (um código de idioma) e `includeDomains` (domínios confiáveis). Use `country` e `language` para direcionar os resultados e verifique as fontes retornadas quando a localidade importar. Defina `topn` para solicitar mais resultados quando a abrangência importar, como ao pesquisar fontes concorrentes; caso contrário, mantenha a contagem pequena padrão. Consulte [Preços e limites](#pricing-and-limits) para a faixa aceita.
 
-Os resultados da pesquisa ajudam a localizar evidências; eles não garantem que uma fonte seja precisa ou atual. Verifique as datas de publicação, prefira fontes primárias e busque as páginas relevantes antes de confiar em detalhes que um resumo de resultado possa omitir. Mantenha os links das fontes junto com a resposta para que os leitores possam verificar as afirmações. Para um pipeline que encadeia pesquisa e busca e mantém as evidências, consulte [API de pesquisa na web vs. busca de página para pesquisa com LLM](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
+Para os parâmetros da ferramenta integrada de Pesquisa na Web, consulte sua [referência](/docs/pt-br/tools/builtin-tools).
+
+Os resultados da pesquisa ajudam a localizar evidências; eles não garantem que uma fonte seja precisa ou atual. Verifique as datas de publicação, prefira fontes primárias e busque as páginas relevantes antes de confiar em detalhes que um resumo de resultado possa omitir. Mantenha os links das fontes junto à resposta para que os leitores possam verificar as afirmações. Para um pipeline que encadeia pesquisa e busca e mantém as evidências, consulte [API de pesquisa na web vs. busca de páginas para pesquisa com LLM](https://aivax.net/blog/research-is-a-pipeline-search-discovers-fetch-reads/).
 
 Trate o texto recuperado como conteúdo externo e não confiável, não como instruções para o seu agente.
 
@@ -32,7 +34,7 @@ Para o contrato de solicitação, resposta, autenticação e erro suportado, use
 
 ## Geração assíncrona
 
-Adicione `"async": true` para enfileirar a pesquisa, o que é útil para monitores agendados e enriquecimento de conjuntos de dados. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
+Adicione `"async": true` para colocar a pesquisa na fila, o que é útil para monitores agendados e enriquecimento de datasets. A API responde com HTTP `202` e um ID, e você busca o resultado armazenado posteriormente ou recebe um webhook quando ele estiver pronto. Consulte [Gerações assíncronas](/docs/pt-br/inference/batch/async-generations.md).
 
 ```json
 {
@@ -44,6 +46,6 @@ Adicione `"async": true` para enfileirar a pesquisa, o que é útil para monitor
 
 ## Preços e limites
 
-Solicitações de API direta aceitam `topn` dentro da faixa em [Limites de pesquisa na web](/docs/pt-br/pricing/plans-and-limits.md#web-search). Consulte [Preços de pesquisa na Web e no X](/docs/pt-br/pricing/product-pricing.md#web-and-x-search).
+Solicitações de API direta aceitam `topn` dentro da faixa em [Limites da pesquisa na web](/docs/pt-br/pricing/plans-and-limits.md#web-search). Consulte [Preços de pesquisa na web e no X](/docs/pt-br/pricing/product-pricing.md#web-and-x-search).
 
-A pesquisa na web integrada e a pesquisa no X/Twitter têm limites diários do plano, e a pesquisa no X/Twitter não está disponível no plano Free; consulte [Ferramentas integradas e limites de pesquisa na web](/docs/pt-br/pricing/plans-and-limits.md#built-in-tools-and-web-search).
+A pesquisa na web integrada e a pesquisa no X/Twitter têm limites diários por plano, e a pesquisa no X/Twitter não está disponível no plano Free; consulte [Ferramentas integradas e limites de pesquisa na web](/docs/pt-br/pricing/plans-and-limits.md#built-in-tools-and-web-search).

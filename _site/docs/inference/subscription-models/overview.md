@@ -6,7 +6,7 @@ Subscription models are text models included in the Pro, Max, and Ultimate plans
 
 Use them like any other integrated model: in API requests, in AI Gateways, in coding agents and other OpenAI-compatible tools, or for everyday tasks. Free and Custom plans do not include the quota.
 
-Choose Pareto High to prioritize the model’s LiveBench score, or Pareto Low to prioritize value for the same quota. Only variants with complete measurements in the selected LiveBench edition qualify. Both routers consider both factors. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
+Choose Pareto High to prioritize the model’s LiveBench score, Pareto Low to prioritize value for the same quota, or `@aivax-subscription/volume` (Volume) to select the subscription model that currently offers the highest token volume for your monthly quota. Only variants with complete measurements in the selected LiveBench edition qualify for the Pareto routers. Pareto Low selects first, then Pareto High chooses from the remaining models. If only one model qualifies, only Pareto Low is available.
 
 Neither Pareto router selects uncensored models.
 
