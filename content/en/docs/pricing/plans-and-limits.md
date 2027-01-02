@@ -163,9 +163,9 @@ Classification, extraction, summarization, and segmentation limits count every i
 | Limit | Free | Pro | Max | Ultimate |
 | --- | --- | --- | --- | --- |
 | Standalone text-to-speech requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
-| Standalone audio-transcription requests | 3/min and 40/hour | 20/min | 100/min | 300/min |
+| Standalone audio-transcription requests | 10/min and 30/hour | 40/min | 100/min | 200/min |
 
-Text-to-speech and transcription have separate quotas with the same values. Decoded audio is limited to 75 MB per request. [Voice Sessions](../inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](../generations/speech.md) and [Speech-to-text](../generations/audio-transcriptions.md).
+Text-to-speech and transcription have separate quotas. Decoded audio is limited to 75 MB per request. [Voice Sessions](../inference/voice-session.md) are not subject to these standalone quotas. See [Text-to-speech](../generations/speech.md) and [Speech-to-text](../generations/audio-transcriptions.md).
 
 ### Built-in tools and web search
 
